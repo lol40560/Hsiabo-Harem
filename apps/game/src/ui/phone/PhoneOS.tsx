@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   ACHIEVEMENTS_CONFIG,
   ALL_SCENES,
-  ASSET_REGISTRY,
   CHARACTER_BY_ID,
   CORE_ROMANCE_CANDIDATES,
   VOCAB_WORDS,
@@ -43,6 +42,7 @@ import {
 import { useGameStore } from '../../store/useGameStore';
 import { CalendarView } from '../calendar/CalendarView';
 import { AssetImage } from '../components/AssetImage';
+import { useBrandSlotSrc } from '../components/BrandSlot';
 import { getPlayerFacingNextEvent, localizeEventTitle } from '../hudLocalization';
 import { resolvePresentationTheme } from '../theme/themeResolver';
 
@@ -93,7 +93,6 @@ const APPS: Array<{
 export function PhoneOS() {
   const gameState = useGameStore((s) => s.gameState);
   const accountMeta = useGameStore((s) => s.accountMeta);
-  const assetOverrides = useGameStore((s) => s.assetOverrides);
   const phoneInitialApp = useGameStore((s) => s.phoneInitialApp);
   const openModal = useGameStore((s) => s.openModal);
   const talkToNpc = useGameStore((s) => s.talkToNpc);
@@ -113,16 +112,9 @@ export function PhoneOS() {
   const [selectedContact, setSelectedContact] = useState<CharacterId>('qvb');
   const [showFlaggedWords, setShowFlaggedWords] = useState(false);
 
-  if (!gameState) return null;
-  const clock = getDisplayClock(gameState.virtualMinute, gameState.inJapan);
-  const day = getDayIndex(gameState.virtualMinute);
-  const schedules = getNpcSchedules(gameState);
-  const nextEv = getPlayerFacingNextEvent(gameState);
-  const totalUnread = Object.values(gameState.messages.threads).reduce((s, t) => s + t.unreadCount, 0);
-
   const theme = resolvePresentationTheme(
-    gameState.virtualMinute,
-    gameState.inJapan,
+    gameState?.virtualMinute ?? 420,
+    gameState?.inJapan ?? false,
     accountMeta.settings.presentationThemeMode ?? 'follow_time'
   );
   const wallKey =
@@ -131,7 +123,14 @@ export function PhoneOS() {
       : theme.timeTheme === 'night'
       ? 'ui/phone/wallpaper_night.webp'
       : 'ui/phone/wallpaper_morning.webp';
-  const approvedWallUrl = assetOverrides[wallKey] ?? ASSET_REGISTRY.entries[wallKey]?.approvedPath ?? null;
+  const approvedWallUrl = useBrandSlotSrc(wallKey);
+
+  if (!gameState) return null;
+  const clock = getDisplayClock(gameState.virtualMinute, gameState.inJapan);
+  const day = getDayIndex(gameState.virtualMinute);
+  const schedules = getNpcSchedules(gameState);
+  const nextEv = getPlayerFacingNextEvent(gameState);
+  const totalUnread = Object.values(gameState.messages.threads).reduce((s, t) => s + t.unreadCount, 0);
 
   return (
     <div className="phone-os-shell" data-testid="phone-os">

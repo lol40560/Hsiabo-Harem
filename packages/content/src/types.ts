@@ -232,6 +232,65 @@ export interface WorldSceneTemplate {
   travelMenu: boolean;
 }
 
+export type ViewportTier = 'desktop' | 'mobile';
+
+export type AssetLoadingGroup =
+  | 'core'
+  | 'home'
+  | 'school'
+  | 'city'
+  | 'vex'
+  | 'mun'
+  | 'japan'
+  | 'dreams'
+  | 'story';
+
+export interface AssetPackVariant {
+  path: string;
+  width: number;
+  height: number;
+  bytes: number;
+  decodedBytes: number;
+  sha256: string;
+  format?: string;
+}
+
+export interface AssetPackEntry {
+  status: string;
+  loadingGroup?: string;
+  anchor?: [number, number];
+  sourceSha256?: string;
+  desktop: AssetPackVariant;
+  mobile?: AssetPackVariant;
+}
+
+export interface AssetPackUiSlotEntry {
+  status: string;
+  anchor?: [number, number];
+  frameCount?: number;
+  frameWidth?: number;
+  frameHeight?: number;
+  sourceSha256?: string;
+  desktop: AssetPackVariant;
+  mobile?: AssetPackVariant;
+}
+
+export interface AssetPackManifest {
+  schemaVersion: number;
+  packVersion: string;
+  status: string;
+  generatedAtIso: string | null;
+  pipelineConfigSha256: string | null;
+  entries: Record<string, AssetPackEntry>;
+  uiSlots?: Record<string, AssetPackUiSlotEntry>;
+  summary?: {
+    approvedCount: number;
+    uiSlotCount: number;
+    totalTransferBytes: number;
+    totalDecodedBytes: number;
+  };
+}
+
 export interface AssetRegistryEntry {
   kind: string;
   placeholderPath: string;
@@ -264,6 +323,25 @@ export interface ResolvedAsset {
   label: string;
   isFallback: boolean;
   isApproved: boolean;
+  decodedBytes?: number;
+  variantTier?: ViewportTier | 'placeholder' | 'override';
+  loadingGroup?: string;
+  sourceSha256?: string;
+  derivativeSha256?: string;
+}
+
+export interface ResolvedUiSlotAsset {
+  logicalId: string;
+  url: string;
+  mimeType: string;
+  width: number;
+  height: number;
+  decodedBytes: number;
+  isApproved: boolean;
+  variantTier: ViewportTier | 'override';
+  frameCount?: number;
+  frameWidth?: number;
+  frameHeight?: number;
 }
 
 export interface AchievementDefinition {

@@ -301,6 +301,8 @@ export function DevQaDrawer() {
           <div className="card" style={{ fontSize: 12 }}>
             <div>Registry 總資源數：{Object.keys(ASSET_REGISTRY.entries).length}</div>
             <div>Phaser 目前載入紋理數：{phaserTextureStats.count}</div>
+            <div>預估解碼紋理 GPU 記憶體：{phaserTextureStats.estimatedDecodedMb} MiB ({phaserTextureStats.estimatedDecodedBytes} bytes)</div>
+            <div>紋理快取命中 / 未命中 / 回收：{phaserTextureStats.cacheHits} / {phaserTextureStats.cacheMisses} / {phaserTextureStats.evictions}</div>
             <div>缺失資源診斷數：{gameAssetResolver?.getMissingDiagnostics?.().length ?? 0}</div>
           </div>
 

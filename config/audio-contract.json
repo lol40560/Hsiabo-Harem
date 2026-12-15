@@ -1,0 +1,81 @@
+{
+  "$schema": "https://hsiabo.local/schemas/audio-contract-v1.json",
+  "schemaVersion": 1,
+  "milestone": "v3.6A",
+  "releaseStatus": "unapproved_placeholder_only",
+  "excludedUnapprovedInventory": {
+    "sfxCandidateCount": 91,
+    "bgmCandidateCount": 57,
+    "policy": "Do not commit, bundle, decode, or classify as release-ready until explicit rights clearance and owner sign-off."
+  },
+  "preferredFormats": {
+    "web": ["ogg", "mp3", "webm"],
+    "sourceMaster": ["wav", "flac"],
+    "note": "Offline Web Audio API synthesis remains active for SFX and silence for BGM until approved local files exist."
+  },
+  "buses": {
+    "master": { "defaultGain": 0.65, "userConfigurable": true },
+    "bgm": { "defaultGain": 0.55, "duckOnVnChoice": 0.85, "duckOnMinigame": 0.75 },
+    "sfx": { "defaultGain": 0.80 },
+    "ui": { "defaultGain": 0.75 },
+    "ambience": { "defaultGain": 0.45 }
+  },
+  "lifecycleContracts": {
+    "gestureUnlock": {
+      "required": true,
+      "triggerEvents": ["pointerdown", "keydown", "touchstart"],
+      "behavior": "Resume suspended AudioContext on first user gesture; queue pending BGM transition until unlocked without throwing."
+    },
+    "visibilityPauseResume": {
+      "event": "visibilitychange",
+      "onHidden": "Suspend AudioContext or ramp master/bgm gain to 0 over 120ms and pause BGM playback.",
+      "onVisible": "Resume AudioContext if not muted and restore bus gain over 180ms."
+    },
+    "saveLoadTransition": {
+      "onLoadOrNewGame": "Fade out active BGM over 250ms, resolve target map/scene BGM context, and fade in over 350ms.",
+      "onManualSave": "Preserve current BGM playback without interruption; play sfx/ui_save_confirm."
+    },
+    "offlineCompatibility": {
+      "externalAudioUrlsForbidden": true,
+      "missingOrUnapprovedBehavior": "Silent fallback for BGM; deterministic synthesized Web Audio fallback for UI/gameplay SFX."
+    }
+  },
+  "sfx": {
+    "sfx/ui_click": { "bus": "ui", "synthMethod": "playClick", "maxPolyphony": 4, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/ui_page": { "bus": "ui", "synthMethod": "playPage", "maxPolyphony": 3, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/ui_success": { "bus": "ui", "synthMethod": "playSuccess", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/ui_error": { "bus": "ui", "synthMethod": "playError", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/ui_save_confirm": { "bus": "ui", "synthMethod": "playSuccess", "maxPolyphony": 1, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/world_footstep": { "bus": "sfx", "synthMethod": "playFootstep", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/world_door": { "bus": "sfx", "synthMethod": "playDoor", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/school_bell": { "bus": "sfx", "synthMethod": "playBell", "maxPolyphony": 1, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/phone_notify": { "bus": "ui", "synthMethod": "playPhone", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/phone_send": { "bus": "ui", "synthMethod": "playClick", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/vn_advance": { "bus": "ui", "synthMethod": "playPage", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/vn_choice": { "bus": "ui", "synthMethod": "playClick", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/memory_unlock": { "bus": "sfx", "synthMethod": "playSuccess", "maxPolyphony": 1, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/rizz_warning": { "bus": "sfx", "synthMethod": "playError", "maxPolyphony": 1, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/rizz_caught": { "bus": "sfx", "synthMethod": "playError", "maxPolyphony": 1, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/rizz_perfect": { "bus": "sfx", "synthMethod": "playSuccess", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/vex_score": { "bus": "sfx", "synthMethod": "playSuccess", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/vocab_correct": { "bus": "sfx", "synthMethod": "playSuccess", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/vocab_wrong": { "bus": "sfx", "synthMethod": "playError", "maxPolyphony": 2, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "sfx/sleep_chime": { "bus": "ambience", "synthMethod": "playBell", "maxPolyphony": 1, "approvalStatus": "pending_owner_approval", "approvedPath": null }
+  },
+  "bgm": {
+    "bgm/title_sakura": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 600, "fadeOutMs": 400, "crossfadeMs": 500, "targetLufs": -16, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/home_morning": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 500, "fadeOutMs": 450, "crossfadeMs": 600, "targetLufs": -18, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/home_night": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 600, "fadeOutMs": 500, "crossfadeMs": 700, "targetLufs": -19, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/campus_day": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 450, "fadeOutMs": 400, "crossfadeMs": 550, "targetLufs": -17, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/campus_dusk": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 550, "fadeOutMs": 450, "crossfadeMs": 650, "targetLufs": -18, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/city_taipei": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 450, "fadeOutMs": 400, "crossfadeMs": 550, "targetLufs": -17, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/japan_spring": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 600, "fadeOutMs": 500, "crossfadeMs": 700, "targetLufs": -17, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/vn_daily": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 400, "fadeOutMs": 400, "crossfadeMs": 500, "targetLufs": -18, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/vn_emotional": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 650, "fadeOutMs": 550, "crossfadeMs": 750, "targetLufs": -19, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/vn_tension": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 250, "fadeOutMs": 350, "crossfadeMs": 400, "targetLufs": -16, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/vn_ending": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 800, "fadeOutMs": 700, "crossfadeMs": 900, "targetLufs": -17, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/minigame_rizz": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 200, "fadeOutMs": 300, "crossfadeMs": 350, "targetLufs": -16, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/minigame_vex": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 200, "fadeOutMs": 300, "crossfadeMs": 350, "targetLufs": -16, "approvalStatus": "pending_owner_approval", "approvedPath": null },
+    "bgm/minigame_quiz": { "bus": "bgm", "loopStartSec": 0, "loopEndSec": null, "fadeInMs": 250, "fadeOutMs": 300, "crossfadeMs": 400, "targetLufs": -18, "approvalStatus": "pending_owner_approval", "approvedPath": null }
+  }
+}

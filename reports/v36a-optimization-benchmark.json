@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v3.6A",
+  "generatedAtIso": "2026-12-15T08:49:24.306Z",
+  "sourceNote": "Measured via cwebp 1.6.0, dwebp, and ffmpeg 9.0.2 PSNR/SSIM + raw RGBA alpha diff on deterministic high-res synthetic source masters.",
+  "portraitComparisons": [
+    {
+      "variant": "vn_1664x2496_lossless_webp",
+      "dimensions": "1664x2496",
+      "sourceBytes": 1264562,
+      "compressedBytes": 655024,
+      "savingsPct": 48.2,
+      "decodedRgbaBytes": 16613376,
+      "decodedRgbaMb": 15.844,
+      "psnrDb": "inf",
+      "ssim": 1,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    },
+    {
+      "variant": "vn_1024x1536_q90_a100",
+      "dimensions": "1024x1536",
+      "sourceBytes": 1264562,
+      "compressedBytes": 34676,
+      "savingsPct": 97.26,
+      "decodedRgbaBytes": 6291456,
+      "decodedRgbaMb": 6,
+      "psnrDb": 36.883955,
+      "ssim": 0.96765,
+      "alphaMaxDiff": 21,
+      "alphaMeanDiff": 0.0308
+    },
+    {
+      "variant": "vn_832x1248_lossless_webp",
+      "dimensions": "832x1248",
+      "sourceBytes": 1264562,
+      "compressedBytes": 142582,
+      "savingsPct": 88.72,
+      "decodedRgbaBytes": 4153344,
+      "decodedRgbaMb": 3.961,
+      "psnrDb": 49.996713,
+      "ssim": 0.997306,
+      "alphaMaxDiff": 14,
+      "alphaMeanDiff": 0.037
+    },
+    {
+      "variant": "vn_832x1248_q90_a100_recommended_desktop",
+      "dimensions": "832x1248",
+      "sourceBytes": 1264562,
+      "compressedBytes": 25232,
+      "savingsPct": 98,
+      "decodedRgbaBytes": 4153344,
+      "decodedRgbaMb": 3.961,
+      "psnrDb": 36.441157,
+      "ssim": 0.968202,
+      "alphaMaxDiff": 14,
+      "alphaMeanDiff": 0.037
+    },
+    {
+      "variant": "vn_832x1248_q80_a90",
+      "dimensions": "832x1248",
+      "sourceBytes": 1264562,
+      "compressedBytes": 19818,
+      "savingsPct": 98.43,
+      "decodedRgbaBytes": 4153344,
+      "decodedRgbaMb": 3.961,
+      "psnrDb": 36.727711,
+      "ssim": 0.959628,
+      "alphaMaxDiff": 14,
+      "alphaMeanDiff": 0.0372
+    },
+    {
+      "variant": "vn_512x768_q88_a100_recommended_mobile",
+      "dimensions": "512x768",
+      "sourceBytes": 1264562,
+      "compressedBytes": 13846,
+      "savingsPct": 98.91,
+      "decodedRgbaBytes": 1572864,
+      "decodedRgbaMb": 1.5,
+      "psnrDb": 35.250532,
+      "ssim": 0.951145,
+      "alphaMaxDiff": 17,
+      "alphaMeanDiff": 0.0421
+    }
+  ],
+  "backgroundComparisons": [
+    {
+      "variant": "bg_1920x1080_q92",
+      "dimensions": "1920x1080",
+      "sourceBytes": 1800408,
+      "compressedBytes": 412320,
+      "savingsPct": 77.1,
+      "decodedRgbaBytes": 8294400,
+      "decodedRgbaMb": 7.91,
+      "psnrDb": 41.390822,
+      "ssim": 0.960429,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    },
+    {
+      "variant": "bg_1920x1080_q85_recommended_desktop",
+      "dimensions": "1920x1080",
+      "sourceBytes": 1800408,
+      "compressedBytes": 167236,
+      "savingsPct": 90.71,
+      "decodedRgbaBytes": 8294400,
+      "decodedRgbaMb": 7.91,
+      "psnrDb": 37.741083,
+      "ssim": 0.891231,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    },
+    {
+      "variant": "bg_1920x1080_q72",
+      "dimensions": "1920x1080",
+      "sourceBytes": 1800408,
+      "compressedBytes": 24958,
+      "savingsPct": 98.61,
+      "decodedRgbaBytes": 8294400,
+      "decodedRgbaMb": 7.91,
+      "psnrDb": 35.715481,
+      "ssim": 0.81689,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    },
+    {
+      "variant": "bg_1280x720_q82_recommended_mobile",
+      "dimensions": "1280x720",
+      "sourceBytes": 1800408,
+      "compressedBytes": 14726,
+      "savingsPct": 99.18,
+      "decodedRgbaBytes": 3686400,
+      "decodedRgbaMb": 3.516,
+      "psnrDb": 38.277317,
+      "ssim": 0.918883,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    }
+  ],
+  "chibiComparisons": [
+    {
+      "variant": "chibi_256x256_lossless_recommended",
+      "dimensions": "256x256",
+      "sourceBytes": 1001,
+      "compressedBytes": 308,
+      "savingsPct": 69.23,
+      "decodedRgbaBytes": 262144,
+      "decodedRgbaMb": 0.25,
+      "psnrDb": "inf",
+      "ssim": 1,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    },
+    {
+      "variant": "chibi_256x256_q90_a100",
+      "dimensions": "256x256",
+      "sourceBytes": 1001,
+      "compressedBytes": 1536,
+      "savingsPct": -53.45,
+      "decodedRgbaBytes": 262144,
+      "decodedRgbaMb": 0.25,
+      "psnrDb": 22.344524,
+      "ssim": 0.923993,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    },
+    {
+      "variant": "chibi_128x128_lossless",
+      "dimensions": "128x128",
+      "sourceBytes": 1001,
+      "compressedBytes": 354,
+      "savingsPct": 64.64,
+      "decodedRgbaBytes": 65536,
+      "decodedRgbaMb": 0.063,
+      "psnrDb": 42.624449,
+      "ssim": 0.987851,
+      "alphaMaxDiff": 29,
+      "alphaMeanDiff": 0.3028
+    }
+  ],
+  "chibiAtlasEvaluation": {
+    "sequenceFrameCount": 10,
+    "individualLosslessWebpTotalBytes": 3058,
+    "stripAtlasLosslessWebpTotalBytes": 1246,
+    "atlasTransferSavingsPct": 59.25,
+    "individualDecodedRgbaBytes": 2621440,
+    "stripAtlasDecodedRgbaBytes": 2621440,
+    "note": "Same total decoded GPU texel area (2.50 MiB); strip atlas reduces HTTP requests from 10 to 2 (or 1 per character)."
+  },
+  "rizzComparisons": [
+    {
+      "variant": "rizz_1024x1024_lossless",
+      "dimensions": "1024x1024",
+      "sourceBytes": 10379,
+      "compressedBytes": 750,
+      "savingsPct": 92.77,
+      "decodedRgbaBytes": 4194304,
+      "decodedRgbaMb": 4,
+      "psnrDb": "inf",
+      "ssim": 1,
+      "alphaMaxDiff": 0,
+      "alphaMeanDiff": 0
+    },
+    {
+      "variant": "rizz_512x512_q90_a100_recommended",
+      "dimensions": "512x512",
+      "sourceBytes": 10379,
+      "compressedBytes": 1932,
+      "savingsPct": 81.39,
+      "decodedRgbaBytes": 1048576,
+      "decodedRgbaMb": 1,
+      "psnrDb": 19.054856,
+      "ssim": 0.916968,
+      "alphaMaxDiff": 25,
+      "alphaMeanDiff": 0.0754
+    }
+  ]
+}

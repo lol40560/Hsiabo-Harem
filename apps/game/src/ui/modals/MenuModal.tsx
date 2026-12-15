@@ -507,6 +507,7 @@ export function MenuModal() {
                   <span>強制保留原始灰盒 Placeholder 圖片</span>
                   <input
                     type="checkbox"
+                    data-testid="toggle-prefer-greybox"
                     checked={accountMeta.settings.preferGreybox}
                     onChange={(e) => void updateSettings({ preferGreybox: e.target.checked })}
                   />

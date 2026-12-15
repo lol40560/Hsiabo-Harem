@@ -1,6 +1,11 @@
 node_modules/
 **/dist/
 apps/game/public/assets/
+.private-staging/
+assets/source-masters/
+assets/runtime/
+*.zip
+*.tar.gz
 .DS_Store
 *.log
 /tmp/

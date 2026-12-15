@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "3.6a-readiness",
+  "status": "no_production_assets_imported",
+  "generatedAtIso": null,
+  "pipelineConfigSha256": null,
+  "entries": {},
+  "uiSlots": {},
+  "summary": {
+    "approvedCount": 0,
+    "uiSlotCount": 0,
+    "totalTransferBytes": 0,
+    "totalDecodedBytes": 0
+  }
+}

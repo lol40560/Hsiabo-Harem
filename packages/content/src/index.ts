@@ -45,11 +45,16 @@ import annotationPracticeJson from '../../../config/annotation-practice.json';
 import contentCoverageJson from '../../../config/content-coverage.json';
 import dialogueExpansionV3Json from '../../../config/dialogue-expansion-v3.json';
 import worldLayoutsJson from '../../../config/world-layouts.json';
+import assetPipelineSpecJson from '../../../config/asset-pipeline-spec.json';
+import regionMapTopologyJson from '../../../config/region-map-topology.json';
+import audioContractJson from '../../../config/audio-contract.json';
 import assetRegistryJson from '../../../assets/asset-registry.json';
+import productionPackJson from '../../../assets/production-pack.json';
 
 import type {
   AchievementDefinition,
   AnnotationPracticeItem,
+  AssetPackManifest,
   AssetRegistryData,
   AuthoredScene,
   CharacterDefinition,
@@ -151,8 +156,12 @@ export const WORLD_LAYOUTS = worldLayoutsJson as unknown as {
   scenes: Record<string, WorldSceneTemplate>;
 };
 export const ASSET_REGISTRY = assetRegistryJson as unknown as AssetRegistryData;
+export const ASSET_PIPELINE_SPEC = assetPipelineSpecJson;
+export const REGION_MAP_TOPOLOGY = regionMapTopologyJson;
+export const AUDIO_CONTRACT = audioContractJson;
+export const DEFAULT_PRODUCTION_PACK = productionPackJson as unknown as AssetPackManifest;
 
-export const defaultAssetResolver = new AssetResolver(ASSET_REGISTRY, './');
+export const defaultAssetResolver = new AssetResolver(ASSET_REGISTRY, './', DEFAULT_PRODUCTION_PACK);
 
 export const CORE_ROMANCE_CANDIDATES = [
   'qvb',

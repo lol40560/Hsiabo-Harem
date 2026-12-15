@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v3.6A",
+  "generatedAtIso": "2026-12-15T08:25:51.970Z",
+  "pipelineConfigSha256": "995d21732e0f90a505a6c97dd8f4edea67b575fe13e7cd9f10f0cddc2016908e",
+  "summary": {
+    "mode": "apply",
+    "provenanceTag": "synthetic_pilot_fixture",
+    "sourceFilesScanned": 15,
+    "acceptedCount": 15,
+    "encodedCount": 15,
+    "skippedIdempotentCount": 0,
+    "rejectedCount": 0,
+    "duplicateConflictsCount": 0,
+    "unmatchedSourceCount": 0,
+    "missingKeysInScopeCount": 1135,
+    "incompleteSequenceCount": 0,
+    "totalSourceBytes": 6918503,
+    "totalDesktopDerivativeBytes": 271520,
+    "totalMobileDerivativeBytes": 73346,
+    "totalDesktopDecodedGpuBytes": 27529216,
+    "totalMobileDecodedGpuBytes": 12599296,
+    "sourceToDesktopCompressionPct": 96.08
+  },
+  "sequenceChecks": [
+    {
+      "group": "chibi:hsiabo/se/idle",
+      "expectedFrames": 4,
+      "presentFrames": 4,
+      "complete": true,
+      "missingFrames": []
+    },
+    {
+      "group": "chibi:hsiabo/se/walk",
+      "expectedFrames": 6,
+      "presentFrames": 6,
+      "complete": true,
+      "missingFrames": []
+    }
+  ],
+  "portraitAlignments": [
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/embarrassed.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "driftX": 0,
+      "driftY": 0,
+      "withinTolerance": true
+    },
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/master.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "driftX": 0,
+      "driftY": 0,
+      "withinTolerance": true
+    },
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/neutral.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "driftX": 0,
+      "driftY": 0,
+      "withinTolerance": true
+    },
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/smile.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "driftX": 0,
+      "driftY": 0,
+      "withinTolerance": true
+    }
+  ],
+  "duplicates": [],
+  "rejected": [],
+  "unmatchedSourceFiles": [],
+  "missingKeys": {
+    "count": 1135,
+    "sample": [
+      "characters/hsiabo/vn/laugh.png",
+      "characters/hsiabo/vn/annoyed.png",
+      "characters/hsiabo/vn/surprised.png",
+      "characters/hsiabo/vn/serious.png",
+      "characters/hsiabo/vn/thoughtful.png",
+      "characters/hsiabo/vn/head_scratch.png",
+      "characters/hsiabo/vn/confident.png",
+      "characters/hsiabo/vn/skeptical.png",
+      "characters/hsiabo/vn/tired.png",
+      "characters/qvb/vn/master.png",
+      "characters/qvb/vn/neutral.png",
+      "characters/qvb/vn/smile.png",
+      "characters/qvb/vn/laugh.png",
+      "characters/qvb/vn/annoyed.png",
+      "characters/qvb/vn/surprised.png",
+      "characters/qvb/vn/embarrassed.png",
+      "characters/qvb/vn/serious.png",
+      "characters/qvb/vn/thoughtful.png",
+      "characters/big_c/vn/master.png",
+      "characters/big_c/vn/neutral.png",
+      "characters/big_c/vn/smile.png",
+      "characters/big_c/vn/laugh.png",
+      "characters/big_c/vn/annoyed.png",
+      "characters/big_c/vn/surprised.png",
+      "characters/big_c/vn/embarrassed.png"
+    ]
+  },
+  "items": [
+    {
+      "logicalKey": "backgrounds/vn/classroom_morning.webp",
+      "kind": "background",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "1920x1080",
+      "sourceBytes": 1800408,
+      "sourceSha256": "fdf6fa3e6b6b0fec44b49219fca752305818b88e278822879ff46d90190080ca",
+      "transparentRatio": 0,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./pilot-runtime/backgrounds/vn/classroom_morning.desktop.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 167236,
+        "decodedBytes": 8294400,
+        "sha256": "addd191396ab9e7bbbb686ee92dd64fed64f334baa6051b66c2b8865f530296a",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./pilot-runtime/backgrounds/vn/classroom_morning.mobile.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 14726,
+        "decodedBytes": 3686400,
+        "sha256": "aeb65204937709d55f9d90d90a5b8a4c9ca084ca4caa64353541ddbcf5f0f320",
+        "format": "webp"
+      },
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_00.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1001,
+      "sourceSha256": "0e1911427ff61f08b986f84dffd2b65e3a316b6e5c9710f6484e3236cb5765f6",
+      "transparentRatio": 0.8865,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 270,
+        "decodedBytes": 262144,
+        "sha256": "34df8dd3b36ebd5a5fde04fe15e42a74f6f4b40ac1fa2ac64505f169f4b82a0d",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_01.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1005,
+      "sourceSha256": "a6a24706fd76c74af65f9b3cf978109b094925ba35ca918dfc2c07d2c93e1da1",
+      "transparentRatio": 0.8857,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 270,
+        "decodedBytes": 262144,
+        "sha256": "2bcb2876c7ab47e76a335e0414418f3f5a2d39b5193c8e09d657c9f4ffcdd84a",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_02.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1001,
+      "sourceSha256": "0e1911427ff61f08b986f84dffd2b65e3a316b6e5c9710f6484e3236cb5765f6",
+      "transparentRatio": 0.8865,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 270,
+        "decodedBytes": 262144,
+        "sha256": "34df8dd3b36ebd5a5fde04fe15e42a74f6f4b40ac1fa2ac64505f169f4b82a0d",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_03.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1005,
+      "sourceSha256": "a6a24706fd76c74af65f9b3cf978109b094925ba35ca918dfc2c07d2c93e1da1",
+      "transparentRatio": 0.8857,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 270,
+        "decodedBytes": 262144,
+        "sha256": "2bcb2876c7ab47e76a335e0414418f3f5a2d39b5193c8e09d657c9f4ffcdd84a",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_00.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1007,
+      "sourceSha256": "8cbec71ad68287051c45058bad209d372959d72fd8203df7ba93ad8329baf1f0",
+      "transparentRatio": 0.8853,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 270,
+        "decodedBytes": 262144,
+        "sha256": "79ace3d5d11e823b0ebbd3584f49ce28feb6f7976c99dae56a2889df5332be8c",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_01.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1001,
+      "sourceSha256": "7ed7d193dc6cc0cbb609e8137fefda517c3f8918c54978253e045e4a30b5f701",
+      "transparentRatio": 0.8913,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 262,
+        "decodedBytes": 262144,
+        "sha256": "f1b7ec08ab00fdbfce9380cc2c74d640a8fe61c7a29e72199b5defdd5b5632fd",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_02.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1007,
+      "sourceSha256": "0a3363e7d680796b67c2915fe0e0b2b373ef571c8be51a581b0e0d4d5cfc074e",
+      "transparentRatio": 0.8905,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 262,
+        "decodedBytes": 262144,
+        "sha256": "a88d9b72e7c1c846e0d9e71361a1c2a3d6be582c5a01b8fba028df071f0b5334",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_03.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1001,
+      "sourceSha256": "0e1911427ff61f08b986f84dffd2b65e3a316b6e5c9710f6484e3236cb5765f6",
+      "transparentRatio": 0.8865,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 270,
+        "decodedBytes": 262144,
+        "sha256": "34df8dd3b36ebd5a5fde04fe15e42a74f6f4b40ac1fa2ac64505f169f4b82a0d",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_04.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1137,
+      "sourceSha256": "2af8878b2d7c7d7bad290d57b383a52b435e15d0a5f3ed4d3df117aec507d26b",
+      "transparentRatio": 0.8853,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 268,
+        "decodedBytes": 262144,
+        "sha256": "b52e4ce4d2f93bfc364b39301d9d2d33a989f500c1449f328144bde9aba59a54",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_05.png",
+      "kind": "sprite",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 1121,
+      "sourceSha256": "8dd72eabfafc038af1f9dc21edf4e386ce32f9e5ea0a2e4ffc50ba60e13c3a72",
+      "transparentRatio": 0.8865,
+      "chibiFoot": {
+        "footX": 128,
+        "footY": 224
+      },
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/chibi/se/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 268,
+        "decodedBytes": 262144,
+        "sha256": "491fed2c7d9b209aa3ceb4932564fda396dfd4a4d518c726d7ff62f3c4df673f",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/embarrassed.png",
+      "kind": "portrait",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 1296736,
+      "sourceSha256": "fd6f5758d665ed710b147bb3797a8574cd979e6fa0d279fb9ea126f6fd5e6262",
+      "transparentRatio": 0.5701,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/embarrassed.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 25870,
+        "decodedBytes": 4153344,
+        "sha256": "439f9621eba4554faaf666eac5688afc0a320f366aa1b4705ca8c62b723256ae",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/embarrassed.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 14186,
+        "decodedBytes": 1572864,
+        "sha256": "60560d5feeb3668940d3a3f207921d4df37533dd6db31974283803a6ed6a4d92",
+        "format": "webp"
+      },
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/master.png",
+      "kind": "portrait",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 1264562,
+      "sourceSha256": "fa9eb51592b1124549c597b628c2fc31122665e6f2f75a98e5027f3a307ccee0",
+      "transparentRatio": 0.5701,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/master.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 25232,
+        "decodedBytes": 4153344,
+        "sha256": "c0e4a9640c2e478d239fbc1bffec0f4d09e5b3d0c80c25b4874f143f5d5bc0b7",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/master.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 13846,
+        "decodedBytes": 1572864,
+        "sha256": "65a94dc65152a9a17b4c2fed9827fc0c9b9a84c2a59f5063469589d1d8dea970",
+        "format": "webp"
+      },
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/neutral.png",
+      "kind": "portrait",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 1264562,
+      "sourceSha256": "fa9eb51592b1124549c597b628c2fc31122665e6f2f75a98e5027f3a307ccee0",
+      "transparentRatio": 0.5701,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/neutral.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 25232,
+        "decodedBytes": 4153344,
+        "sha256": "c0e4a9640c2e478d239fbc1bffec0f4d09e5b3d0c80c25b4874f143f5d5bc0b7",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/neutral.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 13846,
+        "decodedBytes": 1572864,
+        "sha256": "65a94dc65152a9a17b4c2fed9827fc0c9b9a84c2a59f5063469589d1d8dea970",
+        "format": "webp"
+      },
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/smile.png",
+      "kind": "portrait",
+      "provenanceTag": "synthetic_pilot_fixture",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 1281949,
+      "sourceSha256": "2a37d6d4ef7d36fa52342b1fc7600d7068be7efc073a01a6d2d46aa6fd601e8a",
+      "transparentRatio": 0.5701,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/smile.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 25270,
+        "decodedBytes": 4153344,
+        "sha256": "8ee4f011a45c2f05bbc774ea207f5858b0385f299eb4cff7c3d021b1ff5bb98f",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./pilot-runtime/characters/hsiabo/vn/smile.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 14062,
+        "decodedBytes": 1572864,
+        "sha256": "325930043565fa12b552ede97771aa23633106de17ca101ae7c4b5d403001dd6",
+        "format": "webp"
+      },
+      "status": "imported"
+    }
+  ]
+}

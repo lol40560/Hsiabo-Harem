@@ -54,6 +54,31 @@ export function VNOverlay() {
   const scene = active ? SCENES_BY_ID[active.sceneId] : null;
   const node = getActiveNode(active);
   const hasSeenBefore = Boolean(active && gameState?.completedScenes[active.sceneId]);
+  const resolveAsset = useGameStore((s) => s.resolveAsset);
+
+  useEffect(() => {
+    if (!scene || !active || typeof Image === 'undefined') return;
+    const tier = viewport.isMobile ? 'mobile' : 'desktop';
+    const keysToPreload = new Set<string>([scene.background]);
+    const idx = scene.nodes.findIndex((n) => n.id === active.nodeId);
+    if (idx >= 0) {
+      for (let i = idx + 1; i <= Math.min(scene.nodes.length - 1, idx + 2); i += 1) {
+        const upcoming = scene.nodes[i];
+        if (upcoming?.type === 'line' && CHARACTER_BY_ID[upcoming.speaker]?.hasPortrait) {
+          const pk = upcoming.portrait ?? `characters/${upcoming.speaker}/vn/${upcoming.expression || 'neutral'}.png`;
+          keysToPreload.add(pk);
+        }
+      }
+    }
+    for (const key of keysToPreload) {
+      const resolved = resolveAsset(key, tier);
+      if (resolved.isApproved) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = resolved.url;
+      }
+    }
+  }, [scene, active?.nodeId, viewport.isMobile, resolveAsset]);
 
   const fullText = useMemo(() => {
     if (!gameState || !node || node.type !== 'line') return '';
@@ -500,6 +525,8 @@ export function VNOverlay() {
                 className={`vn-portrait-card ${p.isActive ? 'active-speaker' : 'dimmed'}`}
                 style={{ left: p.anchorLeft }}
                 data-testid={`vn-portrait-${p.id}`}
+                data-portrait-anchor={p.anchorLeft}
+                data-portrait-key={p.portraitKey}
               >
                 <AssetImage
                   logicalKey={p.portraitKey}

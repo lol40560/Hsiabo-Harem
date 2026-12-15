@@ -1,0 +1,569 @@
+{
+  "milestone": "v3.6A — Production Asset Integration Readiness",
+  "timestamp": "2026-12-15T08:48:54.685Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "viewportChecks": [
+    {
+      "viewport": "1920x1080",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1280x720",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "844x390",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "390x844",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "360x740",
+      "horizontalOverflow": false
+    }
+  ],
+  "perfSamples": [
+    {
+      "label": "bedroom_1280x720",
+      "avgFrameMs": 26.18,
+      "p95FrameMs": 33.4,
+      "estimatedFps": 38.2,
+      "loadEventEndMs": 1005,
+      "jsHeapUsedMb": 26.44,
+      "totalTransferBytes": 843983,
+      "totalEncodedBytes": 836183,
+      "assetRequestsCount": 25,
+      "worldDebug": {
+        "instanceId": "phaser_1797324495630_1gu6",
+        "mapId": "bedroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "playerAnchor": [
+          0.5,
+          0.875
+        ],
+        "playerAnimState": "idle_03",
+        "isMoving": false,
+        "textureCount": 10,
+        "estimatedDecodedTextureBytes": 484000,
+        "estimatedDecodedTextureMb": 0.462,
+        "cacheHits": 131,
+        "cacheMisses": 10,
+        "evictions": 0,
+        "lastSceneTransitionMs": 10.9,
+        "viewportTier": "desktop",
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.08,
+        "timePhase": "morning",
+        "colorMode": "light"
+      },
+      "audioTelemetry": {
+        "unlocked": true,
+        "muted": false,
+        "masterVolume": 0.65,
+        "pausedByVisibility": false,
+        "activeBgmContext": "bgm/vn_daily",
+        "pendingBgmContext": null,
+        "lastTransitionFadeMs": {
+          "fadeOutMs": 400,
+          "fadeInMs": 400
+        },
+        "lastSfxId": "sfx/ui_page",
+        "lastSaveTransitionAt": null,
+        "busGains": {
+          "master": 0.65,
+          "bgm": 0.55,
+          "sfx": 0.8,
+          "ui": 0.75,
+          "ambience": 0.45
+        },
+        "approvedAudioFilesCount": 0,
+        "releaseStatus": "unapproved_placeholder_only"
+      },
+      "assetTelemetry": {
+        "productionPackEntries": 0,
+        "phaserTextureStats": {
+          "count": 10,
+          "loadedKeys": [
+            "asset::characters/hsiabo/chibi/se/idle_00.png::./assets/greybox/characters_hsiabo_chibi_se_idle_00_png_20d845c0.svg",
+            "asset::characters/hsiabo/chibi/se/idle_01.png::./assets/greybox/characters_hsiabo_chibi_se_idle_01_png_7af83b53.svg",
+            "asset::characters/hsiabo/chibi/se/idle_03.png::./assets/greybox/characters_hsiabo_chibi_se_idle_03_png_c6b66628.svg",
+            "asset::characters/hsiabo/chibi/se/idle_02.png::./assets/greybox/characters_hsiabo_chibi_se_idle_02_png_7786f9ee.svg",
+            "asset::characters/hsiabo/chibi/se/walk_00.png::./assets/greybox/characters_hsiabo_chibi_se_walk_00_png_d6554c94.svg",
+            "asset::characters/hsiabo/chibi/se/walk_01.png::./assets/greybox/characters_hsiabo_chibi_se_walk_01_png_0bdca4da.svg",
+            "asset::characters/hsiabo/chibi/se/walk_03.png::./assets/greybox/characters_hsiabo_chibi_se_walk_03_png_68af6fd6.svg",
+            "asset::characters/hsiabo/chibi/se/walk_02.png::./assets/greybox/characters_hsiabo_chibi_se_walk_02_png_d3a747be.svg",
+            "asset::characters/hsiabo/chibi/se/walk_04.png::./assets/greybox/characters_hsiabo_chibi_se_walk_04_png_0347bcd4.svg",
+            "asset::characters/hsiabo/chibi/se/walk_05.png::./assets/greybox/characters_hsiabo_chibi_se_walk_05_png_3ea1ca26.svg"
+          ],
+          "estimatedDecodedBytes": 484000,
+          "estimatedDecodedMb": 0.462,
+          "cacheHits": 131,
+          "cacheMisses": 10,
+          "evictions": 0,
+          "failedLoads": 0
+        },
+        "missingDiagnostics": []
+      }
+    },
+    {
+      "label": "bedroom_390x844",
+      "avgFrameMs": 16.34,
+      "p95FrameMs": 16.8,
+      "estimatedFps": 61.2,
+      "loadEventEndMs": 1005,
+      "jsHeapUsedMb": 29.42,
+      "totalTransferBytes": 843983,
+      "totalEncodedBytes": 836183,
+      "assetRequestsCount": 25,
+      "worldDebug": {
+        "instanceId": "phaser_1797324495630_1gu6",
+        "mapId": "bedroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "playerAnchor": [
+          0.5,
+          0.875
+        ],
+        "playerAnimState": "idle_02",
+        "isMoving": false,
+        "textureCount": 10,
+        "estimatedDecodedTextureBytes": 484000,
+        "estimatedDecodedTextureMb": 0.462,
+        "cacheHits": 236,
+        "cacheMisses": 10,
+        "evictions": 0,
+        "lastSceneTransitionMs": 10.9,
+        "viewportTier": "mobile",
+        "cameraMode": "auto",
+        "effectiveCameraMode": "follow",
+        "zoom": 1.12,
+        "timePhase": "morning",
+        "colorMode": "light"
+      },
+      "audioTelemetry": {
+        "unlocked": true,
+        "muted": false,
+        "masterVolume": 0.65,
+        "pausedByVisibility": false,
+        "activeBgmContext": "bgm/vn_daily",
+        "pendingBgmContext": null,
+        "lastTransitionFadeMs": {
+          "fadeOutMs": 400,
+          "fadeInMs": 400
+        },
+        "lastSfxId": "sfx/ui_page",
+        "lastSaveTransitionAt": null,
+        "busGains": {
+          "master": 0.65,
+          "bgm": 0.55,
+          "sfx": 0.8,
+          "ui": 0.75,
+          "ambience": 0.45
+        },
+        "approvedAudioFilesCount": 0,
+        "releaseStatus": "unapproved_placeholder_only"
+      },
+      "assetTelemetry": {
+        "productionPackEntries": 0,
+        "phaserTextureStats": {
+          "count": 10,
+          "loadedKeys": [
+            "asset::characters/hsiabo/chibi/se/idle_00.png::./assets/greybox/characters_hsiabo_chibi_se_idle_00_png_20d845c0.svg",
+            "asset::characters/hsiabo/chibi/se/idle_01.png::./assets/greybox/characters_hsiabo_chibi_se_idle_01_png_7af83b53.svg",
+            "asset::characters/hsiabo/chibi/se/idle_03.png::./assets/greybox/characters_hsiabo_chibi_se_idle_03_png_c6b66628.svg",
+            "asset::characters/hsiabo/chibi/se/idle_02.png::./assets/greybox/characters_hsiabo_chibi_se_idle_02_png_7786f9ee.svg",
+            "asset::characters/hsiabo/chibi/se/walk_00.png::./assets/greybox/characters_hsiabo_chibi_se_walk_00_png_d6554c94.svg",
+            "asset::characters/hsiabo/chibi/se/walk_01.png::./assets/greybox/characters_hsiabo_chibi_se_walk_01_png_0bdca4da.svg",
+            "asset::characters/hsiabo/chibi/se/walk_03.png::./assets/greybox/characters_hsiabo_chibi_se_walk_03_png_68af6fd6.svg",
+            "asset::characters/hsiabo/chibi/se/walk_02.png::./assets/greybox/characters_hsiabo_chibi_se_walk_02_png_d3a747be.svg",
+            "asset::characters/hsiabo/chibi/se/walk_04.png::./assets/greybox/characters_hsiabo_chibi_se_walk_04_png_0347bcd4.svg",
+            "asset::characters/hsiabo/chibi/se/walk_05.png::./assets/greybox/characters_hsiabo_chibi_se_walk_05_png_3ea1ca26.svg"
+          ],
+          "estimatedDecodedBytes": 484000,
+          "estimatedDecodedMb": 0.462,
+          "cacheHits": 236,
+          "cacheMisses": 10,
+          "evictions": 0,
+          "failedLoads": 0
+        },
+        "missingDiagnostics": []
+      }
+    },
+    {
+      "label": "classroom_1280x720",
+      "avgFrameMs": 53.52,
+      "p95FrameMs": 33.4,
+      "estimatedFps": 18.7,
+      "loadEventEndMs": 1005,
+      "jsHeapUsedMb": 32.07,
+      "totalTransferBytes": 844955,
+      "totalEncodedBytes": 836855,
+      "assetRequestsCount": 26,
+      "worldDebug": {
+        "instanceId": "phaser_1797324495630_1gu6",
+        "mapId": "classroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "playerAnchor": [
+          0.5,
+          0.875
+        ],
+        "playerAnimState": "idle_03",
+        "isMoving": false,
+        "textureCount": 10,
+        "estimatedDecodedTextureBytes": 484000,
+        "estimatedDecodedTextureMb": 0.462,
+        "cacheHits": 442,
+        "cacheMisses": 10,
+        "evictions": 0,
+        "lastSceneTransitionMs": 17,
+        "viewportTier": "desktop",
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.08,
+        "timePhase": "morning",
+        "colorMode": "light"
+      },
+      "audioTelemetry": {
+        "unlocked": true,
+        "muted": false,
+        "masterVolume": 0.65,
+        "pausedByVisibility": false,
+        "activeBgmContext": "bgm/vn_daily",
+        "pendingBgmContext": null,
+        "lastTransitionFadeMs": {
+          "fadeOutMs": 400,
+          "fadeInMs": 400
+        },
+        "lastSfxId": "sfx/ui_page",
+        "lastSaveTransitionAt": null,
+        "busGains": {
+          "master": 0.65,
+          "bgm": 0.55,
+          "sfx": 0.8,
+          "ui": 0.75,
+          "ambience": 0.45
+        },
+        "approvedAudioFilesCount": 0,
+        "releaseStatus": "unapproved_placeholder_only"
+      },
+      "assetTelemetry": {
+        "productionPackEntries": 0,
+        "phaserTextureStats": {
+          "count": 10,
+          "loadedKeys": [
+            "asset::characters/hsiabo/chibi/se/idle_00.png::./assets/greybox/characters_hsiabo_chibi_se_idle_00_png_20d845c0.svg",
+            "asset::characters/hsiabo/chibi/se/idle_01.png::./assets/greybox/characters_hsiabo_chibi_se_idle_01_png_7af83b53.svg",
+            "asset::characters/hsiabo/chibi/se/idle_03.png::./assets/greybox/characters_hsiabo_chibi_se_idle_03_png_c6b66628.svg",
+            "asset::characters/hsiabo/chibi/se/idle_02.png::./assets/greybox/characters_hsiabo_chibi_se_idle_02_png_7786f9ee.svg",
+            "asset::characters/hsiabo/chibi/se/walk_00.png::./assets/greybox/characters_hsiabo_chibi_se_walk_00_png_d6554c94.svg",
+            "asset::characters/hsiabo/chibi/se/walk_01.png::./assets/greybox/characters_hsiabo_chibi_se_walk_01_png_0bdca4da.svg",
+            "asset::characters/hsiabo/chibi/se/walk_03.png::./assets/greybox/characters_hsiabo_chibi_se_walk_03_png_68af6fd6.svg",
+            "asset::characters/hsiabo/chibi/se/walk_02.png::./assets/greybox/characters_hsiabo_chibi_se_walk_02_png_d3a747be.svg",
+            "asset::characters/hsiabo/chibi/se/walk_04.png::./assets/greybox/characters_hsiabo_chibi_se_walk_04_png_0347bcd4.svg",
+            "asset::characters/hsiabo/chibi/se/walk_05.png::./assets/greybox/characters_hsiabo_chibi_se_walk_05_png_3ea1ca26.svg"
+          ],
+          "estimatedDecodedBytes": 484000,
+          "estimatedDecodedMb": 0.462,
+          "cacheHits": 442,
+          "cacheMisses": 10,
+          "evictions": 0,
+          "failedLoads": 0
+        },
+        "missingDiagnostics": []
+      }
+    }
+  ],
+  "postCachePerf": {
+    "label": "bedroom_after_cache_cycle",
+    "avgFrameMs": 22.29,
+    "p95FrameMs": 33.4,
+    "estimatedFps": 44.9,
+    "loadEventEndMs": 1005,
+    "jsHeapUsedMb": 31.79,
+    "totalTransferBytes": 844955,
+    "totalEncodedBytes": 836855,
+    "assetRequestsCount": 26,
+    "worldDebug": {
+      "instanceId": "phaser_1797324495630_1gu6",
+      "mapId": "bedroom",
+      "playerCell": [
+        1,
+        10
+      ],
+      "facing": "se",
+      "playerAnchor": [
+        0.5,
+        0.875
+      ],
+      "playerAnimState": "idle_02",
+      "isMoving": false,
+      "textureCount": 10,
+      "estimatedDecodedTextureBytes": 484000,
+      "estimatedDecodedTextureMb": 0.462,
+      "cacheHits": 558,
+      "cacheMisses": 10,
+      "evictions": 0,
+      "lastSceneTransitionMs": 2.5,
+      "viewportTier": "desktop",
+      "cameraMode": "auto",
+      "effectiveCameraMode": "overview",
+      "zoom": 1.08,
+      "timePhase": "morning",
+      "colorMode": "light"
+    },
+    "audioTelemetry": {
+      "unlocked": true,
+      "muted": false,
+      "masterVolume": 0.65,
+      "pausedByVisibility": false,
+      "activeBgmContext": "bgm/home_morning",
+      "pendingBgmContext": null,
+      "lastTransitionFadeMs": {
+        "fadeOutMs": 450,
+        "fadeInMs": 500
+      },
+      "lastSfxId": "sfx/ui_success",
+      "lastSaveTransitionAt": null,
+      "busGains": {
+        "master": 0.65,
+        "bgm": 0.55,
+        "sfx": 0.8,
+        "ui": 0.75,
+        "ambience": 0.45
+      },
+      "approvedAudioFilesCount": 0,
+      "releaseStatus": "unapproved_placeholder_only"
+    },
+    "assetTelemetry": {
+      "productionPackEntries": 0,
+      "phaserTextureStats": {
+        "count": 10,
+        "loadedKeys": [
+          "asset::characters/hsiabo/chibi/se/idle_00.png::./assets/greybox/characters_hsiabo_chibi_se_idle_00_png_20d845c0.svg",
+          "asset::characters/hsiabo/chibi/se/idle_01.png::./assets/greybox/characters_hsiabo_chibi_se_idle_01_png_7af83b53.svg",
+          "asset::characters/hsiabo/chibi/se/idle_03.png::./assets/greybox/characters_hsiabo_chibi_se_idle_03_png_c6b66628.svg",
+          "asset::characters/hsiabo/chibi/se/idle_02.png::./assets/greybox/characters_hsiabo_chibi_se_idle_02_png_7786f9ee.svg",
+          "asset::characters/hsiabo/chibi/se/walk_00.png::./assets/greybox/characters_hsiabo_chibi_se_walk_00_png_d6554c94.svg",
+          "asset::characters/hsiabo/chibi/se/walk_01.png::./assets/greybox/characters_hsiabo_chibi_se_walk_01_png_0bdca4da.svg",
+          "asset::characters/hsiabo/chibi/se/walk_03.png::./assets/greybox/characters_hsiabo_chibi_se_walk_03_png_68af6fd6.svg",
+          "asset::characters/hsiabo/chibi/se/walk_02.png::./assets/greybox/characters_hsiabo_chibi_se_walk_02_png_d3a747be.svg",
+          "asset::characters/hsiabo/chibi/se/walk_04.png::./assets/greybox/characters_hsiabo_chibi_se_walk_04_png_0347bcd4.svg",
+          "asset::characters/hsiabo/chibi/se/walk_05.png::./assets/greybox/characters_hsiabo_chibi_se_walk_05_png_3ea1ca26.svg"
+        ],
+        "estimatedDecodedBytes": 484000,
+        "estimatedDecodedMb": 0.462,
+        "cacheHits": 558,
+        "cacheMisses": 10,
+        "evictions": 0,
+        "failedLoads": 0
+      },
+      "missingDiagnostics": []
+    }
+  },
+  "syntheticPilotBrowserChecks": {
+    "worldBeforeMove": {
+      "instanceId": "phaser_1797324520421_va6z",
+      "mapId": "bedroom",
+      "playerCell": [
+        1,
+        10
+      ],
+      "facing": "se",
+      "playerAnchor": [
+        0.5,
+        0.875
+      ],
+      "playerAnimState": "idle_02",
+      "isMoving": false,
+      "textureCount": 10,
+      "estimatedDecodedTextureBytes": 2621440,
+      "estimatedDecodedTextureMb": 2.5,
+      "cacheHits": 92,
+      "cacheMisses": 20,
+      "evictions": 10,
+      "lastSceneTransitionMs": 2.3,
+      "viewportTier": "desktop",
+      "cameraMode": "auto",
+      "effectiveCameraMode": "overview",
+      "zoom": 1.08,
+      "timePhase": "morning",
+      "colorMode": "light"
+    },
+    "worldWhileMoving": {
+      "instanceId": "phaser_1797324520421_va6z",
+      "mapId": "bedroom",
+      "playerCell": [
+        3,
+        10
+      ],
+      "facing": "se",
+      "playerAnchor": [
+        0.5,
+        0.875
+      ],
+      "playerAnimState": "walk_01",
+      "isMoving": true,
+      "textureCount": 10,
+      "estimatedDecodedTextureBytes": 2621440,
+      "estimatedDecodedTextureMb": 2.5,
+      "cacheHits": 104,
+      "cacheMisses": 20,
+      "evictions": 10,
+      "lastSceneTransitionMs": 2.3,
+      "viewportTier": "desktop",
+      "cameraMode": "auto",
+      "effectiveCameraMode": "overview",
+      "zoom": 1.08,
+      "timePhase": "morning",
+      "colorMode": "light"
+    },
+    "worldAfterStop": {
+      "instanceId": "phaser_1797324520421_va6z",
+      "mapId": "bedroom",
+      "playerCell": [
+        3,
+        10
+      ],
+      "facing": "se",
+      "playerAnchor": [
+        0.5,
+        0.875
+      ],
+      "playerAnimState": "idle_02",
+      "isMoving": false,
+      "textureCount": 10,
+      "estimatedDecodedTextureBytes": 2621440,
+      "estimatedDecodedTextureMb": 2.5,
+      "cacheHits": 112,
+      "cacheMisses": 20,
+      "evictions": 10,
+      "lastSceneTransitionMs": 2.3,
+      "viewportTier": "desktop",
+      "cameraMode": "auto",
+      "effectiveCameraMode": "overview",
+      "zoom": 1.08,
+      "timePhase": "morning",
+      "colorMode": "light"
+    },
+    "vnNeutralDesktop": {
+      "approved": "true",
+      "tier": "desktop",
+      "src": "./pilot-runtime/characters/hsiabo/vn/neutral.desktop.webp",
+      "bgApproved": "true",
+      "bgSrc": "./pilot-runtime/backgrounds/vn/classroom_morning.desktop.webp",
+      "anchor": "68%",
+      "naturalWidth": 832,
+      "naturalHeight": 1248,
+      "rect": {
+        "x": 732,
+        "y": 96,
+        "w": 277,
+        "h": 415
+      }
+    },
+    "vnSmileDesktop": {
+      "approved": "true",
+      "tier": "desktop",
+      "src": "./pilot-runtime/characters/hsiabo/vn/smile.desktop.webp",
+      "bgApproved": "true",
+      "bgSrc": "./pilot-runtime/backgrounds/vn/classroom_morning.desktop.webp",
+      "anchor": "68%",
+      "naturalWidth": 832,
+      "naturalHeight": 1248,
+      "rect": {
+        "x": 732,
+        "y": 96,
+        "w": 277,
+        "h": 415
+      }
+    },
+    "vnEmbarrassedDesktop": {
+      "approved": "true",
+      "tier": "desktop",
+      "src": "./pilot-runtime/characters/hsiabo/vn/embarrassed.desktop.webp",
+      "bgApproved": "true",
+      "bgSrc": "./pilot-runtime/backgrounds/vn/classroom_morning.desktop.webp",
+      "anchor": "68%",
+      "naturalWidth": 832,
+      "naturalHeight": 1248,
+      "rect": {
+        "x": 732,
+        "y": 96,
+        "w": 277,
+        "h": 415
+      }
+    },
+    "vnMobile": {
+      "approved": "true",
+      "tier": "mobile",
+      "src": "./pilot-runtime/characters/hsiabo/vn/neutral.mobile.webp",
+      "bgApproved": "true",
+      "bgSrc": "./pilot-runtime/backgrounds/vn/classroom_morning.mobile.webp",
+      "anchor": "68%",
+      "naturalWidth": 512,
+      "naturalHeight": 768,
+      "rect": {
+        "x": 161,
+        "y": 305,
+        "w": 209,
+        "h": 371
+      }
+    },
+    "worldAfterGreyboxRevert": {
+      "instanceId": "phaser_1797324520421_va6z",
+      "mapId": "bedroom",
+      "playerCell": [
+        3,
+        10
+      ],
+      "facing": "se",
+      "playerAnchor": [
+        0.5,
+        0.875
+      ],
+      "playerAnimState": "idle_03",
+      "isMoving": false,
+      "textureCount": 10,
+      "estimatedDecodedTextureBytes": 484000,
+      "estimatedDecodedTextureMb": 0.462,
+      "cacheHits": 236,
+      "cacheMisses": 30,
+      "evictions": 20,
+      "lastSceneTransitionMs": 2.8,
+      "viewportTier": "desktop",
+      "cameraMode": "auto",
+      "effectiveCameraMode": "overview",
+      "zoom": 1.08,
+      "timePhase": "morning",
+      "colorMode": "light"
+    }
+  },
+  "runtimeHealth": {
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "failedHttpCount": 0,
+    "externalRequestCount": 0
+  }
+}

@@ -1,15 +1,28 @@
-import React from 'react';
-import { ASSET_REGISTRY } from '@hsiabo/content';
-import { useGameStore } from '../../store/useGameStore';
+import React, { useEffect, useState } from 'react';
+import { type ResolvedUiSlotAsset } from '@hsiabo/content';
+import { gameAssetResolver, useGameStore } from '../../store/useGameStore';
+import { useViewportProfile } from '../hooks/useViewportProfile';
 
 /**
  * Resolves an approved production brand/UI artwork path or test override without
  * triggering unapproved missing-asset diagnostics on unpopulated Muse slots.
  */
-export function useBrandSlotSrc(logicalId: string): string | null {
+export function useBrandSlotAsset(logicalId: string): ResolvedUiSlotAsset | null {
+  useGameStore((s) => s.assetTick);
+  const preferGreybox = useGameStore((s) => s.accountMeta.settings.preferGreybox);
   const assetOverrides = useGameStore((s) => s.assetOverrides);
-  const entry = ASSET_REGISTRY.entries[logicalId];
-  return assetOverrides[logicalId] ?? entry?.approvedPath ?? null;
+  const viewport = useViewportProfile();
+  const viewportTier = viewport.isMobile ? 'mobile' : 'desktop';
+
+  return gameAssetResolver.resolveUiSlot(logicalId, {
+    preferGreybox,
+    overrides: assetOverrides,
+    viewportTier
+  });
+}
+
+export function useBrandSlotSrc(logicalId: string): string | null {
+  return useBrandSlotAsset(logicalId)?.url ?? null;
 }
 
 export interface BrandSlotProps {
@@ -22,7 +35,7 @@ export interface BrandSlotProps {
 
 /**
  * Prepared integration slot for approved Muse Production Branding & UI assets.
- * Preserves full code-rendered typography/controls whenever approved artwork is deferred.
+ * Preserves full code-rendered typography/controls whenever approved artwork is deferred or fails to decode.
  */
 export const BrandSlot: React.FC<BrandSlotProps> = ({
   logicalId,
@@ -31,9 +44,70 @@ export const BrandSlot: React.FC<BrandSlotProps> = ({
   style,
   fallback = null
 }) => {
-  const src = useBrandSlotSrc(logicalId);
-  if (!src) {
+  const asset = useBrandSlotAsset(logicalId);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    setFailedUrl(null);
+  }, [asset?.url]);
+
+  if (!asset || failedUrl === asset.url) {
     return <>{fallback}</>;
   }
-  return <img src={src} alt={alt} className={className} style={style} data-brand-slot={logicalId} />;
+
+  return (
+    <img
+      src={asset.url}
+      alt={alt}
+      className={className}
+      style={style}
+      decoding="async"
+      data-brand-slot={logicalId}
+      data-brand-tier={asset.variantTier}
+      onError={() => setFailedUrl(asset.url)}
+    />
+  );
+};
+
+export interface BrandSpriteStripSlotProps {
+  logicalId: string;
+  frameCount?: number;
+  sizePx?: number;
+  className?: string;
+  fallback?: React.ReactNode;
+}
+
+/**
+ * Renders a horizontal sprite-strip UI slot (e.g. 512x128 4-frame loading spinner)
+ * stepping one frame at a time without squashing the full strip into a square.
+ */
+export const BrandSpriteStripSlot: React.FC<BrandSpriteStripSlotProps> = ({
+  logicalId,
+  frameCount = 4,
+  sizePx = 32,
+  className,
+  fallback = null
+}) => {
+  const asset = useBrandSlotAsset(logicalId);
+  if (!asset) {
+    return <>{fallback}</>;
+  }
+  const frames = asset.frameCount ?? frameCount;
+  return (
+    <span
+      role="img"
+      aria-label="載入中"
+      data-brand-slot={logicalId}
+      className={`brand-spinner-strip ${className ?? ''}`}
+      style={
+        {
+          width: sizePx,
+          height: sizePx,
+          backgroundImage: `url(${asset.url})`,
+          backgroundSize: `${frames * 100}% 100%`,
+          '--strip-frames': String(frames)
+        } as React.CSSProperties
+      }
+    />
+  );
 };

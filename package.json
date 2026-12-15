@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "sync:assets": "node scripts/sync-assets.mjs",
+    "import:assets": "node scripts/import-production-assets.mjs",
+    "audit:assets": "node scripts/import-production-assets.mjs --dry-run --report reports/v36a-dry-run-audit.json",
+    "benchmark:assets": "node scripts/benchmark-asset-optimization.mjs",
+    "pilot:synthetic": "node scripts/run-synthetic-pilot.mjs",
     "validate:content": "tsx scripts/validate-content.ts",
     "dev": "pnpm run sync:assets && pnpm --filter @hsiabo/game dev",
     "build": "pnpm run sync:assets && pnpm --filter @hsiabo/content build && pnpm --filter @hsiabo/game-core build && pnpm --filter @hsiabo/cloud-client build && pnpm --filter @hsiabo/game build",

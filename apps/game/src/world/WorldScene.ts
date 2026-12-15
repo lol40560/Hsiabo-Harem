@@ -3,6 +3,7 @@ import type { Facing } from '@hsiabo/game-core';
 import { getNpcSchedules, useGameStore } from '../store/useGameStore';
 import { resolvePresentationTheme, type ResolvedPresentationTheme } from '../ui/theme/themeResolver';
 import { ensureSchematicPropTexture, inferPropKind } from './isoFurniture';
+import { TextureCacheManager } from './textureCacheManager';
 import {
   ENRICHED_MAPS,
   getNearestWalkableCell,
@@ -99,6 +100,9 @@ export class WorldScene extends Phaser.Scene {
   }> = [];
   private loadingKeys = new Set<string>();
   private failedKeys = new Set<string>();
+  private readonly textureCache = new TextureCacheManager();
+  private activeSceneTextureKeys = new Set<string>();
+  private lastSceneTransitionMs = 0;
 
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   private keyW!: Phaser.Input.Keyboard.Key;
@@ -220,6 +224,19 @@ export class WorldScene extends Phaser.Scene {
       };
       const onKeyUp = (e: KeyboardEvent) => {
         this.heldKeys.delete(e.code);
+        if (e.code === 'KeyW') this.keyW?.reset();
+        if (e.code === 'KeyA') this.keyA?.reset();
+        if (e.code === 'KeyS') this.keyS?.reset();
+        if (e.code === 'KeyD') this.keyD?.reset();
+        if (e.code === 'ArrowUp') this.cursors?.up?.reset();
+        if (e.code === 'ArrowDown') this.cursors?.down?.reset();
+        if (e.code === 'ArrowLeft') this.cursors?.left?.reset();
+        if (e.code === 'ArrowRight') this.cursors?.right?.reset();
+        if (this.heldKeys.size === 0 && this.activePath.length === 0 && this.isMoving) {
+          this.isMoving = false;
+          this.updatePlayerTexture();
+          this.syncDebugSnapshot();
+        }
       };
       const onBlur = () => {
         this.heldKeys.clear();
@@ -269,27 +286,43 @@ export class WorldScene extends Phaser.Scene {
     return true;
   }
 
+  private getViewportTier(): 'desktop' | 'mobile' {
+    return this.scale.width <= 767 || this.scale.height <= 500 ? 'mobile' : 'desktop';
+  }
+
   private ensureAssetTexture(
     logicalKey: string,
     targetWidth: number,
     targetHeight: number,
-    onReady: (textureKey: string) => void
+    onReady: (textureKey: string) => void,
+    pinned = false
   ): void {
     const store = useGameStore.getState();
-    const resolved = store.resolveAsset(logicalKey);
+    const tier = this.getViewportTier();
+    const resolved = store.resolveAsset(logicalKey, tier);
     const texKey = `asset::${logicalKey}::${resolved.url}`;
+    this.activeSceneTextureKeys.add(texKey);
 
     if (this.textures.exists(texKey)) {
+      this.textureCache.touch(texKey, this.currentMapId);
       onReady(texKey);
+      this.textureCache.evictStaleForKey(this.textures, logicalKey, texKey);
+      this.reportTextureMetrics();
       return;
     }
     if (this.failedKeys.has(texKey)) return;
     const evPrefix = resolved.mimeType === 'image/svg+xml' ? 'filecomplete-svg-' : 'filecomplete-image-';
     if (this.loadingKeys.has(texKey)) {
-      this.load.once(`${evPrefix}${texKey}`, () => onReady(texKey));
+      this.load.once(`${evPrefix}${texKey}`, () => {
+        if (this.textures.exists(texKey)) {
+          onReady(texKey);
+          this.textureCache.evictStaleForKey(this.textures, logicalKey, texKey);
+        }
+      });
       return;
     }
 
+    this.textureCache.recordMiss();
     this.loadingKeys.add(texKey);
     if (resolved.mimeType === 'image/svg+xml') {
       this.load.svg(texKey, resolved.url, { width: targetWidth, height: targetHeight });
@@ -300,7 +333,20 @@ export class WorldScene extends Phaser.Scene {
     this.load.once(`${evPrefix}${texKey}`, () => {
       this.loadingKeys.delete(texKey);
       if (this.textures.exists(texKey)) {
+        const tex = this.textures.get(texKey);
+        const srcImg = tex?.getSourceImage() as { width?: number; height?: number } | undefined;
+        const w = srcImg?.width || (resolved.mimeType === 'image/svg+xml' ? targetWidth : resolved.width);
+        const h = srcImg?.height || (resolved.mimeType === 'image/svg+xml' ? targetHeight : resolved.height);
+        this.textureCache.registerLoaded({
+          textureKey: texKey,
+          logicalKey,
+          width: w,
+          height: h,
+          mapId: this.currentMapId,
+          pinned
+        });
         onReady(texKey);
+        this.textureCache.evictStaleForKey(this.textures, logicalKey, texKey);
         this.reportTextureMetrics();
       }
     });
@@ -308,6 +354,8 @@ export class WorldScene extends Phaser.Scene {
       if (file?.key === texKey) {
         this.loadingKeys.delete(texKey);
         this.failedKeys.add(texKey);
+        this.textureCache.recordFailure();
+        this.reportTextureMetrics();
       }
     });
     if (!this.load.isLoading()) {
@@ -315,9 +363,19 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  private preloadPlayerFacingSequence(): void {
+    const facing = this.playerFacing;
+    for (let i = 0; i < 4; i += 1) {
+      this.ensureAssetTexture(`characters/hsiabo/chibi/${facing}/idle_0${i}.png`, 110, 110, () => {}, true);
+    }
+    for (let i = 0; i < 6; i += 1) {
+      this.ensureAssetTexture(`characters/hsiabo/chibi/${facing}/walk_0${i}.png`, 110, 110, () => {}, true);
+    }
+  }
+
   private reportTextureMetrics(): void {
-    const keys = this.textures.getTextureKeys().filter((k) => k.startsWith('asset::'));
-    useGameStore.getState().setPhaserTextureStats(keys.length, keys.slice(0, 40));
+    const metrics = this.textureCache.getMetrics();
+    useGameStore.getState().setPhaserTextureStats(metrics);
   }
 
   private getBlockedNpcCells(): Array<[number, number]> {
@@ -466,14 +524,26 @@ export class WorldScene extends Phaser.Scene {
     this.playerLabel.setVisible(showDebug);
 
     if (forceRebuild || mapChanged || assetChanged || memChanged || devChanged) {
+      const t0 = performance.now();
       this.currentMapId = gs.currentMapId;
       this.currentAssetTick = store.assetTick;
       this.currentMemoryKey = memKey;
       this.currentDevDebugKey = devDebugKey;
       this.currentThemeKey = themeKey;
       this.currentCameraKey = cameraKey;
+      this.activeSceneTextureKeys.clear();
       this.rebuildMapVisuals(activeMap, theme);
       this.syncNpcs();
+      this.preloadPlayerFacingSequence();
+      const isMobile = this.getViewportTier() === 'mobile';
+      const keepKeys = new Set(this.activeSceneTextureKeys);
+      if (this.playerSprite?.texture?.key) keepKeys.add(this.playerSprite.texture.key);
+      this.textureCache.evictUnused(this.textures, this.currentMapId, keepKeys, {
+        maxTextures: isMobile ? 24 : 48,
+        maxDecodedBytes: isMobile ? 16 * 1024 * 1024 : 32 * 1024 * 1024
+      });
+      this.lastSceneTransitionMs = Number((performance.now() - t0).toFixed(2));
+      this.reportTextureMetrics();
     } else {
       if (timeChanged) {
         this.syncNpcs();
@@ -505,12 +575,24 @@ export class WorldScene extends Phaser.Scene {
         store.accountMeta.settings.presentationThemeMode ?? 'follow_time'
       );
     if (typeof window !== 'undefined') {
+      const cacheMetrics = this.textureCache.getMetrics();
+      const currentPose = this.isMoving ? `walk_0${this.walkFrame % 6}` : `idle_0${this.idleFrame % 4}`;
       (window as unknown as Record<string, unknown>).__HSIABO_WORLD_DEBUG__ = {
         instanceId: this.instanceId,
         mapId: this.currentMapId,
         playerCell: [...this.playerCell],
         facing: this.playerFacing,
-        textureCount: store.phaserTextureStats.count,
+        playerAnchor: [0.5, 0.875],
+        playerAnimState: currentPose,
+        isMoving: this.isMoving,
+        textureCount: cacheMetrics.count,
+        estimatedDecodedTextureBytes: cacheMetrics.estimatedDecodedBytes,
+        estimatedDecodedTextureMb: cacheMetrics.estimatedDecodedMb,
+        cacheHits: cacheMetrics.cacheHits,
+        cacheMisses: cacheMetrics.cacheMisses,
+        evictions: cacheMetrics.evictions,
+        lastSceneTransitionMs: this.lastSceneTransitionMs,
+        viewportTier: this.getViewportTier(),
         cameraMode: store.cameraMode,
         effectiveCameraMode: this.effectiveCameraMode,
         zoom: Number(this.cameras.main.zoom.toFixed(2)),
@@ -876,11 +958,17 @@ export class WorldScene extends Phaser.Scene {
   private updatePlayerTexture(): void {
     const pose = this.isMoving ? `walk_0${this.walkFrame % 6}` : `idle_0${this.idleFrame % 4}`;
     const key = `characters/hsiabo/chibi/${this.playerFacing}/${pose}.png`;
-    this.ensureAssetTexture(key, 110, 110, (texKey) => {
-      if (!this.playerSprite.scene) return;
-      this.playerSprite.setTexture(texKey).setDisplaySize(70, 70).setVisible(true);
-      this.playerFallbackBody.setVisible(false);
-    });
+    this.ensureAssetTexture(
+      key,
+      110,
+      110,
+      (texKey) => {
+        if (!this.playerSprite.scene) return;
+        this.playerSprite.setTexture(texKey).setOrigin(0.5, 0.875).setDisplaySize(70, 70).setVisible(true);
+        this.playerFallbackBody.setVisible(false);
+      },
+      true
+    );
   }
 
   private applyCameraMode(): void {
@@ -1048,6 +1136,7 @@ export class WorldScene extends Phaser.Scene {
         this.idleFrame = (this.idleFrame + 1) % 4;
       }
       this.updatePlayerTexture();
+      this.syncDebugSnapshot();
     }
 
     if (!this.isGameplayInputActive()) {
@@ -1090,24 +1179,32 @@ export class WorldScene extends Phaser.Scene {
       if (this.activePath.length === 0) {
         this.executePendingActionIfArrived();
       }
-    } else {
+    } else if (this.isMoving) {
       this.isMoving = false;
+      this.updatePlayerTexture();
+      this.syncDebugSnapshot();
     }
   }
 
   private stepTowardCell(nc: number, nr: number, map: EnrichedMapData): void {
     const dc = nc - this.playerCell[0];
     const dr = nr - this.playerCell[1];
+    const prevFacing = this.playerFacing;
     if (dc > 0) this.playerFacing = 'se';
     else if (dc < 0) this.playerFacing = 'nw';
     else if (dr > 0) this.playerFacing = 'sw';
     else if (dr < 0) this.playerFacing = 'ne';
+    if (this.playerFacing !== prevFacing) {
+      this.preloadPlayerFacingSequence();
+    }
 
     const blockedNpc = this.getBlockedNpcCells().some(([c, r]) => c === nc && r === nr);
     if (isCellBlocked(map, nc, nr) || blockedNpc) {
       this.isMoving = false;
       this.activePath = [];
       this.drawPathPreview();
+      this.updatePlayerTexture();
+      this.syncDebugSnapshot();
       return;
     }
 

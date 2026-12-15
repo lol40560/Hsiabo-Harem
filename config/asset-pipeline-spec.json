@@ -1,0 +1,190 @@
+{
+  "$schema": "https://hsiabo.local/schemas/asset-pipeline-spec-v1.json",
+  "schemaVersion": 1,
+  "milestone": "v3.6A",
+  "sourceMasterRules": {
+    "preserveSourceMasters": true,
+    "neverOverwriteSourceMasters": true,
+    "neverCommitPrivateSourcePaths": true,
+    "privateStagingDir": ".private-staging",
+    "runtimeDerivativeDir": "assets/runtime",
+    "overlayManifestPath": "assets/production-pack.json",
+    "acceptedSourceFormats": ["png", "webp", "jpg", "jpeg"],
+    "rejectPaintedCheckerboardAlpha": true,
+    "alphaTransparentRatioMin": 0.05
+  },
+  "runtimeBudgets": {
+    "initialDownloadTargetBytes": 10485760,
+    "initialDownloadMaxBytes": 15728640,
+    "desktopTextureCacheSoftLimitCount": 48,
+    "desktopTextureCacheSoftLimitDecodedBytes": 33554432,
+    "mobileTextureCacheSoftLimitCount": 24,
+    "mobileTextureCacheSoftLimitDecodedBytes": 16777216
+  },
+  "kinds": {
+    "portrait": {
+      "expectedSource": { "width": 1664, "height": 2496, "aspect": "2:3" },
+      "alphaRequired": true,
+      "anchor": [0.5, 1.0],
+      "maxExpressionDriftPx": 4,
+      "desktop": { "format": "webp", "width": 832, "height": 1248, "lossless": false, "quality": 90, "alphaQuality": 100, "sharpYuv": true, "method": 6 },
+      "mobile": { "format": "webp", "width": 512, "height": 768, "lossless": false, "quality": 88, "alphaQuality": 100, "sharpYuv": true, "method": 6 }
+    },
+    "sprite": {
+      "expectedSource": { "width": 256, "height": 256, "aspect": "1:1" },
+      "alphaRequired": true,
+      "anchor": [0.5, 0.875],
+      "expectedFootPixel": { "x": 128, "y": 224, "tolX": 8, "tolY": 6 },
+      "sequenceFrameCounts": {
+        "idle": 4,
+        "walk": 6,
+        "scratch": 8,
+        "sit": 4,
+        "study": 4,
+        "pc": 4,
+        "phone": 4,
+        "sleep": 4,
+        "thinking": 4,
+        "talking": 4,
+        "embarrassed": 4
+      },
+      "desktop": { "format": "webp", "width": 256, "height": 256, "lossless": true, "quality": 100, "alphaQuality": 100, "sharpYuv": false, "method": 6 },
+      "mobile": { "format": "webp", "width": 256, "height": 256, "lossless": true, "quality": 100, "alphaQuality": 100, "sharpYuv": false, "method": 6 }
+    },
+    "rizz_frame": {
+      "expectedSource": { "width": 1024, "height": 1024, "aspect": "1:1" },
+      "alphaRequired": true,
+      "anchor": [0.5, 1.0],
+      "sequenceFrameCount": 6,
+      "unresolvedTimingSpec": true,
+      "desktop": { "format": "webp", "width": 512, "height": 512, "lossless": false, "quality": 90, "alphaQuality": 100, "sharpYuv": true, "method": 6 },
+      "mobile": { "format": "webp", "width": 512, "height": 512, "lossless": false, "quality": 90, "alphaQuality": 100, "sharpYuv": true, "method": 6 }
+    },
+    "background": {
+      "expectedSource": { "width": 1920, "height": 1080, "aspect": "16:9" },
+      "alphaRequired": false,
+      "anchor": [0.5, 1.0],
+      "desktop": { "format": "webp", "width": 1920, "height": 1080, "lossless": false, "quality": 85, "alphaQuality": 100, "sharpYuv": true, "method": 6 },
+      "mobile": { "format": "webp", "width": 1280, "height": 720, "lossless": false, "quality": 82, "alphaQuality": 100, "sharpYuv": true, "method": 6 }
+    },
+    "world_reference": {
+      "expectedSource": { "width": 1920, "height": 1080, "aspect": "16:9" },
+      "alphaRequired": false,
+      "anchor": [0.5, 1.0],
+      "desktop": { "format": "webp", "width": 1920, "height": 1080, "lossless": false, "quality": 84, "alphaQuality": 100, "sharpYuv": true, "method": 6 },
+      "mobile": { "format": "webp", "width": 1280, "height": 720, "lossless": false, "quality": 82, "alphaQuality": 100, "sharpYuv": true, "method": 6 }
+    },
+    "cg": {
+      "expectedSource": { "width": 1920, "height": 1080, "aspect": "16:9" },
+      "alphaRequired": false,
+      "anchor": [0.5, 1.0],
+      "desktop": { "format": "webp", "width": 1920, "height": 1080, "lossless": false, "quality": 84, "alphaQuality": 100, "sharpYuv": true, "method": 6 },
+      "mobile": { "format": "webp", "width": 1280, "height": 720, "lossless": false, "quality": 82, "alphaQuality": 100, "sharpYuv": true, "method": 6 }
+    },
+    "prop": {
+      "expectedSource": { "width": 256, "height": 256, "aspect": "1:1", "acceptedSizes": [[128, 128], [256, 256], [512, 512]] },
+      "alphaRequired": true,
+      "anchor": [0.5, 0.85],
+      "desktop": { "format": "webp", "width": 256, "height": 256, "lossless": false, "quality": 90, "alphaQuality": 100, "sharpYuv": true, "method": 6 },
+      "mobile": { "format": "webp", "width": 192, "height": 192, "lossless": false, "quality": 88, "alphaQuality": 100, "sharpYuv": true, "method": 6 }
+    },
+    "memory": {
+      "expectedSource": { "width": 256, "height": 256, "aspect": "1:1", "acceptedSizes": [[128, 128], [256, 256], [512, 512]] },
+      "alphaRequired": true,
+      "anchor": [0.5, 0.85],
+      "desktop": { "format": "webp", "width": 128, "height": 128, "lossless": false, "quality": 90, "alphaQuality": 100, "sharpYuv": true, "method": 6 },
+      "mobile": { "format": "webp", "width": 128, "height": 128, "lossless": false, "quality": 88, "alphaQuality": 100, "sharpYuv": true, "method": 6 }
+    }
+  },
+  "uiSlots": {
+    "ui/brand/logo_primary.png": { "width": 1200, "height": 420, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png" },
+    "ui/brand/icon_h.png": { "width": 512, "height": 512, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png" },
+    "ui/brand/splash_school_bg.webp": { "width": 1920, "height": 1080, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/brand/title_desk_bg.webp": { "width": 1920, "height": 1080, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/brand/title_desk_fg.png": { "width": 1920, "height": 1080, "alphaRequired": true, "anchor": [0.5, 1.0], "format": "png" },
+    "ui/brand/falling_petals_sheet.png": { "width": 512, "height": 256, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png", "frameCount": 8, "frameWidth": 128, "frameHeight": 128 },
+    "ui/brand/loading_illustration.webp": { "width": 1280, "height": 720, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/brand/loading_spinner_sheet.png": { "width": 512, "height": 128, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png", "frameCount": 4, "frameWidth": 128, "frameHeight": 128, "cycleDurationMs": 600 },
+    "ui/icons/dock_pack.png": { "width": 896, "height": 128, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png", "frameCount": 7, "frameWidth": 128, "frameHeight": 128 },
+    "ui/icons/phone_pack.png": { "width": 1536, "height": 128, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png", "frameCount": 12, "frameWidth": 128, "frameHeight": 128 },
+    "ui/maps/region_home.webp": { "width": 1200, "height": 720, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/maps/region_campus.webp": { "width": 1200, "height": 720, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/maps/region_taipei.webp": { "width": 1200, "height": 720, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/maps/region_japan.webp": { "width": 1200, "height": 720, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/vn/dialogue_frame_ornament.png": { "width": 1280, "height": 320, "alphaRequired": true, "anchor": [0.5, 1.0], "format": "png" },
+    "ui/vn/nameplate_ribbon.png": { "width": 420, "height": 96, "alphaRequired": true, "anchor": [0.0, 0.5], "format": "png" },
+    "ui/phone/wallpaper_morning.webp": { "width": 750, "height": 1334, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/phone/wallpaper_dusk.webp": { "width": 750, "height": 1334, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/phone/wallpaper_night.webp": { "width": 750, "height": 1334, "alphaRequired": false, "anchor": [0.5, 0.5], "format": "webp" },
+    "ui/memories/album_frame_corner.png": { "width": 256, "height": 256, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png" },
+    "ui/notebook/stamp_completed.png": { "width": 256, "height": 256, "alphaRequired": true, "anchor": [0.5, 0.5], "format": "png" }
+  },
+  "loadingGroups": {
+    "core": {
+      "preloadOnBoot": true,
+      "patterns": [
+        "ui/title.webp",
+        "backgrounds/pov/*",
+        "characters/hsiabo/vn/neutral.png",
+        "characters/hsiabo/chibi/se/idle_*",
+        "characters/hsiabo/chibi/se/walk_*"
+      ]
+    },
+    "home": {
+      "preloadOnBoot": false,
+      "maps": ["bedroom"],
+      "patterns": ["backgrounds/vn/bedroom_*", "world/bedroom/*", "world/props/bed.png", "world/props/desk.png", "world/props/pc.png", "world/props/memory_shelf.png"]
+    },
+    "school": {
+      "preloadOnBoot": false,
+      "maps": ["school_gate", "classroom", "corridor", "school_library", "cafeteria", "science_lab", "english_classroom", "sports_field", "courtyard"],
+      "patterns": ["backgrounds/vn/classroom_*", "backgrounds/vn/school_*", "characters/qvb/*", "characters/big_c/*", "characters/big_a/*", "characters/npc_*"]
+    },
+    "city": {
+      "preloadOnBoot": false,
+      "maps": ["cafe", "park", "cinema", "arcade", "restaurant", "mall", "amusement_park", "airport"],
+      "patterns": ["backgrounds/vn/cafe_*", "backgrounds/vn/park_*", "backgrounds/vn/cinema_*", "backgrounds/vn/arcade_*", "backgrounds/vn/restaurant_*", "backgrounds/vn/amusement_park_*"]
+    },
+    "vex": {
+      "preloadOnBoot": false,
+      "maps": ["vex_lab", "vex_venue"],
+      "patterns": ["backgrounds/vn/vex_*", "characters/gia/*"]
+    },
+    "mun": {
+      "preloadOnBoot": false,
+      "maps": ["mun_venue"],
+      "patterns": ["backgrounds/vn/mun_*", "characters/jj/*"]
+    },
+    "japan": {
+      "preloadOnBoot": false,
+      "maps": ["japan_station", "japan_street", "japan_riverside"],
+      "patterns": ["backgrounds/vn/japan_*", "characters/big_j/*", "characters/melody/*"]
+    },
+    "dreams": {
+      "preloadOnBoot": false,
+      "patterns": ["backgrounds/vn/dream_*"]
+    },
+    "story": {
+      "preloadOnBoot": false,
+      "patterns": ["cg/*"]
+    }
+  },
+  "museAliasPatterns": {
+    "description": "Maps alternate Muse directory/filename conventions to canonical asset-registry.json keys (exact canonical keys always pass through unchanged).",
+    "portraitFilenameAliases": {
+      "base": "master.png",
+      "default": "neutral.png",
+      "blush": "embarrassed.png",
+      "thinking": "thoughtful.png",
+      "scratch": "head_scratch.png"
+    },
+    "rizzFilenameAliases": {
+      "frame_00": "turn_00.png",
+      "frame_01": "turn_01.png",
+      "frame_02": "turn_02.png",
+      "frame_03": "turn_03.png",
+      "frame_04": "turn_04.png",
+      "frame_05": "turn_05.png"
+    }
+  }
+}

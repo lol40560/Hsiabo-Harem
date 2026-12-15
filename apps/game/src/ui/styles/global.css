@@ -1735,10 +1735,39 @@
 .vn-portrait-img {
   height: clamp(240px, 56dvh, 500px);
   width: auto;
+  aspect-ratio: 2 / 3;
   max-width: 44vw;
   object-fit: contain;
   object-position: bottom center;
   display: block;
+}
+
+.brand-spinner-strip {
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  animation: brandSpinnerStep 0.6s steps(4) infinite;
+}
+
+@keyframes brandSpinnerStep {
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: 100%;
+  }
+}
+
+.reduced-motion .brand-spinner-strip {
+  animation: none !important;
+  background-position-x: 0%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-spinner-strip {
+    animation: none !important;
+    background-position-x: 0%;
+  }
 }
 
 .vn-portrait-card.active-speaker {

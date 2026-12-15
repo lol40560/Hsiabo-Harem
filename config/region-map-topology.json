@@ -1,0 +1,367 @@
+{
+  "$schema": "https://hsiabo.local/schemas/region-map-topology-v1.json",
+  "schemaVersion": 1,
+  "milestone": "v3.6A",
+  "canvasSize": { "width": 1200, "height": 720 },
+  "safeAreaPx": { "top": 48, "right": 48, "bottom": 48, "left": 48 },
+  "overviewViewBox": { "width": 720, "height": 245 },
+  "travelCostRules": {
+    "withinCampusMinutes": 0,
+    "homeToCampusMinutes": 15,
+    "campusToHomeMinutes": 15,
+    "cityHubTransferMinutes": 20,
+    "withinJapanMinutes": 15,
+    "walkPortalMinutes": 0
+  },
+  "regions": {
+    "home": {
+      "logicalId": "ui/maps/region_home.webp",
+      "titleZh": "居家區",
+      "travelMinutesWithinRegion": 0,
+      "walkPortals": [],
+      "outboundGateways": [
+        { "toRegion": "campus", "targetMapId": "school_gate", "travelMinutes": 15, "labelZh": "往校門口 (15m)", "u": 0.84, "v": 0.48, "x": 1008, "y": 346 },
+        { "toRegion": "city", "targetMapId": "cafe", "travelMinutes": 20, "labelZh": "往台北街區 (20m)", "u": 0.84, "v": 0.70, "x": 1008, "y": 504 }
+      ],
+      "nodes": [
+        {
+          "mapId": "bedroom",
+          "labelZh": "Hsiabo 的房間",
+          "shortLabel": "房間",
+          "u": 0.42,
+          "v": 0.56,
+          "x": 504,
+          "y": 403,
+          "keepOutRadiusPx": 64,
+          "overviewPin": { "x": 64, "y": 176 },
+          "visualCue": "Warm sunlit bedroom study & bed corner facing street toward school transit"
+        }
+      ],
+      "decorativeCorridors": [
+        { "from": "bedroom", "toGateway": "school_gate", "style": "dashed_commute", "label": "15m 通勤" }
+      ]
+    },
+    "campus": {
+      "logicalId": "ui/maps/region_campus.webp",
+      "titleZh": "校園生活圈（步行免費）",
+      "travelMinutesWithinRegion": 0,
+      "walkPortals": [
+        { "from": "school_gate", "to": "courtyard", "bidirectional": true, "minutes": 0 },
+        { "from": "courtyard", "to": "corridor", "bidirectional": true, "minutes": 0 },
+        { "from": "courtyard", "to": "sports_field", "bidirectional": true, "minutes": 0 },
+        { "from": "courtyard", "to": "cafeteria", "bidirectional": true, "minutes": 0 },
+        { "from": "courtyard", "to": "vex_lab", "bidirectional": true, "minutes": 0 },
+        { "from": "corridor", "to": "classroom", "bidirectional": true, "minutes": 0 },
+        { "from": "corridor", "to": "school_library", "bidirectional": true, "minutes": 0 },
+        { "from": "corridor", "to": "science_lab", "bidirectional": true, "minutes": 0 },
+        { "from": "corridor", "to": "english_classroom", "bidirectional": true, "minutes": 0 }
+      ],
+      "outboundGateways": [
+        { "toRegion": "home", "targetMapId": "bedroom", "travelMinutes": 15, "labelZh": "回家 (15m)", "u": 0.08, "v": 0.72, "x": 96, "y": 518 },
+        { "toRegion": "city", "targetMapId": "cafe", "travelMinutes": 20, "labelZh": "往台北街區 (20m)", "u": 0.90, "v": 0.72, "x": 1080, "y": 518 }
+      ],
+      "nodes": [
+        {
+          "mapId": "school_gate",
+          "labelZh": "校門口",
+          "shortLabel": "校門口",
+          "u": 0.14,
+          "v": 0.68,
+          "x": 168,
+          "y": 490,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 162, "y": 166 },
+          "visualCue": "Main campus gate with sakura trees opening onto central courtyard"
+        },
+        {
+          "mapId": "courtyard",
+          "labelZh": "校園中庭",
+          "shortLabel": "校園中庭",
+          "u": 0.34,
+          "v": 0.62,
+          "x": 408,
+          "y": 446,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 224, "y": 146 },
+          "visualCue": "Central open courtyard hub connecting gate, main academic building, cafeteria, VEX lab, and sports field"
+        },
+        {
+          "mapId": "corridor",
+          "labelZh": "教學樓走廊",
+          "shortLabel": "教學樓走廊",
+          "u": 0.56,
+          "v": 0.42,
+          "x": 672,
+          "y": 302,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 274, "y": 102 },
+          "visualCue": "Academic building indoor hallway spine linking 4 classrooms/library"
+        },
+        {
+          "mapId": "classroom",
+          "labelZh": "教室 (G11)",
+          "shortLabel": "教室",
+          "u": 0.78,
+          "v": 0.28,
+          "x": 936,
+          "y": 202,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 334, "y": 72 },
+          "visualCue": "G11 homeroom wing off academic corridor"
+        },
+        {
+          "mapId": "english_classroom",
+          "labelZh": "英文專科教室",
+          "shortLabel": "英文專科教室",
+          "u": 0.82,
+          "v": 0.48,
+          "x": 984,
+          "y": 346,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 344, "y": 112 },
+          "visualCue": "English room off east side of academic corridor"
+        },
+        {
+          "mapId": "science_lab",
+          "labelZh": "自然科學實驗室",
+          "shortLabel": "自然科學實驗室",
+          "u": 0.60,
+          "v": 0.20,
+          "x": 720,
+          "y": 144,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 282, "y": 54 },
+          "visualCue": "Upper science wing connected to academic corridor"
+        },
+        {
+          "mapId": "school_library",
+          "labelZh": "學校圖書館",
+          "shortLabel": "學校圖書館",
+          "u": 0.36,
+          "v": 0.28,
+          "x": 432,
+          "y": 202,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 214, "y": 74 },
+          "visualCue": "Library wing connected directly to academic corridor"
+        },
+        {
+          "mapId": "cafeteria",
+          "labelZh": "學生餐廳",
+          "shortLabel": "學生餐廳",
+          "u": 0.18,
+          "v": 0.46,
+          "x": 216,
+          "y": 331,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 170, "y": 116 },
+          "visualCue": "West cafeteria pavilion connected to courtyard"
+        },
+        {
+          "mapId": "vex_lab",
+          "labelZh": "VEX 機器人實驗室",
+          "shortLabel": "VEX 機器人實驗室",
+          "u": 0.56,
+          "v": 0.72,
+          "x": 672,
+          "y": 518,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 278, "y": 172 },
+          "visualCue": "Engineering annex south-east of courtyard"
+        },
+        {
+          "mapId": "sports_field",
+          "labelZh": "操場與運動場",
+          "shortLabel": "操場與運動場",
+          "u": 0.34,
+          "v": 0.84,
+          "x": 408,
+          "y": 605,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 214, "y": 204 },
+          "visualCue": "Running track & athletic field south of courtyard"
+        }
+      ]
+    },
+    "city": {
+      "logicalId": "ui/maps/region_taipei.webp",
+      "titleZh": "台北街區與競技會場",
+      "travelMinutesWithinRegion": 20,
+      "walkPortals": [],
+      "outboundGateways": [
+        { "toRegion": "japan", "targetMapId": "japan_station", "requiresFlag": "inJapan", "travelMinutes": 20, "labelZh": "飛往日本區域 (需核准)", "u": 0.90, "v": 0.22, "x": 1080, "y": 158 }
+      ],
+      "nodes": [
+        {
+          "mapId": "cafe",
+          "labelZh": "街角咖啡廳",
+          "shortLabel": "街角咖啡廳",
+          "u": 0.18,
+          "v": 0.30,
+          "x": 216,
+          "y": 216,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 432, "y": 72 },
+          "visualCue": "Warm corner coffee shop near transit stop"
+        },
+        {
+          "mapId": "park",
+          "labelZh": "市民公園",
+          "shortLabel": "市民公園",
+          "u": 0.42,
+          "v": 0.44,
+          "x": 504,
+          "y": 317,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 488, "y": 106 },
+          "visualCue": "Green city park plaza with sakura walkways"
+        },
+        {
+          "mapId": "cinema",
+          "labelZh": "電影院大廳",
+          "shortLabel": "電影院大廳",
+          "u": 0.24,
+          "v": 0.58,
+          "x": 288,
+          "y": 418,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 444, "y": 144 },
+          "visualCue": "Entertainment district cinema facade"
+        },
+        {
+          "mapId": "arcade",
+          "labelZh": "大型電玩遊樂場",
+          "shortLabel": "大型電玩遊樂場",
+          "u": 0.50,
+          "v": 0.68,
+          "x": 600,
+          "y": 490,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 504, "y": 166 },
+          "visualCue": "Neon storefront arcade next to cinema & restaurant block"
+        },
+        {
+          "mapId": "restaurant",
+          "labelZh": "聚餐餐廳",
+          "shortLabel": "聚餐餐廳",
+          "u": 0.16,
+          "v": 0.78,
+          "x": 192,
+          "y": 562,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 422, "y": 192 },
+          "visualCue": "Warm neighborhood dining street"
+        },
+        {
+          "mapId": "mall",
+          "labelZh": "城市購物中心",
+          "shortLabel": "城市購物中心",
+          "u": 0.46,
+          "v": 0.22,
+          "x": 552,
+          "y": 158,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 492, "y": 56 },
+          "visualCue": "Modern shopping atrium connected to transit avenues"
+        },
+        {
+          "mapId": "amusement_park",
+          "labelZh": "遊樂園",
+          "shortLabel": "遊樂園",
+          "u": 0.72,
+          "v": 0.46,
+          "x": 864,
+          "y": 331,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 548, "y": 114 },
+          "visualCue": "Ferris wheel silhouette in east recreation zone"
+        },
+        {
+          "mapId": "vex_venue",
+          "labelZh": "VEX 競技會場",
+          "shortLabel": "VEX 競技會場",
+          "u": 0.72,
+          "v": 0.78,
+          "x": 864,
+          "y": 562,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 544, "y": 192 },
+          "visualCue": "Exhibition arena hall for robotics competition"
+        },
+        {
+          "mapId": "mun_venue",
+          "labelZh": "MUN 模擬聯合國會場",
+          "shortLabel": "MUN 模擬聯合國會場",
+          "u": 0.36,
+          "v": 0.86,
+          "x": 432,
+          "y": 619,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 468, "y": 216 },
+          "visualCue": "Civic conference center for MUN sessions"
+        },
+        {
+          "mapId": "airport",
+          "labelZh": "國際機場",
+          "shortLabel": "國際機場",
+          "u": 0.82,
+          "v": 0.22,
+          "x": 984,
+          "y": 158,
+          "keepOutRadiusPx": 56,
+          "overviewPin": { "x": 566, "y": 52 },
+          "isJapanGateway": true,
+          "visualCue": "International terminal gateway in upper-right corner"
+        }
+      ]
+    },
+    "japan": {
+      "logicalId": "ui/maps/region_japan.webp",
+      "titleZh": "日本行程區域",
+      "travelMinutesWithinRegion": 15,
+      "requiresFlag": "inJapan",
+      "walkPortals": [],
+      "outboundGateways": [
+        { "toRegion": "city", "targetMapId": "airport", "travelMinutes": 20, "labelZh": "返程機場 (行程結束後)", "u": 0.14, "v": 0.22, "x": 168, "y": 158 }
+      ],
+      "nodes": [
+        {
+          "mapId": "japan_station",
+          "labelZh": "日本車站",
+          "shortLabel": "日本車站",
+          "u": 0.34,
+          "v": 0.28,
+          "x": 408,
+          "y": 202,
+          "keepOutRadiusPx": 60,
+          "overviewPin": { "x": 650, "y": 66 },
+          "visualCue": "Regional spring rail station plaza"
+        },
+        {
+          "mapId": "japan_street",
+          "labelZh": "日本商店街",
+          "shortLabel": "日本商店街",
+          "u": 0.66,
+          "v": 0.50,
+          "x": 792,
+          "y": 360,
+          "keepOutRadiusPx": 60,
+          "overviewPin": { "x": 678, "y": 124 },
+          "visualCue": "Lantern-lit shopping arcade leading from station toward river"
+        },
+        {
+          "mapId": "japan_riverside",
+          "labelZh": "日本河畔步道",
+          "shortLabel": "日本河畔步道",
+          "u": 0.46,
+          "v": 0.76,
+          "x": 552,
+          "y": 547,
+          "keepOutRadiusPx": 60,
+          "overviewPin": { "x": 644, "y": 184 },
+          "visualCue": "Cherry-blossom lined sunset riverside promenade"
+        }
+      ]
+    }
+  }
+}

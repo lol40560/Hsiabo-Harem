@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { ASSET_REGISTRY } from '@hsiabo/content';
 import { estimateTravelMinutes, getNpcSchedules } from '@hsiabo/game-core';
 import { Clock, Compass, Lock, MapPin, Plane, Users } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { ENRICHED_MAPS, type EnrichedMapData } from '../../world/mapCatalog';
+import { useBrandSlotSrc } from '../components/BrandSlot';
 import { SakuraTabs } from '../components/sakura';
 
 type RegionFilter = 'all' | EnrichedMapData['region'];
@@ -44,12 +44,15 @@ const REGION_ART_KEY: Record<Exclude<RegionFilter, 'all'>, string> = {
 
 export function MapModal() {
   const gameState = useGameStore((s) => s.gameState);
-  const assetOverrides = useGameStore((s) => s.assetOverrides);
   const moveToMap = useGameStore((s) => s.moveToMap);
   const planOrDepartJapan = useGameStore((s) => s.planOrDepartJapan);
 
   const [regionFilter, setRegionFilter] = useState<RegionFilter>('all');
   const [selectedMapId, setSelectedMapId] = useState<string>(gameState?.currentMapId ?? 'classroom');
+
+  // Safe optional illustrated map slot: renders only if approved/overridden in pack, registry, or overrides
+  const regionArtKey = regionFilter === 'all' ? '' : REGION_ART_KEY[regionFilter];
+  const approvedRegionArtUrl = useBrandSlotSrc(regionArtKey);
 
   if (!gameState) return null;
 
@@ -63,12 +66,6 @@ export function MapModal() {
   const visibleMaps = Object.values(ENRICHED_MAPS).filter((m) =>
     regionFilter === 'all' ? true : m.region === regionFilter
   );
-
-  // Safe optional illustrated map slot: renders only if approved/overridden in registry or overrides
-  const regionArtKey = regionFilter === 'all' ? null : REGION_ART_KEY[regionFilter];
-  const approvedRegionArtUrl =
-    regionArtKey &&
-    (assetOverrides[regionArtKey] ?? ASSET_REGISTRY.entries[regionArtKey]?.approvedPath ?? null);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="map-modal">

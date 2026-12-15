@@ -2,10 +2,13 @@ import {
   ALL_SCENES,
   AssetResolver,
   ASSET_REGISTRY,
+  DEFAULT_PRODUCTION_PACK,
   MEMORIES_BY_ID,
   SCENES_BY_ID,
+  type AssetPackManifest,
   type CharacterId,
-  type ResolvedAsset
+  type ResolvedAsset,
+  type ViewportTier
 } from '@hsiabo/content';
 import {
   advanceActiveScene,
@@ -79,6 +82,8 @@ import {
 import { create } from 'zustand';
 import { soundEngine } from '../audio/soundEngine';
 import { localizeAutopilotSuggestion } from '../ui/hudLocalization';
+import { resolvePresentationTheme } from '../ui/theme/themeResolver';
+import type { TextureCacheMetrics } from '../world/textureCacheManager';
 
 export type ModalId =
   | 'none'
@@ -124,7 +129,7 @@ export interface ToastItem {
 }
 
 const cloud = createLocalPreviewClient();
-export const gameAssetResolver = new AssetResolver(ASSET_REGISTRY, './');
+export const gameAssetResolver = new AssetResolver(ASSET_REGISTRY, './', DEFAULT_PRODUCTION_PACK);
 
 export interface GameStoreState {
   route: 'landing' | 'play';
@@ -164,7 +169,8 @@ export interface GameStoreState {
   // Asset swap & telemetry
   assetOverrides: Record<string, string>;
   assetTick: number;
-  phaserTextureStats: { count: number; loadedKeys: string[] };
+  productionPack: AssetPackManifest;
+  phaserTextureStats: TextureCacheMetrics;
 
   // Actions
   initApp: () => Promise<void>;
@@ -283,9 +289,10 @@ export interface GameStoreState {
 
   // Settings & Assets & QA
   updateSettings: (partial: Partial<AccountMeta['settings']>) => Promise<void>;
-  resolveAsset: (logicalKey: string) => ResolvedAsset;
+  resolveAsset: (logicalKey: string, viewportTier?: ViewportTier) => ResolvedAsset;
   setAssetOverride: (logicalKey: string, url: string | null) => void;
-  setPhaserTextureStats: (count: number, loadedKeys: string[]) => void;
+  applyProductionPack: (pack: AssetPackManifest | null) => void;
+  setPhaserTextureStats: (metrics: TextureCacheMetrics) => void;
   loadQaScenario: (scenarioId: string) => Promise<void>;
   setDeveloperMode: (enabled: boolean) => void;
   setShowWorldDebug: (enabled: boolean) => void;
@@ -294,6 +301,32 @@ export interface GameStoreState {
 
 function syncSound(meta: AccountMeta) {
   soundEngine.configure(meta.settings.muted, meta.settings.audioVolume);
+}
+
+function syncBgmFromState(state: {
+  route: 'landing' | 'play';
+  playScreen: 'invite' | 'menu' | 'world';
+  gameState: GameState | null;
+  accountMeta: AccountMeta;
+  activeModal: string;
+}) {
+  const gs = state.gameState;
+  const theme = resolvePresentationTheme(
+    gs?.virtualMinute ?? 420,
+    gs?.inJapan ?? false,
+    state.accountMeta.settings.presentationThemeMode ?? 'follow_time'
+  );
+  const activeSceneCat = gs?.activeScene ? SCENES_BY_ID[gs.activeScene.sceneId]?.category ?? 'dialogue' : null;
+  const ctx = soundEngine.resolveBgmContext({
+    route: state.route,
+    playScreen: state.playScreen,
+    mapId: gs?.currentMapId,
+    timeTheme: theme.timeTheme,
+    inJapan: gs?.inJapan,
+    activeSceneCategory: activeSceneCat,
+    activeModal: state.activeModal
+  });
+  soundEngine.transitionBgm(ctx);
 }
 
 export const useGameStore = create<GameStoreState>((set, get) => {
@@ -397,10 +430,34 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     assetOverrides: {},
     assetTick: 0,
-    phaserTextureStats: { count: 0, loadedKeys: [] },
+    productionPack: DEFAULT_PRODUCTION_PACK,
+    phaserTextureStats: {
+      count: 0,
+      loadedKeys: [],
+      estimatedDecodedBytes: 0,
+      estimatedDecodedMb: 0,
+      cacheHits: 0,
+      cacheMisses: 0,
+      evictions: 0,
+      failedLoads: 0
+    },
 
     initApp: async () => {
       if (get().initialized) return;
+      if (typeof window !== 'undefined' && typeof fetch === 'function') {
+        try {
+          const resp = await fetch('./assets/production-pack.json', { cache: 'no-cache' });
+          if (resp.ok) {
+            const pack = (await resp.json()) as AssetPackManifest;
+            if (pack && typeof pack === 'object' && pack.entries) {
+              gameAssetResolver.applyProductionPack(pack);
+              set({ productionPack: pack });
+            }
+          }
+        } catch {
+          // Keep bundled DEFAULT_PRODUCTION_PACK
+        }
+      }
       let user = await cloud.auth.getCurrentUser();
       const deviceId = (await cloud.sync.getActiveDeviceId()) as 'device_a' | 'device_b';
       if (!user) {
@@ -544,6 +601,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         playScreen: 'world',
         activeModal: 'none'
       });
+      syncBgmFromState({ route: 'play', playScreen: 'world', gameState: fresh, accountMeta: get().accountMeta, activeModal: 'none' });
       get().pushToast('新時間線已建立！歡迎來到 Hsiabo 的日常。', 'success');
     },
 
@@ -563,6 +621,20 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         playScreen: 'world',
         activeModal: 'none'
       });
+      const theme = resolvePresentationTheme(
+        rec.state.virtualMinute,
+        rec.state.inJapan,
+        get().accountMeta.settings.presentationThemeMode ?? 'follow_time'
+      );
+      soundEngine.handleSaveLoadTransition(
+        soundEngine.resolveBgmContext({
+          route: 'play',
+          playScreen: 'world',
+          mapId: rec.state.currentMapId,
+          timeTheme: theme.timeTheme,
+          inJapan: rec.state.inJapan
+        })
+      );
       get().pushToast(`已載入：${rec.name} (Day ${rec.dayIndex})`, 'success');
     },
 
@@ -802,6 +874,13 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       soundEngine.playDoor();
       applyCoreCommand((s, m) => movePlayerToMap(s, m, mapId, spawnCell, { isPortalWalk: isPortal }));
       set({ activeModal: 'none', interactionTarget: null });
+      syncBgmFromState({
+        route: get().route,
+        playScreen: get().playScreen,
+        gameState: get().gameState,
+        accountMeta: get().accountMeta,
+        activeModal: 'none'
+      });
     },
 
     waitTime: (minutes) => applyCoreCommand((s, m) => waitMinutes(s, m, minutes)),
@@ -960,14 +1039,18 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       };
       syncSound(nextMeta);
       await cloud.saves.saveAccountMeta(uid, nextMeta);
-      set({ accountMeta: nextMeta });
+      set((s) => ({
+        accountMeta: nextMeta,
+        assetTick: partial.preferGreybox !== undefined ? s.assetTick + 1 : s.assetTick
+      }));
     },
 
-    resolveAsset: (logicalKey) => {
+    resolveAsset: (logicalKey, viewportTier) => {
       const { accountMeta, assetOverrides } = get();
       return gameAssetResolver.resolve(logicalKey, {
         preferGreybox: accountMeta.settings.preferGreybox,
-        overrides: assetOverrides
+        overrides: assetOverrides,
+        viewportTier
       });
     },
 
@@ -987,7 +1070,13 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       );
     },
 
-    setPhaserTextureStats: (count, loadedKeys) => set({ phaserTextureStats: { count, loadedKeys } }),
+    applyProductionPack: (pack) => {
+      const nextPack = pack ?? DEFAULT_PRODUCTION_PACK;
+      gameAssetResolver.applyProductionPack(nextPack);
+      set((s) => ({ productionPack: nextPack, assetTick: s.assetTick + 1 }));
+    },
+
+    setPhaserTextureStats: (phaserTextureStats) => set({ phaserTextureStats }),
 
     loadQaScenario: async (scenarioId) => {
       let s = createNewGameState({
@@ -1091,3 +1180,16 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 });
 
 export { ALL_SCENES, MEMORIES_BY_ID, getNpcSchedules, applyMemoryGiftAcceptance };
+
+if (typeof window !== 'undefined') {
+  const win = window as unknown as Record<string, unknown>;
+  win.__HSIABO_APPLY_ASSET_PACK__ = (pack: AssetPackManifest | null) => {
+    useGameStore.getState().applyProductionPack(pack);
+  };
+  win.__HSIABO_AUDIO_TELEMETRY__ = () => soundEngine.getTelemetry();
+  win.__HSIABO_ASSET_TELEMETRY__ = () => ({
+    productionPackEntries: Object.keys(useGameStore.getState().productionPack?.entries ?? {}).length,
+    phaserTextureStats: useGameStore.getState().phaserTextureStats,
+    missingDiagnostics: gameAssetResolver.getMissingDiagnostics()
+  });
+}

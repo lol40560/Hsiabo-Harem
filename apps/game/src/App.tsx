@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
+import { soundEngine } from './audio/soundEngine';
 import { useGameStore } from './store/useGameStore';
 import { GameShell } from './ui/GameShell';
 import { InviteAndMenu } from './ui/InviteAndMenu';
 import { LandingPage } from './ui/LandingPage';
-import { BrandSlot } from './ui/components/BrandSlot';
+import { BrandSlot, BrandSpriteStripSlot } from './ui/components/BrandSlot';
 import { resolvePresentationTheme } from './ui/theme/themeResolver';
 
 export function App() {
@@ -28,8 +29,26 @@ export function App() {
     const onPop = () => {
       navigateTo(window.location.pathname.includes('/play') ? 'play' : 'landing');
     };
+    const onUserGesture = () => {
+      soundEngine.unlock();
+    };
+    const onVisibility = () => {
+      if (document.hidden) {
+        soundEngine.pauseForVisibility();
+      } else {
+        soundEngine.resumeFromVisibility();
+      }
+    };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('pointerdown', onUserGesture, { passive: true });
+    window.addEventListener('keydown', onUserGesture, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('pointerdown', onUserGesture);
+      window.removeEventListener('keydown', onUserGesture);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [navigateTo]);
 
   const theme = resolvePresentationTheme(
@@ -72,10 +91,10 @@ export function App() {
             alt="載入插畫"
             style={{ width: 200, maxWidth: '60vw', height: 'auto', borderRadius: 14 }}
           />
-          <BrandSlot
+          <BrandSpriteStripSlot
             logicalId="ui/brand/loading_spinner_sheet.png"
-            alt=""
-            style={{ width: 32, height: 32 }}
+            frameCount={4}
+            sizePx={32}
           />
           <span>載入 Hsiabo&apos;s Harem 本地資源與存檔中...</span>
         </div>

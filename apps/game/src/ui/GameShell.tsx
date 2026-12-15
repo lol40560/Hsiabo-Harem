@@ -10,7 +10,10 @@ import { VNOverlay } from './vn/VNOverlay';
 
 export function GameShell() {
   const gameState = useGameStore((s) => s.gameState);
+  const playScreen = useGameStore((s) => s.playScreen);
+  const activeModal = useGameStore((s) => s.activeModal);
   const openModal = useGameStore((s) => s.openModal);
+  const toggleModal = useGameStore((s) => s.toggleModal);
   const collapsed = useGameStore((s) => s.rightRailCollapsed);
   const vnProtoMode = useGameStore((s) => s.vnProtoMode);
   const viewport = useViewportProfile();
@@ -28,6 +31,32 @@ export function GameShell() {
       setWorldReady(true);
     }
   }, [gameState, worldReady]);
+
+  // Global world-exploration hotkeys (M/P/J/I/C/B + Esc for System Menu)
+  useEffect(() => {
+    if (playScreen !== 'world' || !gameState || gameState.activeScene || activeModal !== 'none') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (document.activeElement as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const map: Record<string, 'map' | 'phone' | 'social' | 'items' | 'calendar' | 'wallet' | 'menu'> = {
+        KeyM: 'map',
+        KeyP: 'phone',
+        KeyJ: 'social',
+        KeyI: 'items',
+        KeyC: 'calendar',
+        KeyB: 'wallet',
+        Escape: 'menu'
+      };
+      const target = map[e.code];
+      if (target) {
+        e.preventDefault();
+        toggleModal(target);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [playScreen, gameState, activeModal, toggleModal]);
 
   const shellModeClass = viewport.isMobilePortrait
     ? 'shell-mobile-portrait'

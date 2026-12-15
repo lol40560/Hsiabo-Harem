@@ -10,8 +10,10 @@ import {
 } from '@hsiabo/game-core';
 import {
   createLocalPreviewClient,
-  HsiaboLocalDatabase
+  HsiaboLocalDatabase,
+  SLOT_IDS
 } from '@hsiabo/cloud-client';
+import { resolveSaveSlotVisual } from '../apps/game/src/ui/modals/saveThumbnail';
 
 describe('Local Saves, Migration, Device Conflict & Social Preview (Acceptance #8)', () => {
   it('supports 10 independent slots, checkpoints, export/import validation, migration & corrupt quarantine', async () => {
@@ -227,5 +229,37 @@ describe('Local Saves, Migration, Device Conflict & Social Preview (Acceptance #
     const preserved = validateAccountMeta(explicitSenren);
     expect(preserved.settings.vnPresentationMode).toBe('senren');
     expect(preserved.settings.vnPresentationModeExplicit).toBe(true);
+  });
+
+  it('migrates legacy saves without lastSaveMeta/thumbnail fields safely and resolves graceful visual fallback across 10 slots', () => {
+    expect(SLOT_IDS).toHaveLength(10);
+    const fresh = createNewGameState({ name: 'Legacy Run', startWithIntroScene: false });
+    const legacyPlain = { ...fresh } as Record<string, unknown>;
+    delete legacyPlain.lastSaveMeta;
+    legacyPlain.currentMapId = 'classroom';
+    const migrated = migrateGameState(legacyPlain);
+    expect(migrated.ok).toBe(true);
+    expect(migrated.state).toBeTruthy();
+
+    const imported = importSaveJson(JSON.stringify(legacyPlain));
+    expect(imported.ok).toBe(true);
+    expect(imported.state?.currentMapId).toBe('classroom');
+
+    const visual = resolveSaveSlotVisual({
+      slotId: 'slot_1',
+      ownerUserId: 'local_guest',
+      timelineId: imported.state!.timelineId,
+      name: imported.state!.name,
+      updatedAtIso: imported.state!.updatedAtIso,
+      virtualMinute: imported.state!.virtualMinute,
+      dayIndex: 1,
+      revision: imported.state!.revision,
+      baseRevision: imported.state!.baseRevision,
+      checksum: 'legacy',
+      state: imported.state!
+    });
+    expect(visual.bgKey).toBe('backgrounds/vn/classroom_morning.webp');
+    expect(visual.isLegacyFallback).toBe(true);
+    expect(visual.locationTitle).toContain('教室');
   });
 });

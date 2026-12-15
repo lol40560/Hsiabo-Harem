@@ -1,18 +1,34 @@
 import { useState } from 'react';
 import { ALL_SCENES, MEMORIES_CATALOG } from '@hsiabo/content';
 import {
-  formatTimeHHMM,
-  getMinuteOfDay,
   type AutopilotFreeTimeMode,
   type AutopilotPriority,
   type Difficulty,
   type PresentationThemeMode
 } from '@hsiabo/game-core';
 import { SLOT_IDS } from '@hsiabo/cloud-client';
-import { Bookmark, Clock, Download, FolderOpen, Image, MapPin, Save, Settings, Sparkles, Terminal, Trash2, Upload } from 'lucide-react';
+import {
+  Bookmark,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Download,
+  FolderOpen,
+  Image,
+  MapPin,
+  Pencil,
+  Play,
+  Save,
+  Settings,
+  Sparkles,
+  Terminal,
+  Trash2,
+  Upload,
+  Wrench
+} from 'lucide-react';
 import { useGameStore, type VnProtoMode } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
-import { localizeMapName } from '../hudLocalization';
+import { resolveSaveSlotVisual } from './saveThumbnail';
 
 export function MenuModal() {
   const gameState = useGameStore((s) => s.gameState);
@@ -49,6 +65,7 @@ export function MenuModal() {
   const closeModal = useGameStore((s) => s.closeModal);
 
   const [tab, setTab] = useState<'slots' | 'gallery' | 'settings'>('slots');
+  const [showJsonTools, setShowJsonTools] = useState(false);
   const [importJson, setImportJson] = useState('');
   const [importSlot, setImportSlot] = useState('slot_2');
   const [importStatus, setImportStatus] = useState<string | null>(null);
@@ -58,12 +75,30 @@ export function MenuModal() {
 
   const endingDefs = ALL_SCENES.filter((s) => s.category === 'endings');
 
+  const requestSaveOverwrite = (slotId: string, existingName?: string, dayIndex?: number) => {
+    if (slotId === activeSlotId || !existingName) {
+      void saveToSlot(slotId);
+      return;
+    }
+    openConfirmDialog({
+      title: '確認覆寫時間線存檔',
+      message: `要以目前的進度覆寫槽位「${existingName}」（Day ${dayIndex ?? 1}）嗎？原槽位紀錄將會被替換。`,
+      confirmLabel: '確認覆寫',
+      cancelLabel: '取消',
+      tone: 'danger',
+      onConfirm: () => {
+        void saveToSlot(slotId);
+      }
+    });
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="menu-modal">
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center' }}>
+      {/* Clean Top Player System Bar */}
+      <div className="sys-menu-topbar">
         <div className="seg-tabs">
           <button type="button" className={`seg-tab ${tab === 'slots' ? 'active' : ''}`} onClick={() => setTab('slots')}>
-            <Save size={12} style={{ marginRight: 4 }} /> 時間線存檔
+            <Save size={12} style={{ marginRight: 4 }} /> 存檔與讀取
           </button>
           <button type="button" className={`seg-tab ${tab === 'gallery' ? 'active' : ''}`} onClick={() => setTab('gallery')}>
             <Image size={12} style={{ marginRight: 4 }} /> 回憶圖鑑 &amp; NG+
@@ -73,10 +108,20 @@ export function MenuModal() {
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
           {developerMode && (
             <button type="button" className="btn btn-sky btn-sm" data-testid="open-dev-qa-btn" onClick={() => openModal('dev_qa')}>
               <Terminal size={13} /> QA / 資源替換工具
+            </button>
+          )}
+          {gameState && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              data-testid="menu-resume-btn"
+              onClick={closeModal}
+            >
+              <Play size={12} /> 繼續遊戲
             </button>
           )}
           <button
@@ -95,211 +140,221 @@ export function MenuModal() {
         </div>
       </div>
 
+      {/* ==================== VISUAL GALGAME SAVE / LOAD GALLERY ==================== */}
       {tab === 'slots' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {gameState && (
-            <div className="surface-glass" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', padding: 10 }}>
-              <button type="button" className="btn btn-primary btn-sm" onClick={() => void saveToSlot(activeSlotId)}>
+            <div className="sys-save-quickbar">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => void saveToSlot(activeSlotId)}
+              >
                 <Save size={13} /> 覆寫儲存至目前槽位 ({activeSlotId})
               </button>
               <button
                 type="button"
                 className="btn btn-sm"
-                onClick={() => void createManualCheckpoint(`手動檢查點 Day ${Math.floor(gameState.virtualMinute / 1440) + 1}`)}
+                onClick={() =>
+                  void createManualCheckpoint(`手動檢查點 Day ${Math.floor(gameState.virtualMinute / 1440) + 1}`)
+                }
               >
-                <Bookmark size={13} /> 建立檢查點 ({checkpoints.length}/3)
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setExportedText(exportCurrentSave())}>
-                <Download size={13} /> 匯出存檔 JSON
+                <Bookmark size={13} /> 建立即時檢查點 ({checkpoints.length}/3)
               </button>
             </div>
           )}
 
-          {exportedText && (
-            <div className="surface-glass">
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                <strong style={{ fontSize: 12 }}>匯出的存檔 JSON（含校驗和）</strong>
-                <button type="button" className="btn btn-sm" onClick={() => setExportedText(null)}>收起</button>
-              </div>
-              <textarea className="input" rows={4} readOnly value={exportedText} />
-            </div>
-          )}
-
-          <div className="save-slots-grid">
+          <div className="save-slots-gallery">
             {SLOT_IDS.map((slotId) => {
               const rec = slots.find((s) => s.slotId === slotId);
               const isCurrent = activeSlotId === slotId && Boolean(gameState);
-              const timeStr = rec ? formatTimeHHMM(getMinuteOfDay(rec.virtualMinute ?? 420)) : '';
-              const locLabel = rec?.state?.currentMapId
-                ? localizeMapName(rec.state.currentMapId)
-                : '日常時間線';
-              const diffLabel =
-                rec?.state?.difficulty === 'easy'
-                  ? 'Easy'
-                  : rec?.state?.difficulty === 'hard'
-                  ? 'Hard'
-                  : 'Normal';
+              const slotNum = slotId.replace('slot_', '#');
+
+              if (!rec) {
+                return (
+                  <div
+                    key={slotId}
+                    className="save-gallery-card is-empty"
+                    data-testid={`save-slot-card-${slotId}`}
+                  >
+                    <div className="save-thumb-empty">
+                      <span className="save-slot-num num-tabular">{slotNum}</span>
+                      <span style={{ fontSize: 12, opacity: 0.72 }}>空白記憶槽位</span>
+                    </div>
+                    <div className="save-card-body">
+                      <div className="save-card-title-row">
+                        <strong>空槽位 {slotNum}</strong>
+                        <span style={{ fontSize: 11, opacity: 0.6 }}>尚未紀錄</span>
+                      </div>
+                      <div className="save-card-actions">
+                        {gameState && (
+                          <button type="button" className="btn btn-primary btn-sm" onClick={() => void saveToSlot(slotId)}>
+                            <Save size={12} /> 存到此槽
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => void startNewGame({ slotId, name: `時間線 ${slotNum}` })}
+                        >
+                          <Sparkles size={12} /> 開啟新時間線
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              const visual = resolveSaveSlotVisual(rec);
 
               return (
                 <div
                   key={slotId}
-                  className={`save-slot-card ${isCurrent ? 'is-active' : ''}`}
+                  className={`save-gallery-card ${isCurrent ? 'is-active' : ''}`}
                   data-testid={`save-slot-card-${slotId}`}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                    <strong style={{ fontSize: 13.5 }}>
-                      {rec ? rec.name : `空槽位 ${slotId.replace('slot_', '#')}`}
-                    </strong>
-                    <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                      {isCurrent && <span className="badge badge-mint">目前</span>}
-                      {rec && <span className="badge badge-sakura num-tabular">Day {rec.dayIndex}</span>}
+                  <div className="save-thumb-frame">
+                    <AssetImage
+                      logicalKey={visual.bgKey}
+                      alt={visual.locationTitle}
+                      className="save-thumb-bg"
+                    />
+                    <div className="save-thumb-scrim" />
+                    {visual.portraitKey && (
+                      <AssetImage
+                        logicalKey={visual.portraitKey}
+                        alt={visual.characterName ?? ''}
+                        className="save-thumb-portrait"
+                      />
+                    )}
+                    <div className="save-thumb-top-tags">
+                      <span className="save-slot-pill num-tabular">
+                        {slotNum}
+                        {isCurrent ? ' · 目前' : ''}
+                      </span>
+                      <span className="save-day-pill num-tabular">
+                        Day {visual.dayIndex} · {visual.timeText}
+                      </span>
+                    </div>
+                    <div className="save-thumb-loc-chip">
+                      <MapPin size={11} />
+                      <span>
+                        {visual.locationTitle}
+                        {visual.sceneTitle ? ` · ${visual.sceneTitle}` : ''}
+                      </span>
                     </div>
                   </div>
-                  {rec ? (
-                    <>
-                      <div className="save-slot-meta num-tabular">
-                        <span>
-                          <Clock size={11} /> {timeStr}
-                        </span>
-                        <span>
-                          <MapPin size={11} /> {locLabel}
-                        </span>
-                        <span>{diffLabel}</span>
+
+                  <div className="save-card-body">
+                    <div className="save-card-title-row">
+                      <strong className="save-card-name">{rec.name}</strong>
+                      <span className="save-diff-chip">{visual.difficultyLabel}</span>
+                    </div>
+
+                    <div className="save-card-timestamp num-tabular">
+                      <Clock size={11} /> {visual.savedAtLabel}
+                      {visual.isLegacyFallback && (
+                        <span className="save-legacy-note"> · 舊版相容相簿</span>
+                      )}
+                    </div>
+
+                    {renamingSlotId === slotId ? (
+                      <div style={{ display: 'flex', gap: 5, marginTop: 2 }}>
+                        <input
+                          className="input"
+                          style={{ padding: '4px 8px', fontSize: 12 }}
+                          value={renameDraft}
+                          onChange={(e) => setRenameDraft(e.target.value)}
+                          aria-label="新的時間線名稱"
+                        />
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => {
+                            if (renameDraft.trim()) void renameSaveSlot(slotId, renameDraft.trim());
+                            setRenamingSlotId(null);
+                          }}
+                        >
+                          儲存
+                        </button>
+                        <button type="button" className="btn btn-sm" onClick={() => setRenamingSlotId(null)}>
+                          取消
+                        </button>
                       </div>
-                      <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
-                        最後儲存：{rec.updatedAtIso.slice(0, 16).replace('T', ' ')}
-                      </div>
-                      {renamingSlotId === slotId ? (
-                        <div style={{ display: 'flex', gap: 5, marginTop: 4 }}>
-                          <input
-                            className="input"
-                            style={{ padding: '4px 8px', fontSize: 12 }}
-                            value={renameDraft}
-                            onChange={(e) => setRenameDraft(e.target.value)}
-                            aria-label="新的時間線名稱"
-                          />
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-sm"
-                            onClick={() => {
-                              if (renameDraft.trim()) void renameSaveSlot(slotId, renameDraft.trim());
-                              setRenamingSlotId(null);
-                            }}
-                          >
-                            儲存
-                          </button>
-                          <button type="button" className="btn btn-sm" onClick={() => setRenamingSlotId(null)}>
-                            取消
-                          </button>
-                        </div>
-                      ) : (
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
-                          <button type="button" className="btn btn-primary btn-sm" onClick={() => void loadFromSlot(slotId)}>
-                            <FolderOpen size={12} /> 讀取
-                          </button>
-                          {gameState && (
-                            <button type="button" className="btn btn-sm" onClick={() => void saveToSlot(slotId)}>
-                              覆蓋
-                            </button>
-                          )}
+                    ) : (
+                      <div className="save-card-actions">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => void loadFromSlot(slotId)}
+                        >
+                          <FolderOpen size={12} /> 讀取
+                        </button>
+                        {gameState && (
                           <button
                             type="button"
                             className="btn btn-sm"
-                            onClick={() => {
-                              setRenamingSlotId(slotId);
-                              setRenameDraft(rec.name);
-                            }}
+                            data-testid={`menu-overwrite-slot-${slotId}`}
+                            onClick={() => requestSaveOverwrite(slotId, rec.name, visual.dayIndex)}
                           >
-                            改名
+                            覆蓋
                           </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-sm"
-                            data-testid={`menu-delete-slot-${slotId}`}
-                            aria-label={`刪除槽位 ${slotId}`}
-                            onClick={() =>
-                              openConfirmDialog({
-                                title: '確認刪除時間線存檔',
-                                message: `確定要刪除「${rec.name}」（Day ${rec.dayIndex}）嗎？刪除後無法復原，但不影響其他槽位與成就圖鑑。`,
-                                confirmLabel: '確認刪除',
-                                cancelLabel: '保留存檔',
-                                tone: 'danger',
-                                onConfirm: () => {
-                                  void deleteSaveSlot(slotId);
-                                }
-                              })
-                            }
-                          >
-                            <Trash2 size={12} />
-                          </button>
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
-                      <button type="button" className="btn btn-sm" onClick={() => void startNewGame({ slotId, name: `時間線 ${slotId.replace('slot_', '#')}` })}>
-                        開啟新時間線
-                      </button>
-                      {gameState && (
-                        <button type="button" className="btn btn-sm" onClick={() => void saveToSlot(slotId)}>
-                          存到此槽
+                        )}
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          aria-label={`重新命名 ${slotId}`}
+                          onClick={() => {
+                            setRenamingSlotId(slotId);
+                            setRenameDraft(rec.name);
+                          }}
+                        >
+                          <Pencil size={11} /> 改名
                         </button>
-                      )}
-                    </div>
-                  )}
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          data-testid={`menu-delete-slot-${slotId}`}
+                          aria-label={`刪除槽位 ${slotId}`}
+                          onClick={() =>
+                            openConfirmDialog({
+                              title: '確認刪除時間線存檔',
+                              message: `確定要刪除「${rec.name}」（Day ${visual.dayIndex}）嗎？刪除後無法復原，但不影響其他槽位與成就圖鑑。`,
+                              confirmLabel: '確認刪除',
+                              cancelLabel: '保留存檔',
+                              tone: 'danger',
+                              onConfirm: () => {
+                                void deleteSaveSlot(slotId);
+                              }
+                            })
+                          }
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               );
             })}
           </div>
 
           {checkpoints.length > 0 && (
-            <div className="surface-glass">
-              <strong style={{ fontSize: 12 }}>目前槽位檢查點</strong>
+            <div className="surface-glass sys-checkpoints-strip">
+              <strong style={{ fontSize: 12 }}>快速回溯檢查點 ({checkpoints.length}/3)</strong>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
                 {checkpoints.map((cp) => (
                   <button key={cp.checkpointId} type="button" className="btn btn-sm" onClick={() => void restoreCheckpoint(cp)}>
-                    回溯：{cp.label}
+                    <Bookmark size={11} /> {cp.label}
                   </button>
                 ))}
               </div>
             </div>
           )}
-
-          <div className="surface-glass">
-            <strong style={{ fontSize: 12 }}><Upload size={12} /> 匯入備份 JSON</strong>
-            <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
-              <select className="input" style={{ maxWidth: 120 }} value={importSlot} onChange={(e) => setImportSlot(e.target.value)}>
-                {SLOT_IDS.map((id) => <option key={id} value={id}>{id}</option>)}
-              </select>
-              <button
-                type="button"
-                className="btn btn-sky btn-sm"
-                onClick={async () => {
-                  const res = await importSaveFromText(importSlot, importJson);
-                  setImportStatus(res.message);
-                }}
-              >
-                驗證並匯入
-              </button>
-            </div>
-            <textarea
-              className="input"
-              rows={2}
-              style={{ marginTop: 6 }}
-              placeholder="貼上存檔 JSON..."
-              value={importJson}
-              onChange={(e) => setImportJson(e.target.value)}
-            />
-            {importStatus && <div style={{ fontSize: 12, marginTop: 4 }}>{importStatus}</div>}
-            {corruptBackups.length > 0 && (
-              <div style={{ fontSize: 11, color: '#ffe5bc', marginTop: 4 }}>
-                已自動隔離損壞存檔備份：{corruptBackups.length} 筆
-              </div>
-            )}
-          </div>
         </div>
       )}
 
+      {/* ==================== GALLERY & NEW GAME+ ==================== */}
       {tab === 'gallery' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div className="surface-paper" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
@@ -361,16 +416,18 @@ export function MenuModal() {
         </div>
       )}
 
+      {/* ==================== CLEAN PLAYER SETTINGS + SEPARATED TECHNICAL TOOLS ==================== */}
       {tab === 'settings' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <strong style={{ fontSize: 13.5 }}>一般遊戲體驗與無障礙設定</strong>
             {gameState && (
               <>
                 <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
                   <span>遊戲難度</span>
                   <select
                     className="input"
-                    style={{ maxWidth: 160 }}
+                    style={{ maxWidth: 165 }}
                     value={gameState.difficulty}
                     onChange={(e) => changeDifficulty(e.target.value as Difficulty)}
                   >
@@ -380,10 +437,10 @@ export function MenuModal() {
                   </select>
                 </label>
                 <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                  <span>Autopilot 2.0 優先目標</span>
+                  <span>自動託管優先重心</span>
                   <select
                     className="input"
-                    style={{ maxWidth: 160 }}
+                    style={{ maxWidth: 165 }}
                     value={gameState.autopilot.priority ?? 'balanced'}
                     onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
                   >
@@ -395,10 +452,10 @@ export function MenuModal() {
                   </select>
                 </label>
                 <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                  <span>Autopilot 每日保留自由時間</span>
+                  <span>每日保留自由時間</span>
                   <select
                     className="input"
-                    style={{ maxWidth: 160 }}
+                    style={{ maxWidth: 165 }}
                     value={gameState.autopilot.reserveFreeMinutes ?? 120}
                     onChange={(e) => configureAutopilot({ reserveFreeMinutes: parseInt(e.target.value, 10) })}
                   >
@@ -409,10 +466,10 @@ export function MenuModal() {
                   </select>
                 </label>
                 <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                  <span>自由時間保留模式</span>
+                  <span>自由時間計算方式</span>
                   <select
                     className="input"
-                    style={{ maxWidth: 160 }}
+                    style={{ maxWidth: 165 }}
                     value={gameState.autopilot.freeTimeMode ?? 'continuous'}
                     onChange={(e) => configureAutopilot({ freeTimeMode: e.target.value as AutopilotFreeTimeMode })}
                   >
@@ -438,6 +495,20 @@ export function MenuModal() {
                 <option value="follow_time">跟隨遊戲時間（預設）</option>
                 <option value="light">固定淺色（校園日光）</option>
                 <option value="dark">固定深色（夜色靜謐）</option>
+              </select>
+            </label>
+            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+              <span>對話風格切換</span>
+              <select
+                className="select"
+                data-testid="player-select-vn-mode"
+                value={vnProtoMode}
+                onChange={(e) => setVnProtoMode(e.target.value as VnProtoMode)}
+                style={{ width: 'auto', minWidth: 185 }}
+              >
+                <option value="aokana">Sakura II 輕透視窗（預設）</option>
+                <option value="senren">Sakura II 絲絨水彩</option>
+                <option value="classic">Classic 傳統版面</option>
               </select>
             </label>
             <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
@@ -471,7 +542,7 @@ export function MenuModal() {
               <span>對話打字機速度</span>
               <select
                 className="input"
-                style={{ maxWidth: 160 }}
+                style={{ maxWidth: 165 }}
                 value={accountMeta.settings.textSpeed}
                 onChange={(e) => void updateSettings({ textSpeed: e.target.value as 'slow' | 'normal' | 'fast' })}
               >
@@ -482,10 +553,77 @@ export function MenuModal() {
             </label>
           </div>
 
-          {/* Tucked-away Developer Mode Controls */}
-          <div className="surface-glass" style={{ borderColor: 'rgba(157,188,216,0.28)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <strong style={{ fontSize: 12, color: 'var(--accent-sky)' }}>進階 / 開發者選項 (Developer Mode)</strong>
-            <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+          {/* Strictly Separated Advanced Data & Developer Section */}
+          <div className="sys-advanced-zone" data-testid="advanced-dev-section">
+            <div className="sys-advanced-head">
+              <strong style={{ fontSize: 12.5, display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--accent-sky)' }}>
+                <Wrench size={13} /> 進階資料備份與開發者工具
+              </strong>
+              <button
+                type="button"
+                className="btn btn-sm"
+                data-testid="toggle-json-backup-btn"
+                onClick={() => setShowJsonTools((v) => !v)}
+              >
+                {showJsonTools ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                <span>JSON 備份匯入/匯出</span>
+              </button>
+            </div>
+
+            {showJsonTools && (
+              <div className="sys-json-backup-panel" data-testid="json-backup-panel">
+                {gameState && (
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                    <button type="button" className="btn btn-sm" onClick={() => setExportedText(exportCurrentSave())}>
+                      <Download size={12} /> 產生匯出存檔 JSON
+                    </button>
+                  </div>
+                )}
+                {exportedText && (
+                  <div style={{ marginTop: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                      <strong style={{ fontSize: 11.5 }}>匯出的存檔 JSON（含校驗和）</strong>
+                      <button type="button" className="btn btn-sm" onClick={() => setExportedText(null)}>收起</button>
+                    </div>
+                    <textarea className="input" rows={4} readOnly value={exportedText} />
+                  </div>
+                )}
+                <div style={{ marginTop: 6 }}>
+                  <strong style={{ fontSize: 11.5 }}><Upload size={11} /> 驗證並匯入 JSON 備份</strong>
+                  <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
+                    <select className="input" style={{ maxWidth: 120 }} value={importSlot} onChange={(e) => setImportSlot(e.target.value)}>
+                      {SLOT_IDS.map((id) => <option key={id} value={id}>{id}</option>)}
+                    </select>
+                    <button
+                      type="button"
+                      className="btn btn-sky btn-sm"
+                      onClick={async () => {
+                        const res = await importSaveFromText(importSlot, importJson);
+                        setImportStatus(res.message);
+                      }}
+                    >
+                      驗證並匯入
+                    </button>
+                  </div>
+                  <textarea
+                    className="input"
+                    rows={2}
+                    style={{ marginTop: 6 }}
+                    placeholder="貼上存檔 JSON..."
+                    value={importJson}
+                    onChange={(e) => setImportJson(e.target.value)}
+                  />
+                  {importStatus && <div style={{ fontSize: 11.5, marginTop: 4 }}>{importStatus}</div>}
+                  {corruptBackups.length > 0 && (
+                    <div style={{ fontSize: 11, color: '#ffe5bc', marginTop: 4 }}>
+                      已自動隔離損壞存檔備份：{corruptBackups.length} 筆
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5 }}>
               <span>啟用開發者模式（解鎖 QA 場景瀏覽器與 Asset Swap 面板）</span>
               <input
                 type="checkbox"
@@ -494,9 +632,10 @@ export function MenuModal() {
                 onChange={(e) => setDeveloperMode(e.target.checked)}
               />
             </label>
+
             {developerMode && (
-              <>
-                <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+              <div className="sys-dev-subcontrols">
+                <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5 }}>
                   <span>顯示 2.5D 世界除錯網格、座標與物件內部 ID</span>
                   <input
                     type="checkbox"
@@ -505,22 +644,22 @@ export function MenuModal() {
                     onChange={(e) => setShowWorldDebug(e.target.checked)}
                   />
                 </label>
-                <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+                <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5 }}>
                   <span>強制保留原始灰盒 Placeholder 圖片</span>
                   <input
                     type="checkbox"
                     data-testid="toggle-prefer-greybox"
                     checked={accountMeta.settings.preferGreybox}
                     onChange={(e) =>
-                    void updateSettings({
-                      preferGreybox: e.target.checked,
-                      preferGreyboxExplicit: true
-                    })
-                  }
+                      void updateSettings({
+                        preferGreybox: e.target.checked,
+                        preferGreyboxExplicit: true
+                      })
+                    }
                   />
                 </label>
-                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13, gap: 10 }}>
-                  <span>VN 介面呈現模式 (Visual Novel Presentation)</span>
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12.5, gap: 10 }}>
+                  <span>VN 介面呈現模式 (Developer Override)</span>
                   <select
                     className="select"
                     data-testid="select-vn-proto-mode"
@@ -533,7 +672,7 @@ export function MenuModal() {
                     <option value="classic">Classic v3.6B（傳統版面）</option>
                   </select>
                 </label>
-              </>
+              </div>
             )}
           </div>
         </div>

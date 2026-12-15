@@ -156,11 +156,63 @@ export function GameHud() {
     ? localizeAutopilotSuggestion(autoPlan.label)
     : autoPlan.pauseReason ?? '已暫停等待玩家選擇';
 
-  // ==================== SHARED AUTOPILOT PANEL CONTENT ====================
+  // ==================== SHARED AUTOPILOT DRAWER CONTENT ====================
+  const renderAutopilotDetails = () => (
+    <div className="hud-autopilot-popover-body">
+      <div className="hud-autopilot-meta-row">
+        <span className="num-tabular" title="Rizz 指數">
+          <Sparkles size={12.5} className="hud-rizz-icon" /> Rizz {gameState.player.rizz}
+        </span>
+        <span className="num-tabular" title="手邊現金">
+          <Coins size={12.5} className="hud-cash-icon" /> NT${gameState.player.cashTwd}
+        </span>
+        <button
+          type="button"
+          className="hud-mini-btn"
+          title="Hsiabo 整理思緒"
+          onClick={scratchHead}
+        >
+          整理思緒
+        </button>
+      </div>
+
+      <div className="hud-autopilot-meta">
+        <select
+          aria-label="Autopilot 優先權"
+          data-testid="autopilot-priority-select"
+          value={gameState.autopilot.priority ?? 'balanced'}
+          onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
+          className="hud-select"
+        >
+          <option value="balanced">均衡</option>
+          <option value="academic">學業</option>
+          <option value="social">社交</option>
+          <option value="gaming">星旅</option>
+          <option value="vex_mun">VEX·MUN</option>
+        </select>
+        <span className="num-tabular">保留 {gameState.autopilot.reserveFreeMinutes ?? 120}m</span>
+        {!gameState.autopilot.enabled && (
+          <button type="button" className="hud-mini-btn" onClick={stepAutopilot}>
+            執行建議
+          </button>
+        )}
+      </div>
+
+      <div className="hud-autopilot-suggestion">建議：{suggestionText}</div>
+
+      {autoPlan.warnings.length > 0 && (
+        <div data-testid="autopilot-warning" className="hud-autopilot-warning">
+          ⚠ {autoPlan.warnings[0]}
+        </div>
+      )}
+    </div>
+  );
+
   const renderAutopilotContent = (alwaysShowDetails = false) => {
     const showDetails = alwaysShowDetails || autopilotExpanded;
     return (
       <div className="hud-autopilot-inner">
+        {alwaysShowDetails && showDetails && renderAutopilotDetails()}
         <div className="hud-autopilot-row">
           <div className="hud-seg-group" role="group" aria-label="託管模式切換">
             <button
@@ -176,12 +228,12 @@ export function GameHud() {
               data-testid="autopilot-start-btn"
               onClick={() => toggleAutopilot(true)}
             >
-              <Bot size={12} /> 自動託管
+              <Bot size={12} /> 託管
             </button>
           </div>
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            {gameState.autopilot.enabled ? (
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            {gameState.autopilot.enabled && (
               <button
                 type="button"
                 className="btn btn-danger btn-sm"
@@ -190,10 +242,6 @@ export function GameHud() {
               >
                 <Square size={11} /> 停止
               </button>
-            ) : (
-              <button type="button" className="hud-mini-btn" onClick={stepAutopilot}>
-                執行建議
-              </button>
             )}
             {!alwaysShowDetails && (
               <button
@@ -201,8 +249,8 @@ export function GameHud() {
                 className="hud-icon-btn"
                 data-testid="autopilot-config-toggle"
                 aria-expanded={showDetails}
-                aria-label={showDetails ? '收合託管設定' : '展開託管設定'}
-                title={showDetails ? '收合設定' : '展開設定'}
+                aria-label={showDetails ? '收合隨身狀態與託管設定' : '展開隨身狀態與託管設定'}
+                title={showDetails ? '收合隨身狀態與託管' : '展開隨身狀態、Rizz 與託管'}
                 onClick={() => setAutopilotExpanded((v) => !v)}
               >
                 {showDetails ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
@@ -210,35 +258,6 @@ export function GameHud() {
             )}
           </div>
         </div>
-
-        {showDetails && (
-          <>
-            <div className="hud-autopilot-meta">
-              <select
-                aria-label="Autopilot 優先權"
-                data-testid="autopilot-priority-select"
-                value={gameState.autopilot.priority ?? 'balanced'}
-                onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
-                className="hud-select"
-              >
-                <option value="balanced">均衡</option>
-                <option value="academic">學業</option>
-                <option value="social">社交</option>
-                <option value="gaming">星旅</option>
-                <option value="vex_mun">VEX·MUN</option>
-              </select>
-              <span className="num-tabular">保留 {gameState.autopilot.reserveFreeMinutes ?? 120}m</span>
-            </div>
-
-            <div className="hud-autopilot-suggestion">建議：{suggestionText}</div>
-          </>
-        )}
-
-        {autoPlan.warnings.length > 0 && (
-          <div data-testid="autopilot-warning" className="hud-autopilot-warning">
-            ⚠ {autoPlan.warnings[0]}
-          </div>
-        )}
       </div>
     );
   };
@@ -450,93 +469,66 @@ export function GameHud() {
     );
   }
 
-  // ==================== DESKTOP HUD SHELL ====================
+  // ==================== QUIET DESKTOP HUD SHELL (PHASE 2A) ====================
   return (
     <>
       <div className="hud-top-bar">
         <div className="hud-top-left-stack">
-          <div className="hud-card hud-primary-card">
-            <div className="hud-primary-row">
-              <span className="hud-time-cluster">
-                <TimeIcon size={16} className="hud-time-icon" />
-                <strong className="num-tabular hud-time-strong">{clock.timeText}</strong>
-              </span>
-              <span className="hud-divider" aria-hidden="true" />
-              <span className="hud-location-cluster" data-testid="hud-location-pill">
-                <MapPin size={14} className="hud-pin-icon" />
-                <strong>{locationLabel}</strong>
-                {developerMode && showWorldDebug && (
-                  <span className="hud-debug-coord">
-                    ({gameState.playerCell[0]},{gameState.playerCell[1]})
-                  </span>
-                )}
-              </span>
-            </div>
-            <div className="hud-secondary-meta num-tabular">
-              <span>Day {day}</span>
-              <span>·</span>
-              <span>{clock.dateText}</span>
-              <span className="hud-semester-tag">{clock.parts.phaseLabelZh}</span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className={`hud-card hud-next-event-btn ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
-            data-testid="hud-next-event"
-            onClick={() => openModal('calendar')}
-          >
-            <CalendarClock size={14} className="hud-next-icon" />
-            <span>
-              {nextEv
-                ? `下個行程：${nextEv.title}（${nextEv.startTimeText} · ${nextEv.remainingText}）`
-                : '今日其餘時間可自由安排'}
+          <div className="hud-card hud-quiet-top-pill">
+            <span className="hud-time-cluster">
+              <TimeIcon size={15} className="hud-time-icon" />
+              <strong className="num-tabular hud-time-strong">{clock.timeText}</strong>
             </span>
-          </button>
-
-          {gameState.academicReview.warningIssuedDay !== null && (
-            <span className="hud-card hud-warning-chip">學業觀察預警中</span>
-          )}
-        </div>
-
-        <div className="hud-card hud-vitals-card" data-testid="hud-status-pill">
-          <div className="hud-vital-energy" title="體力 Energy">
-            <Zap size={14} className="hud-energy-icon" />
-            <SakuraMeter value={gameState.player.energy} label="體力 Energy" />
+            <span className="hud-quiet-date num-tabular">
+              Day {day} · {clock.dateText}
+            </span>
+            <span className="hud-semester-tag">{clock.parts.phaseLabelZh}</span>
+            <span className="hud-divider" aria-hidden="true" />
+            <span className="hud-location-cluster" data-testid="hud-location-pill">
+              <MapPin size={13.5} className="hud-pin-icon" />
+              <strong>{locationLabel}</strong>
+              {developerMode && showWorldDebug && (
+                <span className="hud-debug-coord">
+                  ({gameState.playerCell[0]},{gameState.playerCell[1]})
+                </span>
+              )}
+            </span>
+            <span className="hud-divider" aria-hidden="true" />
+            <div className="hud-vital-energy" data-testid="hud-status-pill" title="體力 Energy">
+              <Zap size={13.5} className="hud-energy-icon" />
+              <SakuraMeter value={gameState.player.energy} label="體力 Energy" compact />
+            </div>
           </div>
 
-          <span className="hud-divider" aria-hidden="true" />
+          <div className="hud-quiet-subrow">
+            <button
+              type="button"
+              className={`hud-card hud-next-event-btn ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
+              data-testid="hud-next-event"
+              onClick={() => openModal('calendar')}
+            >
+              <CalendarClock size={13} className="hud-next-icon" />
+              <span>
+                {nextEv
+                  ? `下個行程：${nextEv.title}（${nextEv.startTimeText} · ${nextEv.remainingText}）`
+                  : '今日其餘時間可自由安排'}
+              </span>
+            </button>
 
-          <div className="hud-vital-secondary num-tabular" title="Rizz 指數">
-            <Sparkles size={14} className="hud-rizz-icon" />
-            <strong>Rizz {gameState.player.rizz}</strong>
+            {gameState.academicReview.warningIssuedDay !== null && (
+              <span className="hud-card hud-warning-chip">學業觀察預警中</span>
+            )}
           </div>
-
-          <div className="hud-vital-secondary num-tabular" title="手邊現金">
-            <Coins size={14} className="hud-cash-icon" />
-            <strong>NT${gameState.player.cashTwd}</strong>
-          </div>
-
-          <span
-            className={`hud-mode-pill ${gameState.autopilot.enabled ? 'is-auto' : ''}`}
-            title={gameState.autopilot.enabled ? '自動託管執行中' : '手動操作中'}
-          >
-            {gameState.autopilot.enabled ? '託管中' : '手動'}
-          </span>
-
-          <button
-            type="button"
-            className="hud-mini-btn"
-            title="Hsiabo 抓抓頭"
-            onClick={scratchHead}
-          >
-            整理思緒
-          </button>
         </div>
       </div>
 
-      {/* Bottom Left: Compact Autopilot Switch */}
+      {/* Bottom Left: Quiet Compact Assistant & Secondary Telemetry Trigger */}
       <div className="hud-bottom-left">
+        {autopilotExpanded && (
+          <div className="hud-card hud-autopilot-popover">
+            {renderAutopilotDetails()}
+          </div>
+        )}
         <div className="hud-card hud-autopilot-card">{renderAutopilotContent()}</div>
       </div>
 

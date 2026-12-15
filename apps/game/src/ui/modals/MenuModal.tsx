@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { ALL_SCENES, MEMORIES_CATALOG } from '@hsiabo/content';
-import { type Difficulty } from '@hsiabo/game-core';
+import {
+  type AutopilotFreeTimeMode,
+  type AutopilotPriority,
+  type Difficulty
+} from '@hsiabo/game-core';
 import { SLOT_IDS } from '@hsiabo/cloud-client';
 import { Bookmark, Download, FolderOpen, Image, Save, Settings, Sparkles, Terminal, Trash2, Upload } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
@@ -27,6 +31,7 @@ export function MenuModal() {
   const importSaveFromText = useGameStore((s) => s.importSaveFromText);
   const updateSettings = useGameStore((s) => s.updateSettings);
   const changeDifficulty = useGameStore((s) => s.changeDifficulty);
+  const configureAutopilot = useGameStore((s) => s.configureAutopilot);
   const replaySceneReadOnly = useGameStore((s) => s.replaySceneReadOnly);
   const startNgPlus = useGameStore((s) => s.startNgPlus);
   const setDeveloperMode = useGameStore((s) => s.setDeveloperMode);
@@ -293,19 +298,62 @@ export function MenuModal() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {gameState && (
-              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                <span>遊戲難度</span>
-                <select
-                  className="input"
-                  style={{ maxWidth: 160 }}
-                  value={gameState.difficulty}
-                  onChange={(e) => changeDifficulty(e.target.value as Difficulty)}
-                >
-                  <option value="easy">Easy（輕鬆體驗）</option>
-                  <option value="normal">Normal（標準）</option>
-                  <option value="hard">Hard（挑戰）</option>
-                </select>
-              </label>
+              <>
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                  <span>遊戲難度</span>
+                  <select
+                    className="input"
+                    style={{ maxWidth: 160 }}
+                    value={gameState.difficulty}
+                    onChange={(e) => changeDifficulty(e.target.value as Difficulty)}
+                  >
+                    <option value="easy">Easy（輕鬆體驗）</option>
+                    <option value="normal">Normal（標準）</option>
+                    <option value="hard">Hard（挑戰）</option>
+                  </select>
+                </label>
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                  <span>Autopilot 2.0 優先目標</span>
+                  <select
+                    className="input"
+                    style={{ maxWidth: 160 }}
+                    value={gameState.autopilot.priority ?? 'balanced'}
+                    onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
+                  >
+                    <option value="balanced">均衡（預設）</option>
+                    <option value="academic">學業專注</option>
+                    <option value="social">自由社交</option>
+                    <option value="gaming">星旅每日優先</option>
+                    <option value="vex_mun">VEX / MUN 備賽</option>
+                  </select>
+                </label>
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                  <span>Autopilot 每日保留自由時間</span>
+                  <select
+                    className="input"
+                    style={{ maxWidth: 160 }}
+                    value={gameState.autopilot.reserveFreeMinutes ?? 120}
+                    onChange={(e) => configureAutopilot({ reserveFreeMinutes: parseInt(e.target.value, 10) })}
+                  >
+                    <option value={60}>60 分鐘</option>
+                    <option value={120}>120 分鐘（建議）</option>
+                    <option value={180}>180 分鐘</option>
+                    <option value={0}>不保留 (0 分鐘)</option>
+                  </select>
+                </label>
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                  <span>自由時間保留模式</span>
+                  <select
+                    className="input"
+                    style={{ maxWidth: 160 }}
+                    value={gameState.autopilot.freeTimeMode ?? 'continuous'}
+                    onChange={(e) => configureAutopilot({ freeTimeMode: e.target.value as AutopilotFreeTimeMode })}
+                  >
+                    <option value="continuous">連續完整空檔（建議）</option>
+                    <option value="total">當日累計總和</option>
+                  </select>
+                </label>
+              </>
             )}
             <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
               <span>介面點擊音效音量 ({Math.round(accountMeta.settings.audioVolume * 100)}%)</span>

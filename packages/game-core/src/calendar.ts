@@ -130,16 +130,19 @@ function generateRecurringEventsForDay(state: GameState, day: number): CalendarE
       onMiss: 'none'
     });
 
-    // Friday Annotation assignment issued at 16:00
+    // Friday Annotation assignment issued at 16:00 (only if next Monday is still an active school day)
     if (parts.weekdayIndex === 5) {
-      events.push({
-        id: `${dPrefix}.annotation`,
-        title: 'Weekly Annotation Assignment',
-        kind: 'task_issued',
-        startMinute: 960,
-        durationMinutes: 0,
-        onMiss: 'none'
-      });
+      const nextMondayParts = getVirtualDateParts(toAbsoluteMinute(day + 3, 480));
+      if (!nextMondayParts.isSchoolVacation) {
+        events.push({
+          id: `${dPrefix}.annotation`,
+          title: 'Weekly Annotation Assignment',
+          kind: 'task_issued',
+          startMinute: 960,
+          durationMinutes: 0,
+          onMiss: 'none'
+        });
+      }
     }
 
     // Monday Annotation deadline at 08:00
@@ -605,9 +608,9 @@ export function advanceClockWithBoundaries(
   const endDay = getDayIndex(targetMinute);
 
   for (let d = startDay; d <= endDay; d++) {
-    // Check monthly card reset & allowance & Japan return at start of new day
+    // Check monthly card reset & allowance & Japan return at strict crossing of start of new day
     const dayStartMinute = toAbsoluteMinute(d, 0);
-    if (dayStartMinute >= state.virtualMinute && dayStartMinute <= targetMinute) {
+    if (dayStartMinute > state.virtualMinute && dayStartMinute <= targetMinute) {
       const parts = getVirtualDateParts(dayStartMinute + 420);
 
       // Monthly card reset

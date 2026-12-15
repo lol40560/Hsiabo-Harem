@@ -8,6 +8,8 @@ import type {
 } from '@hsiabo/content';
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
+export type AutopilotPriority = 'balanced' | 'academic' | 'social' | 'gaming' | 'vex_mun';
+export type AutopilotFreeTimeMode = 'continuous' | 'total';
 export type Facing = 'ne' | 'nw' | 'se' | 'sw';
 export type QuizLastOutcome = 'reported' | 'refused' | 'helped' | 'high_score' | null;
 
@@ -299,9 +301,12 @@ export interface GameState {
   };
   autopilot: {
     enabled: boolean;
+    priority: AutopilotPriority;
     reserveFreeMinutes: number;
+    freeTimeMode: AutopilotFreeTimeMode;
     sleepBeforeMinute: number;
     pauseReason: string | null;
+    warnings: string[];
     plannedQueue: Array<{ label: string; kind: string; minutes: number }>;
   };
   qaConfig: {

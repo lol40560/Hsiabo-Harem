@@ -15,6 +15,7 @@ import {
   type CharacterId
 } from '@hsiabo/content';
 import { evaluateAchievements } from './achievements';
+import { computeNextAutopilotStep } from './autopilot';
 import {
   advanceClockWithBoundaries,
   estimateTravelMinutes,
@@ -39,13 +40,21 @@ import {
   selectOutingSceneForBooking,
   selectSpecialEventScene
 } from './expansionDispatcher';
+import {
+  getSegmentsForLongEventDuration,
+  SESSION_540M_TOURNAMENT,
+  SESSION_60M_PRACTICE_MATCH,
+  simulateLongSessionEnergy
+} from './longSession';
 import { evaluateConditions, startScene } from './narrative';
 import { getNpcSchedules } from './npcSchedule';
+import { computeDiminishedRizzGain, computeDiminishedSkillGain } from './progression';
 import {
   applyMemoryGiftAcceptance,
   canAcceptRomanceWith,
   checkAndQueueStageMemoryGift,
   clamp0to100,
+  evaluateOutingEligibility,
   getEligibleStageChat,
   getGenericRepeatMultiplier,
   getNextEligibleRouteChapter
@@ -54,6 +63,8 @@ import { hashString, shuffleWithSeed } from './rng';
 import type {
   AccountMeta,
   ActiveQuizSession,
+  AutopilotFreeTimeMode,
+  AutopilotPriority,
   CommandResult,
   Difficulty,
   Facing,
@@ -452,9 +463,12 @@ export function createNewGameState(options?: {
     },
     autopilot: {
       enabled: false,
+      priority: 'balanced',
       reserveFreeMinutes: GAMEPLAY_CONFIG.autopilot.reserveFreeMinutes,
+      freeTimeMode: 'continuous',
       sleepBeforeMinute: GAMEPLAY_CONFIG.autopilot.sleepBeforeMinute,
       pauseReason: null,
+      warnings: [],
       plannedQueue: []
     },
     qaConfig: {
@@ -724,16 +738,33 @@ export function attendClassAction(
 
   const diffEff = GAMEPLAY_CONFIG.difficulty[state.difficulty].studyEfficiency;
   const energyFactor = state.player.energy >= 50 ? 1 : state.player.energy >= 25 ? 0.8 : 0.6;
-  const skillGain = Math.max(1, Math.round(2 * diffEff * energyFactor));
+  const rawSkillGain = Math.max(1, Math.round(1 * diffEff * energyFactor));
+  const seedCtr = state.academicReview.attendanceTotalThisWeek + state.calendar.attendedEventIds.length;
 
   const subj = event.subject ?? 'math';
   const skills = { ...nextState.player.skills };
+  let appliedSkillGain = 0;
   if (subj === 'math' || subj === 'physics' || subj === 'chemistry') {
-    skills.stem = clamp0to100(skills.stem + skillGain);
+    appliedSkillGain = computeDiminishedSkillGain(skills.stem, rawSkillGain, seedCtr);
+    skills.stem = clamp0to100(skills.stem + appliedSkillGain);
   } else if (subj === 'english' || subj === 'vocabulary' || subj === 'history') {
-    skills.english = clamp0to100(skills.english + skillGain);
+    appliedSkillGain = computeDiminishedSkillGain(skills.english, rawSkillGain, seedCtr);
+    skills.english = clamp0to100(skills.english + appliedSkillGain);
   } else {
-    skills.discipline = clamp0to100(skills.discipline + 1);
+    appliedSkillGain = computeDiminishedSkillGain(skills.discipline, 1, seedCtr);
+    skills.discipline = clamp0to100(skills.discipline + appliedSkillGain);
+  }
+
+  // Gentle subject grade reinforcement from attending class (capped so exams/vocab/annotation still matter)
+  const grades = { ...nextState.player.grades };
+  if (subj === 'math' || subj === 'physics' || subj === 'chemistry' || subj === 'history') {
+    const cap = Math.min(92, Math.round(58 + (subj === 'history' ? skills.english : skills.stem) * 0.34));
+    if (grades[subj] < cap && seedCtr % 2 === 0) {
+      grades[subj] = clamp0to100(grades[subj] + 1);
+      grades.average = Math.round(
+        (grades.literature + grades.english + grades.math + grades.physics + grades.chemistry + grades.history) / 6
+      );
+    }
   }
 
   nextState = {
@@ -741,7 +772,8 @@ export function attendClassAction(
     player: {
       ...nextState.player,
       energy: adjustEnergy(nextState, -GAMEPLAY_CONFIG.actions.class.energyCost),
-      skills
+      skills,
+      grades
     },
     academicReview: {
       ...nextState.academicReview,
@@ -790,7 +822,7 @@ export function attendClassAction(
     state,
     nextState,
     meta,
-    `完成課程：${event.title}（${event.durationMinutes} 分鐘，技能 +${skillGain}）`,
+    `完成課程：${event.title}（${event.durationMinutes} 分鐘，技能 +${appliedSkillGain}）`,
     notes,
     triggeredSceneId
   );
@@ -814,9 +846,10 @@ export function commitRizzResult(
     };
   }
   const mult = GAMEPLAY_CONFIG.difficulty[state.difficulty].rizzReward;
-  const rawGain = payload.simulated
+  const baseGain = payload.simulated
     ? Math.max(1, Math.round((payload.score / 25) * 0.7))
     : Math.max(1, Math.round((payload.score / 20) * mult));
+  const rawGain = computeDiminishedRizzGain(state.player.rizz, baseGain);
 
   const nextState: GameState = {
     ...state,
@@ -827,7 +860,10 @@ export function commitRizzResult(
       rizz: Math.min(200, state.player.rizz + rawGain),
       skills: {
         ...state.player.skills,
-        social: clamp0to100(state.player.skills.social + 1)
+        social: clamp0to100(
+          state.player.skills.social +
+            computeDiminishedSkillGain(state.player.skills.social, 1, state.rizzDoneClassIds.length)
+        )
       }
     }
   };
@@ -1053,7 +1089,14 @@ export function submitVocabQuizAction(
         energy: adjustEnergy(nextState, -GAMEPLAY_CONFIG.actions.vocabOverlay.energyCost),
         skills: {
           ...nextState.player.skills,
-          english: clamp0to100(nextState.player.skills.english + (finalScore >= 70 ? 2 : 1))
+          english: clamp0to100(
+            nextState.player.skills.english +
+              computeDiminishedSkillGain(
+                nextState.player.skills.english,
+                finalScore >= 70 ? 2 : 1,
+                nextState.vocab.quizCount
+              )
+          )
         },
         grades: {
           ...nextState.player.grades,
@@ -1141,6 +1184,7 @@ export function workAnnotationAction(
     : state.annotation.weekendMinutesThisWeek;
 
   const adv = advanceClockWithBoundaries(state, state.virtualMinute + payload.minutes);
+  const annCtr = Math.floor(adv.state.hsiabopedia.annotationMinutesTotal / 30);
   let nextState: GameState = {
     ...adv.state,
     player: {
@@ -1148,8 +1192,14 @@ export function workAnnotationAction(
       energy: adjustEnergy(adv.state, preview.energyDelta),
       skills: {
         ...adv.state.player.skills,
-        english: clamp0to100(adv.state.player.skills.english + 1),
-        discipline: clamp0to100(adv.state.player.skills.discipline + 1)
+        english: clamp0to100(
+          adv.state.player.skills.english +
+            computeDiminishedSkillGain(adv.state.player.skills.english, 1, annCtr)
+        ),
+        discipline: clamp0to100(
+          adv.state.player.skills.discipline +
+            computeDiminishedSkillGain(adv.state.player.skills.discipline, 1, annCtr)
+        )
       }
     },
     annotation: {
@@ -1298,7 +1348,13 @@ export function secretStudyAction(
 
   const adv = advanceClockWithBoundaries(state, state.virtualMinute + minutes);
   const prepGain = Math.round((6 * minutes) / 60);
-  const skillGain = Math.max(1, Math.round((2 * minutes) / 60));
+  const bookCtr = Math.floor(adv.state.hsiabopedia.secretBookMinutes / 30);
+  const stemDelta = computeDiminishedSkillGain(
+    adv.state.player.skills.stem,
+    Math.max(1, Math.round((2 * minutes) / 60)),
+    bookCtr
+  );
+  const discDelta = computeDiminishedSkillGain(adv.state.player.skills.discipline, 1, bookCtr);
 
   const nextState: GameState = {
     ...adv.state,
@@ -1308,8 +1364,8 @@ export function secretStudyAction(
       secretPrepScore: Math.min(100, adv.state.player.secretPrepScore + prepGain),
       skills: {
         ...adv.state.player.skills,
-        stem: clamp0to100(adv.state.player.skills.stem + skillGain),
-        discipline: clamp0to100(adv.state.player.skills.discipline + 1)
+        stem: clamp0to100(adv.state.player.skills.stem + stemDelta),
+        discipline: clamp0to100(adv.state.player.skills.discipline + discDelta)
       }
     },
     hsiabopedia: {
@@ -1388,7 +1444,14 @@ export function vexPrepAction(
       energy: adjustEnergy(adv.state, energyDelta),
       skills: {
         ...adv.state.player.skills,
-        robotics: clamp0to100(adv.state.player.skills.robotics + 3)
+        robotics: clamp0to100(
+          adv.state.player.skills.robotics +
+            computeDiminishedSkillGain(
+              adv.state.player.skills.robotics,
+              2,
+              adv.state.vexPrep.matchesPlayed + adv.state.resources.vex_readiness
+            )
+        )
       }
     },
     calendar: todayVexEv
@@ -1416,33 +1479,85 @@ export function commitVexMatchAction(
 ): { result: CommandResult; meta: AccountMeta } {
   const won = payload.score > payload.opponentScore;
   const day = getDayIndex(state.virtualMinute);
-  const matchingEv =
-    payload.calendarEventId ??
-    getEventsForDay(state, day).find((e) => e.location === 'vex_venue')?.id;
+  const matchingEventObj = payload.calendarEventId
+    ? getEventsForDay(state, day).find((e) => e.id === payload.calendarEventId)
+    : getEventsForDay(state, day).find((e) => e.location === 'vex_venue');
+  const matchingEv = payload.calendarEventId ?? matchingEventObj?.id;
 
-  let nextState: GameState = {
-    ...state,
+  if (matchingEv && state.calendar.attendedEventIds.includes(matchingEv)) {
+    return {
+      meta,
+      result: { state, ok: false, message: '該場 VEX 賽事已完成結算，不會重複扣時或重複計分。', notifications: [] }
+    };
+  }
+
+  const segments = matchingEventObj
+    ? (getSegmentsForLongEventDuration(matchingEventObj.durationMinutes) ?? SESSION_60M_PRACTICE_MATCH)
+    : SESSION_60M_PRACTICE_MATCH;
+  const sim = simulateLongSessionEnergy(state.player.energy, state.difficulty, segments);
+  if (matchingEventObj && !sim.feasible) {
+    return {
+      meta,
+      result: {
+        state,
+        ok: false,
+        message: `體力不足以應付「${matchingEventObj.title}」分段賽程（建議先休息或就寢補充體力至 ${sim.minStartEnergyRequired} 以上，目前 ${state.player.energy}）。`,
+        notifications: []
+      }
+    };
+  }
+
+  let nextState: GameState = { ...state };
+  const notes: string[] = [];
+  if (matchingEventObj) {
+    const targetMin =
+      state.virtualMinute <= matchingEventObj.absStartMinute
+        ? matchingEventObj.absEndMinute
+        : state.virtualMinute < matchingEventObj.absEndMinute
+        ? Math.min(matchingEventObj.absEndMinute, state.virtualMinute + sim.totalMinutes)
+        : state.virtualMinute;
+    if (targetMin > state.virtualMinute) {
+      const adv = advanceClockWithBoundaries(nextState, targetMin, { justCompletedEventId: matchingEventObj.id });
+      nextState = adv.state;
+      notes.push(...adv.notifications);
+    }
+    nextState = {
+      ...nextState,
+      currentMapId: 'vex_venue'
+    };
+  }
+
+  nextState = {
+    ...nextState,
+    player: {
+      ...nextState.player,
+      energy: matchingEventObj ? sim.finalEnergy : adjustEnergy(nextState, -8)
+    },
     vexPrep: {
-      ...state.vexPrep,
-      matchesPlayed: state.vexPrep.matchesPlayed + 1,
-      matchesWon: won ? state.vexPrep.matchesWon + 1 : state.vexPrep.matchesWon
+      ...nextState.vexPrep,
+      matchesPlayed: nextState.vexPrep.matchesPlayed + 1,
+      matchesWon: won ? nextState.vexPrep.matchesWon + 1 : nextState.vexPrep.matchesWon
     },
     resources: {
-      ...state.resources,
-      vex_morale: clamp0to100(state.resources.vex_morale + (won ? 12 : -4))
+      ...nextState.resources,
+      vex_morale: clamp0to100(nextState.resources.vex_morale + (won ? 12 : -4))
     },
     hsiabopedia: {
-      ...state.hsiabopedia,
-      vexWins: won ? state.hsiabopedia.vexWins + 1 : state.hsiabopedia.vexWins
+      ...nextState.hsiabopedia,
+      vexWins: won ? nextState.hsiabopedia.vexWins + 1 : nextState.hsiabopedia.vexWins
     },
     calendar: matchingEv
       ? {
-          ...state.calendar,
-          attendedEventIds: [...new Set([...state.calendar.attendedEventIds, matchingEv])],
-          settledEventIds: [...new Set([...state.calendar.settledEventIds, matchingEv])]
+          ...nextState.calendar,
+          attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, matchingEv])],
+          settledEventIds: [...new Set([...nextState.calendar.settledEventIds, matchingEv])]
         }
-      : state.calendar
+      : nextState.calendar
   };
+
+  if (matchingEventObj && sim.totalBreakRecovery > 0) {
+    notes.push(`賽事採分段體力制（${sim.totalMinutes}m，含中場休息回復 +${sim.totalBreakRecovery}，結算體力 ${nextState.player.energy}）`);
+  }
 
   let triggeredSceneId: string | undefined;
   if (!nextState.completedScenes['vex.debrief']) {
@@ -1461,7 +1576,7 @@ export function commitVexMatchAction(
     nextState,
     meta,
     `VEX 賽果：我方 ${payload.score} vs 對手 ${payload.opponentScore}（${won ? '獲勝' : '落敗'}${payload.simulated ? ' · 模擬結算' : ''}）`,
-    [],
+    notes,
     triggeredSceneId
   );
 }
@@ -1516,7 +1631,10 @@ export function munAction(
       energy: adjustEnergy(nextState, -10),
       skills: {
         ...nextState.player.skills,
-        speaking: clamp0to100(nextState.player.skills.speaking + 2)
+        speaking: clamp0to100(
+          nextState.player.skills.speaking +
+            computeDiminishedSkillGain(nextState.player.skills.speaking, 2, nextProgress)
+        )
       }
     };
     if (!nextState.completedScenes['jj.mun.02'] && nextState.flags['jj.mun_accepted'] === true) {
@@ -1554,7 +1672,10 @@ export function munAction(
       energy: adjustEnergy(nextState, -8),
       skills: {
         ...nextState.player.skills,
-        speaking: clamp0to100(nextState.player.skills.speaking + 3)
+        speaking: clamp0to100(
+          nextState.player.skills.speaking +
+            computeDiminishedSkillGain(nextState.player.skills.speaking, 3, nextState.resources.mun_teamwork)
+        )
       }
     };
     if (
@@ -1578,12 +1699,36 @@ export function munAction(
     if (day < 20) {
       return { meta, result: { state, ok: false, message: 'MUN 第一天會議將於 Day 20 開幕。', notifications: [] } };
     }
-    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + 240, {
+    if (nextState.calendar.attendedEventIds.includes('d20.mun1')) {
+      return { meta, result: { state, ok: false, message: 'Day 20 MUN 議程已完成出席，不會重複扣時或扣體力。', notifications: [] } };
+    }
+    const ev = getEventsForDay(nextState, day).find((e) => e.id === 'd20.mun1');
+    const sim = simulateLongSessionEnergy(nextState.player.energy, nextState.difficulty, SESSION_540M_TOURNAMENT);
+    if (!sim.feasible) {
+      return {
+        meta,
+        result: {
+          state,
+          ok: false,
+          message: `體力不足以參加 MUN 全日議程（需至少 ${sim.minStartEnergyRequired} 點體力，目前 ${nextState.player.energy}）。`,
+          notifications: []
+        }
+      };
+    }
+    const targetMin = ev
+      ? (nextState.virtualMinute <= ev.absStartMinute ? ev.absEndMinute : Math.max(nextState.virtualMinute, Math.min(ev.absEndMinute, nextState.virtualMinute + sim.totalMinutes)))
+      : nextState.virtualMinute + sim.totalMinutes;
+    const adv = advanceClockWithBoundaries(nextState, targetMin, {
       justCompletedEventId: 'd20.mun1'
     });
     nextState = adv.state;
     notes.push(...adv.notifications);
+    notes.push(`MUN Day 1 分段議程結束（${sim.totalMinutes}m，含休息回復 +${sim.totalBreakRecovery}，結算體力 ${sim.finalEnergy}）`);
     nextState.currentMapId = 'mun_venue';
+    nextState.player = {
+      ...nextState.player,
+      energy: sim.finalEnergy
+    };
     nextState.calendar = {
       ...nextState.calendar,
       attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, 'd20.mun1'])],
@@ -1616,12 +1761,36 @@ export function munAction(
     if (day < 21) {
       return { meta, result: { state, ok: false, message: 'MUN 第二天決議日將於 Day 21 舉行。', notifications: [] } };
     }
-    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + 240, {
+    if (nextState.calendar.attendedEventIds.includes('d21.mun2')) {
+      return { meta, result: { state, ok: false, message: 'Day 21 MUN 決議日已完成出席，不會重複扣時或扣體力。', notifications: [] } };
+    }
+    const ev = getEventsForDay(nextState, day).find((e) => e.id === 'd21.mun2');
+    const sim = simulateLongSessionEnergy(nextState.player.energy, nextState.difficulty, SESSION_540M_TOURNAMENT);
+    if (!sim.feasible) {
+      return {
+        meta,
+        result: {
+          state,
+          ok: false,
+          message: `體力不足以參加 MUN 決議日全日議程（需至少 ${sim.minStartEnergyRequired} 點體力，目前 ${nextState.player.energy}）。`,
+          notifications: []
+        }
+      };
+    }
+    const targetMin = ev
+      ? (nextState.virtualMinute <= ev.absStartMinute ? ev.absEndMinute : Math.max(nextState.virtualMinute, Math.min(ev.absEndMinute, nextState.virtualMinute + sim.totalMinutes)))
+      : nextState.virtualMinute + sim.totalMinutes;
+    const adv = advanceClockWithBoundaries(nextState, targetMin, {
       justCompletedEventId: 'd21.mun2'
     });
     nextState = adv.state;
     notes.push(...adv.notifications);
+    notes.push(`MUN Day 2 分段議程結束（${sim.totalMinutes}m，含休息回復 +${sim.totalBreakRecovery}，結算體力 ${sim.finalEnergy}）`);
     nextState.currentMapId = 'mun_venue';
+    nextState.player = {
+      ...nextState.player,
+      energy: sim.finalEnergy
+    };
     nextState.calendar = {
       ...nextState.calendar,
       attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, 'd21.mun2'])],
@@ -1709,7 +1878,10 @@ export function hsrDailyAction(
       hsrCollectionCount: adv.state.player.hsrCollectionCount + 1,
       skills: {
         ...adv.state.player.skills,
-        gaming: clamp0to100(adv.state.player.skills.gaming + 1)
+        gaming: clamp0to100(
+          adv.state.player.skills.gaming +
+            computeDiminishedSkillGain(adv.state.player.skills.gaming, 1, day)
+        )
       }
     },
     hsiabopedia: {
@@ -1917,11 +2089,15 @@ export function bookOutingOrDateAction(
   const rizzMin = catalogItem?.rizzThreshold ?? (scene.activity?.type === 'date' ? scene.activity.rizzMin : 0);
   const location = catalogItem?.location ?? (scene.activity?.type === 'date' ? scene.activity.location : 'cafe');
 
-  if (catalogItem?.requiresJapan && !state.inJapan) {
-    return { meta, result: { state, ok: false, message: '需於日本旅行期間才能預約此當地約會', notifications: [] } };
-  }
-  if (state.player.rizz < rizzMin) {
-    return { meta, result: { state, ok: false, message: `Rizz 不足（需要 ${rizzMin}，目前 ${state.player.rizz}）`, notifications: [] } };
+  if (catalogItem) {
+    const elig = evaluateOutingEligibility(state, payload.character, catalogItem);
+    if (!elig.eligible) {
+      return { meta, result: { state, ok: false, message: elig.blockedReason ?? '尚未滿足外出條件', notifications: [] } };
+    }
+  } else {
+    if (rizzMin > 0 && state.player.rizz < rizzMin) {
+      return { meta, result: { state, ok: false, message: `Rizz 不足（需要 ${rizzMin}，目前 ${state.player.rizz}）`, notifications: [] } };
+    }
   }
 
   const booking: PendingBooking = {
@@ -1989,7 +2165,9 @@ export function executeBookingAction(
     currentMapId: targetMap,
     player: {
       ...adv.state.player,
-      energy: adjustEnergy(adv.state, -10)
+      energy: adjustEnergy(adv.state, -10),
+      // Gentle social confidence gain up to 45 from ordinary confirmed outings
+      rizz: adv.state.player.rizz < 45 ? Math.min(45, adv.state.player.rizz + 2) : adv.state.player.rizz
     }
   };
 
@@ -2218,10 +2396,25 @@ export function talkToNpcAction(
   );
 }
 
+export function getJapanTravelAffordability(state: GameState): {
+  familySponsoredEligible: boolean;
+  selfFundedTargetTwd: number;
+  selfFundedAffordable: boolean;
+  cashShortfallTwd: number;
+} {
+  const target = GAMEPLAY_CONFIG.japan.proposedBudgetTwd;
+  return {
+    familySponsoredEligible: true,
+    selfFundedTargetTwd: target,
+    selfFundedAffordable: state.player.cashTwd >= target,
+    cashShortfallTwd: Math.max(0, target - state.player.cashTwd)
+  };
+}
+
 export function planOrDepartJapanAction(
   state: GameState,
   meta: AccountMeta,
-  mode: 'approve_plan' | 'depart'
+  mode: 'approve_plan' | 'self_fund' | 'depart'
 ): { result: CommandResult; meta: AccountMeta } {
   if (mode === 'approve_plan') {
     let nextState: GameState = {
@@ -2241,6 +2434,42 @@ export function planOrDepartJapanAction(
       }
     }
     return finalizeResult(state, nextState, meta, '家人核准日本行程與家庭贊助預算！', [], triggeredSceneId);
+  }
+
+  if (mode === 'self_fund') {
+    const cost = GAMEPLAY_CONFIG.japan.proposedBudgetTwd;
+    if (state.player.cashTwd < cost) {
+      return {
+        meta,
+        result: {
+          state,
+          ok: false,
+          message: `現金儲蓄不足（自費預估需要 NT$${cost}，目前現金 NT$${state.player.cashTwd}，可使用家庭贊助方案）`,
+          notifications: []
+        }
+      };
+    }
+    const charged = chargeTwd(state, cost, '自費預備日本五日行程旅費');
+    if (!charged.ok) {
+      return { meta, result: { state, ok: false, message: charged.error ?? '費用不足', notifications: [] } };
+    }
+    let nextState: GameState = {
+      ...charged.state,
+      japanPlanApproved: true,
+      japanBudgetArranged: true
+    };
+    let triggeredSceneId: string | undefined;
+    if (!nextState.completedScenes['common.13']) {
+      const started = startScene(nextState, 'common.13', {
+        externalTransaction: true,
+        sourceTrigger: 'japan_planning'
+      });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = 'common.13';
+      }
+    }
+    return finalizeResult(state, nextState, meta, `已自費完成日本行程旅費準備（NT$${cost}）！`, [], triggeredSceneId);
   }
 
   if (!state.japanPlanApproved || !state.japanBudgetArranged) {
@@ -2346,90 +2575,52 @@ export function createNgPlusFromState(
   );
 }
 
-export function computeNextAutopilotStep(state: GameState): {
-  canRun: boolean;
-  pauseReason: string | null;
-  stepType: 'attend_class' | 'annotation' | 'rest' | 'sleep' | 'hsr_daily' | 'secret_book' | 'wait' | null;
-  label: string;
-  event?: ResolvedCalendarEvent;
-} {
-  if (state.worldlineEnded) {
-    return { canRun: false, pauseReason: '時間線已完結', stepType: null, label: '停止' };
-  }
-  if (state.activeScene) {
-    return { canRun: false, pauseReason: '遇到劇情對話或選擇，已暫停交給玩家決定', stepType: null, label: '劇情等待中' };
-  }
-  if (state.vocab.activeQuiz) {
-    return { canRun: false, pauseReason: '單字小遊戲進行中，Autopilot 暫停', stepType: null, label: '測驗等待中' };
-  }
-
-  const day = getDayIndex(state.virtualMinute);
-  const mod = getMinuteOfDay(state.virtualMinute);
-  const events = getEventsForDay(state, day);
-
-  // Stop on story / invitation / appointment requiring player choice or confirmation
-  const urgentManual = events.find(
-    (e) =>
-      !state.calendar.settledEventIds.includes(e.id) &&
-      !state.calendar.attendedEventIds.includes(e.id) &&
-      !state.calendar.declinedEventIds.includes(e.id) &&
-      (e.kind === 'invitation' || e.kind === 'story' || e.kind === 'appointment') &&
-      Math.abs(e.absStartMinute - state.virtualMinute) <= 30
+export function configureAutopilotAction(
+  state: GameState,
+  meta: AccountMeta,
+  config: Partial<{
+    priority: AutopilotPriority;
+    reserveFreeMinutes: number;
+    freeTimeMode: AutopilotFreeTimeMode;
+    sleepBeforeMinute: number;
+  }>
+): { result: CommandResult; meta: AccountMeta } {
+  const nextPriority = config.priority ?? state.autopilot.priority ?? 'balanced';
+  const nextReserve = Math.max(
+    0,
+    Math.min(360, Math.round(config.reserveFreeMinutes ?? state.autopilot.reserveFreeMinutes ?? 120))
   );
-  if (urgentManual) {
-    return {
-      canRun: false,
-      pauseReason: `遇見重要事件或邀請「${urgentManual.title}」，須由玩家親自確認`,
-      stepType: null,
-      label: urgentManual.title
-    };
-  }
-
-  // Low energy -> free rest
-  if (state.player.energy < 20) {
-    return { canRun: true, pauseReason: null, stepType: 'rest', label: '免費休息恢復體力 (+15)' };
-  }
-
-  // Current/upcoming ordinary class
-  const curClass = events.find(
-    (e) =>
-      e.kind === 'class' &&
-      !state.calendar.attendedEventIds.includes(e.id) &&
-      mod >= e.startMinute - 10 &&
-      mod <= e.startMinute + 15
+  const nextFreeMode = config.freeTimeMode ?? state.autopilot.freeTimeMode ?? 'continuous';
+  const nextSleepCutoff = Math.max(
+    1140,
+    Math.min(1440, Math.round(config.sleepBeforeMinute ?? state.autopilot.sleepBeforeMinute ?? 1380))
   );
-  if (curClass) {
-    return { canRun: true, pauseReason: null, stepType: 'attend_class', label: `上課：${curClass.title}`, event: curClass };
-  }
-
-  // Urgent annotation homework if unfinished
-  if (
-    !state.annotation.submitted &&
-    state.annotation.workMinutesDone < state.annotation.baseWorkMinutes &&
-    mod >= 960
-  ) {
-    return { canRun: true, pauseReason: null, stepType: 'annotation', label: '自動趕工 Annotation (30m)' };
-  }
-
-  // Sleep before midnight (leave 120m free reserve before 22:00/24:00)
-  if (mod >= 1320 || mod < 360) {
-    return { canRun: true, pauseReason: null, stepType: 'sleep', label: '睡覺至明日 07:00' };
-  }
-
-  // Optional HSR daily if evening and not done
-  if (mod >= 1080 && state.player.hsrDailyDoneDay !== day) {
-    return { canRun: true, pauseReason: null, stepType: 'hsr_daily', label: '完成星旅每日任務 (60m)' };
-  }
-
-  // Otherwise study 60m or wait 30m until next class
-  const nextClass = events.find(
-    (e) => e.kind === 'class' && !state.calendar.attendedEventIds.includes(e.id) && e.startMinute > mod
+  const draft: GameState = {
+    ...state,
+    autopilot: {
+      ...state.autopilot,
+      priority: nextPriority,
+      reserveFreeMinutes: nextReserve,
+      freeTimeMode: nextFreeMode,
+      sleepBeforeMinute: nextSleepCutoff
+    }
+  };
+  const plan = computeNextAutopilotStep(draft);
+  const updated: GameState = {
+    ...draft,
+    autopilot: {
+      ...draft.autopilot,
+      warnings: plan.warnings,
+      plannedQueue: plan.plannedQueue
+    }
+  };
+  return finalizeResult(
+    state,
+    updated,
+    meta,
+    `Autopilot 2.0 已更新（優先權：${nextPriority}，每日保留自由時間 ${nextReserve}m）`,
+    plan.warnings
   );
-  if (nextClass && nextClass.startMinute - mod <= 60) {
-    return { canRun: true, pauseReason: null, stepType: 'wait', label: `等待至下一堂課 (${nextClass.title})` };
-  }
-
-  return { canRun: true, pauseReason: null, stepType: 'secret_book', label: '自習讀書 (60m)' };
 }
 
 export function stepAutopilotAction(
@@ -2443,7 +2634,9 @@ export function stepAutopilotAction(
       autopilot: {
         ...state.autopilot,
         enabled: false,
-        pauseReason: plan.pauseReason
+        pauseReason: plan.pauseReason,
+        warnings: plan.warnings,
+        plannedQueue: plan.plannedQueue
       }
     };
     return {
@@ -2452,27 +2645,92 @@ export function stepAutopilotAction(
         state: paused,
         ok: false,
         message: plan.pauseReason ?? 'Autopilot 已暫停',
-        notifications: []
+        notifications: plan.warnings
       }
     };
   }
 
+  let exec: { result: CommandResult; meta: AccountMeta };
   switch (plan.stepType) {
     case 'attend_class':
-      return attendClassAction(state, meta, plan.event!);
+      exec = attendClassAction(state, meta, plan.event!);
+      break;
+    case 'attend_fixed': {
+      const ev = plan.event!;
+      if (ev.id === 'd20.mun1') {
+        exec = munAction(state, meta, 'attend_day1');
+      } else if (ev.id === 'd21.mun2') {
+        exec = munAction(state, meta, 'attend_day2');
+      } else if (ev.location === 'vex_venue') {
+        const myScore = Math.max(24, Math.min(72, Math.round(state.resources.vex_readiness * 0.72 + 12)));
+        exec = commitVexMatchAction(state, meta, {
+          score: myScore,
+          opponentScore: 34,
+          simulated: true,
+          calendarEventId: ev.id
+        });
+      } else {
+        exec = vexPrepAction(state, meta, 'full_team');
+      }
+      break;
+    }
     case 'annotation':
-      return workAnnotationAction(state, meta, { minutes: 30, autoStudy: true });
+      exec = workAnnotationAction(state, meta, {
+        minutes: plan.durationMinutes === 60 ? 60 : 30,
+        autoStudy: true
+      });
+      break;
+    case 'submit_annotation':
+      exec = submitAnnotationAction(state, meta);
+      break;
     case 'rest':
-      return restNapAction(state, meta);
+      exec = restNapAction(state, meta);
+      break;
     case 'sleep':
-      return sleepUntilMorningAction(state, meta);
+      exec = sleepUntilMorningAction(state, meta);
+      break;
     case 'hsr_daily':
-      return hsrDailyAction(state, meta);
+      exec = hsrDailyAction(state, meta);
+      break;
+    case 'vex_prep':
+      exec = vexPrepAction(state, meta, 'mechanical');
+      break;
+    case 'mun_prep':
+      exec = munAction(state, meta, state.munState.paperSubmitted ? 'practice_speech' : 'write_paper');
+      break;
+    case 'social_chat':
+      exec = talkToNpcAction(state, meta, plan.targetCharacterId ?? 'qvb', 'generic_chat', 'in_person');
+      break;
     case 'secret_book':
-      return secretStudyAction(state, meta, 60);
+      exec = secretStudyAction(state, meta, plan.durationMinutes === 60 ? 60 : 30);
+      break;
     case 'wait':
-      return waitMinutes(state, meta, Math.max(5, (plan.event?.startMinute ?? getMinuteOfDay(state.virtualMinute) + 15) - getMinuteOfDay(state.virtualMinute)));
+      exec = waitMinutes(
+        state,
+        meta,
+        plan.durationMinutes ??
+          Math.max(5, (plan.event?.startMinute ?? getMinuteOfDay(state.virtualMinute) + 15) - getMinuteOfDay(state.virtualMinute))
+      );
+      break;
   }
+
+  // Refresh 72h rolling warnings & queue onto resulting state
+  const postPlan = computeNextAutopilotStep(exec.result.state);
+  return {
+    meta: exec.meta,
+    result: {
+      ...exec.result,
+      state: {
+        ...exec.result.state,
+        autopilot: {
+          ...exec.result.state.autopilot,
+          pauseReason: postPlan.canRun ? null : postPlan.pauseReason,
+          warnings: postPlan.warnings,
+          plannedQueue: postPlan.plannedQueue
+        }
+      }
+    }
+  };
 }
 
 export function setDifficultyAction(

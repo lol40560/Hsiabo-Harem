@@ -306,6 +306,62 @@ export function getNextEligibleRouteChapter(
   return { scene: null, blockedReason: null };
 }
 
+export function evaluateOutingEligibility(
+  state: GameState,
+  charId: CharacterId,
+  outing: (typeof OUTING_CATALOG)[number]
+): { eligible: boolean; blockedReason: string | null } {
+  const scene = SCENES_BY_ID[outing.sceneId];
+  const rel = state.relationships[charId];
+  const stage = computeNormalizedStage(charId, state);
+  const stageIdx = getStageIndex(stage);
+
+  if (rel?.rawStage === 'route_closed') {
+    return { eligible: false, blockedReason: '目前雙方保持距離，暫無法安排出遊' };
+  }
+  if (outing.requiresJapan && !state.inJapan) {
+    return { eligible: false, blockedReason: '需前往日本旅行期間才可安排實體見面出遊' };
+  }
+
+  const isFreeFriendshipOuting = outing.costTwd === 0;
+  const isCasualFriendshipOuting =
+    outing.rizzThreshold <= 45 && scene?.trigger !== 'date_confirmed';
+
+  let meetsSocialOrRizz = state.player.rizz >= outing.rizzThreshold;
+  if (!meetsSocialOrRizz) {
+    if (isFreeFriendshipOuting) {
+      meetsSocialOrRizz = stageIdx >= 1 || (rel?.trust ?? 0) >= 15 || (rel?.familiarity ?? 0) >= 15;
+    } else if (isCasualFriendshipOuting) {
+      meetsSocialOrRizz =
+        stageIdx >= 1 && (rel?.trust ?? 0) >= 25 && Boolean(state.completedScenes[`${charId}.route.01`]);
+    } else {
+      meetsSocialOrRizz = stageIdx >= 2 && (rel?.trust ?? 0) >= 40;
+    }
+  }
+
+  if (!meetsSocialOrRizz) {
+    return {
+      eligible: false,
+      blockedReason: isFreeFriendshipOuting
+        ? `需要信任/熟悉 ≥ 15（friends 階段）或 Rizz ≥ ${outing.rizzThreshold}（目前 Rizz ${state.player.rizz}）`
+        : `需要進一步信任累積（${isCasualFriendshipOuting ? 'friends 且完成首章' : 'close_friends 且信任 ≥ 40'}）或 Rizz ≥ ${outing.rizzThreshold}（目前 Rizz ${state.player.rizz}）`
+    };
+  }
+
+  const enoughCash = state.player.cashTwd >= outing.costTwd;
+  const enoughCard =
+    !state.player.cardRestricted &&
+    state.player.cardSpentThisMonthTwd + outing.costTwd <= GAMEPLAY_CONFIG.player.monthlyCardBudgetTwd;
+  if (outing.costTwd > 0 && !enoughCash && !enoughCard) {
+    return {
+      eligible: false,
+      blockedReason: `餘額與模擬副卡額度不足（需 NT$${outing.costTwd}）`
+    };
+  }
+
+  return { eligible: true, blockedReason: null };
+}
+
 export function getAvailableOutingsForCharacter(
   state: GameState,
   charId: CharacterId
@@ -313,25 +369,14 @@ export function getAvailableOutingsForCharacter(
   return OUTING_CATALOG.filter((o) => o.character === charId).map((o) => {
     const scene = SCENES_BY_ID[o.sceneId];
     const attended = state.attendedOutings.includes(o.sceneId);
-    const missingJapan = o.requiresJapan && !state.inJapan;
-    const lowRizz = state.player.rizz < o.rizzThreshold;
-    const enoughCash = state.player.cashTwd >= o.costTwd;
-    const enoughCard =
-      !state.player.cardRestricted &&
-      state.player.cardSpentThisMonthTwd + o.costTwd <= GAMEPLAY_CONFIG.player.monthlyCardBudgetTwd;
-    const canAfford = o.costTwd === 0 || enoughCash || enoughCard;
-
-    let blockedReason: string | null = null;
-    if (missingJapan) blockedReason = '需前往日本旅行期間才可安排實體見面出遊';
-    else if (lowRizz) blockedReason = `需要 Rizz ≥ ${o.rizzThreshold}（目前 ${state.player.rizz}）`;
-    else if (!canAfford) blockedReason = `餘額與模擬副卡額度不足（需 NT$${o.costTwd}）`;
+    const check = evaluateOutingEligibility(state, charId, o);
 
     return {
       ...o,
       title: scene?.title ?? o.location,
       attended,
-      eligible: blockedReason === null,
-      blockedReason
+      eligible: check.eligible,
+      blockedReason: check.blockedReason
     };
   });
 }

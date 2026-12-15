@@ -20,7 +20,8 @@ import {
   getAvailableCoPresentCampusScenes,
   getDayIndex,
   getDisplayClock,
-  getNextCalendarChip
+  getNextCalendarChip,
+  type AutopilotPriority
 } from '@hsiabo/game-core';
 import { useGameStore } from '../store/useGameStore';
 import { ENRICHED_MAPS } from '../world/mapCatalog';
@@ -36,6 +37,7 @@ export function GameHud() {
   const moveToMap = useGameStore((s) => s.moveToMap);
   const toggleAutopilot = useGameStore((s) => s.toggleAutopilot);
   const stepAutopilot = useGameStore((s) => s.stepAutopilot);
+  const configureAutopilot = useGameStore((s) => s.configureAutopilot);
   const scratchHead = useGameStore((s) => s.scratchHead);
   const startMixedCampusScene = useGameStore((s) => s.startMixedCampusScene);
   const mobileStep = useGameStore((s) => s.mobileStep);
@@ -215,9 +217,37 @@ export function GameHud() {
               </button>
             )}
           </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 11, color: 'var(--text-light-muted)' }}>
+            <select
+              aria-label="Autopilot 優先權"
+              data-testid="autopilot-priority-select"
+              value={gameState.autopilot.priority ?? 'balanced'}
+              onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
+              style={{
+                background: 'rgba(41, 38, 56, 0.85)',
+                color: '#FFF7EC',
+                border: '1px solid rgba(255, 247, 236, 0.2)',
+                borderRadius: 6,
+                padding: '1px 5px',
+                fontSize: 11
+              }}
+            >
+              <option value="balanced">均衡</option>
+              <option value="academic">學業</option>
+              <option value="social">社交</option>
+              <option value="gaming">星旅</option>
+              <option value="vex_mun">VEX·MUN</option>
+            </select>
+            <span>保留 {gameState.autopilot.reserveFreeMinutes ?? 120}m</span>
+          </div>
           <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
             建議：{autoPlan.canRun ? autoPlan.label : autoPlan.pauseReason}
           </div>
+          {autoPlan.warnings.length > 0 && (
+            <div data-testid="autopilot-warning" style={{ fontSize: 10.5, color: '#ffe5bc', maxWidth: 260, lineHeight: 1.3 }}>
+              ⚠ {autoPlan.warnings[0]}
+            </div>
+          )}
         </div>
       </div>
 

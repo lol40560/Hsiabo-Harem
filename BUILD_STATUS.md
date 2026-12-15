@@ -10,29 +10,31 @@
 
 ## Architecture & Packages
 - `packages/content`: Merged 1,000-scene loaders (`ALL_SCENES` = 307 base + 693 `exp3.*` across 27 scene files), `EXPANSION_V3_METADATA` / `EXPANSION_ARCS` / `EXPANSION_SCENE_META`, and `AssetResolver` (`approvedPath` -> `placeholderPath` -> runtime SVG fallback).
-- `packages/game-core`: Pure deterministic TypeScript engine including action clock, calendar scheduler, 111 external flags, `expansionDispatcher.ts` (multi-day/single-visit arcs, co-present campus schedules via `npcSchedule.ts`, unseen-first stage/daily chats, outing & seasonal/birthday/dream variant selection, boys & opt-in remote group chats, NG+ gating), `coverage.ts` narrative reachability diagnostics, autopilot, Zod save validation & lossless migration (`contentVersion: 2.0.0 -> 3.0.0`).
+- `packages/game-core`: Pure deterministic TypeScript engine including action clock, calendar scheduler (with vacation-safe pre-break Annotation issuance and strict midnight crossing guard), 111 external flags, `expansionDispatcher.ts`, `coverage.ts`, `longSession.ts` (session-based Energy with scheduled recovery breaks for 180m/540m events), `autopilot.ts` (Autopilot 2.0 72-hour rolling planner with deadline prep, busy-weekend pre-staging, configurable priorities & 120m free-time reserve, explicit warnings, and strict non-auto-decision guardrails), `progression.ts` (smooth skill/Rizz diminishing returns and Rizz-optional ordinary friendship outings), Zod save validation & lossless migration (`contentVersion: 2.0.0 -> 3.0.0`).
 - `packages/cloud-client`: Provider interfaces + Dexie/IndexedDB local persistence + explicit `LOCAL PREVIEW` account/invite/sync conflict/social adapters + future Supabase SQL schema (`supabase/migrations/0001_initial_schema.sql`).
 - `apps/game`: React 19 + TypeScript + Vite + Zustand + Phaser 3 isometric world, landing shell (`/`), `/play` title screen, right vertical toolbar, centered modals, realistic Phone OS, >3-speaker dynamic VN overlay, all minigames, and Developer Mode 1,000-scene browser + Coverage Dashboard.
 
 ## Verified Commands & Results
 - `python3 tools/validate_handoff.py`: PASS (1000 scenes, 1150 registry keys, 1150 SVGs, 221 calendar events, 196 words, 567 questions, 70 memories, 24 map templates)
-- `pnpm run validate:content`: PASS (all updated SHA-256 hashes matched, 1000 scenes, 6859 lines, 162 choices, 331 choiceOptions, 32 endings, 1150 registry keys, 110 external flags covered, 693 expansion metadata & 35 arc links verified, 0 errors)
+- `pnpm run validate:content`: PASS (all SHA-256 hashes matched, 1000 scenes, 6859 lines, 162 choices, 331 choiceOptions, 32 endings, 1150 registry keys, 110 external flags covered, 693 expansion metadata & 35 arc links verified, 0 errors)
 - `pnpm run typecheck`: PASS (4/4 TypeScript projects exit 0)
 - `pnpm run build`: PASS (`apps/game/dist` clean, no reference/ or scripts_readable/)
-- `pnpm run test`: PASS (Vitest 4 files / 24 tests passed, including all 1,000 scene walks, 32 endings, 7 routes, v3.1 save migration, multi-day & single-visit arcs, co-present NPC schedule coverage of all 35 mixed campus scenes, Japan presence gating, outing variant single-charge & duplicate reward prevention, seasonal/dream cooldowns, NG+, 10 slots, Device A/B conflict)
-- `pnpm run test:e2e`: PASS (Chrome headless E2E across `/`, `/play`, 3-step New Game wizard, VN typewriter, Phaser movement + mobile D-pad check at 390×844, 7-button modal persistence without Phaser remount, responsive 1440×900 / 1280×720 / 1024×768 / 390×844 screenshots in `tests/e2e/screenshots/`, Classroom travel, Phone dynamic group chat, Calendar/Vocab, reload persistence, Device A/B sync conflict, Developer Mode QA Asset Swap, 1,000-scene Coverage Dashboard `coverage_dashboard_1280x720.png`, 4-speaker dynamic VN `exp3_multichar_vn_1280x720.png`, Boys Group phone expansion `exp3_group_phone_1280x720.png`, 0 console errors, 0 page errors, 0 404s, 0 external requests)
+- `pnpm run test`: PASS (Vitest 5 files / 31 tests passed, including `tests/balance-v33.test.ts`: 540m/180m session Energy on Hard with break recovery, duplicate charge prevention, Autopilot 2.0 72h planner & Day 19–22 busy-weekend pre-staging, impossible-schedule warnings, strict pause guardrails, 0-Rizz ordinary friendship outings, pre-vacation Annotation skipping Day 124/292, midnight boundary safety, Day 365+/NG+ rollover, Japan self-fund vs family-sponsored affordability, v3.2 save migration, deterministic 30d engine simulation)
+- `npx tsx scripts/run-balance-sim.ts`: PASS (45 real-engine simulation runs across 30d/100d/365d × 5 policies × 3 difficulties, 0 invariant errors, 0 impossible long-event blocks; Autopilot 365d `annOK` 0 -> 34/34, `<120mDays` 365 -> 8, `firstSkillCap100Day` delayed from Day 3–4 to Day 14–43)
+- `pnpm run test:e2e`: PASS (Chrome headless E2E across `/`, `/play`, 3-step New Game wizard, VN typewriter, Phaser movement + mobile D-pad check at 390×844, 7-button modal persistence without Phaser remount, responsive 1440×900 / 1280×720 / 1024×768 / 390×844 screenshots, Classroom travel, Phone dynamic group chat, Calendar/Vocab, reload persistence, Device A/B sync conflict, Developer Mode QA Asset Swap, 1,000-scene Coverage Dashboard, 4-speaker dynamic VN, Boys Group phone expansion, 0 console errors, 0 page errors, 0 404s, 0 external requests)
 
 ## Live Local Preview URL
 - `http://127.0.0.1:5173/` (Landing shell)
 - `http://127.0.0.1:5173/play` (Game entry / Invite & Main Menu / World)
 
 ## Known Limitations & Remaining Release Gates
-- Numerical tuning in `config/gameplay.json` is proposed baseline tuning (balance patch intentionally not applied yet).
+- `config/gameplay.json` initial starting values (`stem: 65`, `gaming: 70`) remain untouched for backward test compatibility; long-term skill pacing relies on engine diminishing-return curves in `packages/game-core/src/progression.ts` (academic paths still reach STEM 100 around Day 14–20 while avoiding Day 3 instant saturation).
+- Self-funded Japan travel (NT$20,000 cash threshold via allowances) becomes affordable around Day 163–318 across Year-1 runs depending on spending, whereas Year-1 family-sponsored approval remains available anytime via `approve_plan`.
 - Vocabulary semantic review is pending (`189` provisionally eligible words; `7` flagged words excluded from graded pool).
 - Visual assets are programmatic greybox SVGs (`1,150` keys in `assets/asset-registry.json`); Muse final art is deferred.
 - Online auth, invite codes (`HSIABO-DEMO`), friends, feed, casual leaderboard, and Device A/B sync conflicts run through explicitly labeled local preview providers.
-- While all 1,000 scene graphs have valid entries/ends and all expansion pools are wired into normal gameplay and tested in Vitest + multi-day simulation, long-term seasonal dates (Valentine/Lantern/Moon/Christmas/New Year and Year-2+ cycles) require clock advancement past Day 30 in long playthroughs (`first30.json` Days 1–30 stay immutable).
-- Procedural audio files are intentionally excluded per direction; future release gates remain Muse final art import, balance patch, live Supabase/OAuth/RLS setup, and Tauri v2 desktop installers.
+- While all 1,000 scene graphs have valid entries/ends and all expansion pools are wired into normal gameplay and tested in Vitest + 365-day simulation, long-term seasonal dates require clock advancement past Day 30 (`first30.json` Days 1–30 stay immutable).
+- Rejected procedural audio and unapproved Muse audio remain excluded; future release gates remain Muse final art/audio approval, live Supabase/OAuth/RLS setup, and Tauri v2 desktop installers.
 
 ## Milestone Tracker
 - [x] Milestone 0: Workspace, `sync:assets`, `validate:content`
@@ -42,4 +44,5 @@
 - [x] Milestone 4: Polished UI, Phone OS, VN, Minigames & Platform Screens
 - [x] Milestone 5–7: Vitest, Playwright E2E, Visual Screenshot Audit, Live Preview Launch
 - [x] Milestone v3.1 UI & Experience Overhaul (Git checkpoint `47ad2cd`)
-- [x] Milestone v3.2 Full Narrative Expansion: 1,000 scenes integrated (`307` base + `693` `exp3.*`), full expansion dispatcher & NPC schedules, >3-speaker VN rotation, lossless v3.1 save migration, 1,000-scene Developer Browser & Coverage Dashboard.
+- [x] Milestone v3.2 Full Narrative Expansion: 1,000 scenes integrated (Git checkpoint `8c2ba03`)
+- [x] Milestone v3.3 Gameplay Balance & Quality Update: Session-based long-activity Energy, Autopilot 2.0 72h rolling planner, diminished skill/Rizz curves, Rizz-optional friendship outings, calendar/economy hardening, real-engine 30d/100d/365d simulation harness & regression suite.

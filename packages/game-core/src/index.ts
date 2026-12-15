@@ -9,5 +9,8 @@ export * from './calendar';
 export * from './achievements';
 export * from './expansionDispatcher';
 export * from './coverage';
+export * from './longSession';
+export * from './progression';
+export * from './autopilot';
 export * from './activities';
 export * from './save';

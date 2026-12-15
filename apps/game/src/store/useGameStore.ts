@@ -17,6 +17,7 @@ import {
   cancelOrRescheduleBookingAction,
   commitRizzResult,
   commitVexMatchAction,
+  configureAutopilotAction,
   createDefaultAccountMeta,
   createNewGameState,
   createNgPlusFromState,
@@ -237,12 +238,18 @@ export interface GameStoreState {
   startMixedCampusScene: (preferredSceneId?: string) => void;
   startNgPlusScene: (opts: { characterId?: CharacterId; contextMode: 'in_person' | 'phone' | 'boys_group' }) => void;
   attendSpecialCalendarEvent: (eventId: string) => void;
-  planOrDepartJapan: (mode: 'approve_plan' | 'depart') => void;
+  planOrDepartJapan: (mode: 'approve_plan' | 'self_fund' | 'depart') => void;
   startGroupScene: (sceneId: string) => void;
   checkAndTriggerEnding: () => void;
   startNgPlus: () => void;
   toggleAutopilot: (enabled: boolean) => void;
   stepAutopilot: () => void;
+  configureAutopilot: (config: Partial<{
+    priority: 'balanced' | 'academic' | 'social' | 'gaming' | 'vex_mun';
+    reserveFreeMinutes: number;
+    freeTimeMode: 'continuous' | 'total';
+    sleepBeforeMinute: number;
+  }>) => void;
   changeDifficulty: (diff: Difficulty) => void;
   scratchHead: () => void;
 
@@ -815,7 +822,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     startNgPlusScene: (opts) => applyCoreCommand((s, m) => startNgPlusSceneAction(s, m, opts)),
     attendSpecialCalendarEvent: (eventId) =>
       applyCoreCommand((s, m) => attendSpecialCalendarEventAction(s, m, eventId)),
-    planOrDepartJapan: (mode) => applyCoreCommand((s, m) => planOrDepartJapanAction(s, m, mode)),
+    planOrDepartJapan: (mode: 'approve_plan' | 'self_fund' | 'depart') => applyCoreCommand((s, m) => planOrDepartJapanAction(s, m, mode)),
     startGroupScene: (sceneId) => applyCoreCommand((s, m) => startGroupSceneAction(s, m, sceneId)),
     checkAndTriggerEnding: () => applyCoreCommand((s, m) => triggerAnyEligibleEnding(s, m)),
     startNgPlus: () => applyCoreCommand((s, m) => createNgPlusFromState(s, m)),
@@ -830,6 +837,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       });
     },
     stepAutopilot: () => applyCoreCommand((s, m) => stepAutopilotAction(s, m)),
+    configureAutopilot: (config) => applyCoreCommand((s, m) => configureAutopilotAction(s, m, config)),
     changeDifficulty: (diff) => applyCoreCommand((s, m) => setDifficultyAction(s, m, diff)),
     scratchHead: () => applyCoreCommand((s, m) => applyScratchHeadCosmetic(s, m)),
 

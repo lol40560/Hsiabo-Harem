@@ -154,6 +154,10 @@ export function migrateGameState(raw: unknown): {
         ...template.qaConfig,
         ...(typeof obj.qaConfig === 'object' && obj.qaConfig ? (obj.qaConfig as Record<string, unknown>) : {})
       },
+      autopilot: {
+        ...template.autopilot,
+        ...(typeof obj.autopilot === 'object' && obj.autopilot ? (obj.autopilot as Record<string, unknown>) : {})
+      },
       expansionDispatch: {
         dailyPoolCounts:
           typeof prevDispatch.dailyPoolCounts === 'object' && prevDispatch.dailyPoolCounts

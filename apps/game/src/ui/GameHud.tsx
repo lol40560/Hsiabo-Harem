@@ -1,10 +1,24 @@
 import { useEffect } from 'react';
 import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Bot,
+  CalendarClock,
+  Coins,
+  Hand,
+  MapPin,
+  Sparkles,
+  Square,
+  Sun,
+  Zap
+} from 'lucide-react';
+import {
   computeNextAutopilotStep,
   formatTimeHHMM,
   getDayIndex,
   getDisplayClock,
-  getMinuteOfDay,
   getNextCalendarChip
 } from '@hsiabo/game-core';
 import { useGameStore } from '../store/useGameStore';
@@ -13,6 +27,8 @@ import { ENRICHED_MAPS } from '../world/mapCatalog';
 export function GameHud() {
   const gameState = useGameStore((s) => s.gameState);
   const activeModal = useGameStore((s) => s.activeModal);
+  const developerMode = useGameStore((s) => s.developerMode);
+  const showWorldDebug = useGameStore((s) => s.showWorldDebug);
   const nearby = useGameStore((s) => s.nearbyInteraction);
   const openModal = useGameStore((s) => s.openModal);
   const setInteractionTarget = useGameStore((s) => s.setInteractionTarget);
@@ -20,8 +36,8 @@ export function GameHud() {
   const toggleAutopilot = useGameStore((s) => s.toggleAutopilot);
   const stepAutopilot = useGameStore((s) => s.stepAutopilot);
   const scratchHead = useGameStore((s) => s.scratchHead);
+  const mobileStep = useGameStore((s) => s.mobileStep);
 
-  // Autopilot timer only ticks while app is open, active, and no modal/scene blocking
   useEffect(() => {
     if (!gameState?.autopilot.enabled) return;
     if (activeModal !== 'none' || gameState.activeScene) return;
@@ -60,94 +76,149 @@ export function GameHud() {
 
   return (
     <>
+      {/* Top Bar: Date/Next Event on Left, Separated Vitals on Right */}
       <div className="hud-top-bar">
-        <div className="hud-pill" data-testid="hud-next-event">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, pointerEvents: 'none' }}>
+          <div className="hud-pill" data-testid="hud-next-event" style={{ gap: 10 }}>
+            <Sun size={15} color="#ffe5bc" />
+            <strong>Day {day}</strong>
+            <span style={{ color: 'var(--text-light-muted)' }}>{clock.dateText}</span>
+            <strong style={{ color: 'var(--accent-sakura)' }}>
+              {clock.timeText}
+            </strong>
+            <span className="badge badge-sakura">{clock.parts.phaseLabelZh}</span>
+          </div>
+
           <button
             type="button"
-            className="btn btn-sm"
+            className="hud-pill"
             onClick={() => openModal('calendar')}
-            style={{ padding: '3px 8px' }}
+            style={{
+              cursor: 'pointer',
+              padding: '5px 12px',
+              fontSize: 12,
+              borderColor: 'rgba(157, 188, 216, 0.35)'
+            }}
           >
-            {nextEv
-              ? `⏭ 下一個：${nextEv.title} (D${nextEv.day} ${formatTimeHHMM(nextEv.startMinute)})`
-              : '📅 近期無急迫事件'}
+            <CalendarClock size={14} color="#9DBCD8" />
+            <span>
+              {nextEv
+                ? `下個行程：${nextEv.title}（Day ${nextEv.day} ${formatTimeHHMM(nextEv.startMinute)}）`
+                : '今日其餘時間自由安排'}
+            </span>
           </button>
+
           {gameState.academicReview.warningIssuedDay !== null && (
-            <span className="badge badge-warn">學業預警中</span>
+            <span className="badge badge-warn" style={{ alignSelf: 'flex-start', pointerEvents: 'auto' }}>
+              學業觀察預警中
+            </span>
           )}
         </div>
 
-        <div className="hud-pill" data-testid="hud-status-pill">
-          <strong>Day {day}</strong>
-          <span>{clock.dateText}</span>
-          <strong style={{ color: 'var(--accent-sakura)' }}>
-            {clock.timeText} ({clock.timezoneLabel})
-          </strong>
-          <span className="badge">{clock.parts.phaseLabelZh} W{clock.parts.cycleWeek}</span>
-          <span title="體力 Energy">⚡ {gameState.player.energy}/100</span>
-          <span title="Rizz 指數">✨ Rizz {gameState.player.rizz}</span>
-          <span title="現金 Cash">💰 NT${gameState.player.cashTwd}</span>
+        <div className="hud-pill" data-testid="hud-status-pill" style={{ gap: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }} title="體力 Energy">
+            <Zap size={14} color="#9DBCD8" />
+            <div className="energy-meter">
+              <div className="energy-meter-fill" style={{ width: `${gameState.player.energy}%` }} />
+            </div>
+            <strong style={{ fontSize: 12 }}>{gameState.player.energy}</strong>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5 }} title="Rizz 指數">
+            <Sparkles size={14} color="#E5A9BD" />
+            <strong style={{ fontSize: 12 }}>Rizz {gameState.player.rizz}</strong>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5 }} title="手邊現金">
+            <Coins size={14} color="#ffe5bc" />
+            <strong style={{ fontSize: 12 }}>NT${gameState.player.cashTwd}</strong>
+          </div>
+
           <button
             type="button"
             className="btn btn-sm"
-            title="抓抓頭 🤔"
+            title="Hsiabo 抓抓頭"
             onClick={scratchHead}
-            style={{ padding: '2px 7px' }}
+            style={{ padding: '2px 8px', fontSize: 11 }}
           >
-            🤔
+            整理思緒
           </button>
         </div>
       </div>
 
+      {/* Bottom Left: Mobile D-Pad (touch screens) + Compact Autopilot Switch */}
       <div className="hud-bottom-left">
-        <div className="hud-pill" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+        <div className="mobile-dpad" data-testid="mobile-dpad" aria-label="觸控方向鍵">
+          <div />
+          <button type="button" className="mobile-dpad-btn" aria-label="向上走" onClick={() => mobileStep(0, -1)}>
+            <ArrowUp size={16} />
+          </button>
+          <div />
+          <button type="button" className="mobile-dpad-btn" aria-label="向左走" onClick={() => mobileStep(-1, 0)}>
+            <ArrowLeft size={16} />
+          </button>
+          <button
+            type="button"
+            className="mobile-dpad-btn"
+            aria-label="觸控互動"
+            onClick={handleTriggerNearby}
+            style={{ fontSize: 11, fontWeight: 700 }}
+          >
+            E
+          </button>
+          <button type="button" className="mobile-dpad-btn" aria-label="向右走" onClick={() => mobileStep(1, 0)}>
+            <ArrowRight size={16} />
+          </button>
+          <div />
+          <button type="button" className="mobile-dpad-btn" aria-label="向下走" onClick={() => mobileStep(0, 1)}>
+            <ArrowDown size={16} />
+          </button>
+          <div />
+        </div>
+
+        <div className="hud-pill" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6, padding: '8px 12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 12, fontWeight: 700 }}>
-              排程模式：{gameState.autopilot.enabled ? '🤖 自動執行 (Autopilot)' : '🖐 手動 (Manual)'}
-            </span>
-            <div style={{ display: 'flex', gap: 6 }}>
-              {gameState.autopilot.enabled ? (
-                <button
-                  type="button"
-                  className="btn btn-danger btn-sm"
-                  data-testid="autopilot-stop-btn"
-                  onClick={() => toggleAutopilot(false)}
-                >
-                  停止 Stop
-                </button>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    data-testid="autopilot-start-btn"
-                    onClick={() => toggleAutopilot(true)}
-                  >
-                    自動託管
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={stepAutopilot}
-                    title="單步測試下一個建議安全行動"
-                  >
-                    單步建議
-                  </button>
-                </>
-              )}
+            <div className="seg-tabs" style={{ padding: 2 }}>
+              <button
+                type="button"
+                className={`seg-tab ${!gameState.autopilot.enabled ? 'active' : ''}`}
+                style={{ padding: '3px 8px', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                onClick={() => toggleAutopilot(false)}
+              >
+                <Hand size={12} /> 手動
+              </button>
+              <button
+                type="button"
+                className={`seg-tab ${gameState.autopilot.enabled ? 'active' : ''}`}
+                data-testid="autopilot-start-btn"
+                style={{ padding: '3px 8px', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                onClick={() => toggleAutopilot(true)}
+              >
+                <Bot size={12} /> 自動託管
+              </button>
             </div>
+            {gameState.autopilot.enabled ? (
+              <button
+                type="button"
+                className="btn btn-danger btn-sm"
+                data-testid="autopilot-stop-btn"
+                onClick={() => toggleAutopilot(false)}
+              >
+                <Square size={11} /> 停止
+              </button>
+            ) : (
+              <button type="button" className="btn btn-sm" onClick={stepAutopilot}>
+                執行建議
+              </button>
+            )}
           </div>
-          <div style={{ fontSize: 11, color: '#cfc8de' }}>
-            下一步：{autoPlan.canRun ? autoPlan.label : `暫停（${autoPlan.pauseReason}）`}
+          <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
+            建議：{autoPlan.canRun ? autoPlan.label : autoPlan.pauseReason}
           </div>
-          {gameState.autopilot.pauseReason && (
-            <div className="badge badge-warn" style={{ fontSize: 11 }}>
-              {gameState.autopilot.pauseReason}
-            </div>
-          )}
         </div>
       </div>
 
+      {/* Bottom Right: Contextual Interaction Prompt + Clean Location Pill */}
       <div className="hud-bottom-right">
         {nearby && (
           <button
@@ -159,11 +230,14 @@ export function GameHud() {
             [E] {nearby.label}
           </button>
         )}
-        <div className="hud-pill" data-testid="hud-location-pill">
-          <span>📍 {mapInfo?.labelZh ?? gameState.currentMapId}</span>
-          <span style={{ fontSize: 11, color: '#cfc8de' }}>
-            ({gameState.playerCell[0]},{gameState.playerCell[1]}) · {formatTimeHHMM(getMinuteOfDay(gameState.virtualMinute))}
-          </span>
+        <div className="hud-pill" data-testid="hud-location-pill" style={{ gap: 8 }}>
+          <MapPin size={14} color="#E5A9BD" />
+          <strong>{mapInfo?.labelZh ?? gameState.currentMapId}</strong>
+          {developerMode && showWorldDebug && (
+            <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--accent-sky)' }}>
+              ({gameState.playerCell[0]},{gameState.playerCell[1]})
+            </span>
+          )}
         </div>
       </div>
     </>

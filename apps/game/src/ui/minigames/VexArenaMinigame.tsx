@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Pause, Play, Trophy, Wrench } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 
 interface RingObj {
@@ -50,31 +51,31 @@ export function VexArenaMinigame() {
     return () => window.removeEventListener('blur', onBlur);
   }, [running, ended]);
 
+  const tryPickOrScore = (act: 'pick' | 'score') => {
+    const st = stateRef.current;
+    if (act === 'pick' && !st.carrying) {
+      const near = st.rings.find((r) => !r.taken && Math.hypot(r.x - st.px, r.y - st.py) < 38);
+      if (near) {
+        near.taken = true;
+        st.carrying = true;
+        setCarrying(true);
+      }
+    } else if (act === 'score' && st.carrying && st.px > 390) {
+      st.carrying = false;
+      st.myScore += 12;
+      setCarrying(false);
+      setMyScore(st.myScore);
+    }
+  };
+
   useEffect(() => {
     if (!running || paused || ended) return;
     const onDown = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       if (['w', 'a', 's', 'd', 'e', ' '].includes(k)) e.preventDefault();
       stateRef.current.keys.add(k);
-      if (k === 'e') {
-        const st = stateRef.current;
-        if (!st.carrying) {
-          const near = st.rings.find((r) => !r.taken && Math.hypot(r.x - st.px, r.y - st.py) < 34);
-          if (near) {
-            near.taken = true;
-            st.carrying = true;
-            setCarrying(true);
-          }
-        }
-      } else if (k === ' ') {
-        const st = stateRef.current;
-        if (st.carrying && st.px > 395) {
-          st.carrying = false;
-          st.myScore += 12;
-          setCarrying(false);
-          setMyScore(st.myScore);
-        }
-      }
+      if (k === 'e') tryPickOrScore('pick');
+      else if (k === ' ') tryPickOrScore('score');
     };
     const onUp = (e: KeyboardEvent) => stateRef.current.keys.delete(e.key.toLowerCase());
     window.addEventListener('keydown', onDown);
@@ -90,72 +91,99 @@ export function VexArenaMinigame() {
       timerAcc += dt;
 
       const st = stateRef.current;
-      const speed = 155;
+      const speed = 160;
       if (st.keys.has('w')) st.py -= speed * dt;
       if (st.keys.has('s')) st.py += speed * dt;
       if (st.keys.has('a')) st.px -= speed * dt;
       if (st.keys.has('d')) st.px += speed * dt;
-      st.px = Math.max(22, Math.min(458, st.px));
-      st.py = Math.max(22, Math.min(278, st.py));
+      st.px = Math.max(24, Math.min(456, st.px));
+      st.py = Math.max(24, Math.min(276, st.py));
 
-      // Rule-based AI ally & opponent
-      st.allyX += Math.sin(now * 0.002) * 60 * dt;
-      st.oppX += Math.cos(now * 0.0018) * 75 * dt;
-      st.oppY += Math.sin(now * 0.0023) * 65 * dt;
+      st.allyX += Math.sin(now * 0.002) * 55 * dt;
+      st.oppX += Math.cos(now * 0.0018) * 72 * dt;
+      st.oppY += Math.sin(now * 0.0023) * 62 * dt;
       st.oppX = Math.max(40, Math.min(440, st.oppX));
       st.oppY = Math.max(40, Math.min(260, st.oppY));
 
-      // Respawn rings when all taken
       if (st.rings.every((r) => r.taken)) {
         st.rings.forEach((r) => {
           r.taken = false;
         });
       }
 
-      // Draw Arena
       const ctx = canvasRef.current?.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#292638';
+        ctx.fillStyle = '#252233';
         ctx.fillRect(0, 0, 480, 300);
-        ctx.strokeStyle = '#9DBCD8';
+
+        // VEX field tile grid
+        ctx.strokeStyle = 'rgba(157, 188, 216, 0.14)';
+        ctx.lineWidth = 1;
+        for (let x = 40; x < 480; x += 40) {
+          ctx.beginPath();
+          ctx.moveTo(x, 10);
+          ctx.lineTo(x, 290);
+          ctx.stroke();
+        }
+        for (let y = 40; y < 300; y += 40) {
+          ctx.beginPath();
+          ctx.moveTo(10, y);
+          ctx.lineTo(470, y);
+          ctx.stroke();
+        }
+
+        // Autonomous line & border
+        ctx.strokeStyle = '#FFF7EC';
         ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(240, 10);
+        ctx.lineTo(240, 290);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = '#9DBCD8';
+        ctx.lineWidth = 3;
         ctx.strokeRect(8, 8, 464, 284);
 
-        // Goal zone on right
-        ctx.fillStyle = 'rgba(229, 169, 189, 0.25)';
-        ctx.fillRect(405, 65, 65, 170);
+        // Goal Zone
+        ctx.fillStyle = 'rgba(229, 169, 189, 0.28)';
+        ctx.fillRect(402, 55, 68, 190);
+        ctx.strokeStyle = '#E5A9BD';
+        ctx.strokeRect(402, 55, 68, 190);
         ctx.fillStyle = '#FFF7EC';
-        ctx.font = '11px sans-serif';
-        ctx.fillText('得分區', 418, 154);
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('得分區', 416, 154);
 
         // Rings
         for (const r of st.rings) {
           if (r.taken) continue;
           ctx.beginPath();
-          ctx.arc(r.x, r.y, 9, 0, Math.PI * 2);
+          ctx.arc(r.x, r.y, 10, 0, Math.PI * 2);
           ctx.strokeStyle = '#ffe5bc';
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 3.5;
           ctx.stroke();
         }
 
-        // Player robot
+        // Player Robot
         ctx.fillStyle = st.carrying ? '#ffe5bc' : '#E5A9BD';
-        ctx.fillRect(st.px - 14, st.py - 14, 28, 28);
+        ctx.fillRect(st.px - 15, st.py - 15, 30, 30);
+        ctx.strokeStyle = '#292638';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(st.px - 15, st.py - 15, 30, 30);
         ctx.fillStyle = '#292638';
+        ctx.font = 'bold 10px sans-serif';
         ctx.fillText('YOU', st.px - 11, st.py + 4);
 
-        // Ally
+        // Ally & Opponent
         ctx.fillStyle = '#9DBCD8';
         ctx.fillRect(st.allyX - 12, st.allyY - 12, 24, 24);
-
-        // Opponent
         ctx.fillStyle = '#B5A3D1';
         ctx.fillRect(st.oppX - 13, st.oppY - 13, 26, 26);
       }
 
       if (timerAcc >= 1) {
         timerAcc -= 1;
-        // Opponent periodic scoring based on game difficulty
         if (Math.random() < 0.16) {
           st.oppScore += 6;
           setOppScore(st.oppScore);
@@ -191,22 +219,42 @@ export function VexArenaMinigame() {
     setEnded(true);
   };
 
+  const holdTouchKey = (k: string, down: boolean) => {
+    if (down) stateRef.current.keys.add(k);
+    else stateRef.current.keys.delete(k);
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="vex-arena">
-      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-        <strong>VEX 競技場 · 準備度 {gameState.resources.vex_readiness} · 士氣 {gameState.resources.vex_morale}</strong>
-        <div style={{ display: 'flex', gap: 6 }}>
-          <span className="badge">⏱ {timeLeft}s</span>
-          <span className="badge">我方 {myScore}</span>
-          <span className="badge badge-warn">對手 {oppScore}</span>
-          {carrying && <span className="badge">🟡 已持環（前往右側得分區按 Space）</span>}
+      {/* Scoreboard Header */}
+      <div className="surface-glass" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '10px 14px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 10, color: 'var(--accent-sakura)' }}>RED ALLIANCE</div>
+            <strong style={{ fontSize: 22 }}>{myScore}</strong>
+          </div>
+          <span style={{ fontSize: 14, opacity: 0.5 }}>VS</span>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 10, color: 'var(--accent-lavender)' }}>BLUE OPPONENT</div>
+            <strong style={{ fontSize: 22 }}>{oppScore}</strong>
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span className="badge badge-preview">⏱ {timeLeft}s</span>
+          <span className="badge">準備度 {gameState.resources.vex_readiness}</span>
+          <span className="badge">士氣 {gameState.resources.vex_morale}</span>
+          {carrying && <span className="badge badge-sakura">已持得分環！開至右側得分區按 Space</span>}
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      {/* Prep Buttons */}
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+        <span style={{ fontSize: 12, color: 'var(--text-light-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <Wrench size={13} /> 賽前調校：
+        </span>
         {(['mechanical', 'autonomous', 'driver', 'team', 'equipment', 'full_team'] as const).map((f) => (
           <button key={f} type="button" className="btn btn-sm" disabled={running} onClick={() => vexPrep(f)}>
-            訓練：{f}
+            {f}
           </button>
         ))}
       </div>
@@ -215,43 +263,51 @@ export function VexArenaMinigame() {
         ref={canvasRef}
         width={480}
         height={300}
-        style={{ width: '100%', maxWidth: 520, alignSelf: 'center', borderRadius: 12, border: '1px solid var(--border-subtle)' }}
+        style={{ width: '100%', maxWidth: 520, alignSelf: 'center', borderRadius: 14, border: '1px solid rgba(157,188,216,0.4)' }}
       />
 
-      <div style={{ fontSize: 12, textAlign: 'center', color: '#cfc8de' }}>
-        操作：WASD 駕駛、靠近黃環按 [E] 拾取、開至右側粉紅得分區按 [Space] 投分！
-      </div>
+      {/* Touch Controls + Keycap Guide */}
+      {running && (
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 4 }}>
+            <button type="button" className="btn btn-sm" onMouseDown={() => holdTouchKey('a', true)} onMouseUp={() => holdTouchKey('a', false)} onTouchStart={() => holdTouchKey('a', true)} onTouchEnd={() => holdTouchKey('a', false)}><ArrowLeft size={14} /></button>
+            <button type="button" className="btn btn-sm" onMouseDown={() => holdTouchKey('w', true)} onMouseUp={() => holdTouchKey('w', false)} onTouchStart={() => holdTouchKey('w', true)} onTouchEnd={() => holdTouchKey('w', false)}><ArrowUp size={14} /></button>
+            <button type="button" className="btn btn-sm" onMouseDown={() => holdTouchKey('s', true)} onMouseUp={() => holdTouchKey('s', false)} onTouchStart={() => holdTouchKey('s', true)} onTouchEnd={() => holdTouchKey('s', false)}><ArrowDown size={14} /></button>
+            <button type="button" className="btn btn-sm" onMouseDown={() => holdTouchKey('d', true)} onMouseUp={() => holdTouchKey('d', false)} onTouchStart={() => holdTouchKey('d', true)} onTouchEnd={() => holdTouchKey('d', false)}><ArrowRight size={14} /></button>
+          </div>
+          <button type="button" className="btn btn-sky btn-sm" onClick={() => tryPickOrScore('pick')}>拾取 [E]</button>
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => tryPickOrScore('score')}>投分 [Space]</button>
+        </div>
+      )}
 
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-        {!running && !ended && (
-          <>
-            <button
-              type="button"
-              className="btn btn-primary"
-              data-testid="vex-start-btn"
-              onClick={() => {
-                setRunning(true);
-                setTimeLeft(60);
-              }}
-            >
-              開始 60 秒即時對戰
-            </button>
-            <button type="button" className="btn" onClick={handleSimulateMatch}>
-              依準備度模擬結算（非排名）
-            </button>
-          </>
-        )}
-        {running && (
-          <button type="button" className="btn" onClick={() => setPaused((p) => !p)}>
-            {paused ? '恢復比賽' : '暫停比賽'}
-          </button>
-        )}
-        {ended && (
+      {ended ? (
+        <div className="surface-paper" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            <strong><Trophy size={16} /> {myScore > oppScore ? '競技場勝利！' : '比賽結束'}</strong>
+            <div style={{ fontSize: 12, color: 'var(--text-dark-muted)' }}>我方 {myScore} 分 vs 對手 {oppScore} 分</div>
+          </div>
           <button type="button" className="btn btn-primary" onClick={closeModal}>
-            賽果已記錄，關閉視窗
+            記錄戰績並返回
           </button>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+          {!running ? (
+            <>
+              <button type="button" className="btn btn-primary" data-testid="vex-start-btn" onClick={() => { setRunning(true); setTimeLeft(60); }}>
+                <Play size={14} /> 開始 60 秒競技對戰
+              </button>
+              <button type="button" className="btn" onClick={handleSimulateMatch}>
+                依準備度快速模擬（非排名）
+              </button>
+            </>
+          ) : (
+            <button type="button" className="btn" onClick={() => setPaused((p) => !p)}>
+              <Pause size={14} /> {paused ? '恢復對戰' : '暫停'}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { GAMEPLAY_CONFIG, VOCAB_QUESTIONS, VOCAB_WORDS_BY_ID } from '@hsiabo/content';
+import { CheckCircle2, Clock, FileText, XCircle } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 
 export function VocabQuizModal() {
@@ -16,6 +17,7 @@ export function VocabQuizModal() {
   const [reviewMode, setReviewMode] = useState<{
     questionIds: string[];
     answers: Record<string, string | number>;
+    finalScore: number;
   } | null>(null);
 
   useEffect(() => {
@@ -25,7 +27,6 @@ export function VocabQuizModal() {
     setItemSecondsLeft(GAMEPLAY_CONFIG.vocabulary.realSecondsPerQuestion);
   }, [quiz?.id]);
 
-  // Real timer per question unless untimed accessibility mode
   useEffect(() => {
     if (!quiz || quiz.untimed || reviewMode) return;
     const t = setInterval(() => {
@@ -48,9 +49,18 @@ export function VocabQuizModal() {
 
   if (reviewMode) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }} data-testid="vocab-review">
-        <strong>測驗答題檢討（10 題明細）</strong>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 380, overflowY: 'auto' }}>
+      <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="vocab-review">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #c47490', paddingBottom: 8 }}>
+          <div>
+            <strong style={{ fontSize: 16 }}>隨堂單字考批改結果</strong>
+            <div style={{ fontSize: 12, color: 'var(--text-dark-muted)' }}>共 10 題 · 每題 10 分</div>
+          </div>
+          <div style={{ fontSize: 28, fontWeight: 900, color: '#b8423f', border: '2px solid #b8423f', borderRadius: 10, padding: '2px 14px', transform: 'rotate(-4deg)' }}>
+            {reviewMode.finalScore} 分
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 360, overflowY: 'auto' }}>
           {reviewMode.questionIds.map((qId, idx) => {
             const q = VOCAB_QUESTIONS.find((item) => item.id === qId);
             if (!q) return null;
@@ -63,20 +73,28 @@ export function VocabQuizModal() {
                   )
                 : ans === q.correctIndex;
             return (
-              <div key={qId} className="card" style={{ padding: 10, borderColor: isCorrect ? '#7be098' : '#e5a9bd' }}>
-                <div style={{ fontSize: 12, fontWeight: 700 }}>
-                  Q{idx + 1} [{q.type}] {q.prompt} — {isCorrect ? '✔ 正確' : '✘ 錯誤'}
+              <div
+                key={qId}
+                style={{
+                  padding: 10,
+                  borderRadius: 10,
+                  background: isCorrect ? '#ecf7ef' : '#fdf0ef',
+                  border: `1px solid ${isCorrect ? '#89cfa3' : '#e58b88'}`
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 700 }}>
+                  {isCorrect ? <CheckCircle2 size={15} color="#2b7a4b" /> : <XCircle size={15} color="#b8423f" />}
+                  <span>Q{idx + 1}. {q.prompt}</span>
                 </div>
-                <div style={{ fontSize: 11, color: '#cfc8de', marginTop: 4 }}>
-                  正解：{q.type === 'spelling' ? q.answer : q.options?.[q.correctIndex ?? 0]} ·
-                  中文：{word?.meaningZhOriginal}
+                <div style={{ fontSize: 12, color: 'var(--text-dark-muted)', marginTop: 4 }}>
+                  正解：{q.type === 'spelling' ? q.answer : q.options?.[q.correctIndex ?? 0]} · {word?.meaningZhOriginal}
                 </div>
               </div>
             );
           })}
         </div>
         <button type="button" className="btn btn-primary" onClick={closeModal}>
-          完成檢討並關閉
+          收起考卷
         </button>
       </div>
     );
@@ -84,10 +102,16 @@ export function VocabQuizModal() {
 
   if (!quiz) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="vocab-launcher">
-        <p style={{ margin: 0, fontSize: 13 }}>
-          詞彙庫收錄 196 字（已自動排除 7 個待外部覆核拼寫異常字；從合格 189 字 / 567 題庫中抽出 10 題：5 英翻中 + 3 中翻英 + 2 拼寫）。
-        </p>
+      <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="vocab-launcher">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <FileText size={24} color="#292638" />
+          <div>
+            <strong style={{ fontSize: 16 }}>高二上英文單字測驗卷 (V1100)</strong>
+            <div style={{ fontSize: 12, color: 'var(--text-dark-muted)' }}>
+              10 題不重複試題（5 英翻中 · 3 中翻英 · 2 單字拼寫），已自動排除待覆核字詞
+            </div>
+          </div>
+        </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
@@ -95,14 +119,10 @@ export function VocabQuizModal() {
             data-testid="vocab-start-graded-btn"
             onClick={() => startVocabQuiz({ isGraded: true })}
           >
-            開始正式隨堂單字考 (10題)
+            發下正式測驗卷 (計入學期成績)
           </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => startVocabQuiz({ isGraded: false })}
-          >
-            自由練習 (不計成績, 15m)
+          <button type="button" className="btn btn-ivory" onClick={() => startVocabQuiz({ isGraded: false })}>
+            自由複習測驗 (15m · 不計分)
           </button>
         </div>
       </div>
@@ -114,115 +134,151 @@ export function VocabQuizModal() {
   const isGraded = !quiz.id.startsWith('practice_');
 
   const handleSubmitAll = () => {
-    setReviewMode({ questionIds: quiz.questionIds, answers: localAnswers });
+    let correct = 0;
+    for (const id of quiz.questionIds) {
+      const item = VOCAB_QUESTIONS.find((x) => x.id === id);
+      if (!item) continue;
+      const ans = localAnswers[id];
+      if (item.type === 'spelling') {
+        if ((item.acceptedAnswers ?? [item.answer ?? '']).some((a) => a.trim().toLowerCase() === String(ans ?? '').trim().toLowerCase())) {
+          correct++;
+        }
+      } else if (ans === item.correctIndex) {
+        correct++;
+      }
+    }
+    const finalScore = quiz.helpOutcome === 'reported' ? 0 : correct * 10;
+    setReviewMode({ questionIds: quiz.questionIds, answers: localAnswers, finalScore });
     submitVocabQuiz(localAnswers, isGraded);
   };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="vocab-quiz-active">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <span className="badge">第 {currentIdx + 1} / {quiz.questionIds.length} 題 ({q?.type})</span>
-        <span className="badge">{quiz.untimed ? '無障礙無限時' : `剩餘 ${itemSecondsLeft} 秒`}</span>
-      </div>
-
-      {quiz.askBehindEligible && (
-        <div className="card" style={{ borderColor: 'var(--accent-sky)', padding: 10 }}>
-          <div style={{ fontSize: 12, marginBottom: 6 }}>
-            💬 課堂突發事件：後排的同學輕輕敲了你的椅子，小聲問「這題選哪個？」
-          </div>
+      {/* Printed Exam Sheet */}
+      <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #292638', paddingBottom: 8 }}>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-sm" onClick={() => answerVocabAskBehind('refuse')}>
-              搖頭專心考自己的
-            </button>
-            <button type="button" className="btn btn-sm" onClick={() => answerVocabAskBehind('help')}>
-              偷偷給他看一題提示
-            </button>
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => answerVocabAskBehind('report')}>
-              直接向老師舉報（分數歸零）
-            </button>
+            {quiz.questionIds.map((id, i) => {
+              const answered = localAnswers[id] !== undefined && localAnswers[id] !== '';
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setCurrentIdx(i)}
+                  style={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: 99,
+                    border: '1.5px solid #292638',
+                    background: currentIdx === i ? '#292638' : answered ? '#E5A9BD' : '#FFF7EC',
+                    color: currentIdx === i ? '#FFF7EC' : '#292638',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
           </div>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700 }}>
+            <Clock size={14} /> {quiz.untimed ? '無限時' : `${itemSecondsLeft}s`}
+          </span>
         </div>
-      )}
 
-      {q && (
-        <div className="card-ivory">
-          <div style={{ fontSize: 12, color: '#5f5878', marginBottom: 4 }}>
-            {q.type === 'en_to_zh'
-              ? '選出正確中文釋義：'
-              : q.type === 'zh_to_en'
-              ? '選出正確英文單字：'
-              : '請輸入正確英文拼寫：'}
+        {quiz.askBehindEligible && (
+          <div style={{ padding: 10, borderRadius: 10, background: '#e8f1f8', border: '1px solid #9DBCD8' }}>
+            <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 6 }}>
+              教室小插曲：後排的同學輕輕敲你的椅背，小聲問「這題選哪個？」
+            </div>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              <button type="button" className="btn btn-ivory btn-sm" onClick={() => answerVocabAskBehind('refuse')}>
+                搖頭專心考自己的
+              </button>
+              <button type="button" className="btn btn-ivory btn-sm" onClick={() => answerVocabAskBehind('help')}>
+                偷偷給他看一題提示
+              </button>
+              <button type="button" className="btn btn-danger btn-sm" style={{ color: '#7a2523' }} onClick={() => answerVocabAskBehind('report')}>
+                舉手回報老師（分數歸零）
+              </button>
+            </div>
           </div>
-          <div style={{ fontSize: 20, fontWeight: 800, marginBottom: 12 }}>{q.prompt}</div>
+        )}
 
-          {q.type === 'spelling' ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <div style={{ fontSize: 12, color: '#5f5878' }}>提示：{q.hint}</div>
-              <input
-                className="input"
-                style={{ background: '#fff', color: '#292638', borderColor: '#b5a3d1' }}
-                value={String(localAnswers[q.id] ?? '')}
-                onChange={(e) => setLocalAnswers({ ...localAnswers, [q.id]: e.target.value })}
-                placeholder="輸入單字拼寫..."
-              />
+        {q && (
+          <div>
+            <div style={{ fontSize: 12, color: 'var(--text-dark-muted)', marginBottom: 4 }}>
+              第 {currentIdx + 1} 題 ·{' '}
+              {q.type === 'en_to_zh' ? '英翻中選擇' : q.type === 'zh_to_en' ? '中翻英選擇' : '單字拼寫'}
             </div>
+            <div style={{ fontSize: 22, fontWeight: 800, marginBottom: 14 }}>{q.prompt}</div>
+
+            {q.type === 'spelling' ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ fontSize: 12, color: 'var(--text-dark-muted)' }}>線索提示：{q.hint}</div>
+                <input
+                  className="input"
+                  style={{ background: '#fff', color: '#292638', borderColor: '#b5a3d1', fontSize: 16 }}
+                  value={String(localAnswers[q.id] ?? '')}
+                  onChange={(e) => setLocalAnswers({ ...localAnswers, [q.id]: e.target.value })}
+                  placeholder="請輸入英文拼寫..."
+                />
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 8 }}>
+                {(q.options ?? []).map((opt, idx) => {
+                  const picked = localAnswers[q.id] === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      className="btn"
+                      style={{
+                        justifyContent: 'flex-start',
+                        textAlign: 'left',
+                        padding: '10px 14px',
+                        color: '#292638',
+                        background: picked ? '#E5A9BD' : '#f4eadb',
+                        borderColor: picked ? '#292638' : 'rgba(41,38,56,0.16)'
+                      }}
+                      onClick={() => setLocalAnswers({ ...localAnswers, [q.id]: idx })}
+                    >
+                      <strong>({String.fromCharCode(65 + idx)})</strong> {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 8, borderTop: '1px solid var(--border-ivory)' }}>
+          <button
+            type="button"
+            className="btn btn-ivory btn-sm"
+            disabled={currentIdx === 0}
+            onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+          >
+            上一題
+          </button>
+          {currentIdx + 1 < quiz.questionIds.length ? (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => {
+                setCurrentIdx((i) => i + 1);
+                setItemSecondsLeft(GAMEPLAY_CONFIG.vocabulary.realSecondsPerQuestion);
+              }}
+            >
+              下一題
+            </button>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {(q.options ?? []).map((opt, idx) => {
-                const picked = localAnswers[q.id] === idx;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={`btn ${picked ? 'btn-primary' : ''}`}
-                    style={{
-                      justifyContent: 'flex-start',
-                      textAlign: 'left',
-                      color: picked ? '#292638' : '#292638',
-                      background: picked ? 'var(--accent-sakura)' : '#f2e8da',
-                      borderColor: '#b5a3d1'
-                    }}
-                    onClick={() => setLocalAnswers({ ...localAnswers, [q.id]: idx })}
-                  >
-                    {String.fromCharCode(65 + idx)}. {opt}
-                  </button>
-                );
-              })}
-            </div>
+            <button type="button" className="btn btn-primary" data-testid="vocab-submit-btn" onClick={handleSubmitAll}>
+              交卷批改
+            </button>
           )}
         </div>
-      )}
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <button
-          type="button"
-          className="btn btn-sm"
-          disabled={currentIdx === 0}
-          onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-        >
-          ◀ 上一題
-        </button>
-        {currentIdx + 1 < quiz.questionIds.length ? (
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => {
-              setCurrentIdx((i) => i + 1);
-              setItemSecondsLeft(GAMEPLAY_CONFIG.vocabulary.realSecondsPerQuestion);
-            }}
-          >
-            下一題 ▶
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-primary"
-            data-testid="vocab-submit-btn"
-            onClick={handleSubmitAll}
-          >
-            交卷並檢討成績
-          </button>
-        )}
       </div>
     </div>
   );

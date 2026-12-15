@@ -9,14 +9,36 @@ import {
 } from '@hsiabo/content';
 import {
   computeNormalizedStage,
+  formatTimeHHMM,
   getAvailableOutingsForCharacter,
   getDayIndex,
   getDisplayClock,
+  getMinuteOfDay,
   getNpcSchedules,
   resolveFlag
 } from '@hsiabo/game-core';
+import {
+  Award,
+  BatteryCharging,
+  BookOpen,
+  Bot,
+  CalendarDays,
+  CheckSquare,
+  ChevronLeft,
+  Globe,
+  GraduationCap,
+  Home,
+  Image,
+  MessageCircle,
+  Settings,
+  Sparkles,
+  Users,
+  Wallet,
+  Wifi
+} from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { CalendarView } from '../calendar/CalendarView';
+import { AssetImage } from '../components/AssetImage';
 
 type PhoneAppId =
   | 'home'
@@ -33,19 +55,24 @@ type PhoneAppId =
   | 'vocab'
   | 'settings';
 
-const APPS: Array<{ id: PhoneAppId; icon: string; label: string }> = [
-  { id: 'messages', icon: '💬', label: '訊息' },
-  { id: 'calendar', icon: '📅', label: '行事曆' },
-  { id: 'tasks', icon: '✅', label: '待辦' },
-  { id: 'contacts', icon: '👥', label: '聯絡人' },
-  { id: 'wallet', icon: '💳', label: '錢包' },
-  { id: 'grades', icon: '📝', label: '成績' },
-  { id: 'vex', icon: '🤖', label: 'VEX' },
-  { id: 'mun', icon: '🌐', label: 'MUN' },
-  { id: 'gallery', icon: '🖼', label: '圖鑑' },
-  { id: 'hsiabopedia', icon: '📖', label: 'Hsiabo誌' },
-  { id: 'vocab', icon: '🔤', label: '單字' },
-  { id: 'settings', icon: '⚙️', label: '設定' }
+const APPS: Array<{
+  id: PhoneAppId;
+  label: string;
+  icon: typeof MessageCircle;
+  gradient: string;
+}> = [
+  { id: 'messages', label: '訊息', icon: MessageCircle, gradient: 'linear-gradient(135deg, #f3bfd0, #e5a9bd)' },
+  { id: 'calendar', label: '行事曆', icon: CalendarDays, gradient: 'linear-gradient(135deg, #b8d3eb, #9dbcd8)' },
+  { id: 'tasks', label: '待辦', icon: CheckSquare, gradient: 'linear-gradient(135deg, #a7e3be, #7ec499)' },
+  { id: 'contacts', label: '聯絡人', icon: Users, gradient: 'linear-gradient(135deg, #cbbbe3, #b5a3d1)' },
+  { id: 'wallet', label: '錢包', icon: Wallet, gradient: 'linear-gradient(135deg, #fce2b4, #eec27e)' },
+  { id: 'grades', label: '成績單', icon: GraduationCap, gradient: 'linear-gradient(135deg, #f7d6c6, #e5a999)' },
+  { id: 'vex', label: 'VEX 戰隊', icon: Bot, gradient: 'linear-gradient(135deg, #a9c6e8, #7fa3cc)' },
+  { id: 'mun', label: 'MUN 代表', icon: Globe, gradient: 'linear-gradient(135deg, #bce5e0, #8ac5be)' },
+  { id: 'gallery', label: '回憶圖鑑', icon: Image, gradient: 'linear-gradient(135deg, #f2c4dc, #d49bb9)' },
+  { id: 'hsiabopedia', label: 'Hsiabo誌', icon: Sparkles, gradient: 'linear-gradient(135deg, #d7c7eb, #b5a3d1)' },
+  { id: 'vocab', label: '單字本', icon: BookOpen, gradient: 'linear-gradient(135deg, #fff1d0, #e6cf98)' },
+  { id: 'settings', label: '手機設定', icon: Settings, gradient: 'linear-gradient(135deg, #d4d8e2, #a8b0c2)' }
 ];
 
 export function PhoneOS() {
@@ -70,107 +97,156 @@ export function PhoneOS() {
   const clock = getDisplayClock(gameState.virtualMinute, gameState.inJapan);
   const day = getDayIndex(gameState.virtualMinute);
   const schedules = getNpcSchedules(gameState);
+  const totalUnread = Object.values(gameState.messages.threads).reduce((s, t) => s + t.unreadCount, 0);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }} data-testid="phone-os">
-      {/* Status Bar */}
+      {/* Realistic Phone Status Bar */}
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           fontSize: 11,
-          padding: '4px 8px',
-          background: 'rgba(255,247,236,0.08)',
-          borderRadius: 8
+          fontWeight: 700,
+          padding: '4px 10px',
+          borderRadius: 10,
+          background: 'rgba(18, 15, 28, 0.72)'
         }}
       >
         <span>{clock.timeText} · Day {day}</span>
-        <span>📶 5G · ⚡{gameState.player.energy}%</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <Wifi size={12} color="#9DBCD8" />
+          <span>5G</span>
+          <BatteryCharging size={13} color="#89cfa3" />
+          <span>{gameState.player.energy}%</span>
+        </span>
       </div>
 
-      {/* App Content */}
+      {/* Home Screen with Wallpaper & Vector Icons */}
       {activeApp === 'home' && (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 10,
-            padding: '10px 4px'
-          }}
-        >
-          {APPS.map((app) => (
-            <button
-              key={app.id}
-              type="button"
-              className="card"
-              data-testid={`phone-app-${app.id}`}
-              onClick={() => setActiveApp(app.id)}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 4,
-                padding: '12px 6px',
-                cursor: 'pointer',
-                color: 'var(--text-light)'
-              }}
-            >
-              <span style={{ fontSize: 22 }}>{app.icon}</span>
-              <span style={{ fontSize: 12, fontWeight: 600 }}>{app.label}</span>
-            </button>
-          ))}
+        <div className="phone-wallpaper" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ textAlign: 'center', padding: '6px 0 2px' }}>
+            <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: '0.03em' }}>{clock.timeText}</div>
+            <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>{clock.dateText}</div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+            {APPS.map((app) => {
+              const Icon = app.icon;
+              return (
+                <button
+                  key={app.id}
+                  type="button"
+                  className="phone-app-tile"
+                  data-testid={`phone-app-${app.id}`}
+                  onClick={() => setActiveApp(app.id)}
+                >
+                  <div className="phone-app-icon-box" style={{ background: app.gradient }}>
+                    <Icon size={24} strokeWidth={2.1} />
+                  </div>
+                  <span style={{ fontSize: 11, fontWeight: 600 }}>{app.label}</span>
+                  {app.id === 'messages' && totalUnread > 0 && (
+                    <span className="rail-badge" style={{ top: 2, right: 14 }}>{totalUnread}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
+      {/* Messages App: Avatars, Timestamps & Chat Bubbles */}
       {activeApp === 'messages' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-            {Object.values(gameState.messages.threads).map((th) => (
-              <button
-                key={th.id}
-                type="button"
-                className={`btn btn-sm ${selectedThreadId === th.id ? 'btn-primary' : ''}`}
-                onClick={() => setSelectedThreadId(th.id)}
-              >
-                {th.title.split(' ')[0]}
-              </button>
-            ))}
+          <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 4 }}>
+            {Object.values(gameState.messages.threads).map((th) => {
+              const isSelected = selectedThreadId === th.id;
+              const charId = th.id.startsWith('dm_') ? th.id.replace('dm_', '') : null;
+              return (
+                <button
+                  key={th.id}
+                  type="button"
+                  className={`btn btn-sm ${isSelected ? 'btn-primary' : ''}`}
+                  style={{ flexShrink: 0, padding: '4px 9px' }}
+                  onClick={() => setSelectedThreadId(th.id)}
+                >
+                  {charId && (
+                    <AssetImage
+                      logicalKey={`characters/${charId}/vn/neutral.png`}
+                      alt={th.title}
+                      style={{ width: 18, height: 18, borderRadius: 99, objectFit: 'cover' }}
+                    />
+                  )}
+                  <span>{th.title.split(' ')[0]}</span>
+                </button>
+              );
+            })}
           </div>
+
           {(() => {
             const th = gameState.messages.threads[selectedThreadId];
             if (!th) return null;
             return (
-              <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>{th.title}</strong>
+              <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,247,236,0.1)', paddingBottom: 6 }}>
+                  <div>
+                    <strong style={{ fontSize: 14 }}>{th.title}</strong>
+                    {th.id === 'boys_group' && (
+                      <div style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>
+                        成員 ({gameState.messages.groupMembers.length})：{gameState.messages.groupMembers.join(' · ')}
+                      </div>
+                    )}
+                  </div>
                   <span className="badge">{th.participantIds.length} 人</span>
                 </div>
-                {th.id === 'boys_group' && (
-                  <div style={{ fontSize: 11, color: '#cfc8de' }}>
-                    成員：{gameState.messages.groupMembers.join(', ')}
-                    {gameState.flags['group_left'] === true && '（你已退出群組）'}
-                  </div>
-                )}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 210, overflowY: 'auto' }}>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 240, overflowY: 'auto', paddingRight: 4 }}>
                   {th.messages.length === 0 ? (
-                    <div style={{ fontSize: 12, color: '#cfc8de' }}>尚無訊息紀錄，點擊下方展開對話。</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-light-muted)', textAlign: 'center', padding: '24px 0' }}>
+                      尚無對話紀錄，選擇下方動作發起對話。
+                    </div>
                   ) : (
                     th.messages.map((m) => (
-                      <div key={m.id} style={{ background: 'rgba(255,247,236,0.06)', padding: 8, borderRadius: 8, fontSize: 12 }}>
-                        <strong>{m.senderName}:</strong> {m.text}
+                      <div
+                        key={m.id}
+                        style={{
+                          alignSelf: m.isPlayer ? 'flex-end' : 'flex-start',
+                          maxWidth: '84%',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: m.isPlayer ? 'flex-end' : 'flex-start',
+                          gap: 2
+                        }}
+                      >
+                        <span style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>
+                          {m.senderName} · {formatTimeHHMM(getMinuteOfDay(m.virtualMinute))}
+                        </span>
+                        <div
+                          style={{
+                            background: m.isPlayer ? 'linear-gradient(135deg, #f3bfd0, #e5a9bd)' : 'var(--surface-ivory)',
+                            color: 'var(--text-dark)',
+                            padding: '8px 12px',
+                            borderRadius: m.isPlayer ? '14px 14px 4px 14px' : '14px 14px 14px 4px',
+                            fontSize: 12.5,
+                            lineHeight: 1.45,
+                            boxShadow: '0 4px 10px rgba(0,0,0,0.18)'
+                          }}
+                        >
+                          {m.text}
+                        </div>
                       </div>
                     ))
                   )}
                 </div>
 
                 {th.id === 'boys_group' && (
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', borderTop: '1px solid rgba(255,247,236,0.1)', paddingTop: 8 }}>
                     <button type="button" className="btn btn-sm btn-primary" onClick={() => startGroupScene('boys.normal.01')}>
                       群聊日常 (15m)
                     </button>
                     <button type="button" className="btn btn-sm" onClick={() => startGroupScene('boys.qvb.02')}>
-                      群聊提及 QVB
+                      提及 QVB
                     </button>
                     {resolveFlag(gameState, 'war1_ready') === true && (
                       <button type="button" className="btn btn-sm badge-warn" onClick={() => startGroupScene('boys.war.01')}>
@@ -179,27 +255,27 @@ export function PhoneOS() {
                     )}
                     {resolveFlag(gameState, 'rejoin_wait_elapsed') === true && (
                       <button type="button" className="btn btn-sm btn-sky" onClick={() => startGroupScene('boys.war.rejoin')}>
-                        申請重返男生群組
+                        申請重返群組
                       </button>
                     )}
                   </div>
                 )}
 
                 {th.id.startsWith('dm_') && (
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', borderTop: '1px solid rgba(255,247,236,0.1)', paddingTop: 8 }}>
                     <button
                       type="button"
                       className="btn btn-sm btn-primary"
                       onClick={() => talkToNpc(th.id.replace('dm_', ''), 'stage_chat')}
                     >
-                      傳訊階段對話 (5m)
+                      傳訊聊天 (5m)
                     </button>
                     <button
                       type="button"
-                      className="btn btn-sm"
+                      className="btn btn-sm btn-sky"
                       onClick={() => talkToNpc(th.id.replace('dm_', ''), 'route_next')}
                     >
-                      推進手機劇情
+                      推進專屬對話
                     </button>
                   </div>
                 )}
@@ -212,21 +288,21 @@ export function PhoneOS() {
       {activeApp === 'calendar' && <CalendarView />}
 
       {activeApp === 'tasks' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <div className="card">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="surface-paper">
             <strong>Annotation 文學標註</strong>
-            <div style={{ fontSize: 12, marginTop: 4 }}>
+            <div style={{ fontSize: 12, marginTop: 4, color: 'var(--text-dark-muted)' }}>
               進度：{gameState.annotation.workMinutesDone}/{gameState.annotation.baseWorkMinutes} 分 ·{' '}
-              {gameState.annotation.submitted ? '已繳交' : '待完成'}
+              {gameState.annotation.submitted ? '本週已繳交' : '進行中'}
             </div>
             <button type="button" className="btn btn-primary btn-sm" style={{ marginTop: 8 }} onClick={() => openModal('annotation')}>
-              開啟作業面板
+              開啟標註筆記本
             </button>
           </div>
-          <div className="card">
-            <strong>MUN 雙人代表準備</strong>
-            <div style={{ fontSize: 12, marginTop: 4 }}>
-              報名：{gameState.munState.registered ? '已報名' : '未報名'} · 立場文件：{gameState.munState.paperProgress}% · 演講練習：{gameState.munState.speechPracticed ? '完成' : '未完成'}
+          <div className="surface-glass">
+            <strong>MUN 雙人代表準備進度</strong>
+            <div style={{ fontSize: 12, marginTop: 4, color: 'var(--text-light-muted)' }}>
+              報名：{gameState.munState.registered ? '已報名' : '未報名'} · 立場文件：{gameState.munState.paperProgress}% · 演講排練：{gameState.munState.speechPracticed ? '完成' : '未完成'}
             </div>
           </div>
         </div>
@@ -252,41 +328,47 @@ export function PhoneOS() {
             const sched = schedules.find((s) => s.characterId === selectedContact);
             const outings = getAvailableOutingsForCharacter(gameState, selectedContact);
             return (
-              <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <strong>{CHARACTER_BY_ID[selectedContact].displayName} · 階段 {stage}</strong>
-                <div style={{ fontSize: 12 }}>
-                  熟悉 {rel.familiarity} · 信任 {rel.trust} · 好感 {rel.affection} · CP {rel.cp}
+              <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <AssetImage
+                    logicalKey={`characters/${selectedContact}/vn/smile.png`}
+                    alt={selectedContact}
+                    style={{ width: 46, height: 64, objectFit: 'contain' }}
+                  />
+                  <div>
+                    <strong>{CHARACTER_BY_ID[selectedContact].displayName}</strong>
+                    <div style={{ fontSize: 11, color: 'var(--accent-sakura)' }}>關係階段：{stage}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
+                      熟悉 {rel.familiarity} · 信任 {rel.trust} · 好感 {rel.affection}
+                    </div>
+                  </div>
                 </div>
-                <div style={{ fontSize: 11, color: '#cfc8de' }}>
+                <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
                   已知時段：{sched?.knownAvailabilityWindow}
                 </div>
-                <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 6, marginTop: 4 }}>
-                  <strong style={{ fontSize: 12 }}>出遊預約規劃：</strong>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
-                    {outings.map((o) => (
-                      <div key={o.sceneId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11 }}>
-                        <span>
-                          {o.location} ({o.minutes}m, NT${o.costTwd}, Rizz≥{o.rizzThreshold})
-                        </span>
-                        <button
-                          type="button"
-                          className="btn btn-sm"
-                          disabled={!o.eligible}
-                          title={o.blockedReason ?? '預約明日出遊'}
-                          onClick={() =>
-                            bookOuting({
-                              character: selectedContact,
-                              sceneId: o.sceneId,
-                              day: day + 1,
-                              minuteOfDay: 600
-                            })
-                          }
-                        >
-                          {o.attended ? '再去一次' : '預約明日'}
-                        </button>
-                      </div>
-                    ))}
-                  </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                  <strong style={{ fontSize: 12 }}>約定外出地點：</strong>
+                  {outings.map((o) => (
+                    <div key={o.sceneId} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11 }}>
+                      <span>{o.location} ({o.minutes}m · NT${o.costTwd} · Rizz≥{o.rizzThreshold})</span>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        disabled={!o.eligible}
+                        title={o.blockedReason ?? '預約明日出遊'}
+                        onClick={() =>
+                          bookOuting({
+                            character: selectedContact,
+                            sceneId: o.sceneId,
+                            day: day + 1,
+                            minuteOfDay: 600
+                          })
+                        }
+                      >
+                        {o.attended ? '再約一次' : '預約明日'}
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </div>
             );
@@ -295,11 +377,11 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'wallet' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div>現金餘額：<strong>NT${gameState.player.cashTwd}</strong></div>
-          <div>模擬副卡本月花費：NT${gameState.player.cardSpentThisMonthTwd} / 5000</div>
-          <div>下次零用錢發放：Day {gameState.player.nextAllowanceDay}</div>
-          <div style={{ fontSize: 11, color: '#cfc8de', maxHeight: 160, overflowY: 'auto' }}>
+          <div style={{ fontSize: 12 }}>模擬副卡本月花費：NT${gameState.player.cardSpentThisMonthTwd} / 5000</div>
+          <div style={{ fontSize: 12 }}>下次零用錢發放：Day {gameState.player.nextAllowanceDay}</div>
+          <div style={{ fontSize: 11, color: 'var(--text-dark-muted)', maxHeight: 170, overflowY: 'auto' }}>
             {gameState.player.walletHistory.map((tx) => (
               <div key={tx.id}>• {tx.label}: {tx.amountTwd >= 0 ? `+${tx.amountTwd}` : tx.amountTwd}</div>
             ))}
@@ -308,8 +390,8 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'grades' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <strong>學業總平均：{gameState.player.grades.average}</strong>
+        <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <strong>學業總平均：{gameState.player.grades.average} 分</strong>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: 12 }}>
             <div>文學：{gameState.player.grades.literature}</div>
             <div>英文：{gameState.player.grades.english}</div>
@@ -318,32 +400,29 @@ export function PhoneOS() {
             <div>化學：{gameState.player.grades.chemistry}</div>
             <div>歷史：{gameState.player.grades.history}</div>
           </div>
-          <div style={{ fontSize: 11, color: '#cfc8de', maxHeight: 130, overflowY: 'auto' }}>
+          <div style={{ fontSize: 11, color: 'var(--text-dark-muted)', maxHeight: 140, overflowY: 'auto' }}>
             {gameState.player.gradeHistory.slice(-8).map((g) => (
-              <div key={g.id}>• D{g.day} {g.subject}: {g.score} ({g.note})</div>
+              <div key={g.id}>• Day {g.day} {g.subject}: {g.score} ({g.note})</div>
             ))}
           </div>
         </div>
       )}
 
       {activeApp === 'vex' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <strong>VEX 機器人戰隊控制台</strong>
           <div style={{ fontSize: 12 }}>
             士氣 {gameState.resources.vex_morale} · 準備度 {gameState.resources.vex_readiness} · 勝場 {gameState.vexPrep.matchesWon}/{gameState.vexPrep.matchesPlayed}
           </div>
-          <div style={{ fontSize: 12 }}>
-            機構 {gameState.vexPrep.mechanical} · 自動 {gameState.vexPrep.autonomous} · 駕駛 {gameState.vexPrep.driver} · 團隊 {gameState.vexPrep.team} · 器材 {gameState.vexPrep.equipment}
-          </div>
           <button type="button" className="btn btn-primary btn-sm" onClick={() => openModal('vex')}>
-            前往 VEX 模擬競技場
+            前往 VEX 競技場
           </button>
         </div>
       )}
 
       {activeApp === 'mun' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <strong>MUN 模擬聯合國代表進度</strong>
+        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <strong>MUN 模擬聯合國代表</strong>
           <div style={{ fontSize: 12 }}>
             準備度：{gameState.resources.mun_readiness} · 雙代默契：{gameState.resources.mun_teamwork}
           </div>
@@ -370,17 +449,14 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'gallery' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <strong>圖鑑與唯讀重播 (Gallery)</strong>
-          <div style={{ fontSize: 12 }}>
-            已解鎖結局：{accountMeta.unlockedEndings.length}/32 · 記憶：{accountMeta.unlockedMemoryIds.length}/70 · 夢境：{accountMeta.unlockedDreamIds.length}/6
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 220, overflowY: 'auto' }}>
+        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <strong>手機回憶圖鑑 ({accountMeta.unlockedEndings.length}/32 結局)</strong>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 230, overflowY: 'auto' }}>
             {Object.keys(gameState.completedScenes).map((sid) => (
               <div key={sid} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
                 <span>{ALL_SCENES.find((s) => s.id === sid)?.title ?? sid}</span>
                 <button type="button" className="btn btn-sm" onClick={() => replaySceneReadOnly(sid)}>
-                  唯讀重播
+                  重播
                 </button>
               </div>
             ))}
@@ -389,35 +465,33 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'hsiabopedia' && (
-        <div className="card" style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <strong>Hsiabopedia 真實行為統計</strong>
+        <div className="surface-glass" style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 5 }}>
+          <strong><Award size={14} /> Hsiabopedia 個人紀錄</strong>
           <div>QVB 提及次數：{gameState.hsiabopedia.qvbMentions}</div>
           <div>偷偷讀書總時數：{gameState.hsiabopedia.secretBookMinutes} 分鐘</div>
           <div>Annotation 累計：{gameState.hsiabopedia.annotationMinutesTotal} 分鐘</div>
           <div>連續早睡天數：{gameState.hsiabopedia.consecutiveBeforeMidnightSleeps}</div>
-          <div>抓頭次數：{gameState.hsiabopedia.headScratches} 🤔</div>
           <div>星旅虛擬星瓊最高：{gameState.hsiabopedia.maxStellarJade}</div>
           <div>已解鎖成就：{accountMeta.achievements.length}/{ACHIEVEMENTS_CONFIG.length}</div>
         </div>
       )}
 
       {activeApp === 'vocab' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <strong>英文單字複習與練習 (V1100)</strong>
+        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <strong>英文單字本 (V1100)</strong>
           <div style={{ fontSize: 12 }}>
-            已見單字：{gameState.vocab.seenWordIds.length}/189 · 錯題待複習：{gameState.vocab.wrongWordIds.length} · 滿分次數：{gameState.vocab.perfectQuizCount}
+            已學習：{gameState.vocab.seenWordIds.length}/189 · 錯題待複習：{gameState.vocab.wrongWordIds.length}
           </div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-primary btn-sm" onClick={() => startVocabQuiz({ isGraded: false })}>
               開始 10 題自由練習（不計分）
             </button>
             <button type="button" className="btn btn-sm" onClick={() => setShowFlaggedWords((v) => !v)}>
-              {showFlaggedWords ? '隱藏' : '檢視'}待人工校對拼寫字 (7)
+              {showFlaggedWords ? '隱藏' : '檢視'}待覆核單字 (7)
             </button>
           </div>
           {showFlaggedWords && (
             <div style={{ fontSize: 11, color: '#ffe5bc', maxHeight: 140, overflowY: 'auto' }}>
-              ⚠ 以下 7 字待外部字典覆核，絕不會出現在計分隨堂考中：
               {VOCAB_WORDS.filter((w) => !w.gradedEligible).map((w) => (
                 <div key={w.id}>• {w.wordOriginal} — {w.meaningZhOriginal}</div>
               ))}
@@ -427,9 +501,9 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'settings' && (
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
+        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
           <label style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span>靜音 Mute</span>
+            <span>靜音</span>
             <input type="checkbox" checked={accountMeta.settings.muted} onChange={(e) => void updateSettings({ muted: e.target.checked })} />
           </label>
           <label style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -447,13 +521,20 @@ export function PhoneOS() {
         </div>
       )}
 
-      {/* Bottom Phone Nav */}
-      <div style={{ display: 'flex', justifyContent: 'space-around', borderTop: '1px solid var(--border-subtle)', paddingTop: 8 }}>
+      {/* Bottom Phone Navigation Bar */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-around',
+          borderTop: '1px solid rgba(255,247,236,0.1)',
+          paddingTop: 8
+        }}
+      >
         <button type="button" className="btn btn-sm" onClick={() => setActiveApp('home')}>
-          ◀ 返回桌面
+          <ChevronLeft size={14} /> 返回桌面
         </button>
         <button type="button" className="btn btn-sm" onClick={() => setActiveApp('home')}>
-          ⚪ Home
+          <Home size={14} /> 主畫面
         </button>
       </div>
     </div>

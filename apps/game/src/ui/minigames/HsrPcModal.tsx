@@ -1,4 +1,5 @@
 import { getDayIndex } from '@hsiabo/game-core';
+import { Monitor, ShoppingBag, Sparkles, Star } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 
 export function HsrPcModal() {
@@ -11,24 +12,42 @@ export function HsrPcModal() {
   const dailyDone = gameState.player.hsrDailyDoneDay === day;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="hsr-pc-modal">
-      <div className="card" style={{ background: 'linear-gradient(135deg, rgba(157,188,216,0.2), rgba(181,163,209,0.2))' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 style={{ margin: 0 }}>✨ 星旅 Astral Journey（虛構桌面遊戲）</h3>
-          <span className="badge badge-preview">虛構遊戲資源 · 無真實儲值</span>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="hsr-pc-modal">
+      {/* Fictional PC Launcher Monitor Frame */}
+      <div
+        style={{
+          borderRadius: 18,
+          padding: 20,
+          background:
+            'radial-gradient(circle at 80% 20%, rgba(157,188,216,0.35), transparent 45%), linear-gradient(145deg, #1d1a31 0%, #2c2447 100%)',
+          border: '2px solid rgba(157, 188, 216, 0.45)',
+          boxShadow: 'inset 0 0 40px rgba(0,0,0,0.4)'
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Monitor size={20} color="#9DBCD8" />
+            <h3 style={{ margin: 0, fontSize: 18 }}>星旅 Astral Journey</h3>
+          </div>
+          <span className="badge badge-preview">虛構單機遊戲介面 · 無真實儲值</span>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 12 }}>
-          <div className="card" style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 11, color: '#cfc8de' }}>虛擬星瓊</div>
-            <strong style={{ fontSize: 20, color: '#ffe5bc' }}>{gameState.player.stellarJade}</strong>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 16 }}>
+          <div className="surface-glass" style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>虛擬星瓊</div>
+            <strong style={{ fontSize: 22, color: '#ffe5bc', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Sparkles size={16} /> {gameState.player.stellarJade}
+            </strong>
           </div>
-          <div className="card" style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 11, color: '#cfc8de' }}>圖鑑收藏</div>
-            <strong style={{ fontSize: 20 }}>{gameState.player.hsrCollectionCount}</strong>
+          <div className="surface-glass" style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>圖鑑收藏</div>
+            <strong style={{ fontSize: 22, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <Star size={16} color="#E5A9BD" /> {gameState.player.hsrCollectionCount}
+            </strong>
           </div>
-          <div className="card" style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 11, color: '#cfc8de' }}>648 模擬紀錄</div>
-            <strong style={{ fontSize: 20 }}>{gameState.player.fictional648Count} 次</strong>
+          <div className="surface-glass" style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>648 紀錄</div>
+            <strong style={{ fontSize: 22 }}>{gameState.player.fictional648Count} 次</strong>
           </div>
         </div>
       </div>
@@ -41,20 +60,16 @@ export function HsrPcModal() {
           data-testid="hsr-daily-btn"
           onClick={playHsrDaily}
         >
-          {dailyDone ? '今日每日任務已完成 (+60)' : '執行每日任務 (60分鐘 · +60 虛擬星瓊)'}
+          {dailyDone ? '今日日常任務已完成 (+60)' : '遊玩每日委託 (60m · +60 虛擬星瓊)'}
         </button>
-        <button
-          type="button"
-          className="btn btn-sky"
-          data-testid="hsr-648-btn"
-          onClick={playHsr648}
-        >
-          模擬單機 648 禮包 (NT$648 遊戲幣 · +6480 星瓊)
+        <button type="button" className="btn btn-sky" data-testid="hsr-648-btn" onClick={playHsr648}>
+          <ShoppingBag size={14} /> 模擬 648 禮包 (NT$648 遊戲幣 · +6480 星瓊)
         </button>
       </div>
-      <div style={{ fontSize: 12, color: '#cfc8de' }}>
-        說明：所有星瓊與 648 禮包皆為單機虛構遊戲資源演示，僅扣除角色現金或模擬副卡月限額（NT$5,000），不涉及任何真實金流或抽卡機制。
-      </div>
+
+      <p style={{ margin: 0, fontSize: 12, color: 'var(--text-light-muted)' }}>
+        本介面僅模擬角色於房間電腦遊玩虛構遊戲之星瓊累積與零用金記帳效果，無任何真實金流或抽卡機制。
+      </p>
     </div>
   );
 }

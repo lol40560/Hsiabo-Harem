@@ -134,6 +134,10 @@ export interface GameStoreState {
   rightRailCollapsed: boolean;
   toasts: ToastItem[];
 
+  // Developer Mode & World Debug (hidden in standard play)
+  developerMode: boolean;
+  showWorldDebug: boolean;
+
   // Asset swap & telemetry
   assetOverrides: Record<string, string>;
   assetTick: number;
@@ -239,6 +243,9 @@ export interface GameStoreState {
   setAssetOverride: (logicalKey: string, url: string | null) => void;
   setPhaserTextureStats: (count: number, loadedKeys: string[]) => void;
   loadQaScenario: (scenarioId: string) => Promise<void>;
+  setDeveloperMode: (enabled: boolean) => void;
+  setShowWorldDebug: (enabled: boolean) => void;
+  mobileStep: (dc: number, dr: number) => void;
 }
 
 function syncSound(meta: AccountMeta) {
@@ -335,6 +342,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     nearbyInteraction: null,
     rightRailCollapsed: false,
     toasts: [],
+
+    developerMode:
+      typeof window !== 'undefined' && window.localStorage.getItem('hsiabo_dev_mode') === 'true',
+    showWorldDebug: false,
 
     assetOverrides: {},
     assetTick: 0,
@@ -980,6 +991,27 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         activeModal: 'none'
       });
       get().pushToast(`已載入 QA 夾具：${scenarioId}（存於 Slot 10）`, 'info');
+    },
+
+    setDeveloperMode: (enabled) => {
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('hsiabo_dev_mode', enabled ? 'true' : 'false');
+      }
+      set({
+        developerMode: enabled,
+        showWorldDebug: enabled ? get().showWorldDebug : false
+      });
+      get().pushToast(enabled ? '已開啟開發者模式 (Developer Mode)' : '已切換回一般玩家模式', 'info');
+    },
+
+    setShowWorldDebug: (enabled) => set({ showWorldDebug: enabled }),
+
+    mobileStep: (dc, dr) => {
+      if (typeof window !== 'undefined') {
+        const fn = (window as unknown as { __HSIABO_MOVE_STEP__?: (c: number, r: number) => void })
+          .__HSIABO_MOVE_STEP__;
+        fn?.(dc, dr);
+      }
     }
   };
 });

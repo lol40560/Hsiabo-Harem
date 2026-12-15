@@ -12,13 +12,13 @@ import {
 import { useGameStore, type ModalId } from '../store/useGameStore';
 
 const RAIL_ITEMS: Array<{ id: ModalId; label: string; icon: typeof MapIcon }> = [
-  { id: 'map', label: '地圖 Map', icon: MapIcon },
-  { id: 'phone', label: '手機 Phone', icon: Smartphone },
-  { id: 'social', label: '社交 Social', icon: Users },
-  { id: 'items', label: '物品 Items', icon: Backpack },
-  { id: 'calendar', label: '行事曆 Cal', icon: Calendar },
-  { id: 'wallet', label: '錢包 Wallet', icon: Wallet },
-  { id: 'menu', label: '選單 Menu', icon: Menu }
+  { id: 'map', label: '地圖', icon: MapIcon },
+  { id: 'phone', label: '手機', icon: Smartphone },
+  { id: 'social', label: '社交', icon: Users },
+  { id: 'items', label: '物品', icon: Backpack },
+  { id: 'calendar', label: '行事曆', icon: Calendar },
+  { id: 'wallet', label: '錢包', icon: Wallet },
+  { id: 'menu', label: '選單', icon: Menu }
 ];
 
 export function RightToolbar() {
@@ -28,7 +28,6 @@ export function RightToolbar() {
   const toggleRightRail = useGameStore((s) => s.toggleRightRail);
   const gameState = useGameStore((s) => s.gameState);
 
-  // Hide toolbar during full-screen VN
   if (gameState?.activeScene) return null;
 
   const unreadCount = gameState
@@ -55,7 +54,7 @@ export function RightToolbar() {
               aria-pressed={isActive}
               onClick={() => toggleModal(item.id)}
             >
-              <Icon size={20} />
+              <Icon size={20} strokeWidth={2} />
               {!collapsed && <span>{item.label}</span>}
               {item.id === 'phone' && unreadCount > 0 && (
                 <span className="rail-badge">{unreadCount}</span>

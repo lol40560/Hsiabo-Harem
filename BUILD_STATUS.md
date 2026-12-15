@@ -19,7 +19,7 @@
 - `pnpm run typecheck`: PASS (4/4 TypeScript projects exit 0)
 - `pnpm run build`: PASS (`apps/game/dist` clean, no reference/ or scripts_readable/)
 - `pnpm run test`: PASS (Vitest 3 files / 14 tests passed, including all 307 scene walkability, 32 endings, 7 routes, calendar boundaries, MUN prepared/unprepared, minigames, 10 slots, Device A/B conflict)
-- `pnpm run test:e2e`: PASS (Chrome headless E2E across `/`, `/play`, VN, Phaser movement, 7-button modal persistence, responsive 1440×900 / 1280×720 / 1024×768 / 390×844 screenshots in `tests/e2e/screenshots/`, reload persistence, Device A/B sync conflict, QA Asset Swap, 0 console errors, 0 page errors, 0 404s, 0 external requests)
+- `pnpm run test:e2e`: PASS (Chrome headless E2E across `/`, `/play`, 3-step New Game wizard, VN typewriter, Phaser movement + mobile D-pad check at 390×844, 7-button modal persistence without Phaser remount, responsive 1440×900 / 1280×720 / 1024×768 / 390×844 screenshots in `tests/e2e/screenshots/` with v3.0 baselines preserved in `tests/e2e/screenshots-before/`, Classroom travel, Phone/Calendar/Vocab, reload persistence, Device A/B sync conflict, Developer Mode hiding/enable, QA Asset Swap, 0 console errors, 0 page errors, 0 404s, 0 external requests)
 
 ## Live Local Preview URL
 - `http://127.0.0.1:5173/` (Landing shell)
@@ -39,3 +39,4 @@
 - [x] Milestone 3: Phaser 3 24-map isometric world
 - [x] Milestone 4: Polished UI, Phone OS, VN, Minigames & Platform Screens
 - [x] Milestone 5–7: Vitest, Playwright E2E, Visual Screenshot Audit, Live Preview Launch
+- [x] Milestone v3.1 UI & Experience Overhaul: 2.5D schematic isometric furniture (`isoFurniture.ts`) + real depth-sorting + indoor walls/sunbeams + Developer Mode gating, Anime School-Life Palette & HUD/Toolbar redesign, Purpose-built 7 Sidebar Panels, Vector Icon Phone OS + Chat UI, Galgame Multi-Portrait Typewriter VN, Bespoke 5 Mini-game modes, Cinematic Title Screen + 3-Step New Game Flow, Mobile 390×844 touch D-pad & responsive spacing.

@@ -1,7 +1,32 @@
 import { useState } from 'react';
 import { type Difficulty } from '@hsiabo/game-core';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookOpen,
+  Calendar,
+  Check,
+  ChevronRight,
+  Compass,
+  FolderOpen,
+  KeyRound,
+  Play,
+  RotateCcw,
+  Settings,
+  Sparkles,
+  UserCheck
+} from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { AssetImage } from './components/AssetImage';
+
+const DIFFICULTY_CARDS: Array<{ id: Difficulty; title: string; badge: string; desc: string }> = [
+  { id: 'easy', title: '悠閒日常 Easy', badge: '體力 ×0.75', desc: '較充裕的體力與餘裕，輕鬆探索校園與所有支線。' },
+  { id: 'normal', title: '標準學期 Normal', badge: '推薦平衡', desc: '忠實呈現課業、社團、戀愛與時間分配的原汁節奏。' },
+  { id: 'hard', title: '高張力挑戰 Hard', badge: '高壓排程', desc: '更嚴格的體力與時間管理，每一步都要精打細算。' }
+];
+
+const PRESET_NAMES = ['春櫻第一週目', 'Rizz 制霸路線', '學霸兼修線'];
 
 export function InviteAndMenu() {
   const playScreen = useGameStore((s) => s.playScreen);
@@ -10,6 +35,7 @@ export function InviteAndMenu() {
   const user = useGameStore((s) => s.user);
   const slots = useGameStore((s) => s.slots);
   const accountMeta = useGameStore((s) => s.accountMeta);
+  const developerMode = useGameStore((s) => s.developerMode);
 
   const redeemInviteCode = useGameStore((s) => s.redeemInviteCode);
   const signInAsGuest = useGameStore((s) => s.signInAsGuest);
@@ -20,8 +46,12 @@ export function InviteAndMenu() {
 
   const [inviteInput, setInviteInput] = useState('HSIABO-DEMO');
   const [inviteFeedback, setInviteFeedback] = useState<{ ok?: boolean; msg: string } | null>(null);
+  const [showAccountSwitch, setShowAccountSwitch] = useState(false);
+
+  // Progressive New Game flow (0 = Title Menu, 1 = Difficulty, 2 = Name & Slot, 3 = Confirm)
+  const [newGameStep, setNewGameStep] = useState<0 | 1 | 2 | 3>(0);
   const [newDifficulty, setNewDifficulty] = useState<Difficulty>('normal');
-  const [newName, setNewName] = useState('第一條時間線');
+  const [newName, setNewName] = useState('春櫻第一週目');
   const [newSlotId, setNewSlotId] = useState('slot_1');
   const [fictionalRomanceQa, setFictionalRomanceQa] = useState(false);
 
@@ -34,109 +64,283 @@ export function InviteAndMenu() {
   };
 
   return (
-    <div className="landing-shell" style={{ minHeight: '100vh', justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-      <div className="modal-panel" style={{ maxWidth: 820, maxHeight: '92vh' }}>
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <strong>Hsiabo&apos;s Harem</strong>
-            <span className="badge badge-preview">LOCAL PREVIEW</span>
-            <span className="badge">{user?.displayName ?? '載入中'}</span>
-          </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button type="button" className="btn btn-sm" onClick={() => navigateTo('landing')}>
-              返回官網
-            </button>
-          </div>
+    <div className="title-screen-root">
+      {/* Full-bleed atmospheric anime backdrop (replaceable through Asset Registry) */}
+      <div className="title-backdrop-layer">
+        <AssetImage
+          logicalKey="ui/title.webp"
+          alt="Hsiabo's Harem Title Art"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.44,
+            transform: 'scale(1.03)'
+          }}
+        />
+        <div className="title-backdrop-scrim" />
+      </div>
+
+      {/* Minimal top bar */}
+      <header
+        style={{
+          position: 'relative',
+          zIndex: 3,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '16px 28px',
+          flexWrap: 'wrap',
+          gap: 10
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span className="badge badge-sakura">Year 1 · March 1st</span>
+          <span style={{ fontSize: 12, color: 'rgba(255,247,236,0.72)' }}>
+            Taipei Campus &amp; Japan Trip Simulation
+          </span>
         </div>
 
-        <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {playScreen === 'invite' ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <h2 style={{ margin: 0 }}>邀請碼與本地預覽登入（Local Preview Gate）</h2>
-              <p style={{ margin: 0, fontSize: 13, color: '#d5cfe3' }}>
-                這是一個本地模擬登入與演示邀請介面（非真實 OAuth 或線上加密驗證）。您可以使用演示邀請碼 <code>HSIABO-DEMO</code> 或直接以本機訪客身份進入。
-              </p>
-              <form onSubmit={handleRedeem} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <input
-                  className="input"
-                  style={{ maxWidth: 260 }}
-                  value={inviteInput}
-                  onChange={(e) => setInviteInput(e.target.value)}
-                  placeholder="輸入邀請碼（例如 HSIABO-DEMO）"
-                  aria-label="邀請碼輸入框"
-                />
-                <button type="submit" className="btn btn-primary">驗證邀請碼</button>
-              </form>
-              {inviteFeedback && (
-                <div className={`badge ${inviteFeedback.ok ? '' : 'badge-warn'}`} style={{ padding: '6px 10px', borderRadius: 8 }}>
-                  {inviteFeedback.msg}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setPlayScreen(playScreen === 'invite' ? 'menu' : 'invite')}
+          >
+            <UserCheck size={14} /> {user?.displayName ?? '訪客'}
+          </button>
+          <button type="button" className="btn btn-sm" onClick={() => navigateTo('landing')}>
+            <ArrowLeft size={14} /> 返回官網
+          </button>
+        </div>
+      </header>
+
+      {/* Main Title / Invite Composition */}
+      {playScreen === 'invite' ? (
+        <main className="title-foreground" style={{ justifyContent: 'center' }}>
+          <div
+            className="surface-paper"
+            style={{
+              width: '100%',
+              maxWidth: 540,
+              borderRadius: 24,
+              padding: 26,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 16,
+              boxShadow: '0 24px 56px rgba(15, 12, 26, 0.55)'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 12,
+                  background: '#f7e5ec',
+                  color: '#9e2b54',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                <KeyRound size={20} />
+              </span>
+              <div>
+                <h2 style={{ margin: 0, fontSize: 20, fontFamily: 'var(--font-display)' }}>
+                  開啟本地遊戲預覽
+                </h2>
+                <div style={{ fontSize: 12, color: '#5c546d' }}>
+                  輸入演示邀請碼 <code>HSIABO-DEMO</code> 或以本機訪客身份進入
                 </div>
-              )}
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', borderTop: '1px solid var(--border-subtle)', paddingTop: 12 }}>
-                <button type="button" className="btn btn-sky" onClick={() => void signInAsGuest()}>
-                  本機訪客直接開始 (Local Guest)
-                </button>
-                <button type="button" className="btn" onClick={() => void signInPreviewProfile('preview_a')}>
-                  切換「預覽帳號 A」（支援裝置同步模擬）
-                </button>
-                <button type="button" className="btn" onClick={() => void signInPreviewProfile('preview_b')}>
-                  切換「預覽帳號 B」（需驗邀請碼）
-                </button>
               </div>
             </div>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 16 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <AssetImage
-                    logicalKey="characters/hsiabo/vn/smile.png"
-                    alt="Hsiabo"
-                    style={{ width: 64, height: 96, objectFit: 'contain' }}
-                  />
-                  <div>
-                    <h2 style={{ margin: 0 }}>主選單 (Main Menu)</h2>
-                    <div style={{ fontSize: 12, color: '#cfc8de' }}>
-                      圖鑑解鎖：{accountMeta.unlockedEndings.length}/32 結局 · {accountMeta.achievements.length}/21 成就
-                    </div>
-                  </div>
-                </div>
 
+            <form onSubmit={handleRedeem} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <input
+                className="input input-light"
+                style={{ flex: 1, minWidth: 180 }}
+                value={inviteInput}
+                onChange={(e) => setInviteInput(e.target.value)}
+                placeholder="輸入邀請碼（例如 HSIABO-DEMO）"
+                aria-label="邀請碼輸入框"
+              />
+              <button type="submit" className="btn btn-primary">驗證進入</button>
+            </form>
+
+            {inviteFeedback && (
+              <div
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: 10,
+                  fontSize: 12,
+                  background: inviteFeedback.ok ? '#eaf5ee' : '#fdeced',
+                  color: inviteFeedback.ok ? '#1f6a42' : '#9c2c38',
+                  border: `1px solid ${inviteFeedback.ok ? '#a8d8ba' : '#ebb2b8'}`
+                }}
+              >
+                {inviteFeedback.msg}
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="btn btn-sky"
+              style={{ justifyContent: 'center', padding: '11px 16px' }}
+              onClick={() => void signInAsGuest()}
+            >
+              <Play size={15} /> 以本機訪客身份直接開始
+            </button>
+
+            <div style={{ borderTop: '1px solid rgba(41, 38, 56, 0.1)', paddingTop: 10 }}>
+              <button
+                type="button"
+                className="btn btn-light btn-sm"
+                onClick={() => setShowAccountSwitch((v) => !v)}
+              >
+                {showAccountSwitch ? '隱藏本機預覽帳號切換' : '展開本機預覽帳號切換（雙裝置測試用）'}
+              </button>
+              {showAccountSwitch && (
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+                  <button type="button" className="btn btn-light btn-sm" onClick={() => void signInPreviewProfile('preview_a')}>
+                    切換「預覽帳號 A」
+                  </button>
+                  <button type="button" className="btn btn-light btn-sm" onClick={() => void signInPreviewProfile('preview_b')}>
+                    切換「預覽帳號 B」（需驗碼）
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </main>
+      ) : (
+        <main className="title-foreground">
+          {/* Left Hero Brand & Key Character */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 520 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span
+                style={{
+                  padding: '4px 12px',
+                  borderRadius: 999,
+                  background: 'rgba(229, 169, 189, 0.2)',
+                  border: '1px solid rgba(229, 169, 189, 0.45)',
+                  color: '#ffdbe7',
+                  fontSize: 12,
+                  fontWeight: 700
+                }}
+              >
+                <Sparkles size={12} style={{ marginRight: 5, verticalAlign: '-1px' }} />
+                高一春季校園模擬 · 台北篇 / 日本篇
+              </span>
+            </div>
+
+            <div>
+              <h1
+                style={{
+                  margin: 0,
+                  fontSize: 'clamp(36px, 5vw, 56px)',
+                  fontFamily: 'var(--font-display)',
+                  lineHeight: 1.08,
+                  color: 'var(--surface-ivory)',
+                  textShadow: '0 8px 32px rgba(0, 0, 0, 0.55)'
+                }}
+              >
+                Hsiabo&apos;s
+                <span style={{ display: 'block', color: 'var(--accent-sakura)' }}>Harem</span>
+              </h1>
+              <p style={{ margin: '10px 0 0', color: '#dfd8ee', fontSize: 14, letterSpacing: '0.03em' }}>
+                Born to Rizz · Forced to Annotate · Destined to Book
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 18, marginTop: 6 }}>
+              <div
+                style={{
+                  borderRadius: 20,
+                  padding: '10px 14px 0',
+                  background: 'linear-gradient(180deg, rgba(255,247,236,0.12), rgba(229,169,189,0.14))',
+                  border: '1px solid rgba(255,247,236,0.18)',
+                  backdropFilter: 'blur(8px)'
+                }}
+              >
+                <AssetImage
+                  logicalKey="characters/hsiabo/vn/smile.png"
+                  alt="Hsiabo"
+                  style={{ width: 92, height: 136, objectFit: 'contain', display: 'block' }}
+                />
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 4 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
+                  <BookOpen size={15} color="var(--accent-sky)" />
+                  <span>結局圖鑑：<strong>{accountMeta.unlockedEndings.length}</strong> / 32</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
+                  <Award size={15} color="var(--accent-gold)" />
+                  <span>生涯成就：<strong>{accountMeta.achievements.length}</strong> / 21</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
+                  <FolderOpen size={15} color="var(--accent-sakura)" />
+                  <span>時間線紀錄：<strong>{slots.length}</strong> / 10</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Vertical Anime Menu OR Progressive 3-Step New Game Flow */}
+          <div style={{ width: '100%', maxWidth: 420 }}>
+            {newGameStep === 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className={`title-menu-btn ${latestSlot ? 'primary' : ''}`}
                   data-testid="menu-continue-btn"
                   disabled={!latestSlot}
                   onClick={() => latestSlot && void loadFromSlot(latestSlot.slotId)}
                 >
-                  繼續遊戲 (Continue){latestSlot ? ` · ${latestSlot.name} (Day ${latestSlot.dayIndex})` : ' · 無存檔'}
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Play size={17} />
+                    <span style={{ textAlign: 'left' }}>
+                      <div>繼續遊戲 Continue</div>
+                      <div style={{ fontSize: 11, fontWeight: 500, opacity: 0.85 }}>
+                        {latestSlot ? `${latestSlot.name} · Day ${latestSlot.dayIndex}` : '尚無遊玩存檔'}
+                      </div>
+                    </span>
+                  </span>
+                  <ChevronRight size={18} />
                 </button>
 
                 <button
                   type="button"
-                  className="btn"
+                  className={`title-menu-btn ${!latestSlot ? 'primary' : ''}`}
+                  data-testid="menu-open-newgame-flow-btn"
+                  onClick={() => setNewGameStep(1)}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Compass size={17} color={!latestSlot ? 'var(--bg-midnight)' : 'var(--accent-sakura)'} />
+                    <span>開啟新時間線 New Game</span>
+                  </span>
+                  <ChevronRight size={18} />
+                </button>
+
+                <button
+                  type="button"
+                  className="title-menu-btn"
                   data-testid="menu-slots-btn"
                   onClick={() => {
                     setPlayScreen('world');
                     openModal('menu');
                   }}
                 >
-                  管理 10 個時間線存檔 ({slots.length}/10)
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Calendar size={17} color="var(--accent-sky)" />
+                    <span>時間線存檔管理 ({slots.length}/10)</span>
+                  </span>
+                  <ChevronRight size={18} />
                 </button>
 
                 <button
                   type="button"
-                  className="btn"
-                  onClick={() => {
-                    setPlayScreen('world');
-                    openModal('social');
-                  }}
-                >
-                  本地帳號 / 好友 / 排行榜預覽
-                </button>
-
-                <button
-                  type="button"
-                  className="btn"
+                  className="title-menu-btn"
                   disabled={!accountMeta.ngPlusUnlocked && accountMeta.unlockedEndings.length === 0}
                   onClick={() => {
                     void startNewGame({
@@ -148,88 +352,261 @@ export function InviteAndMenu() {
                     });
                   }}
                 >
-                  New Game+（{accountMeta.ngPlusUnlocked || accountMeta.unlockedEndings.length > 0 ? '已解鎖！' : '需先完成任一主線結局'}）
-                </button>
-
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  onClick={() => setPlayScreen('invite')}
-                >
-                  切換本地預覽帳號 / 邀請碼畫面
-                </button>
-              </div>
-
-              <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <h3 style={{ margin: 0 }}>開啟新時間線 (New Game)</h3>
-                <label style={{ fontSize: 12 }}>
-                  時間線名稱
-                  <input
-                    className="input"
-                    value={newName}
-                    onChange={(e) => setNewName(e.target.value)}
-                    style={{ marginTop: 4 }}
-                  />
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                  <label style={{ fontSize: 12 }}>
-                    存檔槽位
-                    <select
-                      className="input"
-                      value={newSlotId}
-                      onChange={(e) => setNewSlotId(e.target.value)}
-                      style={{ marginTop: 4 }}
-                    >
-                      {Array.from({ length: 10 }, (_, i) => `slot_${i + 1}`).map((id) => (
-                        <option key={id} value={id}>{id}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ fontSize: 12 }}>
-                    難度 (可隨時調整)
-                    <select
-                      className="input"
-                      value={newDifficulty}
-                      onChange={(e) => setNewDifficulty(e.target.value as Difficulty)}
-                      style={{ marginTop: 4 }}
-                    >
-                      <option value="easy">Easy（體力消耗×0.75）</option>
-                      <option value="normal">Normal（標準平衡）</option>
-                      <option value="hard">Hard（高挑戰）</option>
-                    </select>
-                  </label>
-                </div>
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12, cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    checked={fictionalRomanceQa}
-                    onChange={(e) => setFictionalRomanceQa(e.target.checked)}
-                  />
-                  <span>
-                    啟用「原創虛構同儕戀愛預覽閘門」(QA Fixture Mode)。預設關閉以符合一般公開設定；開啟後可在無真人影像的虛構設定下完整測試 7 條戀愛分支。
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <RotateCcw size={17} color="var(--accent-lavender)" />
+                    <span>
+                      New Game+（{accountMeta.ngPlusUnlocked || accountMeta.unlockedEndings.length > 0 ? '已解鎖' : '需完成任一結局'}）
+                    </span>
                   </span>
-                </label>
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  data-testid="menu-new-game-btn"
-                  onClick={() =>
-                    void startNewGame({
-                      slotId: newSlotId,
-                      name: newName,
-                      difficulty: newSlotId ? newDifficulty : 'normal',
-                      fictionalRomanceEnabled: fictionalRomanceQa,
-                      giaFictionalPeerApproved: fictionalRomanceQa
-                    })
-                  }
-                >
-                  確認開啟新遊戲
+                  <ChevronRight size={18} />
                 </button>
+
+                <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ flex: 1, justifyContent: 'center' }}
+                    onClick={() => {
+                      setPlayScreen('world');
+                      openModal('items');
+                    }}
+                  >
+                    <BookOpen size={14} /> 回憶與成就
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ flex: 1, justifyContent: 'center' }}
+                    onClick={() => {
+                      setPlayScreen('world');
+                      openModal('menu');
+                    }}
+                  >
+                    <Settings size={14} /> 系統設定
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
-        </div>
-      </div>
+            ) : (
+              <div
+                className="surface-paper"
+                data-testid="new-game-wizard"
+                style={{
+                  borderRadius: 22,
+                  padding: 22,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 14,
+                  boxShadow: '0 24px 50px rgba(10, 8, 22, 0.55)'
+                }}
+              >
+                {/* Stepper indicator */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#9e2b54' }}>
+                    STEP {newGameStep} / 3 · {newGameStep === 1 ? '選擇學期步調' : newGameStep === 2 ? '命名與時間線書籤' : '啟程前確認'}
+                  </div>
+                  <button type="button" className="btn btn-light btn-sm" onClick={() => setNewGameStep(0)}>
+                    取消
+                  </button>
+                </div>
+
+                {newGameStep === 1 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {DIFFICULTY_CARDS.map((card) => {
+                      const selected = newDifficulty === card.id;
+                      return (
+                        <button
+                          key={card.id}
+                          type="button"
+                          data-testid={`difficulty-card-${card.id}`}
+                          onClick={() => setNewDifficulty(card.id)}
+                          style={{
+                            textAlign: 'left',
+                            padding: 12,
+                            borderRadius: 14,
+                            border: selected ? '2px solid #9e2b54' : '1px solid rgba(41,38,56,0.14)',
+                            background: selected ? '#fdf0f5' : '#fffaf3',
+                            cursor: 'pointer',
+                            fontFamily: 'inherit',
+                            color: 'var(--bg-midnight)'
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                            <strong style={{ fontSize: 14 }}>{card.title}</strong>
+                            <span style={{ fontSize: 11, fontWeight: 700, color: selected ? '#9e2b54' : '#5c546d' }}>
+                              {card.badge}
+                            </span>
+                          </div>
+                          <div style={{ fontSize: 12, color: '#5c546d', lineHeight: 1.45 }}>{card.desc}</div>
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      data-testid="newgame-step1-next"
+                      style={{ justifyContent: 'center', marginTop: 4 }}
+                      onClick={() => setNewGameStep(2)}
+                    >
+                      下一步：設定時間線 <ArrowRight size={15} />
+                    </button>
+                  </div>
+                )}
+
+                {newGameStep === 2 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <label style={{ fontSize: 12, fontWeight: 700, color: '#4c465e' }}>
+                      時間線名稱
+                      <input
+                        className="input input-light"
+                        data-testid="newgame-name-input"
+                        value={newName}
+                        onChange={(e) => setNewName(e.target.value)}
+                        style={{ marginTop: 6 }}
+                      />
+                    </label>
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      {PRESET_NAMES.map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          className="btn btn-light btn-sm"
+                          onClick={() => setNewName(preset)}
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: '#4c465e', marginBottom: 6 }}>
+                        選擇存檔書籤槽位
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6 }}>
+                        {Array.from({ length: 10 }, (_, i) => `slot_${i + 1}`).map((id) => {
+                          const existing = slots.find((s) => s.slotId === id);
+                          const active = newSlotId === id;
+                          return (
+                            <button
+                              key={id}
+                              type="button"
+                              onClick={() => setNewSlotId(id)}
+                              style={{
+                                padding: '7px 4px',
+                                borderRadius: 10,
+                                border: active ? '2px solid #9e2b54' : '1px solid rgba(41,38,56,0.14)',
+                                background: active ? '#fdf0f5' : '#fffaf3',
+                                fontSize: 11,
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                                color: 'var(--bg-midnight)'
+                              }}
+                              title={existing ? `已存在：${existing.name}` : '空白書籤'}
+                            >
+                              <div>#{id.replace('slot_', '')}</div>
+                              <div style={{ fontSize: 9, fontWeight: 500, color: '#6b627e' }}>
+                                {existing ? `D${existing.dayIndex}` : '空白'}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                      <button type="button" className="btn btn-light" onClick={() => setNewGameStep(1)}>
+                        <ArrowLeft size={14} /> 上一步
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        data-testid="newgame-step2-next"
+                        onClick={() => setNewGameStep(3)}
+                      >
+                        下一步：啟程確認 <ArrowRight size={15} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {newGameStep === 3 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <div
+                      style={{
+                        padding: 14,
+                        borderRadius: 14,
+                        background: '#f7efe5',
+                        border: '1px solid rgba(41,38,56,0.1)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 6,
+                        fontSize: 13
+                      }}
+                    >
+                      <div>時間線：<strong>{newName || '第一條時間線'}</strong></div>
+                      <div>書籤位置：<strong>{newSlotId}</strong></div>
+                      <div>學期難度：<strong>{DIFFICULTY_CARDS.find((c) => c.id === newDifficulty)?.title}</strong></div>
+                      <div style={{ fontSize: 12, color: '#5c546d', marginTop: 2 }}>
+                        故事將從 Year 1 三月一日星期一早晨 07:00 開始。
+                      </div>
+                    </div>
+
+                    {developerMode && (
+                      <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 11, color: '#5c546d', cursor: 'pointer' }}>
+                        <input
+                          type="checkbox"
+                          checked={fictionalRomanceQa}
+                          onChange={(e) => setFictionalRomanceQa(e.target.checked)}
+                        />
+                        <span>Developer QA: 啟用「原創虛構同儕戀愛預覽閘門」</span>
+                      </label>
+                    )}
+
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                      <button type="button" className="btn btn-light" onClick={() => setNewGameStep(2)}>
+                        <ArrowLeft size={14} /> 上一步
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        data-testid="menu-new-game-btn"
+                        onClick={() =>
+                          void startNewGame({
+                            slotId: newSlotId,
+                            name: newName,
+                            difficulty: newDifficulty,
+                            fictionalRomanceEnabled: fictionalRomanceQa,
+                            giaFictionalPeerApproved: fictionalRomanceQa
+                          })
+                        }
+                      >
+                        <Check size={15} /> 啟程進入校園
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </main>
+      )}
+
+      {/* Quiet bottom bar */}
+      <footer
+        style={{
+          position: 'relative',
+          zIndex: 3,
+          padding: '12px 28px',
+          fontSize: 11,
+          color: 'rgba(255,247,236,0.52)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 8
+        }}
+      >
+        <span>Hsiabo&apos;s Harem · Local Web Preview Build</span>
+        <span>Placeholder art assets replaceable via Asset Registry</span>
+      </footer>
     </div>
   );
 }

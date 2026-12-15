@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GAMEPLAY_CONFIG, type CharacterId } from '@hsiabo/content';
 import { getDayIndex } from '@hsiabo/game-core';
+import { Award, Eye, EyeOff, Pause, Play, Sparkles, Timer } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
 
@@ -22,7 +23,7 @@ export function RizzMinigame() {
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
   const [misses, setMisses] = useState(0);
-  const [feedback, setFeedback] = useState('按住 [Space] 或下方按鈕開始盯梢觀察！');
+  const [feedback, setFeedback] = useState('按住 [Space] 或長按觀察鈕鎖定視線！');
 
   const holdingRef = useRef(false);
   const cycleSafeAwardedRef = useRef(false);
@@ -55,23 +56,18 @@ export function RizzMinigame() {
     [commitRizz, gameState, targetChar]
   );
 
-  // Pause on window blur / visibilitychange
   useEffect(() => {
     const onBlur = () => {
       if (started && !finished) {
         holdingRef.current = false;
         setPaused(true);
-        setFeedback('視窗失去焦點，Rizz 回合已安全暫停並重設按住狀態');
+        setFeedback('視窗離開焦點，已安全暫停觀察');
       }
     };
     window.addEventListener('blur', onBlur);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) onBlur();
-    });
     return () => window.removeEventListener('blur', onBlur);
   }, [started, finished]);
 
-  // Monotonic game loop
   useEffect(() => {
     if (!started || finished || paused) return;
     lastTickRef.current = performance.now();
@@ -84,7 +80,7 @@ export function RizzMinigame() {
       setTimeLeftMs((prev) => {
         const next = prev - dt;
         if (next <= 0) {
-          setTimeout(() => endRound('時間到！回合順利完成', score, misses, false), 0);
+          setTimeout(() => endRound('下課鐘響！回合順利完成', score, misses, false), 0);
           return 0;
         }
         return next;
@@ -99,7 +95,7 @@ export function RizzMinigame() {
           isFakeTurnRef.current = Math.random() < profile.fakeProbability;
           setPhase('warning');
           setFrameIdx(2);
-          setFeedback('⚠ 肩膀動了！準備放開！');
+          setFeedback('警戒！肩膀移動了，準備鬆手！');
         }
       } else if (phase === 'warning') {
         if (cueTimerRef.current >= warningDurationRef.current) {
@@ -108,11 +104,11 @@ export function RizzMinigame() {
             setPhase('holding_safe');
             setFrameIdx(1);
             cycleSafeAwardedRef.current = false;
-            setFeedback('假動作回頭！安全過關，繼續觀察');
+            setFeedback('假動作虛驚一場！繼續鎖定');
           } else {
             setPhase('turning');
             setFrameIdx(3);
-            setFeedback('❗ 正在轉頭！快鬆手！');
+            setFeedback('正在轉頭！快放開按鍵！');
           }
         }
       } else if (phase === 'turning') {
@@ -125,14 +121,14 @@ export function RizzMinigame() {
             setCombo(0);
             setMisses((m) => {
               const nm = m + 1;
-              setFeedback(`💥 被抓包對視！失誤 ${nm}/3`);
+              setFeedback(`對到眼了！被察覺 ${nm}/3 次`);
               if (nm >= GAMEPLAY_CONFIG.rizz.maxMisses) {
-                setTimeout(() => endRound('被發現三次，回合提前結束！', score, nm, false), 0);
+                setTimeout(() => endRound('被察覺三次，悄悄移回視線！', score, nm, false), 0);
               }
               return nm;
             });
           } else {
-            setFeedback('安全躲過！可再次按住繼續觀察');
+            setFeedback('完美假裝低頭看筆記！');
           }
         }
       } else if (phase === 'turned') {
@@ -153,7 +149,7 @@ export function RizzMinigame() {
   const handleHoldStart = useCallback(() => {
     if (!started || finished || paused) return;
     if (phase === 'turned' || phase === 'turning') {
-      setFeedback('現在對方正回頭看著你，先別動作！');
+      setFeedback('對方正轉過頭，稍等一下再看！');
       return;
     }
     holdingRef.current = true;
@@ -161,7 +157,7 @@ export function RizzMinigame() {
       cueTimerRef.current = 0;
       setPhase('holding_safe');
       setFrameIdx(1);
-      setFeedback('👀 鎖定視線觀察中...');
+      setFeedback('視線鎖定觀察中...');
     }
   }, [started, finished, paused, phase]);
 
@@ -178,7 +174,7 @@ export function RizzMinigame() {
       setScore((s) => s + pts);
       setFrameIdx(0);
       setPhase('idle');
-      setFeedback(`🌟 Perfect 完美時機！+${pts} 分 (Combo ${nextCombo})`);
+      setFeedback(`PERFECT！完美收手 +${pts} 分`);
     } else if (phase === 'warning') {
       const nextCombo = combo + 1;
       const pts = GAMEPLAY_CONFIG.rizz.points.great;
@@ -186,17 +182,16 @@ export function RizzMinigame() {
       setScore((s) => s + pts);
       setFrameIdx(0);
       setPhase('idle');
-      setFeedback(`✨ Great 提早收手！+${pts} 分`);
+      setFeedback(`GREAT！提前閃避 +${pts} 分`);
     } else if (phase === 'holding_safe' && !cycleSafeAwardedRef.current) {
       cycleSafeAwardedRef.current = true;
       setScore((s) => s + GAMEPLAY_CONFIG.rizz.points.good);
       setFrameIdx(0);
       setPhase('idle');
-      setFeedback(`👍 安全觀察 +${GAMEPLAY_CONFIG.rizz.points.good} 分`);
+      setFeedback(`SAFE +${GAMEPLAY_CONFIG.rizz.points.good} 分`);
     }
   }, [started, finished, paused, phase, combo]);
 
-  // Keyboard Space hold/release (prevent page scroll)
   useEffect(() => {
     const onDown = (e: KeyboardEvent) => {
       if (e.code === 'Space') {
@@ -219,42 +214,54 @@ export function RizzMinigame() {
   }, [handleHoldStart, handleHoldRelease]);
 
   const frameKey = `characters/${targetChar}/rizz/turn_0${frameIdx}.png`;
+  const isDanger = phase === 'warning' || phase === 'turning';
+  const grade = score >= 140 ? 'S' : score >= 90 ? 'A' : score >= 45 ? 'B' : 'C';
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="rizz-minigame">
+      {/* HUD Strip */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <div style={{ display: 'flex', gap: 6 }}>
+        <div className="seg-tabs" style={{ padding: 3 }}>
           {(['qvb', 'big_c', 'big_a'] as const).map((c) => (
             <button
               key={c}
               type="button"
               disabled={started}
-              className={`btn btn-sm ${targetChar === c ? 'btn-primary' : ''}`}
+              className={`seg-tab ${targetChar === c ? 'active' : ''}`}
               onClick={() => setTargetChar(c)}
             >
-              對象：{c.toUpperCase()}
+              {c.toUpperCase()}
             </button>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <span className="badge">⏱ {(timeLeftMs / 1000).toFixed(1)}s</span>
-          <span className="badge">分數 {score}</span>
-          <span className="badge">Combo {combo}</span>
-          <span className="badge badge-warn">失誤 {misses}/3</span>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span className="badge badge-preview">
+            <Timer size={12} /> {(timeLeftMs / 1000).toFixed(1)}s
+          </span>
+          <span className="badge badge-sakura">
+            <Sparkles size={12} /> {score} pts · x{combo}
+          </span>
+          <div style={{ display: 'inline-flex', gap: 3 }} title="失誤次數">
+            {[0, 1, 2].map((i) =>
+              i < misses ? <Eye key={i} size={16} color="#e58b88" /> : <EyeOff key={i} size={16} color="#9DBCD8" opacity={0.45} />
+            )}
+          </div>
         </div>
       </div>
 
-      {/* First-Person POV Stage */}
+      {/* Dramatic POV Stage */}
       <div
-        className="card"
         style={{
           position: 'relative',
-          height: 270,
+          height: 290,
+          borderRadius: 18,
           overflow: 'hidden',
+          border: `2px solid ${isDanger ? '#e58b88' : 'rgba(229,169,189,0.45)'}`,
+          boxShadow: isDanger ? 'inset 0 0 42px rgba(229, 139, 136, 0.5)' : '0 12px 32px rgba(0,0,0,0.4)',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
-          padding: 0
+          justifyContent: 'center'
         }}
       >
         <AssetImage
@@ -264,74 +271,97 @@ export function RizzMinigame() {
         />
         <AssetImage
           logicalKey={frameKey}
-          alt={`Rizz cue frame ${frameIdx}`}
-          style={{ position: 'relative', zIndex: 2, height: 220, objectFit: 'contain' }}
+          alt={`Cue ${frameIdx}`}
+          style={{ position: 'relative', zIndex: 2, height: 230, objectFit: 'contain' }}
         />
-        <span className="badge" style={{ position: 'absolute', bottom: 8, left: 10, zIndex: 3 }}>
-          Cue 幀 #{frameIdx} ({phase})
-        </span>
-      </div>
-
-      <div className="card" style={{ padding: 10, textAlign: 'center', fontSize: 13 }}>
-        {feedback}
-      </div>
-
-      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-        {!started && !finished && (
-          <>
-            <button
-              type="button"
-              className="btn btn-primary"
-              data-testid="rizz-start-btn"
-              onClick={() => {
-                setStarted(true);
-                setTimeLeftMs(GAMEPLAY_CONFIG.rizz.roundSeconds * 1000);
-                setScore(0);
-                setCombo(0);
-                setMisses(0);
-                setPhase('idle');
-                setFrameIdx(0);
-              }}
-            >
-              開始 30 秒觀察挑戰
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => endRound('已使用模擬模式結算（不計入排行榜）', 80, 0, true)}
-            >
-              模擬跳過（標記非正式挑戰）
-            </button>
-          </>
-        )}
-
-        {started && (
-          <>
-            <button
-              type="button"
-              className="btn btn-primary"
-              style={{ minWidth: 210, padding: '14px 20px' }}
-              onMouseDown={handleHoldStart}
-              onMouseUp={handleHoldRelease}
-              onMouseLeave={handleHoldRelease}
-              onTouchStart={handleHoldStart}
-              onTouchEnd={handleHoldRelease}
-              onTouchCancel={handleHoldRelease}
-            >
-              按住觀察 / 放開閃避 (Space)
-            </button>
-            <button type="button" className="btn btn-sm" onClick={() => setPaused((p) => !p)}>
-              {paused ? '繼續' : '暫停'}
-            </button>
-          </>
-        )}
-
-        {finished && (
-          <button type="button" className="btn btn-primary" onClick={closeModal}>
-            完成並關閉
-          </button>
+        {isDanger && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 12,
+              right: 12,
+              zIndex: 4,
+              background: '#e58b88',
+              color: '#1b1828',
+              fontWeight: 800,
+              fontSize: 12,
+              padding: '4px 10px',
+              borderRadius: 99
+            }}
+          >
+            ⚠ 快收起視線！
+          </div>
         )}
       </div>
+
+      {!finished ? (
+        <>
+          <div className="surface-glass" style={{ padding: 10, textAlign: 'center', fontSize: 13.5, fontWeight: 600 }}>
+            {feedback}
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+            {!started ? (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  data-testid="rizz-start-btn"
+                  onClick={() => {
+                    setStarted(true);
+                    setTimeLeftMs(GAMEPLAY_CONFIG.rizz.roundSeconds * 1000);
+                    setScore(0);
+                    setCombo(0);
+                    setMisses(0);
+                    setPhase('idle');
+                    setFrameIdx(0);
+                  }}
+                >
+                  <Play size={15} /> 開始 30 秒觀察挑戰
+                </button>
+                <button type="button" className="btn" onClick={() => endRound('已透過模擬模式結算（不計入排行）', 80, 0, true)}>
+                  快速模擬（非排名）
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ minWidth: 240, padding: '15px 22px', fontSize: 15 }}
+                  onMouseDown={handleHoldStart}
+                  onMouseUp={handleHoldRelease}
+                  onMouseLeave={handleHoldRelease}
+                  onTouchStart={handleHoldStart}
+                  onTouchEnd={handleHoldRelease}
+                  onTouchCancel={handleHoldRelease}
+                >
+                  長按觀察 / 放開閃避 (Space)
+                </button>
+                <button type="button" className="btn btn-sm" onClick={() => setPaused((p) => !p)}>
+                  <Pause size={14} /> {paused ? '繼續' : '暫停'}
+                </button>
+              </>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="surface-paper" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+          <div>
+            <div style={{ fontSize: 12, color: 'var(--text-dark-muted)' }}>回合結算成績</div>
+            <strong style={{ fontSize: 18 }}>{feedback}</strong>
+            <div style={{ fontSize: 13, marginTop: 4 }}>得分：{score} · 最高連擊 {combo} · 失誤 {misses}/3</div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ fontSize: 34, fontWeight: 900, color: '#c47490' }}>
+              <Award size={24} style={{ verticalAlign: 'middle' }} /> {grade}
+            </div>
+            <button type="button" className="btn btn-primary" onClick={closeModal}>
+              完成並關閉
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

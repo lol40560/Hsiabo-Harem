@@ -30,7 +30,7 @@ export function App() {
     <div className={reducedMotion ? 'reduced-motion' : ''}>
       {/* Global Toasts */}
       <div className="toast-stack" aria-live="polite">
-        {toasts.map((t) => (
+        {toasts.slice(-2).map((t) => (
           <div key={t.id} className="toast-item" onClick={() => dismissToast(t.id)}>
             {t.text}
           </div>

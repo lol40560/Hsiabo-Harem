@@ -52,7 +52,9 @@ const AccountMetaSchema = z.object({
     preferGreybox: z.boolean(),
     preferGreyboxExplicit: z.boolean().optional(),
     autoSaveEnabled: z.boolean(),
-    presentationThemeMode: z.enum(['follow_time', 'light', 'dark']).default('follow_time')
+    presentationThemeMode: z.enum(['follow_time', 'light', 'dark']).default('follow_time'),
+    vnPresentationMode: z.enum(['aokana', 'classic', 'senren']).optional(),
+    vnPresentationModeExplicit: z.boolean().optional()
   })
 });
 
@@ -251,19 +253,29 @@ export function importSaveJson(jsonText: string): {
 export function validateAccountMeta(raw: unknown): AccountMeta {
   const parsed = AccountMetaSchema.safeParse(raw);
   if (parsed.success) {
+    let settings = { ...parsed.data.settings };
     // Migrate untouched legacy v3.5/v3.6A profiles (where preferGreybox: true was the old default)
     // to production-first rendering while preserving explicit user greybox choices.
-    if (parsed.data.settings.preferGreyboxExplicit === undefined) {
-      return {
-        ...parsed.data,
-        settings: {
-          ...parsed.data.settings,
-          preferGreybox: false,
-          preferGreyboxExplicit: false
-        }
+    if (settings.preferGreyboxExplicit === undefined) {
+      settings = {
+        ...settings,
+        preferGreybox: false,
+        preferGreyboxExplicit: false
       };
     }
-    return parsed.data;
+    // Migrate untouched legacy VN presentation profiles (where classic was default pre-Phase 1B)
+    // to Compact Floating Treatment A while preserving explicit user choices.
+    if (settings.vnPresentationModeExplicit === undefined) {
+      settings = {
+        ...settings,
+        vnPresentationMode: 'aokana',
+        vnPresentationModeExplicit: false
+      };
+    }
+    return {
+      ...parsed.data,
+      settings
+    };
   }
   return createDefaultAccountMeta();
 }

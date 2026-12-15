@@ -198,4 +198,34 @@ describe('Local Saves, Migration, Device Conflict & Social Preview (Acceptance #
     expect(preserved.settings.preferGreybox).toBe(true);
     expect(preserved.settings.preferGreyboxExplicit).toBe(true);
   });
+
+  it('promotes Compact Floating (aokana) as default VN mode, migrates untouched legacy profiles, and preserves explicit choices', () => {
+    const fresh = createDefaultAccountMeta('vn_fresh');
+    expect(fresh.settings.vnPresentationMode).toBe('aokana');
+    expect(fresh.settings.vnPresentationModeExplicit).toBe(false);
+
+    const legacyUntouched = {
+      ...fresh,
+      settings: {
+        ...fresh.settings,
+        vnPresentationMode: 'classic' as const,
+        vnPresentationModeExplicit: undefined
+      }
+    };
+    const migrated = validateAccountMeta(legacyUntouched);
+    expect(migrated.settings.vnPresentationMode).toBe('aokana');
+    expect(migrated.settings.vnPresentationModeExplicit).toBe(false);
+
+    const explicitSenren = {
+      ...fresh,
+      settings: {
+        ...fresh.settings,
+        vnPresentationMode: 'senren' as const,
+        vnPresentationModeExplicit: true
+      }
+    };
+    const preserved = validateAccountMeta(explicitSenren);
+    expect(preserved.settings.vnPresentationMode).toBe('senren');
+    expect(preserved.settings.vnPresentationModeExplicit).toBe(true);
+  });
 });

@@ -297,18 +297,24 @@ export interface GameStoreState {
   loadQaScenario: (scenarioId: string) => Promise<void>;
   setDeveloperMode: (enabled: boolean) => void;
   setShowWorldDebug: (enabled: boolean) => void;
-  setVnProtoMode: (mode: VnProtoMode) => void;
+  setVnProtoMode: (mode: VnProtoMode, explicit?: boolean) => void;
   mobileStep: (dc: number, dr: number) => void;
 }
 
 export type VnProtoMode = 'classic' | 'aokana' | 'senren';
 
+function hasUrlVnProtoOverride(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).has('vnProto');
+}
+
 function resolveInitialVnProtoMode(): VnProtoMode {
-  if (typeof window === 'undefined') return 'classic';
+  if (typeof window === 'undefined') return 'aokana';
   const raw = new URLSearchParams(window.location.search).get('vnProto')?.toLowerCase();
-  if (raw === 'aokana' || raw === '1' || raw === 'true') return 'aokana';
+  if (raw === 'classic' || raw === '0' || raw === 'false') return 'classic';
   if (raw === 'senren' || raw === '2') return 'senren';
-  return 'classic';
+  if (raw === 'aokana' || raw === '1' || raw === 'true') return 'aokana';
+  return 'aokana';
 }
 
 function syncSound(meta: AccountMeta) {
@@ -484,6 +490,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         initialized: true,
         user,
         accountMeta: meta,
+        vnProtoMode: hasUrlVnProtoOverride()
+          ? get().vnProtoMode
+          : meta.settings.vnPresentationMode ?? 'aokana',
         slots,
         corruptBackups: backups,
         activeDeviceId: deviceId,
@@ -521,7 +530,14 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       const user = await cloud.auth.signInAsGuest();
       const meta = await cloud.saves.getAccountMeta(user.userId);
       syncSound(meta);
-      set({ user, accountMeta: meta, playScreen: 'menu' });
+      set({
+        user,
+        accountMeta: meta,
+        vnProtoMode: hasUrlVnProtoOverride()
+          ? get().vnProtoMode
+          : meta.settings.vnPresentationMode ?? 'aokana',
+        playScreen: 'menu'
+      });
       await get().refreshSlotsAndSocial();
       get().pushToast('已切換為本機訪客模式（Local Only）', 'info');
     },
@@ -533,6 +549,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       set({
         user,
         accountMeta: meta,
+        vnProtoMode: hasUrlVnProtoOverride()
+          ? get().vnProtoMode
+          : meta.settings.vnPresentationMode ?? 'aokana',
         gameState: null,
         playScreen: user.inviteRedeemed ? 'menu' : 'invite'
       });
@@ -546,6 +565,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       set({
         user: res.user,
         accountMeta: meta,
+        vnProtoMode: hasUrlVnProtoOverride()
+          ? get().vnProtoMode
+          : meta.settings.vnPresentationMode ?? 'aokana',
         playScreen: res.user.inviteRedeemed ? 'menu' : 'invite'
       });
       await get().refreshSlotsAndSocial();
@@ -605,17 +627,27 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         giaFictionalPeerApproved: opts?.giaFictionalPeerApproved ?? false,
         startWithIntroScene: true
       });
-      await cloud.saves.saveSlot(uid, slotId, fresh);
-      await get().refreshSlotsAndSocial();
+      // Enter the opening VN scene immediately and clear transient menu toasts;
+      // persist slot and refresh secondary lists asynchronously without blocking the first frame.
       set({
         activeSlotId: slotId,
         gameState: fresh,
         route: 'play',
         playScreen: 'world',
+        activeModal: 'none',
+        toasts: []
+      });
+      syncBgmFromState({
+        route: 'play',
+        playScreen: 'world',
+        gameState: fresh,
+        accountMeta: get().accountMeta,
         activeModal: 'none'
       });
-      syncBgmFromState({ route: 'play', playScreen: 'world', gameState: fresh, accountMeta: get().accountMeta, activeModal: 'none' });
-      get().pushToast('新時間線已建立！歡迎來到 Hsiabo 的日常。', 'success');
+      void cloud.saves.saveSlot(uid, slotId, fresh).then(() => get().refreshSlotsAndSocial());
+      if (!fresh.activeScene) {
+        get().pushToast('新時間線已建立！歡迎來到 Hsiabo 的日常。', 'success');
+      }
     },
 
     loadFromSlot: async (slotId) => {
@@ -1182,7 +1214,15 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     setShowWorldDebug: (enabled) => set({ showWorldDebug: enabled }),
 
-    setVnProtoMode: (mode) => set({ vnProtoMode: mode }),
+    setVnProtoMode: (mode, explicit = true) => {
+      set({ vnProtoMode: mode });
+      if (explicit) {
+        void get().updateSettings({
+          vnPresentationMode: mode,
+          vnPresentationModeExplicit: true
+        });
+      }
+    },
 
     mobileStep: (dc, dr) => {
       if (typeof window !== 'undefined') {
@@ -1211,7 +1251,7 @@ if (typeof window !== 'undefined') {
     });
   };
   win.__HSIABO_SET_VN_PROTO__ = (mode: VnProtoMode) => {
-    useGameStore.getState().setVnProtoMode(mode);
+    useGameStore.getState().setVnProtoMode(mode, false);
   };
   win.__HSIABO_AUDIO_TELEMETRY__ = () => soundEngine.getTelemetry();
   win.__HSIABO_ASSET_TELEMETRY__ = () => ({

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { SCENES_BY_ID } from '@hsiabo/content';
 import { useGameStore } from '../store/useGameStore';
 import { WorldCanvasHost } from '../world/WorldCanvasHost';
@@ -19,6 +20,15 @@ export function GameShell() {
     vnProtoMode !== 'classic' && gameState?.activeScene && activeSceneObj?.mode !== 'phone'
   );
 
+  // Defer heavy Phaser mount during the opening fullscreen VN so the first frame paints immediately;
+  // once mounted, WorldCanvasHost never unmounts across modals or subsequent VN scenes.
+  const [worldReady, setWorldReady] = useState(() => !gameState?.activeScene);
+  useEffect(() => {
+    if (gameState && !gameState.activeScene && !worldReady) {
+      setWorldReady(true);
+    }
+  }, [gameState, worldReady]);
+
   const shellModeClass = viewport.isMobilePortrait
     ? 'shell-mobile-portrait'
     : viewport.isMobileLandscape
@@ -38,8 +48,8 @@ export function GameShell() {
           : 'desktop'
       }
     >
-      {/* Persistent Phaser World Canvas: never unmounted on modal switches or viewport resizes */}
-      <WorldCanvasHost />
+      {/* Persistent Phaser World Canvas: mounted once ready and never unmounted across modals or resizes */}
+      {worldReady && <WorldCanvasHost />}
 
       {!gameState && (
         <div

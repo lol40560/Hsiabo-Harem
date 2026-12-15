@@ -437,6 +437,7 @@ export function VNOverlay() {
           lineSpeakerName={lineSpeakerDef?.displayName ?? lineSpeakerId}
           lineSpeakerPortraitKey={activeSpeakerPortraitKey}
           stagePortraits={stagePortraits}
+          totalCastCount={stageCastAll.length}
           visibleChoices={visibleChoices}
           hasSeenBefore={hasSeenBefore}
           showCg={showCg}

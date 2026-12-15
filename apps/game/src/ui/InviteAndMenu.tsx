@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { type Difficulty } from '@hsiabo/game-core';
 import {
   ArrowLeft,
@@ -55,6 +55,18 @@ export function InviteAndMenu() {
   const [newName, setNewName] = useState('春櫻第一週目');
   const [newSlotId, setNewSlotId] = useState('slot_1');
   const [fictionalRomanceQa, setFictionalRomanceQa] = useState(false);
+
+  // Warm-preload the opening bedroom scene background while the player walks through the New Game wizard
+  useEffect(() => {
+    if (newGameStep < 1 || typeof Image === 'undefined') return;
+    const tier = typeof window !== 'undefined' && (window.innerWidth <= 767 || window.innerHeight <= 500) ? 'mobile' : 'desktop';
+    const resolved = useGameStore.getState().resolveAsset('backgrounds/vn/bedroom_morning.webp', tier);
+    if (resolved?.url) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = resolved.url;
+    }
+  }, [newGameStep]);
 
   const latestSlot = slots.length > 0 ? [...slots].sort((a, b) => b.updatedAtIso.localeCompare(a.updatedAtIso))[0] : null;
 

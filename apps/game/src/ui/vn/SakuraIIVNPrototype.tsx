@@ -41,6 +41,7 @@ export interface SakuraIIVNPrototypeProps {
   lineSpeakerName: string;
   lineSpeakerPortraitKey: string | null;
   stagePortraits: StagePortraitItem[];
+  totalCastCount?: number;
   visibleChoices: ReturnType<typeof getVisibleChoices>;
   hasSeenBefore: boolean;
   showCg: boolean;
@@ -94,6 +95,7 @@ export function SakuraIIVNPrototype({
   lineSpeakerName,
   lineSpeakerPortraitKey,
   stagePortraits,
+  totalCastCount = 0,
   visibleChoices,
   hasSeenBefore,
   showCg,
@@ -127,7 +129,7 @@ export function SakuraIIVNPrototype({
 
   return (
     <div
-      className="s2-vn-root"
+      className={`s2-vn-root vn-tone-${vnTone}`}
       data-testid="vn-overlay"
       data-theme-family="visual-novel"
       data-vn-tone={vnTone}
@@ -174,6 +176,12 @@ export function SakuraIIVNPrototype({
                 />
               </div>
             ))}
+          </div>
+        )}
+
+        {!hideUi && totalCastCount > 3 && (
+          <div className="s2-multicast-chip" data-testid="vn-multicast-pill">
+            同場 {totalCastCount} 人輪替
           </div>
         )}
 

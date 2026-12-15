@@ -349,6 +349,8 @@ export interface AccountMeta {
     preferGreyboxExplicit?: boolean;
     autoSaveEnabled: boolean;
     presentationThemeMode?: PresentationThemeMode;
+    vnPresentationMode?: 'aokana' | 'classic' | 'senren';
+    vnPresentationModeExplicit?: boolean;
   };
 }
 

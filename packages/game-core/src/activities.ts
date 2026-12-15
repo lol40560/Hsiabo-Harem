@@ -119,7 +119,9 @@ export function createDefaultAccountMeta(accountId = 'local_guest'): AccountMeta
       preferGreybox: false,
       preferGreyboxExplicit: false,
       autoSaveEnabled: true,
-      presentationThemeMode: 'follow_time'
+      presentationThemeMode: 'follow_time',
+      vnPresentationMode: 'aokana',
+      vnPresentationModeExplicit: false
     }
   };
 }

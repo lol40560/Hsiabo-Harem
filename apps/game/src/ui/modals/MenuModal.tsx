@@ -520,7 +520,7 @@ export function MenuModal() {
                   />
                 </label>
                 <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13, gap: 10 }}>
-                  <span>Sakura II VN 原型視窗模式（僅原型比較）</span>
+                  <span>VN 介面呈現模式 (Visual Novel Presentation)</span>
                   <select
                     className="select"
                     data-testid="select-vn-proto-mode"
@@ -528,9 +528,9 @@ export function MenuModal() {
                     onChange={(e) => setVnProtoMode(e.target.value as VnProtoMode)}
                     style={{ width: 'auto', minWidth: 210 }}
                   >
-                    <option value="classic">Classic v3.6B（現有預設）</option>
-                    <option value="aokana">Sakura II 原型 A — Aokana 教室玻璃</option>
-                    <option value="senren">Sakura II 原型 B — Senren 絲絨水彩</option>
+                    <option value="aokana">Sakura II Compact Floating（預設）</option>
+                    <option value="senren">Sakura II — Senren 絲絨水彩</option>
+                    <option value="classic">Classic v3.6B（傳統版面）</option>
                   </select>
                 </label>
               </>

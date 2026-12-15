@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "milestone": "v3.6A",
+  "generatedAtIso": "2026-12-15T14:22:01.010Z",
+  "pipelineConfigSha256": "995d21732e0f90a505a6c97dd8f4edea67b575fe13e7cd9f10f0cddc2016908e",
+  "summary": {
+    "mode": "apply",
+    "provenanceTag": "muse_production",
+    "sourceFilesScanned": 427,
+    "acceptedCount": 24,
+    "encodedCount": 2,
+    "skippedIdempotentCount": 22,
+    "rejectedCount": 0,
+    "duplicateConflictsCount": 0,
+    "unmatchedSourceCount": 29,
+    "missingKeysInScopeCount": 0,
+    "incompleteSequenceCount": 0,
+    "totalSourceBytes": 30589655,
+    "totalDesktopDerivativeBytes": 1496624,
+    "totalMobileDerivativeBytes": 926332,
+    "totalDesktopDecodedGpuBytes": 58703872,
+    "totalMobileDecodedGpuBytes": 29949952,
+    "sourceToDesktopCompressionPct": 95.11
+  },
+  "sequenceChecks": [
+    {
+      "group": "chibi:hsiabo/se/idle",
+      "expectedFrames": 4,
+      "presentFrames": 4,
+      "complete": true,
+      "missingFrames": []
+    },
+    {
+      "group": "chibi:hsiabo/se/walk",
+      "expectedFrames": 6,
+      "presentFrames": 6,
+      "complete": true,
+      "missingFrames": []
+    },
+    {
+      "group": "rizz:qvb",
+      "expectedFrames": 6,
+      "presentFrames": 6,
+      "complete": true,
+      "missingFrames": []
+    }
+  ],
+  "portraitAlignments": [
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/embarrassed.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "dxCrown": 0.04,
+      "dxCore": 0,
+      "dyTop": 0,
+      "dyBottom": 0,
+      "driftX": 0.04,
+      "driftY": 0,
+      "withinTolerance": true
+    },
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/master.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "dxCrown": 0,
+      "dxCore": 0,
+      "dyTop": 0,
+      "dyBottom": 0,
+      "driftX": 0,
+      "driftY": 0,
+      "withinTolerance": true
+    },
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/neutral.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "dxCrown": 0.04,
+      "dxCore": 0,
+      "dyTop": 0,
+      "dyBottom": 0,
+      "driftX": 0.04,
+      "driftY": 0,
+      "withinTolerance": true
+    },
+    {
+      "characterId": "hsiabo",
+      "logicalKey": "characters/hsiabo/vn/smile.png",
+      "baselineKey": "characters/hsiabo/vn/master.png",
+      "dxCrown": 0,
+      "dxCore": 0,
+      "dyTop": 0,
+      "dyBottom": 0,
+      "driftX": 0,
+      "driftY": 0,
+      "withinTolerance": true
+    }
+  ],
+  "duplicates": [],
+  "rejected": [],
+  "unmatchedSourceFiles": [
+    "backgrounds/vn/arcade.webp",
+    "backgrounds/vn/cafe.webp",
+    "backgrounds/vn/cafeteria.webp",
+    "backgrounds/vn/cinema_interior.webp",
+    "backgrounds/vn/cinema_lobby.webp",
+    "backgrounds/vn/classroom_afternoon.webp",
+    "backgrounds/vn/corridor.webp",
+    "backgrounds/vn/dream.webp",
+    "backgrounds/vn/japanese_riverside.webp",
+    "backgrounds/vn/japanese_street.webp",
+    "backgrounds/vn/japanese_train_station.webp",
+    "backgrounds/vn/library.webp",
+    "backgrounds/vn/park.webp",
+    "backgrounds/vn/restaurant.webp",
+    "backgrounds/vn/school_entrance.webp",
+    "backgrounds/vn/shopping_mall.webp",
+    "backgrounds/vn/vex_lab.webp",
+    "backgrounds/vn/vex_venue.webp",
+    "characters/big_a/chibi/master.png",
+    "characters/big_c/chibi/master.png",
+    "characters/big_j/chibi/master.png",
+    "characters/gia/chibi/master.png",
+    "characters/hsiabo/chibi/master.png",
+    "characters/hsiabo/vn/studying.png",
+    "characters/jj/chibi/master.png",
+    "characters/melody/chibi/master.png",
+    "characters/npc_female_gray/chibi/master.png",
+    "characters/npc_male_gray/chibi/master.png",
+    "characters/qvb/chibi/master.png"
+  ],
+  "missingKeys": [],
+  "items": [
+    {
+      "logicalKey": "backgrounds/pov/classroom_forward.webp",
+      "kind": "background",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1920x1080",
+      "sourceBytes": 263924,
+      "sourceSha256": "12f2026f1018a3211a3433e08713ee1290de8da49be5af8a87e4fad895f160ae",
+      "transparentRatio": 0,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/backgrounds/pov/classroom_forward.desktop.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 188750,
+        "decodedBytes": 8294400,
+        "sha256": "58145b3711588d498c60c2b80432f05f940efdbcd942d4793b23b8a1463fe49d",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/backgrounds/pov/classroom_forward.mobile.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 85472,
+        "decodedBytes": 3686400,
+        "sha256": "49363cb32530de5f9e887337a7e3d2e58b8041837775a671b7fc2bee67480b33",
+        "format": "webp"
+      },
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "backgrounds/pov/classroom_target.webp",
+      "kind": "background",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1920x1080",
+      "sourceBytes": 281224,
+      "sourceSha256": "b9b29e10e62f9daf910226f7fcbdfe129cd3defe769b1b1166249bd28bce577d",
+      "transparentRatio": 0,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/backgrounds/pov/classroom_target.desktop.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 200620,
+        "decodedBytes": 8294400,
+        "sha256": "546b75b3802f27f473145e1d83484262b2c0826b3a0b9f5aff78ce3931ec16b5",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/backgrounds/pov/classroom_target.mobile.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 90810,
+        "decodedBytes": 3686400,
+        "sha256": "6424fb4c7f3f96436977ee0460443701361855542f4665e7e76a4dcc278d8688",
+        "format": "webp"
+      },
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "backgrounds/vn/bedroom_night.webp",
+      "kind": "background",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1920x1080",
+      "sourceBytes": 189694,
+      "sourceSha256": "37989f047de8abce3654735468d8de30aa457d208264790e5d7be7f4b4bc207b",
+      "transparentRatio": 0,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/backgrounds/vn/bedroom_night.desktop.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 133814,
+        "decodedBytes": 8294400,
+        "sha256": "a898396bf0f290973657d9f37d589436ddba0162e39d58262b110f89bab36f76",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/backgrounds/vn/bedroom_night.mobile.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 60986,
+        "decodedBytes": 3686400,
+        "sha256": "57a0c9a8ffe684647240f5b7768b6bd61b0ea9b578f0c3728e0694e90c6724de",
+        "format": "webp"
+      },
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "backgrounds/vn/classroom_morning.webp",
+      "kind": "background",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1920x1080",
+      "sourceBytes": 213058,
+      "sourceSha256": "91756b5261d69d26f8b61c1b388b05510706374cc5d507c18e7f4811d874b0bd",
+      "transparentRatio": 0,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/backgrounds/vn/classroom_morning.desktop.webp",
+        "width": 1920,
+        "height": 1080,
+        "bytes": 161208,
+        "decodedBytes": 8294400,
+        "sha256": "8241a3aaf66d9f71657b1e461f4c58b5c2dac6aaf3f76a2115c682681e4c3e79",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/backgrounds/vn/classroom_morning.mobile.webp",
+        "width": 1280,
+        "height": 720,
+        "bytes": 72686,
+        "decodedBytes": 3686400,
+        "sha256": "2f523ff11733ff648682e94f000ae7b2c546166741ee890c51138c4908be9a6a",
+        "format": "webp"
+      },
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_00.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 30584,
+      "sourceSha256": "5a9dc7cc80794452c84f517a3412b737da7a6b077322889d3b82c78599eed7ba",
+      "transparentRatio": 0.857,
+      "chibiFoot": {
+        "footX": 127,
+        "footY": 224,
+        "bodyCenterX": 128
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20212,
+        "decodedBytes": 262144,
+        "sha256": "311b19b1545b46ba85cffb3e92861671c4c9b2110ae49e5e4db8344ecb685ff5",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_01.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 31357,
+      "sourceSha256": "4f23909be3e8a64f798d1b154b2aa3a4ba2c6a4d74dc6c9216be4c75074919f3",
+      "transparentRatio": 0.854,
+      "chibiFoot": {
+        "footX": 127,
+        "footY": 224,
+        "bodyCenterX": 128
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20874,
+        "decodedBytes": 262144,
+        "sha256": "818cabde59d4830f0ce7ea8436e65b359fc19724e3332c9d949d6b487dde1de7",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_02.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 30176,
+      "sourceSha256": "830139092f7e80ba342a43249101a38e0671433af57535e099e929ac4b39b89d",
+      "transparentRatio": 0.8566,
+      "chibiFoot": {
+        "footX": 127,
+        "footY": 224,
+        "bodyCenterX": 127
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20096,
+        "decodedBytes": 262144,
+        "sha256": "6a3ca12181a7f2005e9a059a7005f421cb54c44dcdd87360c05c4745a5d20b1a",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/idle_03.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 30313,
+      "sourceSha256": "3799d914aaeed697b2dd18947f44c9bd17044e6784b5fbfb985cc7261681a05d",
+      "transparentRatio": 0.8575,
+      "chibiFoot": {
+        "footX": 126,
+        "footY": 224,
+        "bodyCenterX": 127
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20156,
+        "decodedBytes": 262144,
+        "sha256": "f0d2d3adb45459a6c27307807b37e8ae6a9ebe4d072d6efcadb9307eb2e3f19a",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_00.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 33184,
+      "sourceSha256": "e0ca466ab86d3899f2be3bf90cee98139ac27b3093e5ef430d97a9f537c5bdf0",
+      "transparentRatio": 0.8484,
+      "chibiFoot": {
+        "footX": 129,
+        "footY": 224,
+        "bodyCenterX": 127
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21940,
+        "decodedBytes": 262144,
+        "sha256": "6370547d6d7afe834eef1b98de3b1843cde01ccce1807f715b2924e83140221d",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_01.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 32050,
+      "sourceSha256": "a18047055ba4dba9278e97a4010d2d1490a17021ceae42fc32455c5fcd7efa0e",
+      "transparentRatio": 0.8516,
+      "chibiFoot": {
+        "footX": 126,
+        "footY": 224,
+        "bodyCenterX": 127
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21014,
+        "decodedBytes": 262144,
+        "sha256": "d178a606e0e282c5c86189a0f63f8ad9c72295a34940d71a23e5e8445044c654",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_02.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 30264,
+      "sourceSha256": "83aa7b6d221e80098c20f31c3783b2d6f082f20daa4b8c449037e369585ce3a0",
+      "transparentRatio": 0.8565,
+      "chibiFoot": {
+        "footX": 125,
+        "footY": 224,
+        "bodyCenterX": 128
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19970,
+        "decodedBytes": 262144,
+        "sha256": "04788e6c563c0749d3272ebc77576d9c1156976fd4d8792ffe516a4e42c90f0a",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_03.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 33229,
+      "sourceSha256": "228a82934a4acac7c4ef6aa50c304d5457091cfdb1ed020941821f45b6c9c87f",
+      "transparentRatio": 0.8487,
+      "chibiFoot": {
+        "footX": 130,
+        "footY": 224,
+        "bodyCenterX": 127
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21898,
+        "decodedBytes": 262144,
+        "sha256": "eccb8add5b8088c4d8e1ea1d4769420135418ca8efc83966c083bae8afb5c126",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_04.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 31811,
+      "sourceSha256": "2db6d427ff0baac011946939d29c431b9a391029f1e2959bbe346feb931009de",
+      "transparentRatio": 0.8507,
+      "chibiFoot": {
+        "footX": 126,
+        "footY": 224,
+        "bodyCenterX": 127
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20956,
+        "decodedBytes": 262144,
+        "sha256": "c1f5b27fa22fa505ef8c3c7c530171dd08b53649dc58b0b6f2d94121d88bf038",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/chibi/se/walk_05.png",
+      "kind": "sprite",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "256x256",
+      "sourceBytes": 29826,
+      "sourceSha256": "b855b69a7e251efc538b3b852fa836b2a762e19ea68f32106c71142c396c7640",
+      "transparentRatio": 0.857,
+      "chibiFoot": {
+        "footX": 124,
+        "footY": 224,
+        "bodyCenterX": 128
+      },
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/chibi/se/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19506,
+        "decodedBytes": 262144,
+        "sha256": "f2883ae368108f85ff768968d02dab18f27b5970f5bb2b070deb54c33833290b",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/embarrassed.png",
+      "kind": "portrait",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 8363215,
+      "sourceSha256": "b943ce919ef3ecfa73f89a88609b337f986d5ae6be32e3178282a4d0be0d40f1",
+      "transparentRatio": 0.4175,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/vn/embarrassed.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 100230,
+        "decodedBytes": 4153344,
+        "sha256": "4c366d6042edd46f5a3d2aadf09757fe924bc71ee0c5bd7a0cfd4d2b539f5a63",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/characters/hsiabo/vn/embarrassed.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 47576,
+        "decodedBytes": 1572864,
+        "sha256": "19580f23351d07b4249c7ac48f68e4d2a62ba7c6688b6eca6e88f67f195486cd",
+        "format": "webp"
+      },
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/master.png",
+      "kind": "portrait",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 5508835,
+      "sourceSha256": "353298ce16efa01aed8ac587bbddc5bc2928378de98870ad5b305e5a6e3bce65",
+      "transparentRatio": 0.4422,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/vn/master.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 92020,
+        "decodedBytes": 4153344,
+        "sha256": "7dd76d80b09b40797f42a0c6a7df89c4d3d12f3d87043e19dc2ab52db2ffc5a9",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/characters/hsiabo/vn/master.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 44794,
+        "decodedBytes": 1572864,
+        "sha256": "e55af82362367c1202657bdb504aabc212855295738b283fcb593b71e35debb0",
+        "format": "webp"
+      },
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/neutral.png",
+      "kind": "portrait",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 5764979,
+      "sourceSha256": "d6b1856023f29a61933b87823ca5592d9b36b551fcfea520c5d4b2ed9a21e7a5",
+      "transparentRatio": 0.4422,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/vn/neutral.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 94346,
+        "decodedBytes": 4153344,
+        "sha256": "6c8a85107a8f34c1f939d10aa651d8eb1d7e6ac73e9ed2f3148bd0e6d45d452c",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/characters/hsiabo/vn/neutral.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 45598,
+        "decodedBytes": 1572864,
+        "sha256": "85226031ce10c9501cc6deccbb8f4eff84a0ee1ac1389182ebebadc8fbc5e9d0",
+        "format": "webp"
+      },
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/hsiabo/vn/smile.png",
+      "kind": "portrait",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1664x2496",
+      "sourceBytes": 5508835,
+      "sourceSha256": "353298ce16efa01aed8ac587bbddc5bc2928378de98870ad5b305e5a6e3bce65",
+      "transparentRatio": 0.4422,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/hsiabo/vn/smile.desktop.webp",
+        "width": 832,
+        "height": 1248,
+        "bytes": 92020,
+        "decodedBytes": 4153344,
+        "sha256": "7dd76d80b09b40797f42a0c6a7df89c4d3d12f3d87043e19dc2ab52db2ffc5a9",
+        "format": "webp"
+      },
+      "mobile": {
+        "path": "./assets/runtime/characters/hsiabo/vn/smile.mobile.webp",
+        "width": 512,
+        "height": 768,
+        "bytes": 44794,
+        "decodedBytes": 1572864,
+        "sha256": "e55af82362367c1202657bdb504aabc212855295738b283fcb593b71e35debb0",
+        "format": "webp"
+      },
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/qvb/rizz/turn_00.png",
+      "kind": "rizz_frame",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1024x1024",
+      "sourceBytes": 649151,
+      "sourceSha256": "ce6cf56522c6566cf019d3064d784a07f24074fcf10628ce31168ab48ba8131d",
+      "transparentRatio": 0.5995,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/qvb/rizz/turn_00.desktop.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 34702,
+        "decodedBytes": 1048576,
+        "sha256": "2572e85e4583de7a3fbea296a815c545cba11b52718955e62eab92069fbe458d",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/qvb/rizz/turn_01.png",
+      "kind": "rizz_frame",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1024x1024",
+      "sourceBytes": 677488,
+      "sourceSha256": "aa775ce2d481d5c3d7d917380cf536dd820480274ea85b979b2a195ba50788eb",
+      "transparentRatio": 0.5909,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/qvb/rizz/turn_01.desktop.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 36480,
+        "decodedBytes": 1048576,
+        "sha256": "57a9eb03387f337544dfa75be671cb142a8f5dce31fbf795f3fd8823304d818f",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/qvb/rizz/turn_02.png",
+      "kind": "rizz_frame",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1024x1024",
+      "sourceBytes": 660262,
+      "sourceSha256": "4f8538269206562e725310c4de6b349e2e495c257e8f7e1b88e900159556db2f",
+      "transparentRatio": 0.5766,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/qvb/rizz/turn_02.desktop.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 32386,
+        "decodedBytes": 1048576,
+        "sha256": "3cca365d979a244eca6eeddb37c746bf0871427055b6acfbcc081d2c202fcc21",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/qvb/rizz/turn_03.png",
+      "kind": "rizz_frame",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1024x1024",
+      "sourceBytes": 758015,
+      "sourceSha256": "0c771565e0a4c7d5cd6f48bfffa6fd5f907d2877b75a89cdff729c65c8b520f8",
+      "transparentRatio": 0.5436,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/qvb/rizz/turn_03.desktop.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 40246,
+        "decodedBytes": 1048576,
+        "sha256": "85852049f3ff07d025b3e5a60c207d6b492665f23e742962efe5655bbe0ebe15",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "imported"
+    },
+    {
+      "logicalKey": "characters/qvb/rizz/turn_04.png",
+      "kind": "rizz_frame",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1024x1024",
+      "sourceBytes": 720178,
+      "sourceSha256": "43d81bd39943616503f6f8b99881736e061f129815d25047d209fce8072bd321",
+      "transparentRatio": 0.5883,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/qvb/rizz/turn_04.desktop.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 43100,
+        "decodedBytes": 1048576,
+        "sha256": "1960dc0aff2982c1b0d90d10508cbbbd6568bd244215039f57cfed42e4247802",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    },
+    {
+      "logicalKey": "characters/qvb/rizz/turn_05.png",
+      "kind": "rizz_frame",
+      "provenanceTag": "muse_production",
+      "sourceDimensions": "1024x1024",
+      "sourceBytes": 718003,
+      "sourceSha256": "8005aa900cfde2be94658e80854c3d3eb39dded63957d4c282e220577bab4bb3",
+      "transparentRatio": 0.5659,
+      "chibiFoot": null,
+      "desktop": {
+        "path": "./assets/runtime/characters/qvb/rizz/turn_05.desktop.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 40080,
+        "decodedBytes": 1048576,
+        "sha256": "b4863bf8208069e5dd8f3c1b09152bbd9426cd764a1261d279087ebcfdf17d4b",
+        "format": "webp"
+      },
+      "mobile": null,
+      "status": "skipped_idempotent"
+    }
+  ]
+}

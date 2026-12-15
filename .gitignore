@@ -2,6 +2,7 @@ node_modules/
 **/dist/
 apps/game/public/assets/
 .private-staging/
+HSIABO_PRODUCTION/
 assets/source-masters/
 assets/runtime/
 *.zip

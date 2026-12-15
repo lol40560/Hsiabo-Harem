@@ -7,6 +7,10 @@ import { AssetImage } from '../components/AssetImage';
 
 type CuePhase = 'idle' | 'holding_safe' | 'warning' | 'turning' | 'turned' | 'paused';
 
+export function resolveTurningFrameIdx(elapsedMs: number, turningDurationMs: number): 3 | 4 {
+  return elapsedMs >= turningDurationMs * 0.5 ? 4 : 3;
+}
+
 export function RizzMinigame() {
   const gameState = useGameStore((s) => s.gameState);
   const accountMeta = useGameStore((s) => s.accountMeta);
@@ -112,7 +116,8 @@ export function RizzMinigame() {
           }
         }
       } else if (phase === 'turning') {
-        if (cueTimerRef.current >= 420 * reactionMult) {
+        const turningDurationMs = 420 * reactionMult;
+        if (cueTimerRef.current >= turningDurationMs) {
           cueTimerRef.current = 0;
           setPhase('turned');
           setFrameIdx(5);
@@ -130,6 +135,9 @@ export function RizzMinigame() {
           } else {
             setFeedback('完美假裝低頭看筆記！');
           }
+        } else {
+          const nextFrame = resolveTurningFrameIdx(cueTimerRef.current, turningDurationMs);
+          setFrameIdx((prev) => (prev === nextFrame ? prev : nextFrame));
         }
       } else if (phase === 'turned') {
         if (cueTimerRef.current >= profile.turnedMs) {
@@ -253,6 +261,8 @@ export function RizzMinigame() {
       {/* Dramatic Classroom POV Stage */}
       <div
         className={`mg-rizz-stage ${isDanger ? 'is-danger' : ''}`}
+        data-rizz-phase={phase}
+        data-rizz-frame={frameIdx}
       >
         <AssetImage
           logicalKey={holdingRef.current ? 'backgrounds/pov/classroom_target.webp' : 'backgrounds/pov/classroom_forward.webp'}

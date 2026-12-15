@@ -15,6 +15,7 @@ import {
   type AssetPackManifest
 } from '@hsiabo/content';
 import { soundEngine } from '../apps/game/src/audio/soundEngine';
+import { resolveTurningFrameIdx } from '../apps/game/src/ui/minigames/RizzMinigame';
 import { TextureCacheManager } from '../apps/game/src/world/textureCacheManager';
 import { generateSyntheticPilotFixtures, writeRgbaPng } from '../scripts/generate-pilot-fixtures.mjs';
 import { runAssetImport } from '../scripts/import-production-assets.mjs';
@@ -35,13 +36,25 @@ afterAll(() => {
 
 describe('v3.6A Asset Integration Readiness', () => {
   it('extends AssetResolver with responsive productionPack variants, preferGreybox revert, overrides, and silent deferred UI slots', () => {
-    const resolver = new AssetResolver(ASSET_REGISTRY, './', DEFAULT_PRODUCTION_PACK);
+    const emptyPack: AssetPackManifest = {
+      ...DEFAULT_PRODUCTION_PACK,
+      entries: {},
+      uiSlots: {}
+    };
+    const emptyResolver = new AssetResolver(ASSET_REGISTRY, './', emptyPack);
 
-    // Unpopulated default pack falls back cleanly to greybox SVGs
-    const basePortrait = resolver.resolve('characters/hsiabo/vn/neutral.png');
+    // Unpopulated pack falls back cleanly to greybox SVGs
+    const basePortrait = emptyResolver.resolve('characters/hsiabo/vn/neutral.png');
     expect(basePortrait.isApproved).toBe(false);
     expect(basePortrait.mimeType).toBe('image/svg+xml');
     expect(basePortrait.variantTier).toBe('placeholder');
+
+    // Unimported keys in partial pilot DEFAULT_PRODUCTION_PACK also fall back cleanly to greybox SVGs
+    const resolver = new AssetResolver(ASSET_REGISTRY, './', DEFAULT_PRODUCTION_PACK);
+    const unimportedPortrait = resolver.resolve('characters/qvb/vn/neutral.png');
+    expect(unimportedPortrait.isApproved).toBe(false);
+    expect(unimportedPortrait.mimeType).toBe('image/svg+xml');
+    expect(unimportedPortrait.variantTier).toBe('placeholder');
 
     // UI slots return null without adding missing diagnostics when deferred
     expect(resolver.resolveUiSlot('ui/brand/logo_primary.png')).toBeNull();
@@ -339,5 +352,170 @@ describe('v3.6A Asset Integration Readiness', () => {
     expect(negReport.summary.duplicateConflictsCount).toBe(1);
     expect(negReport.summary.incompleteSequenceCount).toBe(1); // walk_00..01 incomplete (missing 02..05); idle_00 was rejected on foot anchor
     expect(ASSET_PIPELINE_SPEC.kinds.portrait.maxExpressionDriftPx).toBe(4);
+  });
+
+  it('accepts gesture-arm portraits & isometric staggered-foot chibis while rejecting genuinely misaligned assets', { timeout: 60000 }, async () => {
+    const tmp = makeTempDir('hsiabo-v36b-heuristics-');
+    const srcDir = path.join(tmp, 'source');
+    const outDir = path.join(tmp, 'runtime');
+    const manifestPath = path.join(tmp, 'pack.json');
+
+    const drawPortrait = (shiftX = 0, shiftY = 0, raisedArm = false) => {
+      const w = 1664;
+      const h = 2496;
+      const buf = Buffer.alloc(w * h * 4);
+      const fillRect = (x0: number, y0: number, x1: number, y1: number, r: number, g: number, b: number) => {
+        const cx0 = Math.max(0, Math.round(x0));
+        const cx1 = Math.min(w - 1, Math.round(x1));
+        const cy0 = Math.max(0, Math.round(y0));
+        const cy1 = Math.min(h - 1, Math.round(y1));
+        for (let y = cy0; y <= cy1; y += 1) {
+          for (let x = cx0; x <= cx1; x += 1) {
+            const idx = (y * w + x) * 4;
+            buf[idx] = r; buf[idx + 1] = g; buf[idx + 2] = b; buf[idx + 3] = 255;
+          }
+        }
+      };
+      // Head crown + face centered at x=832
+      fillRect(620 + shiftX, 120 + shiftY, 1044 + shiftX, 740 + shiftY, 240, 200, 180);
+      // Central torso core spanning [0.25W..0.75W] (x=416..1248) centered at x=832
+      fillRect(416 + shiftX, 740 + shiftY, 1248 + shiftX, 2495 + shiftY, 70, 120, 210);
+      if (raisedArm) {
+        // Arm raised out to the upper-right below crown band (mirrors embarrassed/head_scratch pose)
+        fillRect(1248 + shiftX, 520 + shiftY, 1540 + shiftX, 1180 + shiftY, 70, 120, 210);
+      } else {
+        // Normal lowered side arms outside central torso core
+        fillRect(1248 + shiftX, 1000 + shiftY, 1400 + shiftX, 2495 + shiftY, 70, 120, 210);
+        fillRect(264 + shiftX, 1000 + shiftY, 416 + shiftX, 2495 + shiftY, 70, 120, 210);
+      }
+      return buf;
+    };
+
+    // Hsiabo: master + raised-arm embarrassed (must PASS with <=4px crown/core drift)
+    writeRgbaPng(path.join(srcDir, 'characters/hsiabo/vn/master.png'), 1664, 2496, drawPortrait(0, 0, false));
+    writeRgbaPng(path.join(srcDir, 'characters/hsiabo/vn/embarrassed.png'), 1664, 2496, drawPortrait(0, 0, true));
+
+    // QVB: master + genuinely shifted expressions (+12px X and +10px Y, must REJECT)
+    writeRgbaPng(path.join(srcDir, 'characters/qvb/vn/master.png'), 1664, 2496, drawPortrait(0, 0, false));
+    writeRgbaPng(path.join(srcDir, 'characters/qvb/vn/smile.png'), 1664, 2496, drawPortrait(12, 0, false));
+    writeRgbaPng(path.join(srcDir, 'characters/qvb/vn/annoyed.png'), 1664, 2496, drawPortrait(0, 10, false));
+
+    const drawChibi = (shiftX = 0, footYEdge = 224, leadFootX = 118, trailFootX = 138) => {
+      const w = 256;
+      const h = 256;
+      const buf = Buffer.alloc(w * h * 4);
+      const fillRect = (x0: number, y0: number, x1: number, y1: number, r: number, g: number, b: number) => {
+        for (let y = Math.max(0, y0); y <= Math.min(h - 1, y1); y += 1) {
+          for (let x = Math.max(0, x0); x <= Math.min(w - 1, x1); x += 1) {
+            const idx = (y * w + x) * 4;
+            buf[idx] = r; buf[idx + 1] = g; buf[idx + 2] = b; buf[idx + 3] = 255;
+          }
+        }
+      };
+      const maxY = footYEdge - 1;
+      // Head + torso centered at 128 + shiftX
+      fillRect(92 + shiftX, Math.max(0, maxY - 196), 164 + shiftX, maxY - 26, 90, 140, 220);
+      // Staggered isometric feet: lead foot touches maxY, trail foot sits slightly higher inside bottom 25 rows
+      fillRect(leadFootX - 7 + shiftX, maxY - 20, leadFootX + 7 + shiftX, maxY, 45, 50, 70);
+      fillRect(trailFootX - 7 + shiftX, maxY - 22, trailFootX + 7 + shiftX, maxY - 8, 45, 50, 70);
+      return buf;
+    };
+
+    // Hsiabo SE isometric idle (4) + walk (6): staggered single-lowest-toe at x=118 or x=139, body centered at 128 -> MUST PASS
+    for (let i = 0; i < 4; i += 1) {
+      writeRgbaPng(path.join(srcDir, `characters/hsiabo/chibi/se/idle_0${i}.png`), 256, 256, drawChibi(0, 224, 118, 138));
+    }
+    for (let i = 0; i < 6; i += 1) {
+      const leadX = i % 3 === 0 ? 139 : 126;
+      const trailX = i % 3 === 0 ? 117 : 130;
+      writeRgbaPng(path.join(srcDir, `characters/hsiabo/chibi/se/walk_0${i}.png`), 256, 256, drawChibi(0, 224, leadX, trailX));
+    }
+
+    // Genuinely misaligned chibis: +14px horizontal shift & floating y=210 -> MUST REJECT
+    writeRgbaPng(path.join(srcDir, 'characters/qvb/chibi/se/idle_00.png'), 256, 256, drawChibi(14, 224, 128, 128));
+    writeRgbaPng(path.join(srcDir, 'characters/big_c/chibi/se/idle_00.png'), 256, 256, drawChibi(0, 210, 128, 128));
+
+    const rep = await runAssetImport({
+      source: srcDir,
+      outDir,
+      manifest: manifestPath,
+      dryRun: true,
+      allowSynthetic: true
+    });
+
+    const acceptedKeys = new Set(rep.items.map((item: { logicalKey: string }) => item.logicalKey));
+    const rejectedByKey = Object.fromEntries(rep.rejected.map((r: { logicalKey: string; reasons: string[] }) => [r.logicalKey, r.reasons.join(',')]));
+
+    expect(acceptedKeys.has('characters/hsiabo/vn/master.png')).toBe(true);
+    expect(acceptedKeys.has('characters/hsiabo/vn/embarrassed.png')).toBe(true);
+    for (let i = 0; i < 4; i += 1) {
+      expect(acceptedKeys.has(`characters/hsiabo/chibi/se/idle_0${i}.png`)).toBe(true);
+    }
+    for (let i = 0; i < 6; i += 1) {
+      expect(acceptedKeys.has(`characters/hsiabo/chibi/se/walk_0${i}.png`)).toBe(true);
+    }
+
+    expect(rejectedByKey['characters/qvb/vn/smile.png']).toContain('portrait_expression_drift_exceeded');
+    expect(rejectedByKey['characters/qvb/vn/annoyed.png']).toContain('portrait_expression_drift_exceeded');
+    expect(rejectedByKey['characters/qvb/chibi/se/idle_00.png']).toContain('chibi_foot_anchor_out_of_tolerance');
+    expect(rejectedByKey['characters/big_c/chibi/se/idle_00.png']).toContain('chibi_foot_anchor_out_of_tolerance');
+  });
+
+  it('verifies QVB Rizz turn_04 visual-only interpolation preserves turning cue thresholds', () => {
+    // Normal turning duration = 420ms; accessibleRizz = 420 * 1.35 = 567ms
+    expect(resolveTurningFrameIdx(0, 420)).toBe(3);
+    expect(resolveTurningFrameIdx(209.9, 420)).toBe(3);
+    expect(resolveTurningFrameIdx(210, 420)).toBe(4);
+    expect(resolveTurningFrameIdx(419.9, 420)).toBe(4);
+    expect(resolveTurningFrameIdx(283, 567)).toBe(3);
+    expect(resolveTurningFrameIdx(284, 567)).toBe(4);
+  });
+
+  it('dry-runs all 24 approved Muse pilot masters with SHA256SUMS verification when external workspace is mounted', { timeout: 60000 }, async () => {
+    const museSource = '/Users/quentinchih/Documents/HSIABO_PRODUCTION/02_GAME_ASSETS/Muse_Baseline_174/Masters/public/assets';
+    const museShaSums = '/Users/quentinchih/Documents/HSIABO_PRODUCTION/00_PROJECT_HUB/Muse/HANDOFF_DOCS/SHA256SUMS.txt';
+    if (!fs.existsSync(museSource) || !fs.existsSync(museShaSums)) {
+      return;
+    }
+    const pilot24Scope = [
+      'backgrounds/vn/classroom_morning.webp',
+      'backgrounds/vn/bedroom_night.webp',
+      'backgrounds/pov/classroom_forward.webp',
+      'backgrounds/pov/classroom_target.webp',
+      'characters/hsiabo/vn/master.png',
+      'characters/hsiabo/vn/neutral.png',
+      'characters/hsiabo/vn/smile.png',
+      'characters/hsiabo/vn/embarrassed.png',
+      'characters/hsiabo/chibi/se/idle_00.png',
+      'characters/hsiabo/chibi/se/idle_01.png',
+      'characters/hsiabo/chibi/se/idle_02.png',
+      'characters/hsiabo/chibi/se/idle_03.png',
+      'characters/hsiabo/chibi/se/walk_00.png',
+      'characters/hsiabo/chibi/se/walk_01.png',
+      'characters/hsiabo/chibi/se/walk_02.png',
+      'characters/hsiabo/chibi/se/walk_03.png',
+      'characters/hsiabo/chibi/se/walk_04.png',
+      'characters/hsiabo/chibi/se/walk_05.png',
+      'characters/qvb/rizz/turn_00.png',
+      'characters/qvb/rizz/turn_01.png',
+      'characters/qvb/rizz/turn_02.png',
+      'characters/qvb/rizz/turn_03.png',
+      'characters/qvb/rizz/turn_04.png',
+      'characters/qvb/rizz/turn_05.png'
+    ].join(',');
+
+    const tmp = makeTempDir('hsiabo-muse-24-dry-');
+    const report = await runAssetImport({
+      source: museSource,
+      outDir: path.join(tmp, 'runtime'),
+      manifest: path.join(tmp, 'pack.json'),
+      sha256Sums: museShaSums,
+      scope: pilot24Scope,
+      dryRun: true
+    });
+    expect(report.summary.acceptedCount).toBe(24);
+    expect(report.summary.rejectedCount).toBe(0);
+    expect(report.summary.duplicateConflictsCount).toBe(0);
+    expect(report.summary.incompleteSequenceCount).toBe(0);
   });
 });

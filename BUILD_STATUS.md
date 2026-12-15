@@ -48,12 +48,28 @@ Baseline v3.5 ([`perf-v35.json`](tests/e2e/screenshots-v35/perf-v35.json)) vs. v
 - `consoleErrors` / `pageErrors` / `failedResponses` / `externalRequests`: all `0` before & after.
 - Full readiness report: [`ASSET_INTEGRATION_READINESS_REPORT.md`](ASSET_INTEGRATION_READINESS_REPORT.md) (and v3.5 report: [`PROJECT_SAKURA_EXPERIENCE_REPORT.md`](PROJECT_SAKURA_EXPERIENCE_REPORT.md))
 
+## v3.6B Limited Real Production Art Pilot (24 Files)
+- **Approved Pilot Scope (`Option C`)**: `24` verified Muse `Muse_Baseline_174` entries (`4` VN/POV backgrounds, `4` Hsiabo VN portraits, `10` Hsiabo SE chibi idle/walk, `6` QVB Rizz frames) overlaid via [`assets/production-pack.json`](assets/production-pack.json) (`packVersion: 3.6b-pilot-24`) with `32` optimized WebP derivatives in gitignored `assets/runtime/`. Frozen `Muse_Baseline_174` and all `427/427` SHA-256 checksums preserved untouched.
+- **Importer Refinements & Hardening**: [`scripts/import-production-assets.mjs`](scripts/import-production-assets.mjs) updated with gesture-invariant portrait crown + central torso core registration, two-foot 25-row isometric chibi stance + `bodyCenterX` anchor checks, `--sha256-sums` verification, atomic `.tmp.webp` derivative writes with `ffprobe` size/dimension checks, and `bytes > 12` idempotency guards.
+- **QVB Rizz Visual `turn_04.png` Sub-Frame**: [`apps/game/src/ui/minigames/RizzMinigame.tsx`](apps/game/src/ui/minigames/RizzMinigame.tsx) displays `turn_03 → turn_04` inside the preserved `420 * reactionMult` turning cue (`turn_03`: `226 ms`, `turn_04`: `203 ms`, total `430 ms` measured; artist-authorized source FPS remains `null`).
+- **Real-Art Optimization Measurements**: `30,589,655 B` source → `1,496,624 B` desktop WebP (`95.11%` reduction; `55.98 MiB` decoded GPU RGBA) and `926,332 B` mobile WebP (`96.97%` reduction; `28.56 MiB` decoded GPU RGBA).
+- **Verified Commands & Results (v3.6B Pilot)**:
+  - `python3 tools/validate_handoff.py`: PASS (`0` errors)
+  - `pnpm run validate:content`: PASS (`1,000` scenes, `1,150` keys, `0` errors)
+  - `pnpm run typecheck`: PASS (`4/4` projects)
+  - `pnpm run build`: PASS (`1,150` greybox SVGs + `32` runtime derivatives; zero private/raw source directories in `dist`)
+  - `pnpm run test`: PASS (`8/8` files, `46/46` tests including [`tests/asset-readiness-v36a.test.ts`](tests/asset-readiness-v36a.test.ts))
+  - `npx tsx scripts/run-balance-sim.ts`: PASS (`45` runs, `0` `invErr`, `0` `impBlk`)
+  - `pnpm run test:e2e`: PASS (all `10` sections across `7` viewports `360×740`..`1920×1080`, `0` errors)
+  - `node tests/e2e/capture-v36b-real-pilot.mjs`: PASS (all `8` real-art screenshot categories in [`tests/e2e/screenshots-v36b-pilot/`](tests/e2e/screenshots-v36b-pilot/), `0px` VN drift, `preferGreybox` revert verified, `0` errors)
+- **Pilot & Contract Reports**: [`REAL_ASSET_PILOT_REPORT.md`](REAL_ASSET_PILOT_REPORT.md) & [`SPECIAL_ANIMATION_CONTRACT.md`](SPECIAL_ANIMATION_CONTRACT.md) (52-frame canonical `se` contract pending owner approval before Muse generation).
+
 ## Live Local Preview URL
-- `http://127.0.0.1:5173/` (Landing shell)
-- `http://127.0.0.1:5173/play` (Game entry / Invite & Main Menu / World)
+- `http://127.0.0.1:4173/` (Landing shell)
+- `http://127.0.0.1:4173/play` (Game entry / Invite & Main Menu / World)
 
 ## Known Limitations & Remaining Release Gates
-- **Asset & Audio Gates**: Visual assets remain programmatic greybox SVGs (`1,150` keys in `assets/asset-registry.json`); `UI_ASSET_GAP_MANIFEST.json` (v1.1.0) separates the `muse_branding_queue` and supplementary v3.5 `gap_request` items. Unapproved audio remains excluded until v3.6.
+- **Asset & Audio Gates**: `24` representative Muse entries are active in the pilot overlay (`preferGreybox` defaults to `true` for standard players until toggled off); remaining `150` approved `Muse_Baseline_174` entries, `75` unproduced manifest entries, `UI_ASSET_GAP_MANIFEST.json` (v1.2.0) items, `SPECIAL_ANIMATION_CONTRACT.md` (52 frames pending owner approval), and unapproved audio (`58` SFX conflicts / `BGM`) remain deferred pending separate authorization.
 - **Balance & Content Notes**: `config/gameplay.json` initial starting values remain unchanged; vocabulary semantic review pending (`189` eligible words; `7` excluded); local preview providers remain used for auth/invite/sync/social until live Supabase/OAuth/RLS & Tauri packaging.
 
 ## Milestone Tracker
@@ -69,4 +85,5 @@ Baseline v3.5 ([`perf-v35.json`](tests/e2e/screenshots-v35/perf-v35.json)) vs. v
 - [x] Milestone v3.4 Project Sakura Foundation (Git checkpoint `571b235`)
 - [x] Milestone v3.5 Project Sakura Game Experience Overhaul: VN, World HUD, Student Planner, Character Bond Journal, Collection Journal & 20-Cubby Shelf, Illustrated Region Maps, Hsiabo Phone OS, 5 Minigames, Save/Load, Wallet Passbook & Production Branding Slots.
 - [x] Milestone v3.6A Production Asset Integration Readiness: Import pipeline, optimization spec & benchmarks, map topology & audio contracts, texture cache LRU, responsive `AssetResolver`, and isolated synthetic browser pilot.
+- [x] Milestone v3.6B-pilot Limited Real Production Art Pilot (24 Files): Real-art pilot overlay, importer validation hardening, QVB Rizz `turn_04` visual interpolation, special-animation contract, and full regression verification.
 - [ ] Milestone v3.6B Final Muse Asset Integration & Release Gate (Requires separate authorization and owner-approved Muse assets/audio)

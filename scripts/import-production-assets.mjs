@@ -170,6 +170,7 @@ function analyzeRgbaPixels(rgba, width, height, kind, spec) {
   let maxX = -1;
   let minY = height;
   let maxY = -1;
+  let opaqueSumX = 0;
 
   // Lower torso band (bottom 45% of portrait)
   const torsoMinY = Math.floor(height * 0.55);
@@ -187,6 +188,7 @@ function analyzeRgbaPixels(rgba, width, height, kind, spec) {
       }
       if (a >= 128) {
         opaquePixels += 1;
+        opaqueSumX += x;
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;
@@ -234,10 +236,10 @@ function analyzeRgbaPixels(rgba, width, height, kind, spec) {
     }
   }
 
-  // Chibi foot anchor measurement (bottom-most 6 rows of silhouette)
+  // Chibi foot anchor measurement (bottom 25-row two-foot isometric stance band + full-body centroid)
   let chibiFoot = null;
   if (kind === 'sprite' && opaquePixels > 0 && maxY >= 0) {
-    const bandTop = Math.max(0, maxY - 6);
+    const bandTop = Math.max(0, maxY - 24);
     let footSumX = 0;
     let footCount = 0;
     for (let y = bandTop; y <= maxY; y += 1) {
@@ -251,14 +253,47 @@ function analyzeRgbaPixels(rgba, width, height, kind, spec) {
     }
     const footX = footCount > 0 ? Math.round(footSumX / footCount) : Math.round((minX + maxX) / 2);
     const footY = maxY + 1; // bottom pixel edge
-    chibiFoot = { footX, footY };
+    const bodyCenterX = Math.round(opaqueSumX / opaquePixels);
+    chibiFoot = { footX, footY, bodyCenterX };
   }
 
-  // Portrait lower-torso registration metric
+  // Portrait gesture-invariant registration metrics (head crown + central torso core)
   let portraitRegistration = null;
   if (kind === 'portrait' && torsoCount > 0) {
+    const crownMaxY = Math.min(height - 1, minY + Math.floor(height * 0.14));
+    const coreMinX = Math.floor(width * 0.25);
+    const coreMaxX = Math.floor(width * 0.75);
+    const coreMinY = Math.floor(height * 0.5);
+    const coreMaxY = Math.floor(height * 0.95);
+    let crownSumX = 0;
+    let crownCount = 0;
+    let coreSumX = 0;
+    let coreCount = 0;
+    for (let y = minY; y <= Math.max(crownMaxY, coreMaxY); y += 1) {
+      const rowOff = y * width * 4;
+      const inCrown = y <= crownMaxY;
+      const inCoreY = y >= coreMinY && y <= coreMaxY;
+      if (!inCrown && !inCoreY) continue;
+      for (let x = 0; x < width; x += 1) {
+        if (rgba[rowOff + x * 4 + 3] >= 128) {
+          if (inCrown) {
+            crownSumX += x;
+            crownCount += 1;
+          }
+          if (inCoreY && x >= coreMinX && x <= coreMaxX) {
+            coreSumX += x;
+            coreCount += 1;
+          }
+        }
+      }
+    }
+    const crownCenterX = crownCount > 0 ? crownSumX / crownCount : torsoSumX / torsoCount;
+    const coreTorsoCenterX = coreCount > 0 ? coreSumX / coreCount : torsoSumX / torsoCount;
     portraitRegistration = {
+      crownCenterX: Number(crownCenterX.toFixed(2)),
+      coreTorsoCenterX: Number(coreTorsoCenterX.toFixed(2)),
       torsoCenterX: Number((torsoSumX / torsoCount).toFixed(2)),
+      topY: minY,
       torsoBottomY: torsoMaxY + 1,
       bbox: { minX, maxX, minY, maxY }
     };
@@ -277,6 +312,7 @@ function analyzeRgbaPixels(rgba, width, height, kind, spec) {
 
 function encodeWebpDerivative(srcPath, destPath, variantSpec, srcWidth, srcHeight) {
   fs.mkdirSync(path.dirname(destPath), { recursive: true });
+  const tmpPath = `${destPath}.tmp.webp`;
   const args = [];
   if (variantSpec.lossless) {
     args.push('-lossless', '-z', '6', '-m', String(variantSpec.method ?? 6), '-q', '100');
@@ -296,8 +332,30 @@ function encodeWebpDerivative(srcPath, destPath, variantSpec, srcWidth, srcHeigh
   if (variantSpec.width !== srcWidth || variantSpec.height !== srcHeight) {
     args.push('-resize', String(variantSpec.width), String(variantSpec.height));
   }
-  args.push('-quiet', srcPath, '-o', destPath);
-  execFileSync('cwebp', args, { stdio: 'pipe' });
+  args.push('-quiet', srcPath, '-o', tmpPath);
+
+  let encodedOk = false;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.rmSync(tmpPath, { force: true });
+      execFileSync('cwebp', args, { stdio: 'pipe' });
+      const st = fs.existsSync(tmpPath) ? fs.statSync(tmpPath) : null;
+      if (st && st.size > 12) {
+        const probed = probeImageMetadata(tmpPath);
+        if (probed.width === variantSpec.width && probed.height === variantSpec.height) {
+          encodedOk = true;
+          break;
+        }
+      }
+    } catch {
+      // Retry once before failing
+    }
+  }
+  if (!encodedOk) {
+    if (fs.existsSync(tmpPath)) fs.rmSync(tmpPath, { force: true });
+    throw new Error(`cwebp failed to produce non-empty ${variantSpec.width}x${variantSpec.height} WebP for ${path.basename(destPath)}`);
+  }
+  fs.renameSync(tmpPath, destPath);
 }
 
 function resolveLoadingGroup(logicalKey, spec) {
@@ -360,6 +418,23 @@ export async function runAssetImport(options = {}) {
   const aliasMap = options.aliasMap
     ? JSON.parse(fs.readFileSync(path.resolve(ROOT_DIR, options.aliasMap), 'utf8'))
     : {};
+
+  let sha256SumsMap = null;
+  if (options.sha256Sums) {
+    const sumsPath = path.resolve(ROOT_DIR, options.sha256Sums);
+    const lines = fs.readFileSync(sumsPath, 'utf8').split(/\r?\n/).filter(Boolean);
+    sha256SumsMap = new Map();
+    for (const line of lines) {
+      const m = line.match(/^([0-9a-f]{64})\s+\*?(.+)$/i);
+      if (m) {
+        const normRel = toPosix(m[2].trim())
+          .replace(/^\.\//, '')
+          .replace(/^HSIABO_GAME_ASSETS\//, '')
+          .replace(/^public\/assets\//, '');
+        sha256SumsMap.set(normRel, m[1].toLowerCase());
+      }
+    }
+  }
 
   const uiSlotSpecs = {};
   for (const item of gapManifest.requestedAssets) {
@@ -432,6 +507,15 @@ export async function runAssetImport(options = {}) {
     const sourceSha256 = sha256File(src.fullPath);
     const sourceBytes = fs.statSync(src.fullPath).size;
 
+    if (sha256SumsMap) {
+      const expectedSha = sha256SumsMap.get(src.relPath);
+      if (!expectedSha) {
+        reasons.push(`sha256_missing_from_sums: ${src.relPath}`);
+      } else if (sourceSha256 !== expectedSha) {
+        reasons.push(`sha256_manifest_mismatch: expected ${expectedSha}, got ${sourceSha256}`);
+      }
+    }
+
     let probe;
     try {
       probe = probeImageMetadata(src.fullPath);
@@ -478,11 +562,12 @@ export async function runAssetImport(options = {}) {
           reasons.push('chibi_empty_sprite_no_foot_pixels');
         } else {
           const { x: expX, y: expY, tolX, tolY } = kindSpec.expectedFootPixel;
-          const dx = pixelAnalysis.chibiFoot.footX - expX;
+          const dxFoot = pixelAnalysis.chibiFoot.footX - expX;
+          const dxBody = pixelAnalysis.chibiFoot.bodyCenterX - expX;
           const dy = pixelAnalysis.chibiFoot.footY - expY;
-          if (Math.abs(dx) > tolX || Math.abs(dy) > tolY) {
+          if (Math.abs(dxFoot) > tolX || Math.abs(dxBody) > tolX || Math.abs(dy) > tolY) {
             reasons.push(
-              `chibi_foot_anchor_out_of_tolerance: got (${pixelAnalysis.chibiFoot.footX}, ${pixelAnalysis.chibiFoot.footY}), expected (${expX}±${tolX}, ${expY}±${tolY})`
+              `chibi_foot_anchor_out_of_tolerance: got foot(${pixelAnalysis.chibiFoot.footX}, ${pixelAnalysis.chibiFoot.footY}) bodyCenterX=${pixelAnalysis.chibiFoot.bodyCenterX}, expected (${expX}±${tolX}, ${expY}±${tolY})`
             );
           }
         }
@@ -540,13 +625,21 @@ export async function runAssetImport(options = {}) {
     const baseReg = baseline.pixelAnalysis.portraitRegistration;
     for (const item of items) {
       const reg = item.pixelAnalysis.portraitRegistration;
-      const dx = Math.abs(reg.torsoCenterX - baseReg.torsoCenterX);
-      const dy = Math.abs(reg.torsoBottomY - baseReg.torsoBottomY);
+      const dxCrown = Math.abs(reg.crownCenterX - baseReg.crownCenterX);
+      const dxCore = Math.abs(reg.coreTorsoCenterX - baseReg.coreTorsoCenterX);
+      const dyTop = Math.abs(reg.topY - baseReg.topY);
+      const dyBottom = Math.abs(reg.torsoBottomY - baseReg.torsoBottomY);
+      const dx = Math.max(dxCrown, dxCore);
+      const dy = Math.max(dyTop, dyBottom);
       const withinTolerance = dx <= maxDrift && dy <= maxDrift;
       portraitAlignments.push({
         characterId: charId,
         logicalKey: item.logicalKey,
         baselineKey: baseline.logicalKey,
+        dxCrown: Number(dxCrown.toFixed(2)),
+        dxCore: Number(dxCore.toFixed(2)),
+        dyTop: Number(dyTop.toFixed(2)),
+        dyBottom: Number(dyBottom.toFixed(2)),
         driftX: Number(dx.toFixed(2)),
         driftY: Number(dy.toFixed(2)),
         withinTolerance
@@ -557,7 +650,7 @@ export async function runAssetImport(options = {}) {
           relativeSource: item.relativeSource,
           kind: item.kind,
           sourceSha256: item.sourceSha256,
-          reasons: [`portrait_expression_drift_exceeded: dx=${dx.toFixed(1)}px dy=${dy.toFixed(1)}px (max ${maxDrift}px)`]
+          reasons: [`portrait_expression_drift_exceeded: dx=${dx.toFixed(1)}px (crown=${dxCrown.toFixed(1)}, core=${dxCore.toFixed(1)}) dy=${dy.toFixed(1)}px (max ${maxDrift}px)`]
         });
       }
     }
@@ -646,10 +739,12 @@ export async function runAssetImport(options = {}) {
       prevEntry &&
       prevEntry.sourceSha256 === item.sourceSha256 &&
       existingPack.pipelineConfigSha256 === pipelineConfigSha256 &&
+      (prevEntry.desktop?.bytes ?? 0) > 12 &&
       fs.existsSync(targets.desktopAbs) &&
       sha256File(targets.desktopAbs) === prevEntry.desktop?.sha256 &&
       (!mobileSpec ||
         (prevEntry.mobile &&
+          (prevEntry.mobile.bytes ?? 0) > 12 &&
           fs.existsSync(targets.mobileAbs) &&
           sha256File(targets.mobileAbs) === prevEntry.mobile.sha256));
 
@@ -850,7 +945,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const opts = parseCliArgs(process.argv.slice(2));
   if (opts.help) {
     console.log(
-      'Usage: node scripts/import-production-assets.mjs [--source <dir>] [--out-dir <dir>] [--manifest <path>] [--report <path>] [--alias-map <path>] [--scope <all|k1,k2>] [--dry-run] [--force] [--allow-synthetic]'
+      'Usage: node scripts/import-production-assets.mjs [--source <dir>] [--out-dir <dir>] [--manifest <path>] [--report <path>] [--alias-map <path>] [--sha256-sums <path>] [--scope <all|k1,k2>] [--dry-run] [--force] [--allow-synthetic]'
     );
     process.exit(0);
   }

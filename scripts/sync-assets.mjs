@@ -76,7 +76,7 @@ const swapSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="480
 fs.writeFileSync(path.join(destSwapDir, 'swap_test_badge.svg'), swapSvg, 'utf8');
 
 // Verify forbidden folders are never copied into public/
-const forbidden = ['reference', 'scripts_readable', 'docs', 'source-masters', '.private-staging'];
+const forbidden = ['reference', 'scripts_readable', 'docs', 'source-masters', '.private-staging', 'HSIABO_PRODUCTION', '11_PRIVATE_REFERENCES'];
 for (const item of forbidden) {
   if (
     fs.existsSync(path.join(rootDir, 'apps', 'game', 'public', item)) ||

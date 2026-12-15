@@ -89,6 +89,35 @@
   --sakura-text-primary: var(--brand-ivory);
 }
 
+/* World Atmospheric Backdrop Treatments */
+[data-time-theme='morning'] .game-viewport-root {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 247, 236, 0.55), transparent 52%),
+    radial-gradient(circle at 82% 88%, rgba(229, 169, 189, 0.2), transparent 50%),
+    #ebe0d2;
+}
+
+[data-time-theme='afternoon'] .game-viewport-root {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(157, 188, 216, 0.34), transparent 54%),
+    radial-gradient(circle at 80% 85%, rgba(232, 198, 91, 0.16), transparent 48%),
+    #e2e9f1;
+}
+
+[data-time-theme='dusk'] .game-viewport-root {
+  background:
+    radial-gradient(circle at 75% 15%, rgba(242, 159, 126, 0.22), transparent 52%),
+    radial-gradient(circle at 15% 85%, rgba(229, 169, 189, 0.14), transparent 50%),
+    #2d2236;
+}
+
+[data-time-theme='night'] .game-viewport-root {
+  background:
+    radial-gradient(circle at 80% 12%, rgba(157, 188, 216, 0.12), transparent 48%),
+    radial-gradient(circle at 20% 88%, rgba(181, 163, 209, 0.12), transparent 50%),
+    #1b1828;
+}
+
 /* 3. STUDENT NOTEBOOK: Calendar, Vocab, Annotation — warm ruled paper & plum ink */
 [data-theme-family='student-notebook'] {
   --family-accent: var(--brand-hsiabo-yellow);

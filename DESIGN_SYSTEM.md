@@ -92,3 +92,19 @@ Project Sakura strictly forbids external network requests (`externalRequests ===
 4. **`SakuraBadge`**: Grounded stationery stamp (`neutral | sakura | sky | gold | warn | success`).
 5. **`SakuraTabs`**: Keyboard-accessible `role="tablist"` / `role="tab"` control.
 6. **`SakuraConfirmDialog`**: `role="alertdialog"` nested confirmation modal capturing `Escape` before parent dialogs.
+
+---
+
+## 7. Screen-Level Experience Patterns (Added in v3.5)
+
+1. **Visual Novel Presentation (`VNOverlay.tsx`)**:
+   - **Time-Toned Surfaces**: Coordinated `.vn-tone-light` (Warm Ivory & Sakura Pink) for daytime scenes and `.vn-tone-dark` (Midnight Plum & Dream Lavender) for dusk/night or explicit dark mode, driven by `resolvePresentationTheme`.
+   - **Deterministic Portrait Anchors (`getVnPortraitAnchorLeft`)**: `1` speaker at `50%`, `2` speakers at `32%` / `68%`, `3` speakers (including dynamic 3-slot rotation for 4+ casts) at `20%` / `50%` / `80%`, preventing expression-dependent scale drift.
+   - **Typography & Debounce**: Desktop `clamp(19px, 1.3vw, 24px)` (`line-height: 1.72`) and Mobile `clamp(16px, 4.1vw, 19px)` (`line-height: 1.62`), italic `--font-serif` narrator voice, `110ms` input debounce so rapid pointer/keyboard hits reveal the current line first without accidental skips, and hidden expression diagnostics unless `developerMode === true`.
+2. **Student Planner (`CalendarView.tsx`)**: Ruled paper timeline rows (`.planner-timeline-sheet`) with localized categories (`localizeCalendarKind`), rotated ink completion stamps (`.planner-stamp`), collapsible/filterable reminders without story spoilers (`isSpoilerCalendarEvent`), plus 7-day weekly and 28-day monthly grids.
+3. **Character Bond Journal (`SocialModal.tsx`)**: Two-column spread separating NPC bonds (left `--char-*` bookmark roster, right warm-ivory dossier with portrait, stage stamp, shared memories, and collapsible detailed affinity stats via `bond-stats-toggle`) from the secondary online social preview tab.
+4. **Collection Journal & Memory Shelf (`ItemsModal.tsx`)**: Photo-frame collectible cards with neutral silhouettes for locked entries (zero spoilers) paired with a 20-cubby wooden display rack (`.memory-shelf-board`).
+5. **Illustrated Region Maps (`MapModal.tsx`)**: Regional tabs (`all`, `home`, `campus`, `city`, `japan`) over optional illustrated backdrop slots (`ui/maps/region_*.webp`) with handcrafted SVG terrain/corridors, hotspot pins, NPC availability indicators, and accessible quick-travel buttons.
+6. **Hsiabo Phone OS (`PhoneOS.tsx`)**: Physical smartphone bezel (`.phone-os-shell`), live status bar, time-of-day wallpaper slots, interactive Next-Event Calendar widget (`phone-calendar-widget`), 12-app pastel grid, stylized chat bubbles with avatars & timestamps, and embedded `student-notebook` Calendar app.
+7. **Five Themed Minigames**: Exam paper (`VocabQuizModal`), book spread (`AnnotationModal`), telemetry workbench (`VexArenaMinigame`), reaction stage (`RizzMinigame`), and in-world launcher window (`HsrPcModal`) preserving 100% of v3.3 scoring/balance rules.
+8. **Production Branding Slots (`BrandSlot.tsx`)**: Safe runtime integration for Muse `ui/brand/*` assets with clean code-rendered fallbacks and zero unapproved missing-asset warnings.

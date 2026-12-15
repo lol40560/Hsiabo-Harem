@@ -1,5 +1,5 @@
 import { GAMEPLAY_CONFIG } from '@hsiabo/content';
-import { getDayIndex } from '@hsiabo/game-core';
+import { formatTimeHHMM, getDayIndex, getMinuteOfDay } from '@hsiabo/game-core';
 import { Calendar, Coffee, CreditCard, Monitor, Moon, Wallet } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 
@@ -16,54 +16,45 @@ export function WalletModal() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="wallet-modal">
-      {/* Wallet + Student Card Top Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 }}>
-        <div
-          style={{
-            borderRadius: 16,
-            padding: 16,
-            background: 'linear-gradient(135deg, #3c3456 0%, #292638 100%)',
-            border: '1px solid rgba(229, 169, 189, 0.4)'
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: 'var(--text-light-muted)' }}>
-            <span>手邊現金 Cash</span>
+      {/* Wallet Cash Pouch + Student Simulated Card */}
+      <div className="wallet-cards-grid">
+        <div className="wallet-cash-card">
+          <div className="wallet-card-head">
+            <span>學生零用金錢包</span>
             <Wallet size={16} color="#E5A9BD" />
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, marginTop: 8 }}>NT${gameState.player.cashTwd}</div>
-          <div style={{ fontSize: 11, color: 'var(--accent-sky)', marginTop: 6, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <Calendar size={12} /> 下次零用錢發放：Day {gameState.player.nextAllowanceDay}（約 {Math.max(0, gameState.player.nextAllowanceDay - day)} 天後）
+          <div className="wallet-balance num-tabular">NT${gameState.player.cashTwd}</div>
+          <div className="wallet-card-foot num-tabular">
+            <Calendar size={12} /> 下次零用錢發放：Day {gameState.player.nextAllowanceDay}（約{' '}
+            {Math.max(0, gameState.player.nextAllowanceDay - day)} 天後）
           </div>
         </div>
 
-        <div
-          style={{
-            borderRadius: 16,
-            padding: 16,
-            background: 'linear-gradient(135deg, #435772 0%, #2c3a4f 100%)',
-            border: '1px solid rgba(157, 188, 216, 0.45)'
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: '#dfeaf5' }}>
+        <div className="wallet-sim-card">
+          <div className="wallet-card-head">
             <span>家長模擬副卡月限額</span>
             <CreditCard size={16} color="#9DBCD8" />
           </div>
-          <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8 }}>
-            NT${gameState.player.cardSpentThisMonthTwd} <span style={{ fontSize: 13, fontWeight: 500 }}>/ {cap}</span>
+          <div className="wallet-balance-sub num-tabular">
+            NT${gameState.player.cardSpentThisMonthTwd}{' '}
+            <span style={{ fontSize: 13, fontWeight: 500, opacity: 0.78 }}>/ {cap}</span>
           </div>
-          <div style={{ height: 7, background: 'rgba(255,255,255,0.16)', borderRadius: 99, marginTop: 10 }}>
+          <div className="wallet-card-meter">
             <div
+              className="wallet-card-meter-fill"
               style={{
                 width: `${pct}%`,
-                height: '100%',
-                borderRadius: 99,
-                background: pct >= 80 ? '#f0b860' : '#9DBCD8'
+                background: pct >= 80 ? '#E8C65B' : '#9DBCD8'
               }}
             />
           </div>
-          {gameState.player.cardRestricted && (
-            <span className="badge badge-warn" style={{ marginTop: 8 }}>本月副卡已受限（次月自動重置）</span>
-          )}
+          <div style={{ fontSize: 11, opacity: 0.84, marginTop: 6 }}>
+            {gameState.player.cardRestricted
+              ? '本月副卡已達上限（次月自動重置）'
+              : pct >= 80
+              ? '接近本月 80% 警戒線'
+              : '僅供校內與日常記帳模擬（無真實扣款）'}
+          </div>
         </div>
       </div>
 
@@ -80,27 +71,35 @@ export function WalletModal() {
         </button>
       </div>
 
-      {/* Passbook Ledger */}
-      <div className="surface-paper">
-        <strong style={{ fontSize: 14 }}>零用金存摺明細</strong>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 10, maxHeight: 230, overflowY: 'auto' }}>
-          {gameState.player.walletHistory.map((tx) => (
-            <div
-              key={tx.id}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                fontSize: 12.5,
-                padding: '6px 0',
-                borderBottom: '1px solid var(--border-ivory)'
-              }}
-            >
-              <span>{tx.label}</span>
-              <strong style={{ color: tx.amountTwd >= 0 ? '#2b7a4b' : '#b8423f' }}>
-                {tx.amountTwd >= 0 ? `+NT$${tx.amountTwd}` : `-NT$${Math.abs(tx.amountTwd)}`}
-              </strong>
-            </div>
-          ))}
+      {/* Ruled Passbook Ledger */}
+      <div className="surface-notebook wallet-passbook">
+        <div className="wallet-passbook-head">
+          <strong style={{ fontSize: 14, fontFamily: 'var(--font-display)' }}>零用金存摺明細</strong>
+          <span className="num-tabular" style={{ fontSize: 11, color: 'var(--text-dark-muted)' }}>
+            近 {gameState.player.walletHistory.length} 筆紀錄
+          </span>
+        </div>
+        <div className="wallet-ledger-list">
+          {gameState.player.walletHistory.map((tx) => {
+            const txDay = getDayIndex(tx.virtualMinute);
+            const txTime = formatTimeHHMM(getMinuteOfDay(tx.virtualMinute));
+            return (
+              <div key={tx.id} className="wallet-ledger-row">
+                <div>
+                  <div style={{ fontWeight: 600 }}>{tx.label}</div>
+                  <div className="num-tabular" style={{ fontSize: 10.5, color: 'var(--text-dark-muted)' }}>
+                    Day {txDay} {txTime}
+                  </div>
+                </div>
+                <strong
+                  className="num-tabular"
+                  style={{ color: tx.amountTwd >= 0 ? '#2b7a4b' : '#b8423f' }}
+                >
+                  {tx.amountTwd >= 0 ? `+NT$${tx.amountTwd}` : `-NT$${Math.abs(tx.amountTwd)}`}
+                </strong>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

@@ -1,9 +1,17 @@
 import { useState } from 'react';
-import { ACHIEVEMENTS_CONFIG, CHARACTER_BY_ID, CORE_ROMANCE_CANDIDATES, MEMORIES_BY_ID } from '@hsiabo/content';
+import {
+  ACHIEVEMENTS_CONFIG,
+  CHARACTER_BY_ID,
+  CORE_ROMANCE_CANDIDATES,
+  MEMORIES_BY_ID,
+  MEMORIES_CATALOG
+} from '@hsiabo/content';
 import { getCounterValueForState, MEMORY_SHELF_ANCHORS } from '@hsiabo/game-core';
 import { Award, Backpack, BookOpen, Lock, Share2, Sparkles } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
+import { SakuraTabs } from '../components/sakura';
+import { localizeSkillName } from '../hudLocalization';
 
 export function ItemsModal() {
   const gameState = useGameStore((s) => s.gameState);
@@ -17,36 +25,50 @@ export function ItemsModal() {
   if (!gameState) return null;
 
   const placedIds = new Set(Object.values(gameState.inventory.shelfPlacements));
-  const ownedItems = gameState.inventory.ownedMemoryIds
-    .map((id) => MEMORIES_BY_ID[id])
-    .filter(Boolean)
-    .filter((m) => (charFilter === 'all' ? true : m.character === charFilter));
+  const ownedSet = new Set(gameState.inventory.ownedMemoryIds);
+
+  const filteredCatalog = MEMORIES_CATALOG.filter((m) =>
+    charFilter === 'all' ? true : m.character === charFilter
+  );
+  const unlockedFiltered = filteredCatalog.filter((m) => ownedSet.has(m.id));
+  const lockedCount = filteredCatalog.length - unlockedFiltered.length;
 
   const activeItem =
-    (selectedMemoryId && MEMORIES_BY_ID[selectedMemoryId]) || ownedItems[0] || null;
+    selectedMemoryId && ownedSet.has(selectedMemoryId) && MEMORIES_BY_ID[selectedMemoryId]
+      ? MEMORIES_BY_ID[selectedMemoryId]
+      : unlockedFiltered[0] ?? null;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="items-modal">
-      <div className="seg-tabs">
-        <button type="button" className={`seg-tab ${tab === 'inventory' ? 'active' : ''}`} onClick={() => setTab('inventory')}>
-          <Backpack size={12} style={{ marginRight: 4 }} /> 紀念品背包 ({gameState.inventory.ownedMemoryIds.length}/70)
-        </button>
-        <button type="button" className={`seg-tab ${tab === 'shelf' ? 'active' : ''}`} onClick={() => setTab('shelf')}>
-          <Sparkles size={12} style={{ marginRight: 4 }} /> 臥室記憶架 (20格)
-        </button>
-        <button type="button" className={`seg-tab ${tab === 'stats' ? 'active' : ''}`} onClick={() => setTab('stats')}>
-          <BookOpen size={12} style={{ marginRight: 4 }} /> 能力與 Hsiabopedia
-        </button>
-        <button type="button" className={`seg-tab ${tab === 'achievements' ? 'active' : ''}`} onClick={() => setTab('achievements')}>
-          <Award size={12} style={{ marginRight: 4 }} /> 成就 ({accountMeta.achievements.length}/{ACHIEVEMENTS_CONFIG.length})
-        </button>
-      </div>
+      <SakuraTabs
+        ariaLabel="記憶手札分頁"
+        activeId={tab}
+        onSelect={setTab}
+        items={[
+          {
+            id: 'inventory',
+            label: `回憶圖鑑 (${gameState.inventory.ownedMemoryIds.length}/70)`,
+            icon: <Backpack size={12} />
+          },
+          { id: 'shelf', label: '臥室記憶架 (20格)', icon: <Sparkles size={12} /> },
+          { id: 'stats', label: '能力與 Hsiabopedia', icon: <BookOpen size={12} /> },
+          {
+            id: 'achievements',
+            label: `成就 (${accountMeta.achievements.length}/${ACHIEVEMENTS_CONFIG.length})`,
+            icon: <Award size={12} />
+          }
+        ]}
+      />
 
       {tab === 'inventory' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            <button type="button" className={`btn btn-sm ${charFilter === 'all' ? 'btn-primary' : ''}`} onClick={() => setCharFilter('all')}>
-              全部
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className={`btn btn-sm ${charFilter === 'all' ? 'btn-primary' : ''}`}
+              onClick={() => setCharFilter('all')}
+            >
+              全部 ({gameState.inventory.ownedMemoryIds.length}/{MEMORIES_CATALOG.length})
             </button>
             {CORE_ROMANCE_CANDIDATES.map((c) => (
               <button
@@ -60,52 +82,77 @@ export function ItemsModal() {
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 12 }}>
-            <div className="surface-glass" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 8, alignContent: 'start', minHeight: 220 }}>
-              {ownedItems.length === 0 ? (
-                <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: 'var(--text-light-muted)', fontSize: 13, padding: '48px 12px' }}>
-                  目前尚未獲得紀念品。提升角色關係至「朋友」或外出約會後將獲得專屬紀念物。
-                </div>
-              ) : (
-                ownedItems.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setSelectedMemoryId(m.id)}
-                    className="btn"
-                    style={{
-                      flexDirection: 'column',
-                      padding: 8,
-                      borderColor: activeItem?.id === m.id ? 'var(--accent-sakura)' : undefined,
-                      background: activeItem?.id === m.id ? 'rgba(229,169,189,0.2)' : undefined
-                    }}
+          <div className="collection-journal-grid">
+            {/* Left Album Grid: Unlocked items + Neutral Locked Silhouettes (no spoilers) */}
+            <div className="collection-album-pane" data-testid="collection-album-grid">
+              {unlockedFiltered.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setSelectedMemoryId(m.id)}
+                  className={`collection-slot-card is-unlocked ${
+                    activeItem?.id === m.id ? 'is-selected' : ''
+                  }`}
+                >
+                  <div className="collection-slot-frame">
+                    <AssetImage
+                      logicalKey={`memory.${m.id}`}
+                      alt={m.name}
+                      style={{ width: 40, height: 40, objectFit: 'contain' }}
+                    />
+                  </div>
+                  <span className="collection-slot-name">{m.name}</span>
+                  {placedIds.has(m.id) && <span className="collection-shelf-dot">展示中</span>}
+                </button>
+              ))}
+
+              {Array.from({ length: Math.min(lockedCount, charFilter === 'all' ? 24 : lockedCount) }).map(
+                (_, idx) => (
+                  <div
+                    key={`locked_${charFilter}_${idx}`}
+                    className="collection-slot-card is-locked"
+                    aria-label="未解鎖回憶紀念品"
                   >
-                    <AssetImage logicalKey={`memory.${m.id}`} alt={m.name} style={{ width: 38, height: 38, objectFit: 'contain' }} />
-                    <span style={{ fontSize: 10, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>
-                      {m.name}
-                    </span>
-                  </button>
-                ))
+                    <div className="collection-slot-frame is-silhouette">
+                      <Lock size={16} opacity={0.45} />
+                    </div>
+                    <span className="collection-slot-name">未解鎖回憶</span>
+                  </div>
+                )
+              )}
+
+              {charFilter === 'all' && lockedCount > 24 && (
+                <div className="collection-more-locked">
+                  尚有 {lockedCount - 24} 件未解鎖回憶等待探索收集
+                </div>
               )}
             </div>
 
-            <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 8, justifyContent: 'center' }}>
+            {/* Right Framed Detail Note */}
+            <div className="collection-detail-card">
               {activeItem ? (
                 <>
-                  <div style={{ textAlign: 'center' }}>
-                    <AssetImage logicalKey={`memory.${activeItem.id}`} alt={activeItem.name} style={{ width: 72, height: 72, objectFit: 'contain' }} />
+                  <div className="collection-detail-photo">
+                    <AssetImage
+                      logicalKey={`memory.${activeItem.id}`}
+                      alt={activeItem.name}
+                      style={{ width: 78, height: 78, objectFit: 'contain' }}
+                    />
                   </div>
-                  <strong style={{ fontSize: 16 }}>{activeItem.name}</strong>
-                  <span className="badge" style={{ alignSelf: 'flex-start', background: '#292638', color: '#FFF7EC' }}>
-                    來自 {CHARACTER_BY_ID[activeItem.character]?.displayName} · {placedIds.has(activeItem.id) ? '已陳列於臥室展示架' : '背包收藏'}
+                  <strong className="collection-detail-title">{activeItem.name}</strong>
+                  <span className="collection-origin-badge">
+                    來自 {CHARACTER_BY_ID[activeItem.character]?.displayName} ·{' '}
+                    {placedIds.has(activeItem.id) ? '已陳列於臥室展示架' : '收錄於手札'}
                   </span>
-                  <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55, color: 'var(--text-dark-muted)' }}>
-                    {activeItem.description}
-                  </p>
+                  <p className="collection-detail-desc">{activeItem.description}</p>
                 </>
               ) : (
-                <div style={{ textAlign: 'center', color: 'var(--text-dark-muted)', fontSize: 13 }}>
-                  點選左側物品以檢視詳細記憶故事
+                <div className="collection-empty-detail">
+                  <Sparkles size={22} opacity={0.5} />
+                  <div>尚未解鎖此分類的紀念物品。</div>
+                  <div style={{ fontSize: 11.5, opacity: 0.72 }}>
+                    隨著校園互動與出遊推進，重要紀念將收入相冊並自動陳列於臥室架上。
+                  </div>
                 </div>
               )}
             </div>
@@ -118,20 +165,24 @@ export function ItemsModal() {
           <div style={{ fontSize: 12, color: 'var(--text-light-muted)' }}>
             固定 20 格臥室實木展示架（紀念品純屬回憶收藏，不提供數值加成）。
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: 8 }}>
+          <div className="memory-shelf-board" data-testid="memory-shelf-board">
             {MEMORY_SHELF_ANCHORS.map((anchorId, idx) => {
               const memId = gameState.inventory.shelfPlacements[anchorId];
               const mem = memId ? MEMORIES_BY_ID[memId] : null;
               return (
-                <div key={anchorId} className="surface-glass" style={{ padding: 8, textAlign: 'center', minHeight: 88 }}>
-                  <div style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>#{idx + 1}</div>
+                <div key={anchorId} className={`memory-shelf-cubby ${mem ? 'is-filled' : 'is-empty'}`}>
+                  <span className="memory-cubby-num num-tabular">#{idx + 1}</span>
                   {mem ? (
                     <>
-                      <AssetImage logicalKey={`memory.${mem.id}`} alt={mem.name} style={{ width: 38, height: 38, objectFit: 'contain', margin: '4px auto' }} />
-                      <div style={{ fontSize: 11, fontWeight: 700 }}>{mem.name}</div>
+                      <AssetImage
+                        logicalKey={`memory.${mem.id}`}
+                        alt={mem.name}
+                        style={{ width: 38, height: 38, objectFit: 'contain', margin: '4px auto' }}
+                      />
+                      <div className="memory-cubby-name">{mem.name}</div>
                     </>
                   ) : (
-                    <div style={{ fontSize: 11, opacity: 0.35, marginTop: 18 }}>空置架位</div>
+                    <div className="memory-cubby-placeholder">空置架位</div>
                   )}
                 </div>
               );
@@ -142,25 +193,34 @@ export function ItemsModal() {
 
       {tab === 'stats' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 12 }}>
-          <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <strong>學科與生活能力 (Lv.1–10)</strong>
+          <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+            <strong style={{ fontSize: 14 }}>學科與生活能力 (Lv.1–10)</strong>
             {Object.entries(gameState.player.skills).map(([k, val]) => {
               const lv = Math.min(10, Math.floor(val / 10) + 1);
               return (
-                <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-                    <span>{k.toUpperCase()}</span>
-                    <span>Lv.{lv} ({val})</span>
+                    <span>{localizeSkillName(k)}</span>
+                    <span className="num-tabular">
+                      Lv.{lv} ({val})
+                    </span>
                   </div>
                   <div style={{ height: 6, background: 'rgba(41,38,56,0.12)', borderRadius: 99 }}>
-                    <div style={{ width: `${val}%`, height: '100%', background: 'var(--accent-sky)', borderRadius: 99 }} />
+                    <div
+                      style={{
+                        width: `${val}%`,
+                        height: '100%',
+                        background: 'var(--brand-sky)',
+                        borderRadius: 99
+                      }}
+                    />
                   </div>
                 </div>
               );
             })}
           </div>
-          <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13 }}>
-            <strong>Hsiabopedia 個人日誌</strong>
+          <div className="sakura-surface-album" style={{ display: 'flex', flexDirection: 'column', gap: 7, fontSize: 13 }}>
+            <strong style={{ fontSize: 14 }}>Hsiabopedia 個人日誌</strong>
             <div>QVB 突兀提及次數：{gameState.hsiabopedia.qvbMentions}</div>
             <div>偷偷讀書總時數：{gameState.hsiabopedia.secretBookMinutes} 分鐘</div>
             <div>否認在讀書次數：{gameState.hsiabopedia.bookDenials} 次</div>
@@ -195,11 +255,16 @@ export function ItemsModal() {
                     {ach.name}
                   </strong>
                   <div style={{ fontSize: 11, color: 'var(--text-light-muted)', marginTop: 2 }}>
-                    進度 {Math.min(cur, ach.threshold)}/{ach.threshold} · {ach.visibility === 'private' ? '個人私密' : '可公開分享'}
+                    進度 {Math.min(cur, ach.threshold)}/{ach.threshold} ·{' '}
+                    {ach.visibility === 'private' ? '個人私密' : '可公開分享'}
                   </div>
                 </div>
                 {unlocked && ach.visibility === 'opt_in' && (
-                  <button type="button" className="btn btn-sm" onClick={() => void shareAchievementToFeed(ach.id, ach.name)}>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => void shareAchievementToFeed(ach.id, ach.name)}
+                  >
                     <Share2 size={12} /> 分享
                   </button>
                 )}

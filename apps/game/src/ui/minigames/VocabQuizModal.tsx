@@ -154,9 +154,22 @@ export function VocabQuizModal() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="vocab-quiz-active">
-      {/* Printed Exam Sheet */}
-      <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #292638', paddingBottom: 8 }}>
+      {/* Printed School Exam Paper Header */}
+      <div className="mg-exam-sheet">
+        <div className="mg-exam-banner">
+          <div>
+            <strong style={{ fontSize: 13.5, fontFamily: 'var(--font-display)' }}>
+              G11 英文單字測驗卷 {isGraded ? '（正式計分）' : '（自由複習）'}
+            </strong>
+            <div style={{ fontSize: 11, color: 'var(--text-dark-muted)' }}>
+              班級座號：Hsiabo · 題數 {quiz.questionIds.length} 題
+            </div>
+          </div>
+          <span className="mg-exam-timer num-tabular">
+            <Clock size={14} /> {quiz.untimed ? '無限時' : `${itemSecondsLeft}s`}
+          </span>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1.5px dashed rgba(41,38,56,0.22)', paddingBottom: 10 }}>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {quiz.questionIds.map((id, i) => {
               const answered = localAnswers[id] !== undefined && localAnswers[id] !== '';
@@ -166,8 +179,8 @@ export function VocabQuizModal() {
                   type="button"
                   onClick={() => setCurrentIdx(i)}
                   style={{
-                    width: 26,
-                    height: 26,
+                    width: 28,
+                    height: 28,
                     borderRadius: 99,
                     border: '1.5px solid #292638',
                     background: currentIdx === i ? '#292638' : answered ? '#E5A9BD' : '#FFF7EC',
@@ -182,9 +195,6 @@ export function VocabQuizModal() {
               );
             })}
           </div>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700 }}>
-            <Clock size={14} /> {quiz.untimed ? '無限時' : `${itemSecondsLeft}s`}
-          </span>
         </div>
 
         {quiz.askBehindEligible && (

@@ -250,24 +250,14 @@ export function RizzMinigame() {
         </div>
       </div>
 
-      {/* Dramatic POV Stage */}
+      {/* Dramatic Classroom POV Stage */}
       <div
-        style={{
-          position: 'relative',
-          height: 290,
-          borderRadius: 18,
-          overflow: 'hidden',
-          border: `2px solid ${isDanger ? '#e58b88' : 'rgba(229,169,189,0.45)'}`,
-          boxShadow: isDanger ? 'inset 0 0 42px rgba(229, 139, 136, 0.5)' : '0 12px 32px rgba(0,0,0,0.4)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center'
-        }}
+        className={`mg-rizz-stage ${isDanger ? 'is-danger' : ''}`}
       >
         <AssetImage
           logicalKey={holdingRef.current ? 'backgrounds/pov/classroom_target.webp' : 'backgrounds/pov/classroom_forward.webp'}
           alt="Classroom POV"
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
         />
         <AssetImage
           logicalKey={frameKey}

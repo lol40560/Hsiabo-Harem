@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ACHIEVEMENTS_CONFIG,
   ALL_SCENES,
+  ASSET_REGISTRY,
   CHARACTER_BY_ID,
   CORE_ROMANCE_CANDIDATES,
   VOCAB_WORDS,
@@ -24,6 +25,7 @@ import {
   BatteryCharging,
   BookOpen,
   Bot,
+  CalendarClock,
   CalendarDays,
   CheckSquare,
   ChevronLeft,
@@ -41,6 +43,8 @@ import {
 import { useGameStore } from '../../store/useGameStore';
 import { CalendarView } from '../calendar/CalendarView';
 import { AssetImage } from '../components/AssetImage';
+import { getPlayerFacingNextEvent, localizeEventTitle } from '../hudLocalization';
+import { resolvePresentationTheme } from '../theme/themeResolver';
 
 type PhoneAppId =
   | 'home'
@@ -56,6 +60,15 @@ type PhoneAppId =
   | 'hsiabopedia'
   | 'vocab'
   | 'settings';
+
+const STAGE_LABEL_ZH: Record<string, string> = {
+  acquaintances: '點頭之交',
+  friends: '朋友',
+  close_friends: '摯友',
+  mutual_interest: '互有好感',
+  dating: '約會中',
+  relationship: '正式交往'
+};
 
 const APPS: Array<{
   id: PhoneAppId;
@@ -80,6 +93,7 @@ const APPS: Array<{
 export function PhoneOS() {
   const gameState = useGameStore((s) => s.gameState);
   const accountMeta = useGameStore((s) => s.accountMeta);
+  const assetOverrides = useGameStore((s) => s.assetOverrides);
   const phoneInitialApp = useGameStore((s) => s.phoneInitialApp);
   const openModal = useGameStore((s) => s.openModal);
   const talkToNpc = useGameStore((s) => s.talkToNpc);
@@ -103,25 +117,35 @@ export function PhoneOS() {
   const clock = getDisplayClock(gameState.virtualMinute, gameState.inJapan);
   const day = getDayIndex(gameState.virtualMinute);
   const schedules = getNpcSchedules(gameState);
+  const nextEv = getPlayerFacingNextEvent(gameState);
   const totalUnread = Object.values(gameState.messages.threads).reduce((s, t) => s + t.unreadCount, 0);
 
+  const theme = resolvePresentationTheme(
+    gameState.virtualMinute,
+    gameState.inJapan,
+    accountMeta.settings.presentationThemeMode ?? 'follow_time'
+  );
+  const wallKey =
+    theme.timeTheme === 'dusk'
+      ? 'ui/phone/wallpaper_dusk.webp'
+      : theme.timeTheme === 'night'
+      ? 'ui/phone/wallpaper_night.webp'
+      : 'ui/phone/wallpaper_morning.webp';
+  const approvedWallUrl = assetOverrides[wallKey] ?? ASSET_REGISTRY.entries[wallKey]?.approvedPath ?? null;
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }} data-testid="phone-os">
-      {/* Realistic Phone Status Bar */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          fontSize: 11,
-          fontWeight: 700,
-          padding: '4px 10px',
-          borderRadius: 10,
-          background: 'rgba(18, 15, 28, 0.72)'
-        }}
-      >
-        <span>{clock.timeText} · Day {day}</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+    <div className="phone-os-shell" data-testid="phone-os">
+      {/* Realistic Smartphone Earpiece + Status Bar */}
+      <div className="phone-earpiece-bar" aria-hidden="true">
+        <span className="phone-speaker-slot" />
+        <span className="phone-front-cam" />
+      </div>
+
+      <div className="phone-status-bar">
+        <span className="num-tabular">
+          {clock.timeText} · Day {day}
+        </span>
+        <span className="phone-status-right num-tabular">
           <Wifi size={12} color="#9DBCD8" />
           <span>5G</span>
           <BatteryCharging size={13} color="#89cfa3" />
@@ -129,15 +153,39 @@ export function PhoneOS() {
         </span>
       </div>
 
-      {/* Home Screen with Wallpaper & Vector Icons */}
+      {/* Home Screen with Time-of-Day Wallpaper, Calendar Widget & 12 Apps */}
       {activeApp === 'home' && (
-        <div className="phone-wallpaper" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ textAlign: 'center', padding: '6px 0 2px' }}>
-            <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: '0.03em' }}>{clock.timeText}</div>
-            <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>{clock.dateText}</div>
+        <div
+          className={`phone-wallpaper phone-wall-${theme.timeTheme}`}
+          style={
+            approvedWallUrl
+              ? { backgroundImage: `url(${approvedWallUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+              : undefined
+          }
+        >
+          <div className="phone-lock-clock">
+            <div className="phone-clock-digits num-tabular">{clock.timeText}</div>
+            <div className="phone-clock-date">{clock.dateText}</div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+          <button
+            type="button"
+            className="phone-calendar-widget"
+            data-testid="phone-calendar-widget"
+            onClick={() => setActiveApp('calendar')}
+          >
+            <div className="phone-widget-title">
+              <CalendarClock size={13} color="#9DBCD8" />
+              <span>今日接續行程</span>
+            </div>
+            <div className="phone-widget-body">
+              {nextEv
+                ? `${nextEv.title} · ${nextEv.startTimeText}（${nextEv.remainingText}）`
+                : '今日其餘時間可自由安排'}
+            </div>
+          </button>
+
+          <div className="phone-app-grid">
             {APPS.map((app) => {
               const Icon = app.icon;
               return (
@@ -149,11 +197,13 @@ export function PhoneOS() {
                   onClick={() => setActiveApp(app.id)}
                 >
                   <div className="phone-app-icon-box" style={{ background: app.gradient }}>
-                    <Icon size={24} strokeWidth={2.1} />
+                    <Icon size={23} strokeWidth={2.1} />
                   </div>
-                  <span style={{ fontSize: 11, fontWeight: 600 }}>{app.label}</span>
+                  <span className="phone-app-label">{app.label}</span>
                   {app.id === 'messages' && totalUnread > 0 && (
-                    <span className="rail-badge" style={{ top: 2, right: 14 }}>{totalUnread}</span>
+                    <span className="rail-badge num-tabular" style={{ top: 2, right: 12 }}>
+                      {totalUnread}
+                    </span>
                   )}
                 </button>
               );
@@ -164,8 +214,8 @@ export function PhoneOS() {
 
       {/* Messages App: Avatars, Timestamps & Chat Bubbles */}
       {activeApp === 'messages' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 4 }}>
+        <div className="phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="phone-thread-strip">
             {Object.values(gameState.messages.threads).map((th) => {
               const isSelected = selectedThreadId === th.id;
               const charId = th.id.startsWith('dm_') ? th.id.replace('dm_', '') : null;
@@ -184,7 +234,14 @@ export function PhoneOS() {
                       style={{ width: 18, height: 18, borderRadius: 99, objectFit: 'cover' }}
                     />
                   )}
-                  <span>{th.title.split(' ')[0]}</span>
+                  <span>
+                    {charId
+                      ? CHARACTER_BY_ID[charId]?.displayName ?? th.title
+                      : th.title.replace(/\s*\(.*?\)/g, '')}
+                  </span>
+                  {th.unreadCount > 0 && (
+                    <span className="phone-thread-unread num-tabular">{th.unreadCount}</span>
+                  )}
                 </button>
               );
             })}
@@ -199,50 +256,76 @@ export function PhoneOS() {
                   <div>
                     <strong style={{ fontSize: 14 }}>{th.title}</strong>
                     {th.id === 'boys_group' && (
-                      <div style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>
-                        成員 ({gameState.messages.groupMembers.length})：{gameState.messages.groupMembers.join(' · ')}
+                      <div style={{ fontSize: 10.5, color: 'var(--text-light-muted)' }}>
+                        成員 ({gameState.messages.groupMembers.length})：
+                        {gameState.messages.groupMembers
+                          .map((id) => CHARACTER_BY_ID[id]?.displayName ?? id)
+                          .join(' · ')}
                       </div>
                     )}
                   </div>
                   <span className="badge">{th.participantIds.length} 人</span>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 240, overflowY: 'auto', paddingRight: 4 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 250, overflowY: 'auto', paddingRight: 4 }}>
                   {th.messages.length === 0 ? (
                     <div style={{ fontSize: 12, color: 'var(--text-light-muted)', textAlign: 'center', padding: '24px 0' }}>
                       尚無對話紀錄，選擇下方動作發起對話。
                     </div>
                   ) : (
-                    th.messages.map((m) => (
-                      <div
-                        key={m.id}
-                        style={{
-                          alignSelf: m.isPlayer ? 'flex-end' : 'flex-start',
-                          maxWidth: '84%',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: m.isPlayer ? 'flex-end' : 'flex-start',
-                          gap: 2
-                        }}
-                      >
-                        <span style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>
-                          {m.senderName} · {formatTimeHHMM(getMinuteOfDay(m.virtualMinute))}
-                        </span>
+                    th.messages.map((m) => {
+                      const senderDef = Object.values(CHARACTER_BY_ID).find(
+                        (c) => c.displayName === m.senderName || c.id === m.senderId
+                      );
+                      const msgDay = getDayIndex(m.virtualMinute);
+                      return (
                         <div
+                          key={m.id}
                           style={{
-                            background: m.isPlayer ? 'linear-gradient(135deg, #f3bfd0, #e5a9bd)' : 'var(--surface-ivory)',
-                            color: 'var(--text-dark)',
-                            padding: '8px 12px',
-                            borderRadius: m.isPlayer ? '14px 14px 4px 14px' : '14px 14px 14px 4px',
-                            fontSize: 12.5,
-                            lineHeight: 1.45,
-                            boxShadow: '0 4px 10px rgba(0,0,0,0.18)'
+                            alignSelf: m.isPlayer ? 'flex-end' : 'flex-start',
+                            maxWidth: '88%',
+                            display: 'flex',
+                            alignItems: 'flex-end',
+                            flexDirection: m.isPlayer ? 'row-reverse' : 'row',
+                            gap: 7
                           }}
                         >
-                          {m.text}
+                          {!m.isPlayer && (
+                            senderDef?.hasPortrait ? (
+                              <AssetImage
+                                logicalKey={`characters/${senderDef.id}/vn/neutral.png`}
+                                alt={m.senderName}
+                                style={{
+                                  width: 24,
+                                  height: 24,
+                                  borderRadius: 99,
+                                  objectFit: 'cover',
+                                  background: 'rgba(255,247,236,0.14)',
+                                  flexShrink: 0
+                                }}
+                              />
+                            ) : (
+                              <span className="vn-phone-avatar-fallback" style={{ width: 24, height: 24 }}>
+                                {m.senderName.slice(0, 2)}
+                              </span>
+                            )
+                          )}
+                          <div
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: m.isPlayer ? 'flex-end' : 'flex-start',
+                              gap: 2
+                            }}
+                          >
+                            <span className="num-tabular" style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>
+                              {m.senderName} · D{msgDay} {formatTimeHHMM(getMinuteOfDay(m.virtualMinute))}
+                            </span>
+                            <div className={`vn-phone-bubble ${m.isPlayer ? 'is-self' : 'is-other'}`}>{m.text}</div>
+                          </div>
                         </div>
-                      </div>
-                    ))
+                      );
+                    })
                   )}
                 </div>
 
@@ -330,7 +413,7 @@ export function PhoneOS() {
                           className="btn btn-sm"
                           onClick={() => startNgPlusScene({ characterId: dmChar, contextMode: 'phone' })}
                         >
-                          ✨ NG+ 傳訊
+                          NG+ 傳訊
                         </button>
                       )}
                     </div>
@@ -342,10 +425,14 @@ export function PhoneOS() {
         </div>
       )}
 
-      {activeApp === 'calendar' && <CalendarView />}
+      {activeApp === 'calendar' && (
+        <div className="phone-embedded-notebook" data-theme-family="student-notebook">
+          <CalendarView />
+        </div>
+      )}
 
       {activeApp === 'tasks' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className="surface-paper">
             <strong>Annotation 文學標註</strong>
             <div style={{ fontSize: 12, marginTop: 4, color: 'var(--text-dark-muted)' }}>
@@ -366,7 +453,7 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'contacts' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             {CORE_ROMANCE_CANDIDATES.map((c) => (
               <button
@@ -394,7 +481,9 @@ export function PhoneOS() {
                   />
                   <div>
                     <strong>{CHARACTER_BY_ID[selectedContact].displayName}</strong>
-                    <div style={{ fontSize: 11, color: 'var(--accent-sakura)' }}>關係階段：{stage}</div>
+                    <div style={{ fontSize: 11, color: 'var(--accent-sakura)' }}>
+                      關係階段：{STAGE_LABEL_ZH[stage] ?? stage}
+                    </div>
                     <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
                       熟悉 {rel.familiarity} · 信任 {rel.trust} · 好感 {rel.affection}
                     </div>
@@ -434,8 +523,8 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'wallet' && (
-        <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <div>現金餘額：<strong>NT${gameState.player.cashTwd}</strong></div>
+        <div className="surface-paper phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div>現金餘額：<strong className="num-tabular">NT${gameState.player.cashTwd}</strong></div>
           <div style={{ fontSize: 12 }}>模擬副卡本月花費：NT${gameState.player.cardSpentThisMonthTwd} / 5000</div>
           <div style={{ fontSize: 12 }}>下次零用錢發放：Day {gameState.player.nextAllowanceDay}</div>
           <div style={{ fontSize: 11, color: 'var(--text-dark-muted)', maxHeight: 170, overflowY: 'auto' }}>
@@ -447,7 +536,7 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'grades' && (
-        <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="surface-paper phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <strong>學業總平均：{gameState.player.grades.average} 分</strong>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: 12 }}>
             <div>文學：{gameState.player.grades.literature}</div>
@@ -459,14 +548,14 @@ export function PhoneOS() {
           </div>
           <div style={{ fontSize: 11, color: 'var(--text-dark-muted)', maxHeight: 140, overflowY: 'auto' }}>
             {gameState.player.gradeHistory.slice(-8).map((g) => (
-              <div key={g.id}>• Day {g.day} {g.subject}: {g.score} ({g.note})</div>
+              <div key={g.id}>• Day {g.day} {localizeEventTitle({ title: g.subject, kind: 'class', subject: g.subject })}: {g.score} ({g.note})</div>
             ))}
           </div>
         </div>
       )}
 
       {activeApp === 'vex' && (
-        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="surface-glass phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <strong>VEX 機器人戰隊控制台</strong>
           <div style={{ fontSize: 12 }}>
             士氣 {gameState.resources.vex_morale} · 準備度 {gameState.resources.vex_readiness} · 勝場 {gameState.vexPrep.matchesWon}/{gameState.vexPrep.matchesPlayed}
@@ -478,7 +567,7 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'mun' && (
-        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="surface-glass phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <strong>MUN 模擬聯合國代表</strong>
           <div style={{ fontSize: 12 }}>
             準備度：{gameState.resources.mun_readiness} · 雙代默契：{gameState.resources.mun_teamwork}
@@ -506,7 +595,7 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'gallery' && (
-        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="surface-glass phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <strong>手機回憶圖鑑 ({accountMeta.unlockedEndings.length}/32 結局)</strong>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 230, overflowY: 'auto' }}>
             {Object.keys(gameState.completedScenes).map((sid) => (
@@ -522,7 +611,7 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'hsiabopedia' && (
-        <div className="surface-glass" style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 5 }}>
+        <div className="surface-glass phone-app-screen" style={{ fontSize: 12, display: 'flex', flexDirection: 'column', gap: 5 }}>
           <strong><Award size={14} /> Hsiabopedia 個人紀錄</strong>
           <div>QVB 提及次數：{gameState.hsiabopedia.qvbMentions}</div>
           <div>偷偷讀書總時數：{gameState.hsiabopedia.secretBookMinutes} 分鐘</div>
@@ -534,7 +623,7 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'vocab' && (
-        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div className="surface-glass phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <strong>英文單字本 (V1100)</strong>
           <div style={{ fontSize: 12 }}>
             已學習：{gameState.vocab.seenWordIds.length}/189 · 錯題待複習：{gameState.vocab.wrongWordIds.length}
@@ -558,7 +647,7 @@ export function PhoneOS() {
       )}
 
       {activeApp === 'settings' && (
-        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
+        <div className="surface-glass phone-app-screen" style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
           <label style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span>靜音</span>
             <input type="checkbox" checked={accountMeta.settings.muted} onChange={(e) => void updateSettings({ muted: e.target.checked })} />
@@ -579,14 +668,7 @@ export function PhoneOS() {
       )}
 
       {/* Bottom Phone Navigation Bar */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-around',
-          borderTop: '1px solid rgba(255,247,236,0.1)',
-          paddingTop: 8
-        }}
-      >
+      <div className="phone-bottom-nav">
         <button type="button" className="btn btn-sm" onClick={() => setActiveApp('home')}>
           <ChevronLeft size={14} /> 返回桌面
         </button>

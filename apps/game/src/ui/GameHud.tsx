@@ -67,6 +67,7 @@ export function GameHud() {
 
   const viewport = useViewportProfile();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [autopilotExpanded, setAutopilotExpanded] = useState(false);
   const [dpadCollapsed, setDpadCollapsed] = useState(false);
   const holdTimerRef = useRef<number | null>(null);
 
@@ -156,69 +157,91 @@ export function GameHud() {
     : autoPlan.pauseReason ?? '已暫停等待玩家選擇';
 
   // ==================== SHARED AUTOPILOT PANEL CONTENT ====================
-  const renderAutopilotContent = () => (
-    <div className="hud-autopilot-inner">
-      <div className="hud-autopilot-row">
-        <div className="hud-seg-group" role="group" aria-label="託管模式切換">
-          <button
-            type="button"
-            className={`hud-seg-btn ${!gameState.autopilot.enabled ? 'active' : ''}`}
-            onClick={() => toggleAutopilot(false)}
-          >
-            <Hand size={12} /> 手動
-          </button>
-          <button
-            type="button"
-            className={`hud-seg-btn ${gameState.autopilot.enabled ? 'active' : ''}`}
-            data-testid="autopilot-start-btn"
-            onClick={() => toggleAutopilot(true)}
-          >
-            <Bot size={12} /> 自動託管
-          </button>
+  const renderAutopilotContent = (alwaysShowDetails = false) => {
+    const showDetails = alwaysShowDetails || autopilotExpanded;
+    return (
+      <div className="hud-autopilot-inner">
+        <div className="hud-autopilot-row">
+          <div className="hud-seg-group" role="group" aria-label="託管模式切換">
+            <button
+              type="button"
+              className={`hud-seg-btn ${!gameState.autopilot.enabled ? 'active' : ''}`}
+              onClick={() => toggleAutopilot(false)}
+            >
+              <Hand size={12} /> 手動
+            </button>
+            <button
+              type="button"
+              className={`hud-seg-btn ${gameState.autopilot.enabled ? 'active' : ''}`}
+              data-testid="autopilot-start-btn"
+              onClick={() => toggleAutopilot(true)}
+            >
+              <Bot size={12} /> 自動託管
+            </button>
+          </div>
+
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            {gameState.autopilot.enabled ? (
+              <button
+                type="button"
+                className="btn btn-danger btn-sm"
+                data-testid="autopilot-stop-btn"
+                onClick={() => toggleAutopilot(false)}
+              >
+                <Square size={11} /> 停止
+              </button>
+            ) : (
+              <button type="button" className="hud-mini-btn" onClick={stepAutopilot}>
+                執行建議
+              </button>
+            )}
+            {!alwaysShowDetails && (
+              <button
+                type="button"
+                className="hud-icon-btn"
+                data-testid="autopilot-config-toggle"
+                aria-expanded={showDetails}
+                aria-label={showDetails ? '收合託管設定' : '展開託管設定'}
+                title={showDetails ? '收合設定' : '展開設定'}
+                onClick={() => setAutopilotExpanded((v) => !v)}
+              >
+                {showDetails ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
+              </button>
+            )}
+          </div>
         </div>
 
-        {gameState.autopilot.enabled ? (
-          <button
-            type="button"
-            className="btn btn-danger btn-sm"
-            data-testid="autopilot-stop-btn"
-            onClick={() => toggleAutopilot(false)}
-          >
-            <Square size={11} /> 停止
-          </button>
-        ) : (
-          <button type="button" className="hud-mini-btn" onClick={stepAutopilot}>
-            執行建議
-          </button>
+        {showDetails && (
+          <>
+            <div className="hud-autopilot-meta">
+              <select
+                aria-label="Autopilot 優先權"
+                data-testid="autopilot-priority-select"
+                value={gameState.autopilot.priority ?? 'balanced'}
+                onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
+                className="hud-select"
+              >
+                <option value="balanced">均衡</option>
+                <option value="academic">學業</option>
+                <option value="social">社交</option>
+                <option value="gaming">星旅</option>
+                <option value="vex_mun">VEX·MUN</option>
+              </select>
+              <span className="num-tabular">保留 {gameState.autopilot.reserveFreeMinutes ?? 120}m</span>
+            </div>
+
+            <div className="hud-autopilot-suggestion">建議：{suggestionText}</div>
+          </>
+        )}
+
+        {autoPlan.warnings.length > 0 && (
+          <div data-testid="autopilot-warning" className="hud-autopilot-warning">
+            ⚠ {autoPlan.warnings[0]}
+          </div>
         )}
       </div>
-
-      <div className="hud-autopilot-meta">
-        <select
-          aria-label="Autopilot 優先權"
-          data-testid="autopilot-priority-select"
-          value={gameState.autopilot.priority ?? 'balanced'}
-          onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
-          className="hud-select"
-        >
-          <option value="balanced">均衡</option>
-          <option value="academic">學業</option>
-          <option value="social">社交</option>
-          <option value="gaming">星旅</option>
-          <option value="vex_mun">VEX·MUN</option>
-        </select>
-        <span className="num-tabular">保留 {gameState.autopilot.reserveFreeMinutes ?? 120}m</span>
-      </div>
-
-      <div className="hud-autopilot-suggestion">建議：{suggestionText}</div>
-
-      {autoPlan.warnings.length > 0 && (
-        <div data-testid="autopilot-warning" className="hud-autopilot-warning">
-          ⚠ {autoPlan.warnings[0]}
-        </div>
-      )}
-    </div>
-  );
+    );
+  };
 
   // ==================== SHARED TOUCH D-PAD ====================
   const renderTouchDpad = () => (
@@ -380,7 +403,7 @@ export function GameHud() {
                   </button>
                 </div>
               </div>
-              {renderAutopilotContent()}
+              {renderAutopilotContent(true)}
             </div>
           )}
         </div>

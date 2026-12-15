@@ -20,6 +20,29 @@ const SUBJECT_LABELS_ZH: Record<string, string> = {
   study: '自習課'
 };
 
+const CALENDAR_KIND_ZH: Record<string, string> = {
+  class: '課程',
+  fixed: '社團 / 賽事',
+  story: '生活紀錄',
+  appointment: '預約',
+  invitation: '邀請',
+  deadline: '截止',
+  task_issued: '作業',
+  opportunity: '校園活動',
+  notice: '公告',
+  free_window: '自由時段'
+};
+
+const SKILL_LABELS_ZH: Record<string, string> = {
+  stem: '數理 STEM',
+  english: '英文能力',
+  social: '人際社交',
+  robotics: '機器人實作',
+  speaking: '演說表達',
+  gaming: '電玩專注',
+  discipline: '作息自律'
+};
+
 const KNOWN_EVENT_LABELS_ZH: Record<string, string> = {
   'First morning': '清晨起床',
   'School arrival': '到校集合',
@@ -43,11 +66,34 @@ const KNOWN_EVENT_LABELS_ZH: Record<string, string> = {
   'MUN conference day 1': 'MUN 模擬聯合國議程（第一天）',
   'MUN conference day 2': 'MUN 模擬聯合國議程（第二天）',
   'Free Sunday / optional outings': '週日自由外出時間',
-  'Monthly VEX Check-in': '每月 VEX 戰隊檢查'
+  'Monthly VEX Check-in': '每月 VEX 戰隊檢查',
+  'Review upcoming deadlines': '近期作業截稿檢視',
+  'The Boys group outing offer': '男生群組假日出遊邀約'
 };
 
 export function localizeMapName(mapId: string): string {
   return ENRICHED_MAPS[mapId]?.labelZh ?? mapId;
+}
+
+export function localizeCalendarKind(kind: string): string {
+  return CALENDAR_KIND_ZH[kind] ?? '行程';
+}
+
+export function localizeSkillName(skillKey: string): string {
+  return SKILL_LABELS_ZH[skillKey] ?? skillKey;
+}
+
+export function isSpoilerCalendarEvent(
+  state: GameState,
+  ev: Pick<ResolvedCalendarEvent, 'id' | 'kind' | 'sceneId'>
+): boolean {
+  const allowedKnownIds = new Set(['d01.arrival']);
+  if (ev.sceneId && state.completedScenes[ev.sceneId]) return false;
+  if (state.calendar.attendedEventIds.includes(ev.id)) return false;
+  if (state.calendar.acceptedInvitationIds.includes(ev.id)) return false;
+  if (ev.kind === 'opportunity') return true;
+  if (ev.kind === 'story' && !allowedKnownIds.has(ev.id)) return true;
+  return false;
 }
 
 export function localizeEventTitle(ev: Pick<ResolvedCalendarEvent, 'title' | 'kind' | 'subject'>): string {
@@ -107,7 +153,6 @@ export interface PlayerFacingNextEvent {
  */
 export function getPlayerFacingNextEvent(state: GameState): PlayerFacingNextEvent | null {
   const curDay = getDayIndex(state.virtualMinute);
-  const allowedKnownIds = new Set(['d01.arrival']);
 
   for (let d = curDay; d <= curDay + 3; d++) {
     const events = getEventsForDay(state, d);
@@ -122,13 +167,7 @@ export function getPlayerFacingNextEvent(state: GameState): PlayerFacingNextEven
       }
       if (!evaluateCalendarRequires(state, ev.requires)) continue;
 
-      // Spoiler guard: hide unrevealed optional story/opportunity events from the passive HUD chip
-      const isHiddenOpportunity = ev.kind === 'opportunity';
-      const isHiddenStory =
-        ev.kind === 'story' &&
-        !allowedKnownIds.has(ev.id) &&
-        !(ev.sceneId && state.completedScenes[ev.sceneId]);
-      if (isHiddenOpportunity || isHiddenStory) continue;
+      if (isSpoilerCalendarEvent(state, ev)) continue;
 
       if (ev.absStartMinute >= state.virtualMinute || ev.absEndMinute > state.virtualMinute) {
         const diff = Math.max(0, ev.absStartMinute - state.virtualMinute);

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { AssetImage } from './components/AssetImage';
+import { BrandSlot } from './components/BrandSlot';
 
 const DIFFICULTY_CARDS: Array<{ id: Difficulty; title: string; badge: string; desc: string }> = [
   { id: 'easy', title: '悠閒日常 Easy', badge: '體力 ×0.75', desc: '較充裕的體力與餘裕，輕鬆探索校園與所有支線。' },
@@ -65,17 +66,55 @@ export function InviteAndMenu() {
 
   return (
     <div className="title-screen-root">
-      {/* Full-bleed atmospheric anime backdrop (replaceable through Asset Registry) */}
+      {/* Full-bleed atmospheric anime backdrop (Muse production slot with existing title.webp fallback) */}
       <div className="title-backdrop-layer">
-        <AssetImage
-          logicalKey="ui/title.webp"
-          alt="Hsiabo's Harem Title Art"
+        <BrandSlot
+          logicalId="ui/brand/title_desk_bg.webp"
+          alt="Hsiabo's Harem Title Desk Art"
           style={{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: 0.44,
+            opacity: 0.48,
             transform: 'scale(1.03)'
+          }}
+          fallback={
+            <AssetImage
+              logicalKey="ui/title.webp"
+              alt="Hsiabo's Harem Title Art"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: 0.44,
+                transform: 'scale(1.03)'
+              }}
+            />
+          }
+        />
+        <BrandSlot
+          logicalId="ui/brand/title_desk_fg.png"
+          alt=""
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            pointerEvents: 'none'
+          }}
+        />
+        <BrandSlot
+          logicalId="ui/brand/falling_petals_sheet.png"
+          alt=""
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            width: 140,
+            height: 'auto',
+            opacity: 0.35,
+            pointerEvents: 'none'
           }}
         />
         <div className="title-backdrop-scrim" />
@@ -235,19 +274,26 @@ export function InviteAndMenu() {
             </div>
 
             <div>
-              <h1
-                style={{
-                  margin: 0,
-                  fontSize: 'clamp(36px, 5vw, 56px)',
-                  fontFamily: 'var(--font-display)',
-                  lineHeight: 1.08,
-                  color: 'var(--surface-ivory)',
-                  textShadow: '0 8px 32px rgba(0, 0, 0, 0.55)'
-                }}
-              >
-                Hsiabo&apos;s
-                <span style={{ display: 'block', color: 'var(--accent-sakura)' }}>Harem</span>
-              </h1>
+              <BrandSlot
+                logicalId="ui/brand/logo_primary.png"
+                alt="Hsiabo's Harem"
+                style={{ width: 'min(420px, 82vw)', height: 'auto', objectFit: 'contain', display: 'block' }}
+                fallback={
+                  <h1
+                    style={{
+                      margin: 0,
+                      fontSize: 'clamp(36px, 5vw, 56px)',
+                      fontFamily: 'var(--font-display)',
+                      lineHeight: 1.08,
+                      color: 'var(--surface-ivory)',
+                      textShadow: '0 8px 32px rgba(0, 0, 0, 0.55)'
+                    }}
+                  >
+                    Hsiabo&apos;s
+                    <span style={{ display: 'block', color: 'var(--accent-sakura)' }}>Harem</span>
+                  </h1>
+                }
+              />
               <p style={{ margin: '10px 0 0', color: '#dfd8ee', fontSize: 14, letterSpacing: '0.03em' }}>
                 Born to Rizz · Forced to Annotate · Destined to Book
               </p>

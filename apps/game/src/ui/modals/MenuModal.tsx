@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { ALL_SCENES, MEMORIES_CATALOG } from '@hsiabo/content';
 import {
+  formatTimeHHMM,
+  getMinuteOfDay,
   type AutopilotFreeTimeMode,
   type AutopilotPriority,
   type Difficulty,
   type PresentationThemeMode
 } from '@hsiabo/game-core';
 import { SLOT_IDS } from '@hsiabo/cloud-client';
-import { Bookmark, Download, FolderOpen, Image, Save, Settings, Sparkles, Terminal, Trash2, Upload } from 'lucide-react';
+import { Bookmark, Clock, Download, FolderOpen, Image, MapPin, Save, Settings, Sparkles, Terminal, Trash2, Upload } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
+import { localizeMapName } from '../hudLocalization';
 
 export function MenuModal() {
   const gameState = useGameStore((s) => s.gameState);
@@ -48,6 +51,8 @@ export function MenuModal() {
   const [importSlot, setImportSlot] = useState('slot_2');
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [exportedText, setExportedText] = useState<string | null>(null);
+  const [renamingSlotId, setRenamingSlotId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState('');
 
   const endingDefs = ALL_SCENES.filter((s) => s.category === 'endings');
 
@@ -118,67 +123,115 @@ export function MenuModal() {
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))', gap: 8 }}>
+          <div className="save-slots-grid">
             {SLOT_IDS.map((slotId) => {
               const rec = slots.find((s) => s.slotId === slotId);
+              const isCurrent = activeSlotId === slotId && Boolean(gameState);
+              const timeStr = rec ? formatTimeHHMM(getMinuteOfDay(rec.virtualMinute ?? 420)) : '';
+              const locLabel = rec?.state?.currentMapId
+                ? localizeMapName(rec.state.currentMapId)
+                : '日常時間線';
+              const diffLabel =
+                rec?.state?.difficulty === 'easy'
+                  ? 'Easy'
+                  : rec?.state?.difficulty === 'hard'
+                  ? 'Hard'
+                  : 'Normal';
+
               return (
                 <div
                   key={slotId}
-                  className="surface-glass"
-                  style={{
-                    padding: 11,
-                    borderColor: activeSlotId === slotId ? 'var(--accent-sakura)' : undefined
-                  }}
+                  className={`save-slot-card ${isCurrent ? 'is-active' : ''}`}
+                  data-testid={`save-slot-card-${slotId}`}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <strong style={{ fontSize: 13 }}>{rec ? rec.name : `空槽位 ${slotId.replace('slot_', '#')}`}</strong>
-                    {rec && <span className="badge badge-sakura">Day {rec.dayIndex}</span>}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <strong style={{ fontSize: 13.5 }}>
+                      {rec ? rec.name : `空槽位 ${slotId.replace('slot_', '#')}`}
+                    </strong>
+                    <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                      {isCurrent && <span className="badge badge-mint">目前</span>}
+                      {rec && <span className="badge badge-sakura num-tabular">Day {rec.dayIndex}</span>}
+                    </div>
                   </div>
                   {rec ? (
                     <>
-                      <div style={{ fontSize: 11, color: 'var(--text-light-muted)', marginTop: 4 }}>
+                      <div className="save-slot-meta num-tabular">
+                        <span>
+                          <Clock size={11} /> {timeStr}
+                        </span>
+                        <span>
+                          <MapPin size={11} /> {locLabel}
+                        </span>
+                        <span>{diffLabel}</span>
+                      </div>
+                      <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
                         最後儲存：{rec.updatedAtIso.slice(0, 16).replace('T', ' ')}
                       </div>
-                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
-                        <button type="button" className="btn btn-primary btn-sm" onClick={() => void loadFromSlot(slotId)}>
-                          <FolderOpen size={12} /> 讀取
-                        </button>
-                        {gameState && (
-                          <button type="button" className="btn btn-sm" onClick={() => void saveToSlot(slotId)}>
-                            覆蓋
+                      {renamingSlotId === slotId ? (
+                        <div style={{ display: 'flex', gap: 5, marginTop: 4 }}>
+                          <input
+                            className="input"
+                            style={{ padding: '4px 8px', fontSize: 12 }}
+                            value={renameDraft}
+                            onChange={(e) => setRenameDraft(e.target.value)}
+                            aria-label="新的時間線名稱"
+                          />
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => {
+                              if (renameDraft.trim()) void renameSaveSlot(slotId, renameDraft.trim());
+                              setRenamingSlotId(null);
+                            }}
+                          >
+                            儲存
                           </button>
-                        )}
-                        <button
-                          type="button"
-                          className="btn btn-sm"
-                          onClick={() => {
-                            const nextName = window.prompt('輸入新的時間線名稱', rec.name);
-                            if (nextName) void renameSaveSlot(slotId, nextName);
-                          }}
-                        >
-                          改名
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-danger btn-sm"
-                          data-testid={`menu-delete-slot-${slotId}`}
-                          aria-label={`刪除槽位 ${slotId}`}
-                          onClick={() =>
-                            openConfirmDialog({
-                              title: '確認刪除時間線存檔',
-                              message: `確定要刪除「${rec.name}」（Day ${rec.dayIndex}）嗎？刪除後無法復原，但不影響其他槽位與成就圖鑑。`,
-                              confirmLabel: '確認刪除',
-                              cancelLabel: '保留存檔',
-                              tone: 'danger',
-                              onConfirm: () => {
-                                void deleteSaveSlot(slotId);
-                              }
-                            })
-                          }
-                        >
-                          <Trash2 size={12} />
-                        </button>
-                      </div>
+                          <button type="button" className="btn btn-sm" onClick={() => setRenamingSlotId(null)}>
+                            取消
+                          </button>
+                        </div>
+                      ) : (
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
+                          <button type="button" className="btn btn-primary btn-sm" onClick={() => void loadFromSlot(slotId)}>
+                            <FolderOpen size={12} /> 讀取
+                          </button>
+                          {gameState && (
+                            <button type="button" className="btn btn-sm" onClick={() => void saveToSlot(slotId)}>
+                              覆蓋
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => {
+                              setRenamingSlotId(slotId);
+                              setRenameDraft(rec.name);
+                            }}
+                          >
+                            改名
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            data-testid={`menu-delete-slot-${slotId}`}
+                            aria-label={`刪除槽位 ${slotId}`}
+                            onClick={() =>
+                              openConfirmDialog({
+                                title: '確認刪除時間線存檔',
+                                message: `確定要刪除「${rec.name}」（Day ${rec.dayIndex}）嗎？刪除後無法復原，但不影響其他槽位與成就圖鑑。`,
+                                confirmLabel: '確認刪除',
+                                cancelLabel: '保留存檔',
+                                tone: 'danger',
+                                onConfirm: () => {
+                                  void deleteSaveSlot(slotId);
+                                }
+                              })
+                            }
+                          >
+                            <Trash2 size={12} />
+                          </button>
+                        </div>
+                      )}
                     </>
                   ) : (
                     <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>

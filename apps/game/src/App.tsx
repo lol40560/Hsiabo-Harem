@@ -3,6 +3,7 @@ import { useGameStore } from './store/useGameStore';
 import { GameShell } from './ui/GameShell';
 import { InviteAndMenu } from './ui/InviteAndMenu';
 import { LandingPage } from './ui/LandingPage';
+import { BrandSlot } from './ui/components/BrandSlot';
 import { resolvePresentationTheme } from './ui/theme/themeResolver';
 
 export function App() {
@@ -65,7 +66,17 @@ export function App() {
       </div>
 
       {!initialized ? (
-        <div className="landing-shell" style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <div className="landing-shell" style={{ justifyContent: 'center', alignItems: 'center', gap: 14 }}>
+          <BrandSlot
+            logicalId="ui/brand/loading_illustration.webp"
+            alt="載入插畫"
+            style={{ width: 200, maxWidth: '60vw', height: 'auto', borderRadius: 14 }}
+          />
+          <BrandSlot
+            logicalId="ui/brand/loading_spinner_sheet.png"
+            alt=""
+            style={{ width: 32, height: 32 }}
+          />
           <span>載入 Hsiabo&apos;s Harem 本地資源與存檔中...</span>
         </div>
       ) : route === 'landing' ? (

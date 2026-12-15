@@ -2,6 +2,7 @@ import { CHARACTER_BY_ID, CORE_ROMANCE_CANDIDATES } from '@hsiabo/content';
 import { BookOpen, CalendarClock, Gamepad2, Heart, Monitor, Play, Sparkles, Trophy } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { AssetImage } from './components/AssetImage';
+import { BrandSlot } from './components/BrandSlot';
 
 const CAST_TAGS: Record<string, { tagline: string; role: string; accent: string }> = {
   qvb: { tagline: 'The Meaning of 🙂', role: '同班同學 · 簡短文字與微妙表情', accent: 'var(--accent-sky)' },
@@ -28,24 +29,38 @@ export function LandingPage() {
     <div className="landing-shell">
       <header className="landing-nav">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 10,
-              background: 'linear-gradient(135deg, var(--accent-sakura), var(--accent-lavender))',
-              color: 'var(--bg-midnight)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(229, 169, 189, 0.3)'
-            }}
-          >
-            <Sparkles size={16} />
-          </span>
-          <span style={{ fontWeight: 800, fontSize: 18, fontFamily: 'var(--font-display)', color: 'var(--surface-ivory)' }}>
-            Hsiabo&apos;s Harem
-          </span>
+          <BrandSlot
+            logicalId="ui/brand/icon_h.png"
+            alt="Hsiabo's Harem emblem"
+            style={{ width: 30, height: 30, borderRadius: 8, objectFit: 'contain' }}
+            fallback={
+              <span
+                style={{
+                  width: 30,
+                  height: 30,
+                  borderRadius: 10,
+                  background: 'linear-gradient(135deg, var(--accent-sakura), var(--accent-lavender))',
+                  color: 'var(--bg-midnight)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: '0 4px 12px rgba(229, 169, 189, 0.3)'
+                }}
+              >
+                <Sparkles size={16} />
+              </span>
+            }
+          />
+          <BrandSlot
+            logicalId="ui/brand/logo_primary.png"
+            alt="Hsiabo's Harem"
+            style={{ height: 28, width: 'auto', objectFit: 'contain' }}
+            fallback={
+              <span style={{ fontWeight: 800, fontSize: 18, fontFamily: 'var(--font-display)', color: 'var(--surface-ivory)' }}>
+                Hsiabo&apos;s Harem
+              </span>
+            }
+          />
           <span className="badge badge-sakura">Spring Preview</span>
         </div>
 
@@ -64,8 +79,21 @@ export function LandingPage() {
         </nav>
       </header>
 
-      <main className="landing-main">
-        <section className="hero-showcase">
+      <main className="landing-main" style={{ position: 'relative' }}>
+        <BrandSlot
+          logicalId="ui/brand/splash_school_bg.webp"
+          alt=""
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.22,
+            pointerEvents: 'none'
+          }}
+        />
+        <section className="hero-showcase" style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <span className="badge badge-lavender" style={{ alignSelf: 'flex-start' }}>
               <Heart size={12} /> 校園日常 × Galgame × 2.5D 等距探索

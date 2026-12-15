@@ -1,0 +1,112 @@
+{
+  "milestone": "v3.5 — Project Sakura: Game Experience",
+  "timestamp": "2026-12-15T08:06:59.327Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "viewportChecks": [
+    {
+      "viewport": "1920x1080",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1280x720",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "844x390",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "390x844",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "360x740",
+      "horizontalOverflow": false
+    }
+  ],
+  "perfSamples": [
+    {
+      "label": "bedroom_1280x720",
+      "avgFrameMs": 22.91,
+      "p95FrameMs": 33.4,
+      "estimatedFps": 43.7,
+      "loadEventEndMs": 1059,
+      "jsHeapUsedMb": 27.49,
+      "worldDebug": {
+        "instanceId": "phaser_1797321980254_ka1t",
+        "mapId": "bedroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "textureCount": 4,
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.08,
+        "timePhase": "morning",
+        "colorMode": "light"
+      }
+    },
+    {
+      "label": "bedroom_390x844",
+      "avgFrameMs": 16.59,
+      "p95FrameMs": 16.7,
+      "estimatedFps": 60.3,
+      "loadEventEndMs": 1059,
+      "jsHeapUsedMb": 26.68,
+      "worldDebug": {
+        "instanceId": "phaser_1797321980254_ka1t",
+        "mapId": "bedroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "textureCount": 4,
+        "cameraMode": "auto",
+        "effectiveCameraMode": "follow",
+        "zoom": 1.12,
+        "timePhase": "morning",
+        "colorMode": "light"
+      }
+    },
+    {
+      "label": "classroom_1280x720",
+      "avgFrameMs": 22.24,
+      "p95FrameMs": 33.4,
+      "estimatedFps": 45,
+      "loadEventEndMs": 1059,
+      "jsHeapUsedMb": 30.26,
+      "worldDebug": {
+        "instanceId": "phaser_1797321980254_ka1t",
+        "mapId": "classroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "textureCount": 4,
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.08,
+        "timePhase": "morning",
+        "colorMode": "light"
+      }
+    }
+  ],
+  "runtimeHealth": {
+    "consoleErrorCount": 0,
+    "pageErrorCount": 0,
+    "failedHttpCount": 0,
+    "externalRequestCount": 0
+  }
+}

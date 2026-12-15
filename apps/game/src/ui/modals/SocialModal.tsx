@@ -1,9 +1,21 @@
 import { useState } from 'react';
-import { CHARACTER_BY_ID, type CharacterId } from '@hsiabo/content';
+import { CHARACTER_BY_ID, MEMORIES_BY_ID, SCENES_BY_ID, type CharacterId } from '@hsiabo/content';
 import { getAllRelationshipSummaries } from '@hsiabo/game-core';
-import { ChevronDown, ChevronRight, Gift, Heart, MessageSquare, Shield, Trophy, Users } from 'lucide-react';
+import {
+  BookHeart,
+  ChevronDown,
+  ChevronRight,
+  Gift,
+  Heart,
+  MessageSquare,
+  Shield,
+  Sparkles,
+  Trophy,
+  Users
+} from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
+import { SakuraTabs } from '../components/sakura';
 
 const STAGE_LABEL_ZH: Record<string, string> = {
   acquaintances: '點頭之交',
@@ -12,6 +24,26 @@ const STAGE_LABEL_ZH: Record<string, string> = {
   mutual_interest: '互有好感',
   dating: '約會中',
   relationship: '正式交往'
+};
+
+const CHAR_ACCENT: Record<string, string> = {
+  qvb: 'var(--char-qvb)',
+  big_c: 'var(--char-big_c)',
+  big_a: 'var(--char-big_a)',
+  gia: 'var(--char-gia)',
+  jj: 'var(--char-jj)',
+  big_j: 'var(--char-big_j)',
+  melody: 'var(--char-melody)'
+};
+
+const CHAR_FLAVOR_ROLE: Record<string, string> = {
+  qvb: '同班同學 · 簡短文字與微妙表情',
+  big_c: '同班同學 · 嘴硬笑鬧與日常反差',
+  big_a: '同班同學 · 「欸你」開場與細膩傾聽',
+  gia: '跨校交流 · 日常生活感（虛構同儕）',
+  jj: '跨校好友 · MUN 雙人代表搭檔',
+  big_j: '日本舊識 · 無厘頭問題與跨國通話',
+  melody: '日本舊識 · 星旅攻略與省錢共鳴'
 };
 
 export function SocialModal() {
@@ -43,6 +75,7 @@ export function SocialModal() {
 
   const [tab, setTab] = useState<'bonds' | 'platform'>('bonds');
   const [selectedChar, setSelectedChar] = useState<CharacterId>('qvb');
+  const [showStatsDetails, setShowStatsDetails] = useState(false);
   const [friendHandle, setFriendHandle] = useState('');
   const [feedScope, setFeedScope] = useState<'all' | 'friends'>('all');
   const [showSyncTools, setShowSyncTools] = useState(false);
@@ -50,12 +83,22 @@ export function SocialModal() {
   if (!gameState) return null;
   const rels = getAllRelationshipSummaries(gameState);
   const activeRel = rels.find((r) => r.characterId === selectedChar) ?? rels[0];
+  const activeAccent = CHAR_ACCENT[activeRel.characterId] ?? 'var(--brand-sakura)';
+
+  // Actual shared memories & recorded scenes from real state only (zero invented history)
+  const sharedMemories = gameState.inventory.ownedMemoryIds
+    .map((id) => MEMORIES_BY_ID[id])
+    .filter((m) => m && m.character === activeRel.characterId);
+
+  const completedCharScenes = Object.keys(gameState.completedScenes)
+    .map((sid) => SCENES_BY_ID[sid])
+    .filter((sc) => sc && sc.character === activeRel.characterId);
 
   const renderStatBar = (label: string, val: number, color: string) => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5 }}>
         <span>{label}</span>
-        <strong>{val}/100</strong>
+        <strong className="num-tabular">{val}/100</strong>
       </div>
       <div style={{ height: 7, background: 'rgba(41, 38, 56, 0.14)', borderRadius: 999, overflow: 'hidden' }}>
         <div style={{ width: `${Math.min(100, val)}%`, height: '100%', background: color, borderRadius: 999 }} />
@@ -66,23 +109,20 @@ export function SocialModal() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="social-modal">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <div className="seg-tabs">
-          <button
-            type="button"
-            className={`seg-tab ${tab === 'bonds' ? 'active' : ''}`}
-            onClick={() => setTab('bonds')}
-          >
-            <Heart size={12} style={{ marginRight: 4 }} /> 人物羈絆檔案
-          </button>
-          <button
-            type="button"
-            className={`seg-tab ${tab === 'platform' ? 'active' : ''}`}
-            data-testid="social-tab-platform"
-            onClick={() => setTab('platform')}
-          >
-            <Users size={12} style={{ marginRight: 4 }} /> 本地社群預覽
-          </button>
-        </div>
+        <SakuraTabs
+          ariaLabel="社交檢視切換"
+          activeId={tab}
+          onSelect={setTab}
+          items={[
+            { id: 'bonds', label: '人物羈絆手札', icon: <Heart size={12} /> },
+            {
+              id: 'platform',
+              label: '本地社群預覽',
+              icon: <Users size={12} />,
+              testId: 'social-tab-platform'
+            }
+          ]}
+        />
 
         {tab === 'bonds' && (
           <button type="button" className="btn btn-sky btn-sm" onClick={checkAndTriggerEnding}>
@@ -92,102 +132,164 @@ export function SocialModal() {
       </div>
 
       {tab === 'bonds' ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 0.85fr) 1.6fr', gap: 14 }}>
-          {/* Left Roster */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div className="bond-journal-layout">
+          {/* Left Character Bookmark Roster */}
+          <div className="bond-roster-col" role="listbox" aria-label="人物名單">
             {rels.map((r) => {
               const isSel = r.characterId === selectedChar;
+              const charAccent = CHAR_ACCENT[r.characterId] ?? 'var(--brand-sakura)';
               return (
                 <button
                   key={r.characterId}
                   type="button"
+                  role="option"
+                  aria-selected={isSel}
                   onClick={() => setSelectedChar(r.characterId)}
-                  className="btn"
-                  style={{
-                    justifyContent: 'space-between',
-                    padding: '8px 10px',
-                    background: isSel ? 'rgba(229, 169, 189, 0.22)' : 'rgba(255, 247, 236, 0.04)',
-                    borderColor: isSel ? 'var(--accent-sakura)' : 'rgba(255, 247, 236, 0.1)'
-                  }}
+                  className={`bond-roster-btn ${isSel ? 'is-selected' : ''}`}
+                  style={{ '--bond-accent': charAccent } as React.CSSProperties}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="bond-roster-left">
+                    <span className="bond-accent-bar" aria-hidden="true" />
                     <AssetImage
                       logicalKey={`characters/${r.characterId}/vn/neutral.png`}
                       alt={CHARACTER_BY_ID[r.characterId].displayName}
-                      style={{ width: 28, height: 34, objectFit: 'contain' }}
+                      style={{ width: 30, height: 36, objectFit: 'contain' }}
                     />
-                    <strong>{CHARACTER_BY_ID[r.characterId].displayName}</strong>
+                    <div style={{ textAlign: 'left' }}>
+                      <strong style={{ fontSize: 13 }}>{CHARACTER_BY_ID[r.characterId].displayName}</strong>
+                      <div style={{ fontSize: 10.5, opacity: 0.72 }}>
+                        {STAGE_LABEL_ZH[r.stage] ?? r.stage}
+                      </div>
+                    </div>
                   </div>
-                  <span className="badge" style={{ fontSize: 10 }}>
-                    {STAGE_LABEL_ZH[r.stage] ?? r.stage}
-                  </span>
+                  <ChevronRight size={14} style={{ opacity: isSel ? 1 : 0.4 }} />
                 </button>
               );
             })}
           </div>
 
-          {/* Right Dossier Card */}
-          <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 12, justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
-              <div
-                style={{
-                  width: 96,
-                  height: 132,
-                  borderRadius: 14,
-                  background: 'linear-gradient(180deg, rgba(157,188,216,0.22), rgba(229,169,189,0.2))',
-                  display: 'flex',
-                  alignItems: 'flex-end',
-                  justifyContent: 'center',
-                  overflow: 'hidden'
-                }}
-              >
+          {/* Right Character Bond Journal Spread */}
+          <div
+            className="bond-dossier-spread"
+            style={{ '--bond-accent': activeAccent } as React.CSSProperties}
+          >
+            <div className="bond-dossier-top">
+              <div className="bond-portrait-mount">
                 <AssetImage
                   logicalKey={`characters/${activeRel.characterId}/vn/smile.png`}
                   alt={CHARACTER_BY_ID[activeRel.characterId].displayName}
-                  style={{ height: 124, objectFit: 'contain' }}
+                  style={{ height: 136, objectFit: 'contain' }}
                 />
               </div>
-              <div style={{ flex: 1, minWidth: 160 }}>
+
+              <div className="bond-identity-col">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <h3 style={{ margin: 0, fontSize: 20 }}>
+                  <h3 className="bond-char-name">
                     {CHARACTER_BY_ID[activeRel.characterId].displayName}
                   </h3>
-                  <span className="badge" style={{ background: '#292638', color: '#FFF7EC' }}>
+                  <span className="bond-stage-stamp">
                     {STAGE_LABEL_ZH[activeRel.stage] ?? activeRel.stage}
                   </span>
                 </div>
-                <div style={{ fontSize: 12, color: 'var(--text-dark-muted)', marginTop: 4 }}>
-                  CP 值：{activeRel.cp} · {activeRel.birthdayDisclosed ? '已交換生日紀念' : '日常相處中'}
+                <div className="bond-char-role">
+                  {CHAR_FLAVOR_ROLE[activeRel.characterId] ?? '同學與夥伴'}
                 </div>
+
+                <div className="bond-facts-row">
+                  <span className="bond-fact-pill">
+                    <BookHeart size={12} /> 已知互動紀錄：{completedCharScenes.length} 段
+                  </span>
+                  <span className="bond-fact-pill">
+                    <Sparkles size={12} /> 共同紀念品：{sharedMemories.length} 件
+                  </span>
+                  {activeRel.birthdayDisclosed && (
+                    <span className="bond-fact-pill">🎂 已交換生日</span>
+                  )}
+                </div>
+
                 {activeRel.outcome && (
-                  <div className="badge" style={{ marginTop: 6, background: '#e5a9bd', color: '#292638' }}>
-                    已達成結局：{String(activeRel.outcome)}
+                  <div className="bond-outcome-stamp">
+                    已達成結局路線
                   </div>
                 )}
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              {renderStatBar('熟悉度 Familiarity', activeRel.familiarity, '#9DBCD8')}
-              {renderStatBar('信任度 Trust', activeRel.trust, '#89cfa3')}
-              {renderStatBar('好感度 Affection', activeRel.affection, '#E5A9BD')}
-              {renderStatBar('尷尬度 Awkwardness', activeRel.awkwardness, '#B5A3D1')}
+            {/* Shared Memories Strip (real owned items only) */}
+            <div className="bond-memories-box">
+              <div className="bond-section-label">共同回憶收藏</div>
+              {sharedMemories.length === 0 ? (
+                <div className="bond-empty-note">
+                  尚未收藏與 {CHARACTER_BY_ID[activeRel.characterId].displayName} 相關的紀念物品。隨著關係進展或外出同行後，獲得的回憶會收錄於此。
+                </div>
+              ) : (
+                <div className="bond-memories-chips">
+                  {sharedMemories.map((m) => (
+                    <div key={m.id} className="bond-memory-chip" title={m.description}>
+                      <AssetImage
+                        logicalKey={`memory.${m.id}`}
+                        alt={m.name}
+                        style={{ width: 24, height: 24, objectFit: 'contain' }}
+                      />
+                      <span>{m.name}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', borderTop: '1px solid var(--border-ivory)', paddingTop: 10 }}>
-              <button type="button" className="btn btn-primary btn-sm" onClick={() => talkToNpc(activeRel.characterId, 'stage_chat')}>
+            {/* Primary Actions */}
+            <div className="bond-actions-bar">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => talkToNpc(activeRel.characterId, 'stage_chat')}
+              >
                 <MessageSquare size={13} /> 階段對話
               </button>
-              <button type="button" className="btn btn-sky btn-sm" onClick={() => talkToNpc(activeRel.characterId, 'route_next')}>
+              <button
+                type="button"
+                className="btn btn-sky btn-sm"
+                onClick={() => talkToNpc(activeRel.characterId, 'route_next')}
+              >
                 推進專屬劇情
               </button>
-              <button type="button" className="btn btn-ivory btn-sm" onClick={() => openModal('phone', { phoneApp: 'contacts' })}>
+              <button
+                type="button"
+                className="btn btn-ivory btn-sm"
+                onClick={() => openModal('phone', { phoneApp: 'contacts' })}
+              >
                 約定外出
               </button>
               {activeRel.pendingGiftStage && (
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => talkToNpc(activeRel.characterId, 'claim_gift')}>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => talkToNpc(activeRel.characterId, 'claim_gift')}
+                >
                   <Gift size={13} /> 收下 {STAGE_LABEL_ZH[activeRel.pendingGiftStage]} 紀念品
                 </button>
+              )}
+            </div>
+
+            {/* Secondary Collapsible Relationship Statistics */}
+            <div className="bond-stats-accordion">
+              <button
+                type="button"
+                className="bond-stats-toggle"
+                data-testid="bond-stats-toggle"
+                onClick={() => setShowStatsDetails((v) => !v)}
+              >
+                <span>關係細部數值（CP {activeRel.cp}）</span>
+                {showStatsDetails ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+              </button>
+              {showStatsDetails && (
+                <div className="bond-stats-grid">
+                  {renderStatBar('熟悉度 Familiarity', activeRel.familiarity, '#9DBCD8')}
+                  {renderStatBar('信任度 Trust', activeRel.trust, '#89cfa3')}
+                  {renderStatBar('好感度 Affection', activeRel.affection, '#E5A9BD')}
+                  {renderStatBar('尷尬度 Awkwardness', activeRel.awkwardness, '#B5A3D1')}
+                </div>
               )}
             </div>
           </div>
@@ -196,7 +298,7 @@ export function SocialModal() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <span className="badge badge-preview">
-              <Shield size={12} /> LOCAL PREVIEW：本機模擬社群功能（無真實連線、無個人隱私外流）
+              <Shield size={12} /> LOCAL PREVIEW：本機模擬社群功能（與 NPC 羈絆檔案完全獨立）
             </span>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 12, alignSelf: 'center' }}>{user?.displayName}</span>
@@ -208,7 +310,6 @@ export function SocialModal() {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>
-            {/* Friends */}
             <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <strong>好友名單 (Local Preview)</strong>
               <div style={{ display: 'flex', gap: 6 }}>
@@ -252,7 +353,6 @@ export function SocialModal() {
               </div>
             </div>
 
-            {/* Feed & Casual Leaderboard */}
             <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <strong>休閒排行 (未驗證預覽)</strong>
@@ -313,7 +413,6 @@ export function SocialModal() {
             </div>
           </div>
 
-          {/* Collapsible Multi-device Sync Preview Accordion */}
           <div className="surface-glass" style={{ padding: 10 }}>
             <button
               type="button"

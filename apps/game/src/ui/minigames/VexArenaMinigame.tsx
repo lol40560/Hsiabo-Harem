@@ -8,6 +8,87 @@ interface RingObj {
   taken: boolean;
 }
 
+interface VexDrawState {
+  px: number;
+  py: number;
+  allyX: number;
+  allyY: number;
+  oppX: number;
+  oppY: number;
+  carrying: boolean;
+  rings: RingObj[];
+}
+
+function drawVexArena(ctx: CanvasRenderingContext2D, st: VexDrawState) {
+  ctx.fillStyle = '#252233';
+  ctx.fillRect(0, 0, 480, 300);
+
+  // VEX field tile grid
+  ctx.strokeStyle = 'rgba(157, 188, 216, 0.14)';
+  ctx.lineWidth = 1;
+  for (let x = 40; x < 480; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 10);
+    ctx.lineTo(x, 290);
+    ctx.stroke();
+  }
+  for (let y = 40; y < 300; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(10, y);
+    ctx.lineTo(470, y);
+    ctx.stroke();
+  }
+
+  // Autonomous line & border
+  ctx.strokeStyle = '#FFF7EC';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath();
+  ctx.moveTo(240, 10);
+  ctx.lineTo(240, 290);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#9DBCD8';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(8, 8, 464, 284);
+
+  // Goal Zone
+  ctx.fillStyle = 'rgba(229, 169, 189, 0.28)';
+  ctx.fillRect(402, 55, 68, 190);
+  ctx.strokeStyle = '#E5A9BD';
+  ctx.strokeRect(402, 55, 68, 190);
+  ctx.fillStyle = '#FFF7EC';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText('得分區', 416, 154);
+
+  // Rings
+  for (const r of st.rings) {
+    if (r.taken) continue;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, 10, 0, Math.PI * 2);
+    ctx.strokeStyle = '#ffe5bc';
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+  }
+
+  // Player Robot
+  ctx.fillStyle = st.carrying ? '#ffe5bc' : '#E5A9BD';
+  ctx.fillRect(st.px - 15, st.py - 15, 30, 30);
+  ctx.strokeStyle = '#292638';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(st.px - 15, st.py - 15, 30, 30);
+  ctx.fillStyle = '#292638';
+  ctx.font = 'bold 10px sans-serif';
+  ctx.fillText('YOU', st.px - 11, st.py + 4);
+
+  // Ally & Opponent
+  ctx.fillStyle = '#9DBCD8';
+  ctx.fillRect(st.allyX - 12, st.allyY - 12, 24, 24);
+  ctx.fillStyle = '#B5A3D1';
+  ctx.fillRect(st.oppX - 13, st.oppY - 13, 26, 26);
+}
+
 export function VexArenaMinigame() {
   const gameState = useGameStore((s) => s.gameState);
   const vexPrep = useGameStore((s) => s.vexPrep);
@@ -42,6 +123,11 @@ export function VexArenaMinigame() {
       { x: 300, y: 190, taken: false }
     ] as RingObj[]
   });
+
+  useEffect(() => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (ctx) drawVexArena(ctx, stateRef.current);
+  }, []);
 
   useEffect(() => {
     const onBlur = () => {
@@ -113,73 +199,7 @@ export function VexArenaMinigame() {
 
       const ctx = canvasRef.current?.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#252233';
-        ctx.fillRect(0, 0, 480, 300);
-
-        // VEX field tile grid
-        ctx.strokeStyle = 'rgba(157, 188, 216, 0.14)';
-        ctx.lineWidth = 1;
-        for (let x = 40; x < 480; x += 40) {
-          ctx.beginPath();
-          ctx.moveTo(x, 10);
-          ctx.lineTo(x, 290);
-          ctx.stroke();
-        }
-        for (let y = 40; y < 300; y += 40) {
-          ctx.beginPath();
-          ctx.moveTo(10, y);
-          ctx.lineTo(470, y);
-          ctx.stroke();
-        }
-
-        // Autonomous line & border
-        ctx.strokeStyle = '#FFF7EC';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 4]);
-        ctx.beginPath();
-        ctx.moveTo(240, 10);
-        ctx.lineTo(240, 290);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.strokeStyle = '#9DBCD8';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(8, 8, 464, 284);
-
-        // Goal Zone
-        ctx.fillStyle = 'rgba(229, 169, 189, 0.28)';
-        ctx.fillRect(402, 55, 68, 190);
-        ctx.strokeStyle = '#E5A9BD';
-        ctx.strokeRect(402, 55, 68, 190);
-        ctx.fillStyle = '#FFF7EC';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.fillText('得分區', 416, 154);
-
-        // Rings
-        for (const r of st.rings) {
-          if (r.taken) continue;
-          ctx.beginPath();
-          ctx.arc(r.x, r.y, 10, 0, Math.PI * 2);
-          ctx.strokeStyle = '#ffe5bc';
-          ctx.lineWidth = 3.5;
-          ctx.stroke();
-        }
-
-        // Player Robot
-        ctx.fillStyle = st.carrying ? '#ffe5bc' : '#E5A9BD';
-        ctx.fillRect(st.px - 15, st.py - 15, 30, 30);
-        ctx.strokeStyle = '#292638';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(st.px - 15, st.py - 15, 30, 30);
-        ctx.fillStyle = '#292638';
-        ctx.font = 'bold 10px sans-serif';
-        ctx.fillText('YOU', st.px - 11, st.py + 4);
-
-        // Ally & Opponent
-        ctx.fillStyle = '#9DBCD8';
-        ctx.fillRect(st.allyX - 12, st.allyY - 12, 24, 24);
-        ctx.fillStyle = '#B5A3D1';
-        ctx.fillRect(st.oppX - 13, st.oppY - 13, 26, 26);
+        drawVexArena(ctx, st);
       }
 
       if (timerAcc >= 1) {
@@ -224,37 +244,46 @@ export function VexArenaMinigame() {
     else stateRef.current.keys.delete(k);
   };
 
+  const VEX_PREP_LABELS: Record<'mechanical' | 'autonomous' | 'driver' | 'team' | 'equipment' | 'full_team', string> = {
+    mechanical: '機構調校',
+    autonomous: '自動程式',
+    driver: '操控練習',
+    team: '團隊配合',
+    equipment: '器材整備',
+    full_team: '全隊集訓'
+  };
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="vex-arena">
-      {/* Scoreboard Header */}
-      <div className="surface-glass" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '10px 14px' }}>
+    <div className="mg-vex-workbench" data-testid="vex-arena">
+      {/* Engineering Telemetry Scoreboard Header */}
+      <div className="mg-vex-telemetry">
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 10, color: 'var(--accent-sakura)' }}>RED ALLIANCE</div>
-            <strong style={{ fontSize: 22 }}>{myScore}</strong>
+            <div style={{ fontSize: 10, color: 'var(--accent-sakura)', fontFamily: 'var(--font-mono)' }}>RED ALLIANCE</div>
+            <strong className="num-tabular" style={{ fontSize: 24 }}>{myScore}</strong>
           </div>
-          <span style={{ fontSize: 14, opacity: 0.5 }}>VS</span>
+          <span style={{ fontSize: 13, opacity: 0.5, fontFamily: 'var(--font-mono)' }}>VS</span>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 10, color: 'var(--accent-lavender)' }}>BLUE OPPONENT</div>
-            <strong style={{ fontSize: 22 }}>{oppScore}</strong>
+            <div style={{ fontSize: 10, color: 'var(--accent-lavender)', fontFamily: 'var(--font-mono)' }}>BLUE OPPONENT</div>
+            <strong className="num-tabular" style={{ fontSize: 24 }}>{oppScore}</strong>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="badge badge-preview">⏱ {timeLeft}s</span>
-          <span className="badge">準備度 {gameState.resources.vex_readiness}</span>
-          <span className="badge">士氣 {gameState.resources.vex_morale}</span>
+          <span className="badge badge-preview num-tabular">⏱ {timeLeft}s</span>
+          <span className="badge num-tabular">準備度 {gameState.resources.vex_readiness}</span>
+          <span className="badge num-tabular">士氣 {gameState.resources.vex_morale}</span>
           {carrying && <span className="badge badge-sakura">已持得分環！開至右側得分區按 Space</span>}
         </div>
       </div>
 
-      {/* Prep Buttons */}
+      {/* Prep Workbench Controls */}
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
         <span style={{ fontSize: 12, color: 'var(--text-light-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-          <Wrench size={13} /> 賽前調校：
+          <Wrench size={13} /> 工程工作台調校：
         </span>
         {(['mechanical', 'autonomous', 'driver', 'team', 'equipment', 'full_team'] as const).map((f) => (
           <button key={f} type="button" className="btn btn-sm" disabled={running} onClick={() => vexPrep(f)}>
-            {f}
+            {VEX_PREP_LABELS[f]}
           </button>
         ))}
       </div>

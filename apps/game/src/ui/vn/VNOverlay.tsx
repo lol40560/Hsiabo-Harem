@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CHARACTER_BY_ID, SCENES_BY_ID } from '@hsiabo/content';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ASSET_REGISTRY, CHARACTER_BY_ID, SCENES_BY_ID } from '@hsiabo/content';
 import {
   formatTimeHHMM,
   getActiveNode,
@@ -10,6 +10,27 @@ import {
 import { BookOpen, ChevronRight, EyeOff, FastForward, Play, Save, X } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
+import { useViewportProfile } from '../hooks/useViewportProfile';
+import { resolvePresentationTheme } from '../theme/themeResolver';
+
+const CHAR_ACCENT_VAR: Record<string, string> = {
+  hsiabo: 'var(--char-hsiabo)',
+  qvb: 'var(--char-qvb)',
+  big_c: 'var(--char-big_c)',
+  big_a: 'var(--char-big_a)',
+  gia: 'var(--char-gia)',
+  jj: 'var(--char-jj)',
+  big_j: 'var(--char-big_j)',
+  melody: 'var(--char-melody)'
+};
+
+export function getVnPortraitAnchorLeft(totalCount: number, index: number): string {
+  if (totalCount <= 1) return '50%';
+  if (totalCount === 2) return index === 0 ? '32%' : '68%';
+  if (index === 0) return '20%';
+  if (index === 1) return '50%';
+  return '80%';
+}
 
 export function VNOverlay() {
   const gameState = useGameStore((s) => s.gameState);
@@ -21,11 +42,13 @@ export function VNOverlay() {
   const createManualCheckpoint = useGameStore((s) => s.createManualCheckpoint);
   const openModal = useGameStore((s) => s.openModal);
 
+  const viewport = useViewportProfile();
   const [showLog, setShowLog] = useState(false);
   const [hideUi, setHideUi] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
   const [skipSeen, setSkipSeen] = useState(false);
   const [typedLen, setTypedLen] = useState(0);
+  const lastAdvanceTsRef = useRef(0);
 
   const active = gameState?.activeScene ?? null;
   const scene = active ? SCENES_BY_ID[active.sceneId] : null;
@@ -39,7 +62,6 @@ export function VNOverlay() {
 
   const isTypingDone = node?.type !== 'line' || typedLen >= fullText.length;
 
-  // Typewriter text effect
   useEffect(() => {
     if (!active || !node || node.type !== 'line') {
       setTypedLen(0);
@@ -66,10 +88,22 @@ export function VNOverlay() {
       });
     }, intervalMs);
     return () => clearInterval(t);
-  }, [active?.sceneId, active?.nodeId, fullText, accountMeta.settings.textSpeed, accountMeta.settings.reducedMotion, skipSeen, hasSeenBefore]);
+  }, [
+    active?.sceneId,
+    active?.nodeId,
+    fullText,
+    accountMeta.settings.textSpeed,
+    accountMeta.settings.reducedMotion,
+    skipSeen,
+    hasSeenBefore
+  ]);
 
   const handleAdvanceOrFinishType = useCallback(() => {
     if (!active || !node) return;
+    const now = performance.now();
+    if (now - lastAdvanceTsRef.current < 110) return;
+    lastAdvanceTsRef.current = now;
+
     if (node.type === 'line' && !isTypingDone) {
       setTypedLen(fullText.length);
       return;
@@ -77,10 +111,12 @@ export function VNOverlay() {
     advanceSceneNode();
   }, [active, node, isTypingDone, fullText.length, advanceSceneNode]);
 
-  // Auto-advance & Skip-seen timers (strictly stops on choices)
   useEffect(() => {
     if (!active || !node || node.type !== 'line') {
-      if (node?.type === 'choice') setAutoPlay(false);
+      if (node?.type === 'choice') {
+        setAutoPlay(false);
+        setSkipSeen(false);
+      }
       return;
     }
     if (skipSeen && hasSeenBefore) {
@@ -99,12 +135,9 @@ export function VNOverlay() {
     }
   }, [active, node, autoPlay, skipSeen, hasSeenBefore, isTypingDone, accountMeta.settings.textSpeed, advanceSceneNode]);
 
-  // Keyboard support (Space/Enter advance, 1-4 choice shortcuts, Escape menu)
   useEffect(() => {
     if (!active) return;
-    let locked = false;
     const onKey = (e: KeyboardEvent) => {
-      if (locked) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         if (hideUi) {
@@ -118,6 +151,7 @@ export function VNOverlay() {
         }
         return;
       }
+      if (showLog) return;
       if (node?.type === 'choice' && ['1', '2', '3', '4'].includes(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
         const visible = getVisibleChoices(useGameStore.getState().gameState!, active);
@@ -131,11 +165,7 @@ export function VNOverlay() {
       if (e.key === ' ' || e.key === 'Enter') {
         if (node?.type === 'line' || node?.type === 'end') {
           e.preventDefault();
-          locked = true;
           handleAdvanceOrFinishType();
-          setTimeout(() => {
-            locked = false;
-          }, 110);
         }
       }
     };
@@ -143,7 +173,6 @@ export function VNOverlay() {
     return () => window.removeEventListener('keydown', onKey);
   }, [active, node, hideUi, showLog, handleAdvanceOrFinishType, cancelCurrentScene, openModal, chooseSceneOption]);
 
-  // Multi-character staging across all portrait speakers in scene (dynamic >3 speaker rotation)
   const stageCastAll = useMemo(() => {
     if (!scene) return [];
     const seen = new Map<string, { id: string; lastExpr: string | null; lastPortrait: string | null; order: number }>();
@@ -172,6 +201,10 @@ export function VNOverlay() {
 
   if (!gameState || !active || !scene || !node) return null;
 
+  const presentationThemeMode = accountMeta.settings.presentationThemeMode ?? 'follow_time';
+  const theme = resolvePresentationTheme(gameState.virtualMinute, gameState.inJapan, presentationThemeMode);
+  const vnTone = theme.colorMode;
+
   const isPhoneMode = scene.mode === 'phone';
   const visibleChoices = node.type === 'choice' ? getVisibleChoices(gameState, active) : [];
   const lineSpeakerId = node.type === 'line' ? node.speaker : '';
@@ -181,23 +214,21 @@ export function VNOverlay() {
     ['narrator', 'system', 'dream_gamer', 'dream_trickster', 'teacher', 'mom', 'chair', 'delegate'].includes(
       lineSpeakerId
     );
+  const speakerAccent = CHAR_ACCENT_VAR[lineSpeakerId] ?? 'var(--brand-sakura)';
 
-  // Build visible portraits on stage (up to 3; dynamically rotates when >3 speakers appear)
   const activeSpeakerId = !isNarration ? lineSpeakerId : null;
   const visibleStageCast = (() => {
     if (stageCastAll.length <= 3) return stageCastAll;
-    // Always keep the active speaker + 2 most recently active speakers
     const ranked = [...stageCastAll].sort((a, b) => {
       if (a.id === activeSpeakerId) return -1;
       if (b.id === activeSpeakerId) return 1;
       return b.order - a.order;
     });
     const picked = ranked.slice(0, 3);
-    // Stabilize stage order alphabetically by ID unless rotating new speakers in
     return picked.sort((a, b) => a.id.localeCompare(b.id));
   })();
 
-  const stagePortraits = visibleStageCast.map((member) => {
+  const stagePortraits = visibleStageCast.map((member, index) => {
     const isActive = member.id === activeSpeakerId;
     const expr = isActive && node.type === 'line' ? node.expression : member.lastExpr;
     const portraitKey =
@@ -208,24 +239,29 @@ export function VNOverlay() {
       displayName: CHARACTER_BY_ID[member.id]?.displayName ?? member.id,
       portraitKey,
       isActive,
-      expression: expr
+      expression: expr,
+      anchorLeft: getVnPortraitAnchorLeft(visibleStageCast.length, index),
+      accent: CHAR_ACCENT_VAR[member.id] ?? 'var(--brand-sakura)'
     };
   });
 
   const cgKey = `cg/${scene.id}.webp`;
   const cgAsset = useGameStore.getState().resolveAsset(cgKey);
-  const showCg = scene.category === 'endings' && !cgAsset.isFallback;
+  const showCg = scene.category === 'endings' && Boolean(ASSET_REGISTRY.entries[cgKey] || !cgAsset.isFallback);
 
   // ==================== PHONE-MODE CONVERSATION OVERLAY ====================
   if (isPhoneMode) {
     return (
       <div
-        className="vn-overlay"
+        className="vn-overlay vn-phone-backdrop"
         data-testid="vn-phone-overlay"
         data-theme-family="visual-novel"
-        style={{ background: 'rgba(16, 13, 26, 0.9)', justifyContent: 'center', alignItems: 'center', padding: 16 }}
+        data-vn-tone={vnTone}
       >
-        <div className="modal-panel phone-frame" style={{ maxHeight: '90vh' }}>
+        <div
+          className={`modal-panel phone-frame ${viewport.isMobile ? 'mobile-phone-fullscreen' : ''}`}
+          style={{ maxHeight: viewport.isMobile ? '100dvh' : '90dvh' }}
+        >
           <div className="modal-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               {scene.character && CHARACTER_BY_ID[scene.character]?.hasPortrait && (
@@ -252,6 +288,7 @@ export function VNOverlay() {
                 <button
                   type="button"
                   className="btn btn-sm"
+                  aria-label="建立劇情檢查點"
                   onClick={() => void createManualCheckpoint(`對話中斷: ${scene.title}`)}
                 >
                   <Save size={13} />
@@ -263,7 +300,9 @@ export function VNOverlay() {
           <div className="modal-body phone-wallpaper" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {active.history.map((h, i) => {
               const isSelf = h.speaker === 'Hsiabo' || h.speaker === '選擇';
-              const speakerDef = Object.values(CHARACTER_BY_ID).find((c) => c.displayName === h.speaker || c.id === h.speaker);
+              const speakerDef = Object.values(CHARACTER_BY_ID).find(
+                (c) => c.displayName === h.speaker || c.id === h.speaker
+              );
               return (
                 <div
                   key={i}
@@ -282,8 +321,8 @@ export function VNOverlay() {
                         logicalKey={`characters/${speakerDef.id}/vn/neutral.png`}
                         alt={speakerDef.displayName}
                         style={{
-                          width: 26,
-                          height: 26,
+                          width: 28,
+                          height: 28,
                           borderRadius: 99,
                           objectFit: 'cover',
                           background: 'rgba(255,247,236,0.14)',
@@ -291,23 +330,7 @@ export function VNOverlay() {
                         }}
                       />
                     ) : (
-                      <span
-                        style={{
-                          width: 26,
-                          height: 26,
-                          borderRadius: 99,
-                          background: 'rgba(157, 188, 216, 0.25)',
-                          color: 'var(--accent-sky)',
-                          fontSize: 10,
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0
-                        }}
-                      >
-                        {h.speaker.slice(0, 2)}
-                      </span>
+                      <span className="vn-phone-avatar-fallback">{h.speaker.slice(0, 2)}</span>
                     )
                   )}
                   <div
@@ -319,26 +342,14 @@ export function VNOverlay() {
                     }}
                   >
                     <span style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>{h.speaker}</span>
-                    <div
-                      style={{
-                        background: isSelf ? 'linear-gradient(135deg, #f3bfd0, #e5a9bd)' : 'var(--surface-ivory)',
-                        color: 'var(--text-dark)',
-                        padding: '9px 13px',
-                        borderRadius: isSelf ? '15px 15px 4px 15px' : '15px 15px 15px 4px',
-                        fontSize: 13,
-                        lineHeight: 1.5,
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.22)'
-                      }}
-                    >
-                      {h.text}
-                    </div>
+                    <div className={`vn-phone-bubble ${isSelf ? 'is-self' : 'is-other'}`}>{h.text}</div>
                   </div>
                 </div>
               );
             })}
           </div>
 
-          <div style={{ padding: 14, borderTop: '1px solid rgba(255,247,236,0.1)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="vn-phone-footer">
             {node.type === 'choice' ? (
               visibleChoices.map(({ choice, originalIndex, available }) => (
                 <button
@@ -370,7 +381,12 @@ export function VNOverlay() {
 
   // ==================== FULL-SCREEN GALGAME VN PRESENTATION ====================
   return (
-    <div className="vn-overlay" data-testid="vn-overlay" data-theme-family="visual-novel">
+    <div
+      className={`vn-overlay vn-tone-${vnTone}`}
+      data-testid="vn-overlay"
+      data-theme-family="visual-novel"
+      data-vn-tone={vnTone}
+    >
       <div
         className="vn-stage"
         onClick={() => {
@@ -380,192 +396,174 @@ export function VNOverlay() {
       >
         <AssetImage logicalKey={scene.background} alt={scene.title} className="vn-bg" />
 
-        {/* Atmospheric gradient scrim */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(180deg, rgba(20,16,32,0.38) 0%, rgba(20,16,32,0.06) 45%, rgba(20,16,32,0.72) 100%)',
-            pointerEvents: 'none'
-          }}
-        />
+        {/* Coordinated Daytime/Nighttime Atmospheric Vignette */}
+        <div className={`vn-stage-scrim vn-scrim-${theme.timeTheme}`} />
 
+        {/* Full-screen or Framed CG Presentation */}
         {showCg && (
-          <div
-            className="surface-glass"
-            style={{ position: 'absolute', top: 64, right: 24, zIndex: 3, maxWidth: 260, padding: 8 }}
-          >
-            <AssetImage logicalKey={cgKey} alt={scene.title} style={{ width: '100%', borderRadius: 10 }} />
-            <div style={{ fontSize: 11, marginTop: 4, textAlign: 'center', color: 'var(--accent-sakura)' }}>
-              紀念 CG · {scene.title}
+          <div className="vn-cg-stage" data-testid="vn-cg-layer">
+            <div className="vn-cg-frame">
+              <AssetImage logicalKey={cgKey} alt={scene.title} className="vn-cg-image" />
+              <div className="vn-cg-caption">{scene.title}</div>
             </div>
           </div>
         )}
 
-        {/* Top Bar Controls */}
+        {/* Top Control Strip */}
         {!hideUi ? (
-          <div
-            style={{
-              position: 'absolute',
-              top: 14,
-              left: 20,
-              right: 20,
-              zIndex: 5,
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: 10,
-              flexWrap: 'wrap'
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="hud-pill" style={{ gap: 8 }}>
-              <strong>{scene.title}</strong>
+          <div className="vn-top-controls" onClick={(e) => e.stopPropagation()}>
+            <div className="vn-scene-pill">
+              <strong className="vn-scene-title">{scene.title}</strong>
               {stageCastAll.length > 3 && (
-                <span className="badge badge-lavender" data-testid="vn-multicast-pill">
-                  同場 {stageCastAll.length} 人（動態輪替）
+                <span className="vn-chip-accent" data-testid="vn-multicast-pill">
+                  同場 {stageCastAll.length} 人輪替
                 </span>
               )}
-              {developerMode && <span className="badge">{scene.id}</span>}
-              {active.replayMode && <span className="badge badge-warn">唯讀回憶重播</span>}
+              {developerMode && <span className="vn-chip-muted">{scene.id}</span>}
+              {active.replayMode && <span className="vn-chip-warn">唯讀回憶重播</span>}
             </div>
 
-            <div className="hud-pill" style={{ gap: 6 }}>
-              <button type="button" className="btn btn-sm" onClick={() => setShowLog((v) => !v)}>
-                <BookOpen size={13} /> 紀錄
+            <div className="vn-control-strip" role="toolbar" aria-label="劇情閱讀控制">
+              <button
+                type="button"
+                className="vn-ctrl-btn"
+                data-testid="vn-history-btn"
+                onClick={() => setShowLog((v) => !v)}
+              >
+                <BookOpen size={14} /> <span>紀錄</span>
               </button>
               <button
                 type="button"
-                className={`btn btn-sm ${autoPlay ? 'btn-primary' : ''}`}
+                className={`vn-ctrl-btn ${autoPlay ? 'is-active' : ''}`}
+                data-testid="vn-auto-btn"
                 onClick={() => setAutoPlay((v) => !v)}
               >
-                <Play size={13} /> {autoPlay ? '自動中' : '自動'}
+                <Play size={14} /> <span>{autoPlay ? '自動中' : '自動'}</span>
               </button>
               <button
                 type="button"
-                className={`btn btn-sm ${skipSeen ? 'btn-sky' : ''}`}
+                className={`vn-ctrl-btn ${skipSeen ? 'is-active' : ''}`}
+                data-testid="vn-skip-btn"
                 disabled={!hasSeenBefore}
                 title={hasSeenBefore ? '快轉已讀對話' : '首次閱讀場景不可快轉'}
                 onClick={() => setSkipSeen((v) => !v)}
               >
-                <FastForward size={13} /> 快轉
+                <FastForward size={14} /> <span>快轉</span>
               </button>
-              <button type="button" className="btn btn-sm" onClick={() => setHideUi(true)}>
-                <EyeOff size={13} /> 隱藏
+              <button
+                type="button"
+                className="vn-ctrl-btn"
+                data-testid="vn-hide-btn"
+                onClick={() => setHideUi(true)}
+              >
+                <EyeOff size={14} /> <span>隱藏</span>
               </button>
               {!active.replayMode ? (
                 <button
                   type="button"
-                  className="btn btn-sm"
+                  className="vn-ctrl-btn"
+                  data-testid="vn-save-btn"
                   onClick={() => void createManualCheckpoint(`劇情中斷 · ${scene.title}`)}
                 >
-                  <Save size={13} /> 存檔
+                  <Save size={14} /> <span>存檔</span>
                 </button>
               ) : (
-                <button type="button" className="btn btn-danger btn-sm" onClick={cancelCurrentScene}>
-                  <X size={13} /> 退出
+                <button
+                  type="button"
+                  className="vn-ctrl-btn is-danger"
+                  onClick={cancelCurrentScene}
+                >
+                  <X size={14} /> <span>退出</span>
                 </button>
               )}
             </div>
           </div>
         ) : (
-          <div
-            style={{ position: 'absolute', top: 14, right: 20, zIndex: 6, fontSize: 12 }}
-            className="badge"
+          <button
+            type="button"
+            className="vn-restore-chip"
+            onClick={(e) => {
+              e.stopPropagation();
+              setHideUi(false);
+            }}
           >
             點擊畫面恢復對話框 (Esc)
-          </div>
+          </button>
         )}
 
-        {/* Multi-character Portrait Stage */}
-        <div className="vn-portraits">
-          {stagePortraits.map((p) => (
-            <div
-              key={p.id}
-              className={`vn-portrait-card ${p.isActive ? 'active-speaker' : 'dimmed'}`}
-            >
-              <AssetImage
-                logicalKey={p.portraitKey}
-                alt={p.displayName}
-                style={{ height: '54vh', maxHeight: 460, objectFit: 'contain' }}
-              />
-              {p.isActive && p.expression && (
-                <span className="badge badge-sakura" style={{ marginTop: 4 }}>
-                  {p.displayName} · {p.expression}
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
+        {/* Anchored Multi-Character Stage (1:50%, 2:32%/68%, 3:20%/50%/80%) */}
+        {!showCg && (
+          <div className="vn-portraits" data-cast-count={stagePortraits.length}>
+            {stagePortraits.map((p) => (
+              <div
+                key={p.id}
+                className={`vn-portrait-card ${p.isActive ? 'active-speaker' : 'dimmed'}`}
+                style={{ left: p.anchorLeft }}
+                data-testid={`vn-portrait-${p.id}`}
+              >
+                <AssetImage
+                  logicalKey={p.portraitKey}
+                  alt={p.displayName}
+                  className="vn-portrait-img"
+                />
+                {developerMode && p.isActive && p.expression && (
+                  <span className="vn-dev-expr-tag">
+                    {p.displayName} · {p.expression}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Bottom Dialogue Box / Branching Choices */}
       {!hideUi && (
         <div className="vn-textbox-wrap">
           {node.type === 'choice' && (
-            <div
-              style={{
-                maxWidth: 680,
-                margin: '0 auto 14px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 8
-              }}
-            >
+            <div className="vn-choices-stack">
               {visibleChoices.map(({ choice, originalIndex, available }, idx) => (
                 <button
                   key={originalIndex}
                   type="button"
-                  className={`btn ${available ? 'btn-primary' : ''}`}
-                  style={{
-                    justifyContent: 'space-between',
-                    textAlign: 'left',
-                    padding: '12px 18px',
-                    borderRadius: 14,
-                    fontSize: 14
-                  }}
+                  className={`vn-choice-card ${available ? 'is-available' : 'is-locked'}`}
                   disabled={!available}
                   data-testid={`vn-choice-${originalIndex}`}
                   onClick={() => chooseSceneOption(originalIndex)}
                 >
-                  <span>
-                    <strong style={{ marginRight: 8 }}>{idx + 1}.</strong>
-                    {choice.label}
-                  </span>
-                  {!available && <span className="badge badge-warn">條件未滿足</span>}
+                  <span className="vn-choice-index num-tabular">{idx + 1}</span>
+                  <span className="vn-choice-label">{choice.label}</span>
+                  {!available && <span className="vn-choice-lock-tag">條件未滿足</span>}
                 </button>
               ))}
             </div>
           )}
 
-          <div className={`vn-textbox ${isNarration ? 'narrator-mode' : ''}`}>
+          <div
+            className={`vn-textbox ${isNarration ? 'narrator-mode' : ''}`}
+            style={!isNarration && node.type === 'line' ? ({ '--vn-speaker-accent': speakerAccent } as React.CSSProperties) : undefined}
+          >
             {node.type === 'line' && (
               <>
                 {!isNarration && (
-                  <div className="vn-nameplate">
-                    {lineSpeakerDef?.displayName ?? lineSpeakerId}
+                  <div className="vn-nameplate" data-testid="vn-speaker-nameplate">
+                    <span className="vn-nameplate-dot" aria-hidden="true" />
+                    <span>{lineSpeakerDef?.displayName ?? lineSpeakerId}</span>
                   </div>
                 )}
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: isNarration ? 16.5 : 16,
-                    lineHeight: 1.75,
-                    minHeight: 58,
-                    fontStyle: isNarration ? 'italic' : 'normal',
-                    color: isNarration ? '#e6eff8' : 'var(--surface-ivory)'
-                  }}
-                >
-                  {fullText.slice(0, typedLen)}
-                  {!isTypingDone && <span style={{ opacity: 0.7 }}>▌</span>}
-                </p>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginTop: 8, gap: 10 }}>
-                  <span style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
+                <div className="vn-dialogue-scroll">
+                  <p className={`vn-dialogue-text ${isNarration ? 'is-narration' : ''}`}>
+                    {fullText.slice(0, typedLen)}
+                    {!isTypingDone && <span className="vn-caret" aria-hidden="true">▌</span>}
+                  </p>
+                </div>
+                <div className="vn-textbox-footer">
+                  <span className="vn-hint-text">
                     點擊或按 Space {isTypingDone ? '繼續' : '顯示全文'}
                   </span>
                   <button
                     type="button"
-                    className="btn btn-primary btn-sm"
+                    className="btn btn-primary btn-sm vn-next-btn"
                     data-testid="vn-advance-btn"
                     onClick={handleAdvanceOrFinishType}
                   >
@@ -576,16 +574,16 @@ export function VNOverlay() {
             )}
 
             {node.type === 'choice' && (
-              <div style={{ textAlign: 'center', fontSize: 13, color: 'var(--accent-sakura)' }}>
+              <div className="vn-choice-prompt">
                 請選擇上方的行動或回應（支援鍵盤數字鍵 1–{visibleChoices.length}）
               </div>
             )}
 
             {node.type === 'end' && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <div className="vn-end-card">
                 <div>
-                  <strong style={{ color: 'var(--accent-sakura)', fontSize: 15 }}>段落完結 · {scene.title}</strong>
-                  <div style={{ fontSize: 12, color: 'var(--text-light-muted)', marginTop: 2 }}>
+                  <strong className="vn-end-title">段落完結 · {scene.title}</strong>
+                  <div className="vn-end-sub">
                     {active.replayMode
                       ? '唯讀回憶重播完成（不會改動正式存檔）'
                       : '點擊確認將紀錄保存至時間線'}
@@ -593,7 +591,7 @@ export function VNOverlay() {
                 </div>
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn btn-primary vn-next-btn"
                   data-testid="vn-advance-btn"
                   onClick={advanceSceneNode}
                 >
@@ -607,21 +605,35 @@ export function VNOverlay() {
 
       {/* Dialogue History Modal */}
       {showLog && (
-        <div className="modal-backdrop" style={{ right: 0, zIndex: 75 }} onClick={() => setShowLog(false)}>
-          <div className="modal-panel" style={{ maxWidth: 640 }} onClick={(e) => e.stopPropagation()}>
+        <div
+          className="modal-backdrop"
+          style={{ right: 0, zIndex: 75 }}
+          data-testid="vn-history-modal"
+          onClick={() => setShowLog(false)}
+        >
+          <div
+            className="modal-panel"
+            data-theme-family="memories"
+            style={{ maxWidth: 660 }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="modal-header">
               <strong>對話紀錄 Backlog ({active.history.length})</strong>
               <button type="button" className="btn btn-sm" onClick={() => setShowLog(false)}>
-                關閉
+                關閉 (Esc)
               </button>
             </div>
-            <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {active.history.map((item, i) => (
-                <div key={i} className="surface-glass" style={{ padding: 10 }}>
-                  <div style={{ fontSize: 11, color: 'var(--accent-sakura)', fontWeight: 700 }}>{item.speaker}</div>
-                  <div style={{ fontSize: 14, marginTop: 3, lineHeight: 1.5 }}>{item.text}</div>
-                </div>
-              ))}
+            <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {active.history.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: 24, opacity: 0.7 }}>尚未有已閱讀的對話紀錄</div>
+              ) : (
+                active.history.map((item, i) => (
+                  <div key={i} className="vn-history-entry">
+                    <div className="vn-history-speaker">{item.speaker}</div>
+                    <div className="vn-history-line">{item.text}</div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>

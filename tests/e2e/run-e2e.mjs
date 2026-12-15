@@ -21,7 +21,7 @@ async function advanceVnToEnd(page, maxSteps = 50) {
         await page.getByTestId('vn-advance-btn').click();
       }
     }
-    await page.waitForTimeout(70);
+    await page.waitForTimeout(125);
   }
 }
 
@@ -78,10 +78,17 @@ async function run() {
   await page.screenshot({ path: path.join(SHOT_DIR, 'main_menu_1280x720.png') });
   assert.equal(await page.getByTestId('menu-continue-btn').isDisabled(), true, 'Continue should be disabled with no saves');
 
-  console.log('[E2E] 3. Progressive 3-step New Game -> common.01 VN...');
+  console.log('[E2E] 3. Progressive 3-step New Game -> common.01 VN (light tone, typewriter/debounce, history)...');
   await startNewGameThroughWizard(page);
   await page.getByTestId('vn-overlay').waitFor({ state: 'visible' });
   await page.waitForTimeout(380);
+  const vnToneClass = await page.getByTestId('vn-overlay').getAttribute('class');
+  assert.ok(vnToneClass?.includes('vn-tone-light'), `Daytime VN should use vn-tone-light, got ${vnToneClass}`);
+  await page.getByTestId('vn-history-btn').click();
+  await page.getByTestId('vn-history-modal').waitFor({ state: 'visible' });
+  await page.screenshot({ path: path.join(SHOT_DIR, 'vn_history_1280x720.png') });
+  await page.keyboard.press('Escape');
+  await page.getByTestId('vn-history-modal').waitFor({ state: 'hidden' });
   await page.screenshot({ path: path.join(SHOT_DIR, 'vn_1280x720.png') });
   await advanceVnToEnd(page);
 
@@ -111,9 +118,29 @@ async function run() {
     const dbg = await page.evaluate(() => window.__HSIABO_WORLD_DEBUG__);
     assert.equal(dbg.instanceId, initialDebug.instanceId, `Phaser remounted on ${railId}`);
     assert.deepEqual(dbg.playerCell, movedDebug.playerCell, `Player position reset on ${railId}`);
-    if (railId === 'social') await page.screenshot({ path: path.join(SHOT_DIR, 'social_1280x720.png') });
-    if (railId === 'items') await page.screenshot({ path: path.join(SHOT_DIR, 'items_1280x720.png') });
-    if (railId === 'map') await page.screenshot({ path: path.join(SHOT_DIR, 'map_1280x720.png') });
+    if (railId === 'social') {
+      await page.getByTestId('bond-stats-toggle').waitFor({ state: 'visible' });
+      await page.screenshot({ path: path.join(SHOT_DIR, 'social_1280x720.png') });
+    }
+    if (railId === 'items') {
+      await page.getByTestId('collection-album-grid').waitFor({ state: 'visible' });
+      await page.getByRole('tab', { name: /臥室記憶架/ }).click();
+      await page.getByTestId('memory-shelf-board').waitFor({ state: 'visible' });
+      const cubbyCount = await page.locator('.memory-shelf-cubby').count();
+      assert.equal(cubbyCount, 20, 'Memory shelf should preserve all 20 display cubbies');
+      await page.getByRole('tab', { name: /回憶圖鑑/ }).click();
+      await page.screenshot({ path: path.join(SHOT_DIR, 'items_1280x720.png') });
+    }
+    if (railId === 'map') {
+      await page.getByTestId('map-modal').waitFor({ state: 'visible' });
+      await page.screenshot({ path: path.join(SHOT_DIR, 'map_1280x720.png') });
+    }
+    if (railId === 'wallet') {
+      await page.getByTestId('wallet-modal').waitFor({ state: 'visible' });
+    }
+    if (railId === 'menu') {
+      await page.getByTestId('save-slot-card-slot_1').waitFor({ state: 'visible' });
+    }
   }
   await page.keyboard.press('Escape');
 
@@ -191,6 +218,23 @@ async function run() {
 
   await page.getByTestId('rail-btn-phone').click();
   await page.getByTestId('phone-os').waitFor({ state: 'visible' });
+  await page.getByTestId('phone-calendar-widget').waitFor({ state: 'visible' });
+  for (const appId of [
+    'messages',
+    'calendar',
+    'tasks',
+    'contacts',
+    'wallet',
+    'grades',
+    'vex',
+    'mun',
+    'gallery',
+    'hsiabopedia',
+    'vocab',
+    'settings'
+  ]) {
+    await page.getByTestId(`phone-app-${appId}`).waitFor({ state: 'visible' });
+  }
   await page.screenshot({ path: path.join(SHOT_DIR, 'phone_1280x720.png') });
   await page.getByTestId('phone-app-messages').click();
   const phoneTxt = await page.getByTestId('phone-os').textContent();
@@ -203,11 +247,44 @@ async function run() {
   await page.getByTestId('calendar-view').waitFor({ state: 'visible' });
   await page.screenshot({ path: path.join(SHOT_DIR, 'calendar_1280x720.png') });
 
+  // Verify all 5 themed minigames mount cleanly without errors
   await page.getByTestId('rail-btn-phone').click();
   await page.getByTestId('phone-app-vocab').click();
   await page.getByRole('button', { name: /自由練習/ }).click();
   await page.getByTestId('vocab-quiz-active').waitFor({ state: 'visible' });
   await page.screenshot({ path: path.join(SHOT_DIR, 'minigame_1280x720.png') });
+  await page.keyboard.press('Escape');
+
+  await page.getByTestId('rail-btn-phone').click();
+  await page.getByTestId('phone-app-tasks').click();
+  await page.getByRole('button', { name: /開啟標註筆記本/ }).click();
+  await page.getByTestId('annotation-modal').waitFor({ state: 'visible' });
+  await page.keyboard.press('Escape');
+
+  await page.getByTestId('rail-btn-phone').click();
+  await page.getByTestId('phone-app-vex').click();
+  await page.getByRole('button', { name: /前往 VEX 競技場/ }).click();
+  await page.getByTestId('vex-arena').waitFor({ state: 'visible' });
+  await page.keyboard.press('Escape');
+
+  await page.getByTestId('rail-btn-wallet').click();
+  await page.getByRole('button', { name: /星旅桌面遊戲/ }).click();
+  await page.getByTestId('hsr-pc-modal').waitFor({ state: 'visible' });
+  await page.keyboard.press('Escape');
+
+  // Walk up Classroom column 1 cleanly to row <= 3 (adjacent to desk_0 [2, 2]) -> Rizz
+  await page.keyboard.down('w');
+  for (let s = 0; s < 25; s++) {
+    const row = await page.evaluate(() => window.__HSIABO_WORLD_DEBUG__?.playerCell?.[1] ?? 10);
+    if (row <= 3) break;
+    await page.waitForTimeout(140);
+  }
+  await page.keyboard.up('w');
+  await page.waitForTimeout(160);
+  await page.getByTestId('context-interact-btn').waitFor({ state: 'visible' });
+  await page.getByTestId('context-interact-btn').click();
+  await page.getByRole('button', { name: /Rizz/ }).click();
+  await page.getByTestId('rizz-minigame').waitFor({ state: 'visible' });
   await page.keyboard.press('Escape');
 
   console.log('[E2E] 8. Testing Save & Page Reload persistence...');
@@ -309,7 +386,7 @@ async function run() {
   await page.getByTestId('vn-multicast-pill').waitFor({ state: 'visible' });
   await page.waitForTimeout(350);
   await page.getByTestId('vn-advance-btn').click();
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(160);
   await page.getByTestId('vn-advance-btn').click();
   await page.waitForTimeout(350);
   await page.screenshot({ path: path.join(SHOT_DIR, 'exp3_multichar_vn_1280x720.png') });

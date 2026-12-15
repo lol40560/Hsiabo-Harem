@@ -37,18 +37,18 @@ export function AnnotationModal() {
         </div>
       </div>
 
-      {/* Two-page Open Literature Notebook */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
-        <div className="surface-notebook">
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#c47490', marginBottom: 6 }}>
-            選讀文本 #{ann.practiceIndex + 1}
+      {/* Two-page Open Literature Notebook & Highlighter Study Desk */}
+      <div className="mg-book-spread">
+        <div className="surface-notebook mg-book-left">
+          <div className="mg-book-chapter">
+            選讀文本 #{ann.practiceIndex + 1} · 文學精讀筆記
           </div>
-          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.8, fontFamily: 'var(--font-serif)' }}>
+          <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.85, fontFamily: 'var(--font-serif)' }}>
             {item.passage}
           </p>
         </div>
 
-        <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'space-between' }}>
+        <div className="surface-paper mg-book-right" style={{ display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'space-between' }}>
           <div>
             <strong style={{ fontSize: 13.5 }}>{item.prompt}</strong>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 10 }}>

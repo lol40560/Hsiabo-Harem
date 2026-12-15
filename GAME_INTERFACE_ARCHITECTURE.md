@@ -2,6 +2,8 @@
 
 **Purpose:** Unified experience-first UI architecture across World, Phone, Navigation, Character Bonds, Planner, Belongings, Collections, and Save/System flows — preserving 100% of existing `@hsiabo/game-core` state, saves, mechanics, and accessibility (`reducedMotion`, keyboard shortcuts, `preferGreybox`).
 
+> **Anti-AI-Slop Craft Rule (All Phases):** Never use thick single-side colored border stripes (`border-left: 3px solid` or `border-top: 2.5px–3px solid` on rounded containers/cards/modals — which curve unnaturally at corner radii and look template-generated). Use uniform `1px` frames, crisp hairline dividers (`1px border-bottom` between flat backlog rows), and dedicated structural elements (nameplates, badges, ruled paper lines) for speaker or category accents.
+
 ---
 
 ## 1. Ten Architectural Pillars (Experience-First Redesign Blueprint)

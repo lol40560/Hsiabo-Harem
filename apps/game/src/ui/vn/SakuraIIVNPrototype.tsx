@@ -209,11 +209,13 @@ export function SakuraIIVNPrototype({
           </div>
         )}
 
-        {/* ==================== TREATMENT A: AOKANA CLASSROOM GLASS ==================== */}
+        {/* ==================== TREATMENT A: COMPACT FLOATING SAKURA STATIONERY (Phase 1B) ==================== */}
         {!hideUi && treatment === 'aokana' && (
-          <div className="s2-aokana-dock" onClick={stop}>
+          <div className="s2-aokana-wrap" onClick={stop}>
             <div
-              className={`s2-aokana-box ${isNarration ? 'is-narration' : ''}`}
+              className={`s2-aokana-box ${isNarration ? 'is-narration' : ''} ${
+                node.type === 'choice' ? 'is-choice-prompt' : ''
+              }`}
               onClick={() => {
                 if (node.type === 'line' || node.type === 'end') onAdvanceOrFinishType();
               }}
@@ -229,6 +231,88 @@ export function SakuraIIVNPrototype({
                   <span>{lineSpeakerName}</span>
                 </div>
               )}
+
+              {/* Cohesive Unified Quick-Control Rail integrated cleanly into top-right frame lip */}
+              <div className="s2-unified-rail" role="toolbar" aria-label="視覺小說控制">
+                <button
+                  type="button"
+                  className="s2-rail-btn"
+                  data-testid="vn-history-btn"
+                  title="對話紀錄"
+                  aria-label="對話紀錄"
+                  onClick={onToggleShowLog}
+                >
+                  <BookOpen size={12.5} />
+                  <span>紀錄</span>
+                </button>
+                <button
+                  type="button"
+                  className={`s2-rail-btn ${autoPlay ? 'is-active' : ''}`}
+                  data-testid="vn-auto-btn"
+                  title="自動播放"
+                  aria-label="自動播放"
+                  onClick={onToggleAutoPlay}
+                >
+                  <Play size={12} />
+                  <span>自動</span>
+                </button>
+                <button
+                  type="button"
+                  className={`s2-rail-btn ${skipSeen ? 'is-active' : ''}`}
+                  data-testid="vn-skip-btn"
+                  disabled={!hasSeenBefore}
+                  title={hasSeenBefore ? '快轉已讀' : '未讀不可快轉'}
+                  aria-label="快轉已讀"
+                  onClick={onToggleSkipSeen}
+                >
+                  <FastForward size={12} />
+                  <span>快轉</span>
+                </button>
+                {!active.replayMode ? (
+                  <button
+                    type="button"
+                    className="s2-rail-btn"
+                    data-testid="vn-save-btn"
+                    title="建立存檔點"
+                    aria-label="建立存檔點"
+                    onClick={onSaveCheckpoint}
+                  >
+                    <Save size={12} />
+                    <span>存檔</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="s2-rail-btn is-exit"
+                    title="退出重播"
+                    aria-label="退出重播"
+                    onClick={onExitReplay}
+                  >
+                    <X size={12} />
+                    <span>退出</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="s2-rail-btn"
+                  data-testid="vn-hide-btn"
+                  title="隱藏介面"
+                  aria-label="隱藏介面"
+                  onClick={() => onToggleHideUi(true)}
+                >
+                  <EyeOff size={12} />
+                  <span>隱藏</span>
+                </button>
+                <button
+                  type="button"
+                  className="s2-rail-btn is-icon-only"
+                  title="系統選單"
+                  aria-label="系統選單"
+                  onClick={onOpenMenu}
+                >
+                  <Settings size={12} />
+                </button>
+              </div>
 
               {node.type === 'line' && (
                 <>
@@ -248,7 +332,7 @@ export function SakuraIIVNPrototype({
                       onAdvanceOrFinishType();
                     }}
                   >
-                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
                       <polygon points="9,16 16,6 9,9 2,6" fill="currentColor" />
                     </svg>
                   </button>
@@ -284,125 +368,6 @@ export function SakuraIIVNPrototype({
                   </button>
                 </div>
               )}
-            </div>
-
-            {/* Aokana-Matched Flush Right Quick Menu Cluster */}
-            <div className="s2-aokana-quick" role="toolbar" aria-label="視覺小說控制">
-              <div className="s2-qmenu-icons">
-                <button
-                  type="button"
-                  className="s2-qmenu-dotbtn"
-                  data-testid="vn-history-btn"
-                  title="對話紀錄"
-                  aria-label="對話紀錄"
-                  onClick={onToggleShowLog}
-                >
-                  <BookOpen size={13} />
-                </button>
-                <button
-                  type="button"
-                  className={`s2-qmenu-dotbtn ${autoPlay ? 'is-active' : ''}`}
-                  data-testid="vn-auto-btn"
-                  title="自動播放"
-                  aria-label="自動播放"
-                  onClick={onToggleAutoPlay}
-                >
-                  <Play size={12} />
-                </button>
-                <button
-                  type="button"
-                  className={`s2-qmenu-dotbtn ${skipSeen ? 'is-active' : ''}`}
-                  data-testid="vn-skip-btn"
-                  disabled={!hasSeenBefore}
-                  title={hasSeenBefore ? '快轉已讀' : '未讀不可快轉'}
-                  aria-label="快轉已讀"
-                  onClick={onToggleSkipSeen}
-                >
-                  <FastForward size={12} />
-                </button>
-                <button
-                  type="button"
-                  className="s2-qmenu-dotbtn"
-                  data-testid="vn-hide-btn"
-                  title="隱藏介面"
-                  aria-label="隱藏介面"
-                  onClick={() => onToggleHideUi(true)}
-                >
-                  <EyeOff size={12} />
-                </button>
-                <button
-                  type="button"
-                  className="s2-qmenu-dotbtn"
-                  title="系統選單"
-                  aria-label="系統選單"
-                  onClick={onOpenMenu}
-                >
-                  <Settings size={12} />
-                </button>
-                {active.replayMode ? (
-                  <button
-                    type="button"
-                    className="s2-qmenu-dotbtn is-exit"
-                    title="退出重播"
-                    aria-label="退出重播"
-                    onClick={onExitReplay}
-                  >
-                    <X size={12} />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="s2-qmenu-dotbtn"
-                    title="建立存檔點"
-                    aria-label="建立存檔點"
-                    onClick={onSaveCheckpoint}
-                  >
-                    <Save size={12} />
-                  </button>
-                )}
-              </div>
-
-              <div className="s2-qmenu-pills">
-                <button type="button" className="s2-qmenu-pill" onClick={onToggleShowLog}>
-                  <BookOpen size={11} /> <span>LOG</span>
-                </button>
-                <button
-                  type="button"
-                  className={`s2-qmenu-pill ${autoPlay ? 'is-active' : ''}`}
-                  onClick={onToggleAutoPlay}
-                >
-                  <Play size={11} /> <span>AUTO</span>
-                </button>
-                <button
-                  type="button"
-                  className={`s2-qmenu-pill ${skipSeen ? 'is-active' : ''}`}
-                  disabled={!hasSeenBefore}
-                  onClick={onToggleSkipSeen}
-                >
-                  <FastForward size={11} /> <span>SKIP</span>
-                </button>
-                {!active.replayMode ? (
-                  <button
-                    type="button"
-                    className="s2-qmenu-pill"
-                    data-testid="vn-save-btn"
-                    onClick={onSaveCheckpoint}
-                  >
-                    <Save size={11} /> <span>SAVE</span>
-                  </button>
-                ) : (
-                  <button type="button" className="s2-qmenu-pill is-exit" onClick={onExitReplay}>
-                    <X size={11} /> <span>EXIT</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className="s2-qmenu-pill"
-                  onClick={() => onToggleHideUi(true)}
-                >
-                  <EyeOff size={11} /> <span>HIDE</span>
-                </button>
-              </div>
             </div>
           </div>
         )}

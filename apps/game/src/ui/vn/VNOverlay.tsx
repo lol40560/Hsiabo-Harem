@@ -457,31 +457,40 @@ export function VNOverlay() {
         />
         {showLog && (
           <div
-            className="modal-backdrop"
+            className="modal-backdrop s2-history-backdrop"
             style={{ right: 0, zIndex: 75 }}
             data-testid="vn-history-modal"
             onClick={() => setShowLog(false)}
           >
             <div
-              className="modal-panel"
-              data-theme-family="memories"
-              style={{ maxWidth: 660 }}
+              className="s2-history-panel"
+              data-theme-family="visual-novel"
+              data-vn-tone={vnTone}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="modal-header">
-                <strong>對話紀錄 Backlog ({active.history.length})</strong>
-                <button type="button" className="btn btn-sm" onClick={() => setShowLog(false)}>
+              <div className="s2-history-header">
+                <div className="s2-history-title-group">
+                  <span className="s2-four-dot s2-history-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <strong>對話紀錄 · {scene.title}</strong>
+                  <span className="s2-history-count num-tabular">{active.history.length} 句</span>
+                </div>
+                <button type="button" className="s2-history-close" onClick={() => setShowLog(false)}>
                   關閉 (Esc)
                 </button>
               </div>
-              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div className="s2-history-body">
                 {active.history.length === 0 ? (
-                  <div style={{ textAlign: 'center', padding: 24, opacity: 0.7 }}>尚未有已閱讀的對話紀錄</div>
+                  <div className="s2-history-empty">尚未有已閱讀的對話紀錄</div>
                 ) : (
                   active.history.map((item, i) => (
-                    <div key={i} className="vn-history-entry">
-                      <div className="vn-history-speaker">{item.speaker}</div>
-                      <div className="vn-history-line">{item.text}</div>
+                    <div key={i} className="s2-history-entry">
+                      <div className="s2-history-speaker">{item.speaker}</div>
+                      <div className="s2-history-line">{item.text}</div>
                     </div>
                   ))
                 )}

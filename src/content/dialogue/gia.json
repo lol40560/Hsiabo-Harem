@@ -1,0 +1,188 @@
+[
+  {
+    "id": "gia.daily.01",
+    "title": "The bus",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n004",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我今天等公車等超久，結果兩台一起來。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈，常常這樣。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "gia",
+        "text": "對啊，而且第一台超多人，我就搭後面那台。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.daily.02",
+    "title": "Weekend food",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n004",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸你有沒有推薦的甜點？我朋友最近一直問我。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我想一下，好像有一家。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好啊，你找到再傳給我。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.daily.03",
+    "title": "A different schedule",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n004",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我今天本來想早點回家，結果又跟朋友聊到很晚。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳們聊什麼啊？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "gia",
+        "text": "什麼都有，從學校講到放假要去哪裡。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+]

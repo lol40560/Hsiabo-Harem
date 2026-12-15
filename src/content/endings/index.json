@@ -1,0 +1,3560 @@
+[
+  {
+    "id": "qvb.ending.romance",
+    "title": "Beyond the Emoji",
+    "category": "endings",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_sunset.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "qvb.outcome",
+        "value": "romance"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "明天那張講義記得帶喔。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那明天見。",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "qvb.ending.romance"
+          },
+          {
+            "type": "set_flag",
+            "key": "qvb.outcome",
+            "value": "romance"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "手機晚上收到一則普通的作業提醒。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "今天回去有記得寫那題嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，等一下傳給妳。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，謝謝。你也早點睡。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，晚安。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "這次他沒有重新打三次訊息，也沒有研究那個表情的意思。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_6"
+      },
+      {
+        "id": "ep_6",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "晚安 🙂",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      }
+    ],
+    "endingType": "romance",
+    "endsWorldline": false
+  },
+  {
+    "id": "qvb.ending.friendship",
+    "title": "Good Luck, Hsiabo",
+    "category": "endings",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_sunset.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "qvb.outcome",
+        "value": "friendship"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，我把今天的筆記傳給你了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "謝謝！",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "不會，晚安 🙂",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "qvb.ending.friendship"
+          },
+          {
+            "type": "set_flag",
+            "key": "qvb.outcome",
+            "value": "friendship"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "幾天後，兩人在圖書館遇到。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，這裡有人坐嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我這次要先讀英文。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我先做數學。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人坐下，各自翻開課本。友情仍在繼續。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "friendship",
+    "endsWorldline": false
+  },
+  {
+    "id": "qvb.ending.bad",
+    "title": "Misread",
+    "category": "endings",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_sunset.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "qvb.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "qvb.repeated_boundary_conflict",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "qvb.repair_window_closed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我之前已經說過需要一點空間了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，我知道了。抱歉。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他不再發送新的邀約。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "qvb.ending.bad"
+          },
+          {
+            "type": "set_flag",
+            "key": "qvb.outcome",
+            "value": "bad"
+          },
+          {
+            "type": "set_stage",
+            "character": "qvb",
+            "stage": "route_closed"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "一段時間後，Hsiabo 在走廊看見 QVB，沒有再主動打擾。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他想起之前收到的訊息，明白普通禮貌不代表允許繼續追問。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸走啦，要上課了。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把注意力放回自己的課程與朋友。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "route_bad",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_c.ending.romance",
+    "title": "More Than a Punchline",
+    "category": "endings",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_c.outcome",
+        "value": "romance"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，等下那題你要不要跟我解釋一下？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她這次沒有轉頭笑，只是把課本打開。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_c.ending.romance"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_c.outcome",
+            "value": "romance"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸你上次欠我一局。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "什麼叫欠妳一局？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你說下次要贏我啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，對。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人把新的遊戲中心行程記下來。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "不過你先把英文寫完啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "ep_6"
+      },
+      {
+        "id": "ep_6",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      }
+    ],
+    "endingType": "romance",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_c.ending.friendship",
+    "title": "Professional Haters Forever",
+    "category": "endings",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_c.outcome",
+        "value": "friendship"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你昨天是不是又讀到半夜？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有那麼晚啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好喔。",
+        "expression": "laugh",
+        "portrait": "characters/big_c/vn/laugh.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_c.ending.friendship"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_c.outcome",
+            "value": "friendship"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，你那張考卷幾分？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還沒看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "旁邊的同學笑了一下，Big C 也跟著笑。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好啦，等你看完再講。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人繼續維持熟悉的同學互動，不需要有其他承諾。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "friendship",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_c.ending.bad",
+    "title": "The Joke Went Too Far",
+    "category": "endings",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_c.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_c.repeated_boundary_conflict",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_c.repair_window_closed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，我有說那個玩笑不要再提了。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "抱歉，我之後不會再講。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人的互動暫時回到一般同學的距離。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_c.ending.bad"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_c.outcome",
+            "value": "bad"
+          },
+          {
+            "type": "set_stage",
+            "character": "big_c",
+            "stage": "route_closed"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "下課時，Big C 選擇與其他同學離開教室。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "先讓她有自己的空間吧。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 不再把先前的笑聲當作邀請，也不試圖用新的玩笑挽回一切。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他可以繼續其他生活路線。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "route_bad",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_a.ending.romance",
+    "title": "Someone Who Understands",
+    "category": "endings",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_a.outcome",
+        "value": "romance"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，今天不要把自己排太滿喔。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。那妳呢？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "我等一下也要去休息啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_a.ending.romance"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_a.outcome",
+            "value": "romance"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，今天不要又把全部事情排在一起喔。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啦，今天有留時間。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "真的喔？那不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳今天呢？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "我要先弄報告，晚上再聊。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_6"
+      },
+      {
+        "id": "ep_6",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人的日常不需要每一次都一起度過。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "romance",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_a.ending.friendship",
+    "title": "I'll See You Tomorrow",
+    "category": "endings",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_a.outcome",
+        "value": "friendship"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，英文有進步嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有一點了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "那就好啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_a.ending.friendship"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_a.outcome",
+            "value": "friendship"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，英文有進步嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有一點，這次比較知道怎麼寫。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "喔不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳那個報告呢？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "交了啦，終於。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "這段友情沒有因為沒有交往而變得不重要。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "friendship",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_a.ending.bad",
+    "title": "A One-Way Conversation",
+    "category": "endings",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_a.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_a.repeated_boundary_conflict",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_a.repair_window_closed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸，我今天真的沒辦法再聊這些事情了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，對不起，妳先休息。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他決定讓她有自己的時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_a.ending.bad"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_a.outcome",
+            "value": "bad"
+          },
+          {
+            "type": "set_stage",
+            "character": "big_a",
+            "stage": "route_closed"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 打開訊息，想起 Big A 已經說過需要一些空間。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我先自己處理好了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把原本準備傳出的長段抱怨放進私人筆記。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "你那個作業要不要直接問老師？",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，我去問看看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他開始建立其他可以依靠的生活方式。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "route_bad",
+    "endsWorldline": false
+  },
+  {
+    "id": "gia.ending.romance",
+    "title": "More Than Robotics",
+    "category": "endings",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "gia.outcome",
+        "value": "romance"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸，我又找到一間想去的店。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "傳給我看看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好，我跟你講，那個菜單超長。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "gia.ending.romance"
+          },
+          {
+            "type": "set_flag",
+            "key": "gia.outcome",
+            "value": "romance"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸我今天又發現一家店，我先存起來了。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳的清單到底有多長？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哈哈哈，不知道！反正有空再去。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊，我下週應該有一點空。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "gia",
+        "text": "那我們到時候確認，不用現在排。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人有各自的生活，也保留了下一次見面的期待。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "romance",
+    "endsWorldline": false
+  },
+  {
+    "id": "gia.ending.friendship",
+    "title": "See You Again",
+    "category": "endings",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n003",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "gia.outcome",
+        "value": "friendship"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "你有空再跟我說，我們找個時間吃飯。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "gia.ending.friendship"
+          },
+          {
+            "type": "set_flag",
+            "key": "gia.outcome",
+            "value": "friendship"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "下次活動如果有遇到再聊啊！",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔對，我把那家店的名字傳給你了。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "gia",
+        "text": "你去完可以跟我說好不好吃。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人依然能分享生活中的小事。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "friendship",
+    "endsWorldline": false
+  },
+  {
+    "id": "gia.ending.bad",
+    "title": "A Missed Connection",
+    "category": "endings",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "gia.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia.repeated_boundary_conflict",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia.repair_window_closed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "最近我想先把自己的事情處理好，先不要一直約我了。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "了解，妳先忙。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他尊重了這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "gia.ending.bad"
+          },
+          {
+            "type": "set_flag",
+            "key": "gia.outcome",
+            "value": "bad"
+          },
+          {
+            "type": "set_stage",
+            "character": "gia",
+            "stage": "route_closed"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Gia 表示最近不想安排新的見面。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，我知道了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把未確認的邀約從行事曆中移除，沒有持續追問。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "Captain，明天記得集合。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "隊伍還有需要他處理的事情，生活並未停止。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "route_bad",
+    "endsWorldline": false
+  },
+  {
+    "id": "jj.ending.romance",
+    "title": "Never a Boring Day",
+    "category": "endings",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "jj.outcome",
+        "value": "romance"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸，我看到一個活動，等一下傳給你！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先看日期喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好啦，我知道！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "jj.ending.romance"
+          },
+          {
+            "type": "set_flag",
+            "key": "jj.outcome",
+            "value": "romance"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸欸我又看到一個活動！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下，先看日期。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "jj",
+        "text": "HAHAHA 好啦！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "星期六下午好像有空。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "jj",
+        "text": "那等我確認一下！我還有別的事。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人笑了起來。這次的行程沒有立刻塞滿整天。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "romance",
+    "endsWorldline": false
+  },
+  {
+    "id": "jj.ending.friendship",
+    "title": "The Adventure Continues",
+    "category": "endings",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n003",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "jj.outcome",
+        "value": "friendship"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "下次還要去玩那個合作遊戲！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊，這次先看規則。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "jj.ending.friendship"
+          },
+          {
+            "type": "set_flag",
+            "key": "jj.outcome",
+            "value": "friendship"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸下次如果還有活動，我再問你要不要去！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "jj",
+        "text": "但你如果忙就先跟我講！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啦，我有在用 Calendar。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈，進步了！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "共同活動依然開放，不以交往為條件。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "friendship",
+    "endsWorldline": false
+  },
+  {
+    "id": "jj.ending.bad",
+    "title": "Too Many Broken Plans",
+    "category": "endings",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "jj.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "jj.repeated_boundary_conflict",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "jj.repair_window_closed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸，我們之前約好的事情已經改了好幾次，我想先不要再排新的了。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，抱歉。妳先忙自己的事情。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "行事曆上不再出現新的雙人活動。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "jj.ending.bad"
+          },
+          {
+            "type": "set_flag",
+            "key": "jj.outcome",
+            "value": "bad"
+          },
+          {
+            "type": "set_stage",
+            "character": "jj",
+            "stage": "route_closed"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "幾次已確認的行程未被遵守，JJ 決定暫時不再安排新活動。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我了解。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他取消尚未確認的邀約，先處理自己的行事曆。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "下次要先確定有空再答應。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "這條關係路線結束，其他生活活動仍可繼續。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "route_bad",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_j.ending.romance",
+    "title": "Across the Distance",
+    "category": "endings",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_riverside_sunset.webp",
+    "entry": "n005",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_j.outcome",
+        "value": "romance"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你到台灣了嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "剛到。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔。那你現在最想吃什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "飯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_j.ending.romance"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_j.outcome",
+            "value": "romance"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你到家了嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "到了啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你現在最想做什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "睡覺，真的很累。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "哈哈，那你先睡吧，下次再講。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，晚安。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_6"
+      },
+      {
+        "id": "ep_6",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "距離依然存在，兩人的生活也各自繼續。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "romance",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_j.ending.friendship",
+    "title": "Until Next Time",
+    "category": "endings",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_riverside_sunset.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_j.outcome",
+        "value": "friendship"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你下次有來再跟我說。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那先這樣，bye。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_j.ending.friendship"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_j.outcome",
+            "value": "friendship"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你下次什麼時候會再來？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不知道，要看假期。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你確定再講啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你今天有吃晚餐嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啦，哈哈。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_6"
+      },
+      {
+        "id": "ep_6",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "隔著不同的城市，普通聊天仍然是可能的。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "friendship",
+    "endsWorldline": false
+  },
+  {
+    "id": "big_j.ending.bad",
+    "title": "Conversation Faded",
+    "category": "endings",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_riverside_sunset.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "big_j.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_j.repeated_boundary_conflict",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_j.repair_window_closed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "我最近不想一直回訊息，可以先讓我忙自己的事情嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，知道了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 把對話留在這裡，不再要求回覆。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "big_j.ending.bad"
+          },
+          {
+            "type": "set_flag",
+            "key": "big_j.outcome",
+            "value": "bad"
+          },
+          {
+            "type": "set_stage",
+            "character": "big_j",
+            "stage": "route_closed"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "一段時間沒有新的聊天邀約。Hsiabo 不再反覆發送訊息。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把下一次日本旅行的計畫改成以家人與自己的行程為主。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸你今天要來 lab 嗎？",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "會啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "有些關係會慢慢改變，不必為此停下整個世界。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "route_bad",
+    "endsWorldline": false
+  },
+  {
+    "id": "melody.ending.romance",
+    "title": "Beyond the Screen",
+    "category": "endings",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_station_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "melody.outcome",
+        "value": "romance"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "melody",
+        "text": "hsr?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下，我先吃飯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okayyy 晚點再聊。",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "melody.ending.romance"
+          },
+          {
+            "type": "set_flag",
+            "key": "melody.outcome",
+            "value": "romance"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "melody",
+        "text": "did you do daily",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還沒",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 你今天真的很忙喔",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊 先寫完東西",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay 我也要先弄我的",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "晚點聊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_6"
+      },
+      {
+        "id": "ep_6",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人各自關掉遊戲訊息視窗，回到自己的生活。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "romance",
+    "endsWorldline": false
+  },
+  {
+    "id": "melody.ending.friendship",
+    "title": "Same Time Tomorrow?",
+    "category": "endings",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_station_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "melody.outcome",
+        "value": "friendship"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "melody",
+        "text": "send your build later",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 這次不要又選錯。",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "melody.ending.friendship"
+          },
+          {
+            "type": "set_flag",
+            "key": "melody.outcome",
+            "value": "friendship"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "melody",
+        "text": "send build",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 你那套還沒換喔",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我真的刷不到好的",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "melody",
+        "text": "same",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "聊天回到原本熟悉的遊戲話題，不需要其他關係標籤。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "friendship",
+    "endsWorldline": false
+  },
+  {
+    "id": "melody.ending.bad",
+    "title": "Last Seen a Long Time Ago",
+    "category": "endings",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_station_day.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "melody.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "melody.repeated_boundary_conflict",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "melody.repair_window_closed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "melody",
+        "text": "欸我前面說過最近不太想一直聊天了。",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔好，抱歉。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他停止發送新訊息，把注意力放回自己的生活。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "melody.ending.bad"
+          },
+          {
+            "type": "set_flag",
+            "key": "melody.outcome",
+            "value": "bad"
+          },
+          {
+            "type": "set_stage",
+            "character": "melody",
+            "stage": "route_closed"
+          }
+        ]
+      },
+      {
+        "id": "ep_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "遊戲仍然可以照常登入，但 Melody 已經表示不希望繼續這段互動。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_1"
+      },
+      {
+        "id": "ep_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_2"
+      },
+      {
+        "id": "ep_2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他沒有再用抽卡結果或新活動作為反覆聯絡的理由。",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_3"
+      },
+      {
+        "id": "ep_3",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "bro 要不要來討論這個遊戲",
+        "expression": null,
+        "portrait": null,
+        "next": "ep_4"
+      },
+      {
+        "id": "ep_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "ep_5"
+      },
+      {
+        "id": "ep_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他可以繼續玩遊戲，並尊重對方的選擇。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ],
+    "endingType": "route_bad",
+    "endsWorldline": false
+  },
+  {
+    "id": "life.academic",
+    "title": "Academic Weapon",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n006",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "academic_success_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "teacher",
+        "text": "Your recent work shows substantial improvement.",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Thank you.",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸你英文真的有進步欸。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啦，這次有先寫。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他第一次沒有把所有作業留到最後。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "life.academic"
+          }
+        ]
+      }
+    ],
+    "endingType": "life",
+    "endsWorldline": false
+  },
+  {
+    "id": "life.vex",
+    "title": "Captain Hsiabo",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/vex_venue_day.webp",
+    "entry": "n005",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "vex_success_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "我們真的做到了欸！",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，這次大家配合得滿好的。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "Captain，先去拍照啦。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "隊員們把機器人推到合照區。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "life.vex"
+          }
+        ]
+      }
+    ],
+    "endingType": "life",
+    "endsWorldline": false
+  },
+  {
+    "id": "life.brotherhood",
+    "title": "Brotherhood",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/school_cafeteria_day.webp",
+    "entry": "n005",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "brotherhood_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸，要吃飯了沒？",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "走啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "這次不要又討論半小時。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "幾個人照常去吃午餐。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "life.brotherhood"
+          }
+        ]
+      }
+    ],
+    "endingType": "life",
+    "endsWorldline": false
+  },
+  {
+    "id": "life.balanced",
+    "title": "The balanced life",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "balanced_life_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "作業完成了，隊伍行程也安排好了。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "今天可以早點睡欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "手機上有幾則普通的晚安訊息。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "life.balanced"
+          }
+        ]
+      }
+    ],
+    "endingType": "life",
+    "endsWorldline": false
+  },
+  {
+    "id": "life.academic_bad",
+    "title": "The academic disaster",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "academic_failure_confirmed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "system",
+        "text": "多次學業警告及補救期限均未處理。本世界線結束。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 看著未完成的作業清單。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我應該早一點開始的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "可讀取先前存檔重新安排。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "life.academic_bad"
+          }
+        ]
+      }
+    ],
+    "endingType": "global_bad",
+    "endsWorldline": true
+  },
+  {
+    "id": "life.card_restricted",
+    "title": "Card restricted",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n004",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "card_restricted_confirmed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "mom",
+        "text": "先暫停使用這張卡，等我們把預算談清楚。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "虛構信用卡使用暫停。仍可使用現金、免費活動及繼續校園生活。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "life.card_restricted"
+          }
+        ]
+      }
+    ],
+    "endingType": "life",
+    "endsWorldline": false
+  },
+  {
+    "id": "secret.annotation",
+    "title": "Born to annotate",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "annotation_meme_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "星期六。寫作業。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "星期日。寫作業。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "明天不是還有課嗎？",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "Secret ending unlocked. 生活繼續。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "secret.annotation"
+          }
+        ]
+      }
+    ],
+    "endingType": "secret",
+    "endsWorldline": false
+  },
+  {
+    "id": "secret.qvb",
+    "title": "QVB.",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n006",
+    "trigger": "ending_ready",
+    "priority": 90,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "qvb_meme_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你等一下要去哪裡？",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "QVB。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "我就知道。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "沒有人因此獲得或失去好感度。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "Running gag ending unlocked. 生活繼續。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "secret.qvb"
+          }
+        ]
+      }
+    ],
+    "endingType": "secret",
+    "endsWorldline": false
+  },
+  {
+    "id": "secret.calendar",
+    "title": "Calendar? Never Heard of It",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "ending_ready",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "secret_calendar_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "手機上三個活動同時變紅。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤？",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你今天到底去哪了？",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我以為明天才是星期六。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "calendar app exists for a reason。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他打開行事曆，把下一個行程設定成提醒。",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "secret.calendar"
+          }
+        ]
+      }
+    ],
+    "endingType": "secret",
+    "endsWorldline": false
+  },
+  {
+    "id": "secret.sleep",
+    "title": "Actually Went to Sleep",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "ending_ready",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "secret_sleep_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "連續七天，房間的電燈在午夜前關上。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "bro why are you not online",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我要睡了",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "真的假的",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "隔天他準時起床，發現世界居然沒有消失。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，還不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "secret.sleep"
+          }
+        ]
+      }
+    ],
+    "endingType": "secret",
+    "endsWorldline": false
+  },
+  {
+    "id": "secret.book",
+    "title": "Destined to Book",
+    "category": "endings",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "ending_ready",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "secret_book_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "你假日都在幹嘛？",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有讀書啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "鏡頭拉遠，桌上是一整排已寫完的習題。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "we have evidence。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就這樣吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "稱號解鎖，生活繼續。",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "unlock_ending",
+            "endingId": "secret.book"
+          }
+        ]
+      }
+    ],
+    "endingType": "secret",
+    "endsWorldline": false
+  }
+]

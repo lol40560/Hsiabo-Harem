@@ -1,0 +1,6290 @@
+[
+  {
+    "id": "qvb.stage.acquaintances.01",
+    "title": "Black pen",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你有多的黑筆嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，這支可以。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "謝謝，等一下還你。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.acquaintances.02",
+    "title": "Homework page",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，今天數學是寫哪一頁？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "應該是四十二。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔好，我剛好沒抄到。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒事。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.friends.01",
+    "title": "Two copies",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我剛剛多印了一張講義，你要嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "不客氣，我本來就要印。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我下次幫妳印。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.friends.02",
+    "title": "Bus delay",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "今天校門口好像很多人。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，公車可能會比較慢。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那我要先走了，明天見。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "明天見。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.close_friends.01",
+    "title": "Exam break",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你最近是不是一直在準備考試？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，晚上都在讀。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "也要留時間休息喔。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道啦，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.close_friends.02",
+    "title": "A different emoji",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "今天總算把報告交了！",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "終於可以休息了 🙂",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "恭喜哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.mutual_interest.01",
+    "title": "No rush",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你不用特地等我，我今天比較晚。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，那我先去圖書館。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "等我有空再傳給你。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.mutual_interest.02",
+    "title": "A little invitation",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "下次如果有空，可以再去上次那家店。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以啊，我看一下時間。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "不急，下週也行。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.dating.01",
+    "title": "Different drinks",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我今天可能想喝別的，不想喝咖啡。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我們去看菜單。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "嗯，你也選你自己想喝的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.dating.02",
+    "title": "Rain check",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "星期六我家裡有事，可能要改時間。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒問題，那我們改天。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "謝謝你，我確定再跟你說。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.relationship.01",
+    "title": "Quiet evening",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "今天很累，可能要早點睡。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，晚安。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "晚安，明天再聊 🙂",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，明天見。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.stage.relationship.02",
+    "title": "Shelf bookmark",
+    "category": "dialogue",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.qvb",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "上次那個書籤你還在用喔？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，滿方便的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "哈哈，那就好。",
+        "expression": "laugh",
+        "portrait": "characters/qvb/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "謝謝妳。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.acquaintances.01",
+    "title": "Wrong notebook",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，你那本不是英文吧？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤？喔，拿錯了。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "嗯……",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳不要笑啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.acquaintances.02",
+    "title": "The look",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你剛剛有聽到老師說什麼嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有，怎麼了？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔，沒事。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "所以到底是什麼？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.friends.01",
+    "title": "Booker evidence",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你這張講義怎麼每題都寫了？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就昨天有空。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔～有空。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好了啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.friends.02",
+    "title": "Lunch photo",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸這個便當看起來比你那個好吃。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那妳去買啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "嗯。哈哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/big_c/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳們到底在笑什麼。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.close_friends.01",
+    "title": "Not every joke",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你今天怎麼那麼安靜？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有點累。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔，那我不吵你。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒事，謝啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.close_friends.02",
+    "title": "The rematch",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你上次那個分數還記得嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不要再講了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "哈哈，好啦。",
+        "expression": "laugh",
+        "portrait": "characters/big_c/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "下次我一定贏。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.mutual_interest.01",
+    "title": "Serious question",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，這次我沒有在開玩笑。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，妳講。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你星期六有空嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我先看一下行事曆。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.mutual_interest.02",
+    "title": "No audience",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "今天我朋友先回去了。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你不用那個表情啦，我只是跟你講。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，好。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.dating.01",
+    "title": "Scoreboard",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你剛剛是不是偷偷選簡單模式？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我是正常選的欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "嗯哼。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那妳下一局也選這個。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.dating.02",
+    "title": "A joke retired",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "上次那個梗我不講了啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你不用那麼正式。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.relationship.01",
+    "title": "Normal afternoon",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "今天真的沒什麼事想吐槽你。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "真的假的？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你很希望我講喔？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有沒有。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.stage.relationship.02",
+    "title": "Ticket stub",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_c",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你還留著那個票根？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔。滿好笑的。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我就覺得可以留著。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.acquaintances.01",
+    "title": "欸你那頁",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，老師剛剛講第幾頁？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "六十七。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "喔好，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不會。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.acquaintances.02",
+    "title": "Late bell",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你是不是還沒收東西？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我在找筆。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "上課鐘快響了欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.friends.01",
+    "title": "Friday workload",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，週末又要寫 annotation 喔？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，超多。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "那你今天先寫一點啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，應該會。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.friends.02",
+    "title": "Lunch choices",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你今天要吃什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還不知道。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "我也不知道欸，這幾家都吃膩了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，真的。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.close_friends.01",
+    "title": "Her report",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，我那個報告終於交了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔恭喜，妳不是弄很久？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "對啊，現在終於可以回家了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那好好休息。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.close_friends.02",
+    "title": "No advice needed",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，我只是想抱怨一下啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔好，妳說。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "不用幫我想解法，哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/big_a/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.mutual_interest.01",
+    "title": "Empty slot",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，星期五放學有空嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好像有。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "那要不要買個飲料？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.mutual_interest.02",
+    "title": "Good news first",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你今天怎麼看起來很開心？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "英文有進步。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "真的喔！幾分？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下給妳看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.dating.01",
+    "title": "Two schedules",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，先去忙你的沒關係。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我弄完再跟妳講。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "好啊，我也要先寫東西。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.dating.02",
+    "title": "Different topic",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，我們今天不要再聊作業了啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊，聊什麼？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "你最近有看什麼電影嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有一部想看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.relationship.01",
+    "title": "Small victory",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，我今天終於沒有遲到。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "哈哈哈，你怎麼講得像老師。",
+        "expression": "laugh",
+        "portrait": "characters/big_a/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.stage.relationship.02",
+    "title": "A quiet day",
+    "category": "dialogue",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_a",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你今天先休息吧，明天再聊。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，妳也是。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "嗯，晚安。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "晚安。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.acquaintances.01",
+    "title": "The long queue",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我今天買飲料排了超久，結果拿到才發現不是我點的。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤，那有換嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "有啊，還好店員有發現。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.acquaintances.02",
+    "title": "School commute",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "你們平常上學要搭多久的車？",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "大概半小時吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔，我有時候會遇到塞車，真的很煩。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.friends.01",
+    "title": "The recommendation",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我上次推薦你的那家店旁邊還有一家甜點店。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "真的喔？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "對，我朋友說不錯，下次想去。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那妳去完再跟我說。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.friends.02",
+    "title": "Lost umbrella",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我今天差點又把傘留在教室。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳有拿回來嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "有啊，我走到樓下才想到。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，還好。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.close_friends.01",
+    "title": "A long story",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸我跟你說，我今天跟朋友約在同一間店，結果她去另一家分店。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤，差多遠？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "超遠！我們後來乾脆各自先買東西。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.close_friends.02",
+    "title": "Weekend ideas",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我最近想找時間去看展。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "什麼展？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "還沒決定，我朋友傳了好幾個。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔，慢慢選。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.mutual_interest.01",
+    "title": "Next time",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我這週不一定有空，但下週可能可以。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，我也要確認作業。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "那我們到時候再說。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.mutual_interest.02",
+    "title": "Nonstop talking",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我是不是講太久了？",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啦，滿好笑的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哈哈哈，因為後面還有一段。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳繼續。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.dating.01",
+    "title": "Menu dilemma",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我想點這兩個，但應該吃不完。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那先選一個最想吃的？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "也是，下次再來試另外一個。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.dating.02",
+    "title": "Plan change",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我朋友臨時找我有事情，今天可能要早點走。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，沒關係。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "謝謝，下次再慢慢聊。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.relationship.01",
+    "title": "A separate day",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我今天要跟朋友出去，晚上再回你。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊，玩得開心。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "你也記得休息喔。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.stage.relationship.02",
+    "title": "A souvenir",
+    "category": "dialogue",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.gia",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸你那個吊飾還在喔？",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，放在書架上。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哈哈，我以為你放在包包上。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "怕弄丟啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.acquaintances.01",
+    "title": "Hello again",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Hiiii！你今天有來欸！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔，對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我剛剛繞一大圈才找到這裡！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，這邊真的很大。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.acquaintances.02",
+    "title": "Snack hunt",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸欸，你知道哪裡有吃的嗎？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "外面好像有便利商店。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "OH 好！謝謝！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不會。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.friends.01",
+    "title": "Three stories",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我跟你說我今天有三件超好笑的事！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "三件喔？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "對啊！等一下我先講第一件。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈好。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.friends.02",
+    "title": "MUN topic",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸我看到一個 MUN topic 滿有趣的！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "什麼 topic？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我等等傳給你，你有空再看！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.close_friends.01",
+    "title": "Speech practice",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸我剛剛練 speech 練到自己笑出來！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "為什麼？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我把兩句順序講反了！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈，再練一次。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.close_friends.02",
+    "title": "Lost time",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我今天本來要做很多事，結果只做兩件。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "兩件也還好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "對欸！至少有做！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.mutual_interest.01",
+    "title": "Choose a place",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你下次想去哪！不要每次都我選啦。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我想一下，可能去看電影。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "OH 可以！看哪部？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等我找一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.mutual_interest.02",
+    "title": "No rush today",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "今天我們不用趕時間欸！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，難得。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈，那慢慢走！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.dating.01",
+    "title": "Two tickets",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你有沒有看到那個活動？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，好像下週。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我想去！但先看我們有沒有空。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我看一下 Calendar。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.dating.02",
+    "title": "Low battery",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "你是不是快沒電了？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有一點累。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "那先坐下來啊！我也想喝水。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.relationship.01",
+    "title": "A lot to say",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸我今天有一大堆事要跟你講！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，慢慢講。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "等一下我先吃飯，晚點再說！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.stage.relationship.02",
+    "title": "Conference flashback",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.jj",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你還記得我們上次那個 motion 嗎？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳突然叫我講的那個？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "HAHAHA 對！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我真的沒想到。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.acquaintances.01",
+    "title": "Random question",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你現在窗戶有開嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔。那你房間會不會很熱？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.acquaintances.02",
+    "title": "Why Tuesday",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你覺得星期二跟星期四哪個比較快？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤，什麼意思？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "不知道啊，突然想到。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "星期四吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.friends.01",
+    "title": "Guide the choice",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你剛剛說有三個作業，那哪個先到期？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "英文。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你要不要先做英文？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，應該會。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.friends.02",
+    "title": "A chair",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你現在坐在哪？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "書桌前啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你椅子是什麼顏色？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "黑色吧，怎麼了？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.close_friends.01",
+    "title": "Weekend question",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "如果週末什麼事都不用做，你最想做什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "睡覺吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "哈哈，睡醒之後呢？",
+        "expression": "laugh",
+        "portrait": "characters/big_j/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "再想啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.close_friends.02",
+    "title": "Different cities",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你那邊今天有下雨嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，我這邊沒有。你喜歡下雨嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "看要不要出門吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.mutual_interest.01",
+    "title": "Call later",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你今天幾點比較有空？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "九點左右吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那我到時候問你能不能 call。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.mutual_interest.02",
+    "title": "One place",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "如果下次來日本只能去一個地方，你想去哪？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可能還是去逛街吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "為什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "比較不用趕時間。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.dating.01",
+    "title": "Time difference",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你們那邊現在幾點？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "九點。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那我這邊十點了。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對，妳要不要早點睡？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.dating.02",
+    "title": "Train question",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你覺得我們剛才搭的車快嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "滿快的啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那跟台灣比呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我真的不知道欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.relationship.01",
+    "title": "Independent plans",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "如果我明天沒空聊天，你要做什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可能讀書或打遊戲。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那你也有自己的事啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.stage.relationship.02",
+    "title": "No particular reason",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.big_j",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "欸你今天看到天空了嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，怎麼了？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "沒有，想問你今天那邊的天氣。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，滿晴的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.acquaintances.01",
+    "title": "Daily login",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "hsr?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 你還沒上喔",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還沒",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.acquaintances.02",
+    "title": "Banner",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "acquaintances"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "did you see the banner",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你會抽嗎",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "應該不會",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.friends.01",
+    "title": "Bad build",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "send build",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "BRO 那個配置 HAHAHA",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我還在改啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.friends.02",
+    "title": "Jade again",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你現在又存多少了",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "很多",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 這答案跟上次一樣",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🧐",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.close_friends.01",
+    "title": "English again",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "annotation again?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "bro 你週末真的沒了",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🫩",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.close_friends.02",
+    "title": "Different game",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "close_friends"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你最近有玩別的嗎",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒什麼",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "ohhh 我有看到一個新遊戲",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好玩嗎",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.mutual_interest.01",
+    "title": "Later tonight",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "free later?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "九點之後吧",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay 我先去吃飯",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.mutual_interest.02",
+    "title": "Travel question",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "mutual_interest"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你日本日期確定沒",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還沒",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA okay 不急",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "確定再講",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.dating.01",
+    "title": "Arcade rematch",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你上次那個分數還記得嗎",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不要講了",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHAHA rematch next time",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.dating.02",
+    "title": "Offline afternoon",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "dating"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "今天不要聊遊戲好了",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊 要聊什麼",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "idk 你最近學校怎樣",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還好啦",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.relationship.01",
+    "title": "Go to sleep",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "bro go sleep",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下就睡",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你上次也這樣講 HAHAHA",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這次真的",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.stage.relationship.02",
+    "title": "Own plans",
+    "category": "dialogue",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "stage_chat",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "stage.melody",
+        "value": "relationship"
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "今天我跟朋友出去 晚點聊",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "okay",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "記得不要只打遊戲 HAHA",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🤔",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+]

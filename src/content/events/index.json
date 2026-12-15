@@ -1,0 +1,3828 @@
+[
+  {
+    "id": "jj.mun.01",
+    "title": "Check the schedule",
+    "category": "events",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "jj.mun_pending",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你有看到我傳的時間嗎？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有，我剛剛看了一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "jj",
+        "text": "如果你那天有比賽就不要硬排，我們可以找別場。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "可以參加，確認搭檔。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "jj.mun_accepted",
+                "value": true
+              },
+              {
+                "type": "set_flag",
+                "key": "jj.mun_pending",
+                "value": false
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "這次時間不行。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "jj.mun_pending",
+                "value": false
+              },
+              {
+                "type": "set_flag",
+                "key": "jj.mun_declined",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那天真的有事情，下次吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好啊，沒關係。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那天可以，我們一起報吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "YES！我先把準備資料整理給你。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "jj.mun.02",
+    "title": "Position paper panic",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_library_day.webp",
+    "entry": "n010",
+    "trigger": "mun_prep",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "jj.mun_accepted",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "mun_prep",
+      "minutes": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "jj",
+        "text": "OKAY，所以我們要先看 topic。我想先分工，不然會一起卡住。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我們先把資料分類？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好啊！我可以先整理背景，你找一下可能的方案？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以。那我們最後一起對一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "先列清楚架構，再找資料。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 15
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 8
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "各自研究，約好稍後整合。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 10
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 5
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我們先各自找，晚點把重點合起來。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好啊，但記得標一下資料來源！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先弄三個部分：問題、現有做法、提案。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸可以！這樣比較不會寫到一半才發現漏掉。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "trust",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.mun.03",
+    "title": "Opening speech rehearsal",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_library_day.webp",
+    "entry": "n011",
+    "trigger": "mun_prep",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.mun.02"
+      }
+    ],
+    "activity": {
+      "type": "mun_prep",
+      "minutes": 45,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n011",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你先念一次 opening speech 給我聽。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Honorable Chair, distinguished delegates…",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他低頭看稿，越念越快。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "等一下！你講慢一點，我剛剛沒聽到後面。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "重新練習，加入停頓。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 12
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 5
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "先把稿子縮短。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 10
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 5
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得這段太長了，先把重複的刪掉。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好！留時間講提案比較重要。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我把重點前面停一下，再念一次。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸這次好多了！我也來試一下。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "jj.mun.04",
+    "title": "Conference morning",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/mun_committee_day.webp",
+    "entry": "n007",
+    "trigger": "mun_arrival",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.mun.03"
+      },
+      {
+        "type": "flag_equals",
+        "key": "mun_registration_confirmed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸！你有帶稿子嗎？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有，存在手機跟電腦裡。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "GOOD！我還印了一份，怕等一下沒電。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "chair",
+        "text": "Delegates, please take your seats. The committee will come to order.",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Okay okay，等等先看順序。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "jj.mun.05",
+    "title": "Working together",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/mun_committee_day.webp",
+    "entry": "n011",
+    "trigger": "mun_session",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.mun.04"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n011",
+        "type": "line",
+        "speaker": "chair",
+        "text": "The floor is now open for discussion on the fictional committee's school-library accessibility proposal.",
+        "expression": null,
+        "portrait": null,
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "delegate",
+        "text": "Our delegation would like to suggest a shared pilot program.",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸，我們可以把我們的方案跟他們的合起來嗎？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "應該可以，先問一下他們想怎麼做。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "詢問其他代表的需求，再提出折衷。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 15
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 5
+              }
+            ],
+            "conditions": [],
+            "next": "n004"
+          },
+          {
+            "label": "先把兩份提案的差異列出來。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 12
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 7
+              }
+            ],
+            "conditions": [],
+            "next": "n006"
+          }
+        ]
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Let's identify what we already agree on before rewriting the draft.",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Yes, and then we can discuss the remaining points with the other delegates.",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Could you clarify which parts your delegation considers essential?",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "delegate",
+        "text": "We would like clear timelines and a way to evaluate the pilot.",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Then perhaps we could combine our draft sections. Let's compare them.",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "jj.mun.06",
+    "title": "The resolution",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/mun_committee_day.webp",
+    "entry": "n010",
+    "trigger": "mun_session",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.mun.05"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸，我們的草案差不多了，但這一條還沒講清楚誰負責。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那補一個負責單位跟時間？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好啊，然後我們再給其他人看一次。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "一起檢查完整草案。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 10
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "請其他代表提供回饋。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 10
+              }
+            ],
+            "conditions": [],
+            "next": "n006"
+          }
+        ]
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我們給他們看一下，有問題現在改。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "delegate",
+        "text": "Thank you. We have one small clarification.",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Okay, let's work it out.",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先看有沒有前後矛盾，再交。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "對！我們分開讀一次，然後一起確認。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "set_flag",
+            "key": "jj.mun_completed",
+            "value": true
+          },
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "trust",
+            "value": 5
+          },
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "cp",
+            "value": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.mun.07",
+    "title": "After the conference",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/restaurant_day.webp",
+    "entry": "n009",
+    "trigger": "mun_complete",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.mun.06"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸，終於結束了！我現在超餓。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也是，今天講好多話。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "jj",
+        "text": "你剛剛那段其實講得滿好的欸。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "真的喔？我本來有點緊張。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "真的啦！而且我們最後有把草案整理完。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，還好有先分工。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "下次如果有適合的會議再一起！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quiz.reported",
+    "title": "Quiz result: zero",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n005",
+    "trigger": "quiz_result",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "quiz_last_outcome",
+        "value": "reported"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "teacher",
+        "text": "Your quiz score is zero due to the incident during the assessment.",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔……好。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他收起試卷，這次的成績已經確定。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "本次測驗 0 分。考後可重新複習錯題。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "quiz.refused",
+    "title": "Finish on your own",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n004",
+    "trigger": "quiz_help_result",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "quiz_last_outcome",
+        "value": "refused"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "對方拒絕了考試期間的求助。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "回到測驗，依自己的答案計分。考後可選擇複習。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "quiz.helped",
+    "title": "A fictional score event",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n004",
+    "trigger": "quiz_help_result",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "quiz_last_outcome",
+        "value": "helped"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "遊戲觸發了一次虛構的測驗分數事件。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "system",
+        "text": "僅本次測驗的一題得分由測驗引擎處理，不提供實際作弊方法。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，剩下的自己寫。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "quiz.good",
+    "title": "Actually prepared",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n006",
+    "trigger": "quiz_result",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "quiz_last_outcome",
+        "value": "high_score"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸你考多少？",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還不錯啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "你昨天又說你沒有讀。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我就看了一下而已。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把考卷收進資料夾。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "academic.annotation_finished",
+    "title": "Seven hours later",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "annotation_completed",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 1,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "最後一段終於寫完了。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好累喔。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他存檔，重新看了一次截止時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "Annotation 已完成。實際成績取決於作業品質及評分引擎。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "academic.warning",
+    "title": "One more chance",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n005",
+    "trigger": "academic_warning",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 2,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "teacher",
+        "text": "Please complete the missing work before the next deadline.",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Okay.",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他打開行事曆，發現還有兩項未完成的事情。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "學業警告：可以安排補交與複習，尚未進入 Bad Ending。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "wallet.allowance",
+    "title": "Unexpected allowance",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "allowance_received",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 0,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "mom",
+        "text": "我今天有給你一點零用錢，記得自己安排。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔好，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他打開遊戲內錢包。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "零用錢金額由經濟系統決定。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "wallet.648",
+    "title": "The 648 incident",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n008",
+    "trigger": "simulated_purchase_648",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "melody",
+        "text": "wait 你真的買了喔",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 648???",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🤔",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "一則新的家長訊息出現在手機上。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "mom",
+        "text": "你今天那筆是什麼？",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔……遊戲。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "vex.debrief",
+    "title": "Team debrief",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/vex_lab_day.webp",
+    "entry": "n008",
+    "trigger": "vex_match_finished",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 3,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "剛剛那場後面我們配合有點亂。",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對，我們先看是哪個地方出問題。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "請每個隊員說一個需要改善的地方。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "vex_morale",
+                "value": 4
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "先整理比賽紀錄，再一起討論。",
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "vex_readiness",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我們先把影片跟分數整理起來，等一下看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "好，我去找紀錄。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "每個人先講一個，下次練習改掉。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "好，那我先講駕駛的部分。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.normal.01",
+    "title": "Food group",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/school_cafeteria_day.webp",
+    "entry": "n007",
+    "trigger": "group_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 4,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "午餐吃什麼",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "不知道",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "你們決定",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "麵？",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "那走啦",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.normal.02",
+    "title": "Book at midnight",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n007",
+    "trigger": "group_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你們誰有 physics 那個答案",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我不知道",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "你不是還在線上嗎",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "在打遊戲啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "書桌上攤著剛寫到一半的習題。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "🧐",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.qvb.02",
+    "title": "Unexpected noun",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n007",
+    "trigger": "group_chat",
+    "priority": 5,
+    "once": false,
+    "cooldownDays": 14,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "等一下誰有空進 call",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "QVB",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "bro what",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔 打錯了",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你打錯得滿特別的",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "所以誰有空",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "resource_delta",
+            "resource": "qvb_mentions",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boys.war.01",
+    "title": "World War I (fictional topic)",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n014",
+    "trigger": "group_conflict_1",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "war1_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n014",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "我覺得我們那份報告應該先把架構改掉。",
+        "expression": null,
+        "portrait": null,
+        "next": "n013"
+      },
+      {
+        "id": "n013",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可是我昨天已經改完另一個版本了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n012"
+      },
+      {
+        "id": "n012",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "那你怎麼沒有先講？",
+        "expression": null,
+        "portrait": null,
+        "next": "n011"
+      },
+      {
+        "id": "n011",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我有說啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "我覺得大家現在講的不是同一件事。",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "訊息越來越快。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_0"
+      },
+      {
+        "id": "n008",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "先離開討論，等大家冷靜。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "war1_paused",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "離開群組。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "group_left",
+                "value": true
+              },
+              {
+                "type": "set_flag",
+                "key": "war1_left",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          },
+          {
+            "label": "重新整理問題再說明。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "war1_resolved",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n007"
+          }
+        ]
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，我們先確認現在要決定哪個版本。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "這樣比較清楚。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 離開了群組。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "欸，他真的退了喔。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我先不講了，晚點再說。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "好，明天再處理。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "我剛剛才看到有兩份檔案。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "bro_06",
+        "text": "如果現在合併，哪一份要當基準？",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我昨天那份已經弄完了啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "可是你沒有跟大家確認。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "我以為我們要一起決定。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "先不要一直傳新檔案，我現在有三個版本。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "大家先停一下，到底有沒有同一份要求？",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得你們根本沒在聽我講。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "不是，我們是要確認現在要做什麼。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "幾個人同時打字，Hsiabo 發現自己的意見沒有得到支持。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_10"
+      },
+      {
+        "id": "x0_10",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就這樣吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      }
+    ]
+  },
+  {
+    "id": "boys.war.rejoin",
+    "title": "A few months later",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "group_rejoin",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 60,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "rejoin_wait_elapsed",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "欸，可以把我加回去嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "可以啊，你之前退群幹嘛。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒事啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他重新加入群組。第一則訊息是有人在問明天有沒有考試。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_0"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "set_flag",
+            "key": "group_left",
+            "value": false
+          },
+          {
+            "type": "set_flag",
+            "key": "war1_resolved",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "我先問一下大家，應該沒問題。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，謝啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "已經加回去了。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "welcome back。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "所以明天有沒有 quiz？",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "考哪裡？",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "群組重新回到平常的話題。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      }
+    ]
+  },
+  {
+    "id": "boys.war.02",
+    "title": "World War II (fictional topic)",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n013",
+    "trigger": "group_conflict_2",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "boys.war.01"
+      },
+      {
+        "type": "flag_equals",
+        "key": "war2_ready",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n013",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "我們先前不是已經決定時間了嗎？",
+        "expression": null,
+        "portrait": null,
+        "next": "n012"
+      },
+      {
+        "id": "n012",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可是那個時間我沒辦法。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n011"
+      },
+      {
+        "id": "n011",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "那你要先跟我們說啊。",
+        "expression": null,
+        "portrait": null,
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我以為還沒決定。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "聊天再度變得混亂。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_0"
+      },
+      {
+        "id": "n008",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "承認資訊沒有確認清楚。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "war2_resolved",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "暫時停止爭論。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "war2_paused",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          },
+          {
+            "label": "再次退群。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "group_left",
+                "value": true
+              },
+              {
+                "type": "set_flag",
+                "key": "war2_left",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n007"
+          }
+        ]
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 離開了群組。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "system",
+        "text": "仍可透過普通私訊和好，不會立即鎖死友情。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "晚點再講好了，我先去處理事情。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "好。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，我剛剛沒確認清楚。現在還能改嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "先看其他人有沒有空吧。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "我已經跟大家說那天有空了。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "bro_06",
+        "text": "我們總不能到最後一刻又改。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可是我那天真的有別的事情。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "你可以早一點講啊。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "我剛剛又去翻行事曆了。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "先確認誰可以哪一天，不要再互相怪。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "現在問題是時間，不是誰比較忙。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我知道啊，但你們一直講同一句。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "那你希望我們怎麼處理？",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "訊息疊在螢幕上，Hsiabo 感覺又回到了第一次爭論。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      }
+    ]
+  },
+  {
+    "id": "dream.skill_issue",
+    "title": "Skill issue",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/dream_environment_night.webp",
+    "entry": "n006",
+    "trigger": "dream_gamer",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "dream_gamer_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "dream_gamer",
+        "text": "你現實世界的任務還沒做完欸。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "dream_gamer",
+        "text": "你的作業欄有七個小時的任務。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "鬧鐘響了，夢境結束。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "dream.what_if",
+    "title": "What if?",
+    "category": "events",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/dream_environment_night.webp",
+    "entry": "n005",
+    "trigger": "dream_trickster",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "dream_trickster_ready",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "dream_trickster",
+        "text": "猜猜看，今天你會先打遊戲還是先寫作業？",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "看情況啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "dream_trickster",
+        "text": "那你的行事曆怎麼全部都是驚嘆號？",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 醒來，第一件事是關掉鬧鐘。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "qvb.mutual_interest",
+    "title": "A mutual decision",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_sunset.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 75,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.06"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.07"
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "qvb",
+        "stat": "trust",
+        "value": 25
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "qvb",
+        "stat": "familiarity",
+        "value": 25
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "qvb.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "exclusive_commitment",
+        "value": null
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，之前跟你出去滿開心的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也是。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "如果你也想的話，我想再多了解你一點，不只是同學那種。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "我也想多了解彼此。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "qvb.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "set_stage",
+                "character": "qvb",
+                "stage": "mutual_interest"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "affection",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "我覺得當朋友就好。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "qvb.romance_interest_confirmed",
+                "value": false
+              },
+              {
+                "type": "set_stage",
+                "character": "qvb",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得我們當朋友就滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人尊重這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，我也想。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，那就慢慢來。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "big_c.mutual_interest",
+    "title": "A mutual decision",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 75,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.06"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.07"
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "big_c",
+        "stat": "trust",
+        "value": 25
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "big_c",
+        "stat": "familiarity",
+        "value": 25
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_c.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "exclusive_commitment",
+        "value": null
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，這次我沒有在開玩笑。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "我覺得跟你相處滿有趣的，我想認真看看我們是不是可以不只當朋友。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "我也想多了解彼此。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "big_c.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "set_stage",
+                "character": "big_c",
+                "stage": "mutual_interest"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "big_c",
+                "stat": "affection",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "我覺得當朋友就好。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "big_c.romance_interest_confirmed",
+                "value": false
+              },
+              {
+                "type": "set_stage",
+                "character": "big_c",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得我們當朋友就滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人尊重這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，好啊，我也想試試看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好，這次不用猜了。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "big_a.mutual_interest",
+    "title": "A mutual decision",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 75,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_a.route.06"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_a.route.07"
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "big_a",
+        "stat": "trust",
+        "value": 25
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "big_a",
+        "stat": "familiarity",
+        "value": 25
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_a.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "exclusive_commitment",
+        "value": null
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，我最近滿期待跟你出去的。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "真的喔？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "嗯，如果你也有那個想法，我想再了解彼此一點。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "我也想多了解彼此。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "big_a.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "set_stage",
+                "character": "big_a",
+                "stage": "mutual_interest"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "big_a",
+                "stat": "affection",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "我覺得當朋友就好。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "big_a.romance_interest_confirmed",
+                "value": false
+              },
+              {
+                "type": "set_stage",
+                "character": "big_a",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得我們當朋友就滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人尊重這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，我也滿期待的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "好，那我們慢慢來。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "gia.mutual_interest",
+    "title": "A mutual decision",
+    "category": "events",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 75,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.06"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.07"
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "gia",
+        "stat": "trust",
+        "value": 25
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "gia",
+        "stat": "familiarity",
+        "value": 25
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "exclusive_commitment",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "gia_fictional_peer_approved",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸，我覺得我們後來聊的不只是比賽了。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "gia",
+        "text": "如果你也有興趣，我想看看我們能不能再更熟一點。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "我也想多了解彼此。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "gia.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "set_stage",
+                "character": "gia",
+                "stage": "mutual_interest"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "gia",
+                "stat": "affection",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "我覺得當朋友就好。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "gia.romance_interest_confirmed",
+                "value": false
+              },
+              {
+                "type": "set_stage",
+                "character": "gia",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得我們當朋友就滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人尊重這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，可以啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好，我們不用急著決定什麼。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "jj.mutual_interest",
+    "title": "A mutual decision",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 75,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.03"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.07"
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "jj",
+        "stat": "trust",
+        "value": 25
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "jj",
+        "stat": "familiarity",
+        "value": 25
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "jj.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "exclusive_commitment",
+        "value": null
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸！我有個問題，但這次不是要約你參加活動。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "什麼？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我覺得跟你在一起滿開心的，你有沒有想過我們可以不只是朋友？",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "我也想多了解彼此。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "jj.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "set_stage",
+                "character": "jj",
+                "stage": "mutual_interest"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "jj",
+                "stat": "affection",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "我覺得當朋友就好。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "jj.romance_interest_confirmed",
+                "value": false
+              },
+              {
+                "type": "set_stage",
+                "character": "jj",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得我們當朋友就滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人尊重這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，我也有想過。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "OKAY，那我們先慢慢來！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "big_j.mutual_interest",
+    "title": "A mutual decision",
+    "category": "events",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_riverside_sunset.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 75,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.07"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.07"
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "big_j",
+        "stat": "trust",
+        "value": 25
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "big_j",
+        "stat": "familiarity",
+        "value": 25
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "big_j.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "exclusive_commitment",
+        "value": null
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "欸，你覺得我們現在算是什麼關係？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "怎麼突然問這個？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "因為我也在想，我想看看我們是不是能比朋友再多一點。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "我也想多了解彼此。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "big_j.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "set_stage",
+                "character": "big_j",
+                "stage": "mutual_interest"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "big_j",
+                "stat": "affection",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "我覺得當朋友就好。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "big_j.romance_interest_confirmed",
+                "value": false
+              },
+              {
+                "type": "set_stage",
+                "character": "big_j",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得我們當朋友就滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人尊重這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也想過。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那我們先聊清楚遠距要怎麼安排。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "melody.mutual_interest",
+    "title": "A mutual decision",
+    "category": "events",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/japan_station_day.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 75,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.07"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.07"
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "melody",
+        "stat": "trust",
+        "value": 25
+      },
+      {
+        "type": "relationship_at_least",
+        "character": "melody",
+        "stat": "familiarity",
+        "value": 25
+      },
+      {
+        "type": "flag_equals",
+        "key": "fictional_romance_enabled",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "melody.outcome",
+        "value": null
+      },
+      {
+        "type": "flag_equals",
+        "key": "exclusive_commitment",
+        "value": null
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "melody",
+        "text": "欸，serious question。",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "什麼？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "melody",
+        "text": "我覺得跟你不只聊 HSR 也滿開心的。你有想過我們可以不只當朋友嗎？",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "我也想多了解彼此。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "melody.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "set_stage",
+                "character": "melody",
+                "stage": "mutual_interest"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "melody",
+                "stat": "affection",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "我覺得當朋友就好。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "melody.romance_interest_confirmed",
+                "value": false
+              },
+              {
+                "type": "set_stage",
+                "character": "melody",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得我們當朋友就滿好的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人尊重這次談話的結果。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，我也有想過。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay，那我們慢慢來。",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  }
+]

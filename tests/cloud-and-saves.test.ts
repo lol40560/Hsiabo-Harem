@@ -1,0 +1,143 @@
+import 'fake-indexeddb/auto';
+import { describe, expect, it } from 'vitest';
+import {
+  createNewGameState,
+  exportSaveJson,
+  importSaveJson,
+  migrateGameState
+} from '@hsiabo/game-core';
+import {
+  createLocalPreviewClient,
+  HsiaboLocalDatabase
+} from '@hsiabo/cloud-client';
+
+describe('Local Saves, Migration, Device Conflict & Social Preview (Acceptance #8)', () => {
+  it('supports 10 independent slots, checkpoints, export/import validation, migration & corrupt quarantine', async () => {
+    const db = new HsiaboLocalDatabase(`test_db_${Date.now()}`);
+    const client = createLocalPreviewClient(db);
+    const uid = 'preview_a';
+
+    // 10 independent slots
+    for (let i = 1; i <= 10; i++) {
+      const s = createNewGameState({ name: `Slot ${i}`, startWithIntroScene: false });
+      s.player.rizz = 20 + i;
+      await client.saves.saveSlot(uid, `slot_${i}`, s);
+    }
+    const slots = await client.saves.listSlots(uid);
+    expect(slots).toHaveLength(10);
+    expect(slots[4].state.player.rizz).toBe(25);
+
+    // Checkpoints capped at 3
+    for (let c = 1; c <= 4; c++) {
+      await client.saves.createCheckpoint(uid, 'slot_1', `CP ${c}`, slots[0].state);
+    }
+    const cps = await client.saves.listCheckpoints(uid, 'slot_1');
+    expect(cps).toHaveLength(3);
+
+    // Export/import checksum & corruption quarantine
+    const exported = exportSaveJson(slots[0].state);
+    const importedOk = importSaveJson(exported);
+    expect(importedOk.ok).toBe(true);
+    expect(importedOk.state?.player.rizz).toBe(21);
+
+    const tampered = exported.replace('"rizz": 21', '"rizz": 9999');
+    const importedBad = importSaveJson(tampered);
+    expect(importedBad.ok).toBe(false);
+    await client.saves.saveCorruptBackup(importedBad.error!, importedBad.rawPreserved!);
+    expect(await client.saves.listCorruptBackups()).toHaveLength(1);
+
+    // v0 -> v1 migration
+    const mig = migrateGameState({
+      schemaVersion: 0,
+      timelineId: 'legacy_tl',
+      name: 'Legacy',
+      virtualMinute: 500,
+      rngSeed: 123,
+      difficulty: 'normal',
+      currentMapId: 'bedroom',
+      player: { energy: 80, cashTwd: 1500, skills: { stem: 60 }, grades: { average: 70 } },
+      relationships: {},
+      flags: {},
+      completedScenes: {}
+    });
+    expect(mig.ok).toBe(true);
+    expect(mig.state?.schemaVersion).toBe(1);
+    expect(mig.state?.player.stellarJade).toBe(1600);
+  });
+
+  it('links guest saves without overwrite, validates demo invite, handles Device A/B conflict & fork', async () => {
+    const db = new HsiaboLocalDatabase(`test_sync_${Date.now()}`);
+    const client = createLocalPreviewClient(db);
+
+    const invBad = await client.invite.redeemCode('BAD-CODE', 'preview_b');
+    expect(invBad.ok).toBe(false);
+    const invOk = await client.invite.redeemCode('HSIABO-DEMO', 'preview_b');
+    expect(invOk.ok).toBe(true);
+
+    // Guest creates a save, profile A already has slot_1 -> linking imports into slot_2 without overwrite
+    const guestState = createNewGameState({ name: 'Guest Run', startWithIntroScene: false });
+    guestState.player.rizz = 77;
+    await client.saves.saveSlot('local_guest', 'slot_1', guestState);
+
+    const existingA = createNewGameState({ name: 'Profile A Original', startWithIntroScene: false });
+    await client.saves.saveSlot('preview_a', 'slot_1', existingA);
+
+    const linkRes = await client.auth.linkGuestSavesToProfile('preview_a');
+    expect(linkRes.importedSlotIds).toEqual(['slot_2']);
+    const slot1After = await client.saves.loadSlot('preview_a', 'slot_1');
+    expect(slot1After?.name).toBe('Profile A Original');
+
+    // Device A/B CAS conflict
+    await client.sync.setActiveDeviceId('device_a');
+    const push1 = await client.sync.pushSlotRevision('preview_a', 'slot_1', existingA, 'idem_1');
+    expect(push1.status).toBe('synced');
+    expect(push1.newHeadRevision).toBe(1);
+
+    // Device B pushes rev 2
+    await client.sync.setActiveDeviceId('device_b');
+    const pushB = await client.sync.pushSlotRevision(
+      'preview_a',
+      'slot_1',
+      { ...existingA, baseRevision: 1, revision: 2, virtualMinute: 600 },
+      'idem_2'
+    );
+    expect(pushB.status).toBe('synced');
+
+    // Device A tries to push with stale baseRevision 1 -> conflict!
+    await client.sync.setActiveDeviceId('device_a');
+    const pushStale = await client.sync.pushSlotRevision(
+      'preview_a',
+      'slot_1',
+      { ...existingA, baseRevision: 1, revision: 2, virtualMinute: 550 },
+      'idem_3'
+    );
+    expect(pushStale.status).toBe('conflict');
+    expect(pushStale.conflict).toBeDefined();
+
+    // Fork both preserves both timelines
+    const resolved = await client.sync.resolveConflict('preview_a', pushStale.conflict!, 'fork_both');
+    expect(resolved.ok).toBe(true);
+    expect(resolved.forkedSlotId).toBe('slot_3');
+  });
+
+  it('filters social feed/leaderboard by friends/block and forbids private achievement shares', async () => {
+    const db = new HsiaboLocalDatabase(`test_social_${Date.now()}`);
+    const client = createLocalPreviewClient(db);
+    const uid = 'preview_a';
+
+    const privShare = await client.social.shareAchievement(uid, 'qvb', 'QVB.');
+    expect(privShare.ok).toBe(false);
+
+    const pubShare = await client.social.shareAchievement(uid, 'day30', 'First Month');
+    expect(pubShare.ok).toBe(true);
+
+    const lbGlobal = await client.social.listLeaderboard(uid, 'rizz', 'global');
+    const lbFriends = await client.social.listLeaderboard(uid, 'rizz', 'friends');
+    expect(lbGlobal.length).toBeGreaterThan(lbFriends.length);
+    expect(lbGlobal.every((e) => e.verified === false)).toBe(true);
+
+    await client.social.blockUser(uid, 'demo_friend_1');
+    const lbAfterBlock = await client.social.listLeaderboard(uid, 'rizz', 'friends');
+    expect(lbAfterBlock.some((e) => e.userId === 'demo_friend_1')).toBe(false);
+  });
+});

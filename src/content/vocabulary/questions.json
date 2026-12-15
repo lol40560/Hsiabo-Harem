@@ -1,0 +1,7760 @@
+{
+  "questions": [
+    {
+      "id": "v1100_001.en_to_zh",
+      "wordId": "v1100_001",
+      "type": "en_to_zh",
+      "prompt": "consummate",
+      "options": [
+        "虚張聲勢、逞強的勇敢",
+        "完成、使完美、完美的、技藝高超的",
+        "誹謗",
+        "不知悔改的、毫無悔意的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_001.zh_to_en",
+      "wordId": "v1100_001",
+      "type": "zh_to_en",
+      "prompt": "完成、使完美、完美的、技藝高超的",
+      "options": [
+        "consummate",
+        "deflect",
+        "precipice",
+        "propitiate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_001.spell",
+      "wordId": "v1100_001",
+      "type": "spelling",
+      "prompt": "完成、使完美、完美的、技藝高超的",
+      "answer": "consummate",
+      "acceptedAnswers": [
+        "consummate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_002.en_to_zh",
+      "wordId": "v1100_002",
+      "type": "en_to_zh",
+      "prompt": "presumptuous",
+      "options": [
+        "發電機",
+        "斷言、堅稱",
+        "不屈不撓的、堅定不移的、不可征服的",
+        "放肆的、冒昧的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_002.zh_to_en",
+      "wordId": "v1100_002",
+      "type": "zh_to_en",
+      "prompt": "放肆的、冒昧的",
+      "options": [
+        "presumptuous",
+        "engender",
+        "egregious",
+        "petitionary"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_002.spell",
+      "wordId": "v1100_002",
+      "type": "spelling",
+      "prompt": "放肆的、冒昧的",
+      "answer": "presumptuous",
+      "acceptedAnswers": [
+        "presumptuous"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_003.en_to_zh",
+      "wordId": "v1100_003",
+      "type": "en_to_zh",
+      "prompt": "presumption",
+      "options": [
+        "窮困的",
+        "應受譴責的",
+        "激怒",
+        "冒昧、放肆、自以為是、傲慢"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_003.zh_to_en",
+      "wordId": "v1100_003",
+      "type": "zh_to_en",
+      "prompt": "冒昧、放肆、自以為是、傲慢",
+      "options": [
+        "chastise",
+        "address",
+        "presumption",
+        "admonition"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_003.spell",
+      "wordId": "v1100_003",
+      "type": "spelling",
+      "prompt": "冒昧、放肆、自以為是、傲慢",
+      "answer": "presumption",
+      "acceptedAnswers": [
+        "presumption"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_004.en_to_zh",
+      "wordId": "v1100_004",
+      "type": "en_to_zh",
+      "prompt": "foment",
+      "options": [
+        "煽動、助長（壞事）",
+        "使突然燃燒",
+        "排除、使不必要",
+        "縱容的、溺愛的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_004.zh_to_en",
+      "wordId": "v1100_004",
+      "type": "zh_to_en",
+      "prompt": "煽動、助長（壞事）",
+      "options": [
+        "protract",
+        "culpable",
+        "inconsolable",
+        "foment"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_004.spell",
+      "wordId": "v1100_004",
+      "type": "spelling",
+      "prompt": "煽動、助長（壞事）",
+      "answer": "foment",
+      "acceptedAnswers": [
+        "foment"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_005.en_to_zh",
+      "wordId": "v1100_005",
+      "type": "en_to_zh",
+      "prompt": "contingency",
+      "options": [
+        "偶發事件、意外情況",
+        "反抗的、難控制的",
+        "避免、防止",
+        "強制、強迫"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_005.zh_to_en",
+      "wordId": "v1100_005",
+      "type": "zh_to_en",
+      "prompt": "偶發事件、意外情況",
+      "options": [
+        "contingency",
+        "blatant",
+        "aver",
+        "progeny"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_005.spell",
+      "wordId": "v1100_005",
+      "type": "spelling",
+      "prompt": "偶發事件、意外情況",
+      "answer": "contingency",
+      "acceptedAnswers": [
+        "contingency"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_006.en_to_zh",
+      "wordId": "v1100_006",
+      "type": "en_to_zh",
+      "prompt": "contingent",
+      "options": [
+        "可能發生的、分遣隊、代表團",
+        "極端惡劣的、聲名狼藉",
+        "調解",
+        "激怒"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_006.zh_to_en",
+      "wordId": "v1100_006",
+      "type": "zh_to_en",
+      "prompt": "可能發生的、分遣隊、代表團",
+      "options": [
+        "contingent",
+        "inconsolable",
+        "protract",
+        "chastise"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_006.spell",
+      "wordId": "v1100_006",
+      "type": "spelling",
+      "prompt": "可能發生的、分遣隊、代表團",
+      "answer": "contingent",
+      "acceptedAnswers": [
+        "contingent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_007.en_to_zh",
+      "wordId": "v1100_007",
+      "type": "en_to_zh",
+      "prompt": "continuity",
+      "options": [
+        "洪亮如雷的、非常大聲的",
+        "連續性",
+        "公然的",
+        "嚴厲批評、懲罰"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_007.zh_to_en",
+      "wordId": "v1100_007",
+      "type": "zh_to_en",
+      "prompt": "連續性",
+      "options": [
+        "coarse",
+        "continuity",
+        "credentials",
+        "perspire"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_007.spell",
+      "wordId": "v1100_007",
+      "type": "spelling",
+      "prompt": "連續性",
+      "answer": "continuity",
+      "acceptedAnswers": [
+        "continuity"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_008.en_to_zh",
+      "wordId": "v1100_008",
+      "type": "en_to_zh",
+      "prompt": "continent",
+      "options": [
+        "異端、與主流信念相反的意見",
+        "反抗的、難控制的",
+        "不妥協的、固執己見的",
+        "大陸、自制的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_008.zh_to_en",
+      "wordId": "v1100_008",
+      "type": "zh_to_en",
+      "prompt": "大陸、自制的",
+      "options": [
+        "dauntless",
+        "continent",
+        "chastise",
+        "controvert"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_008.spell",
+      "wordId": "v1100_008",
+      "type": "spelling",
+      "prompt": "大陸、自制的",
+      "answer": "continent",
+      "acceptedAnswers": [
+        "continent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_009.en_to_zh",
+      "wordId": "v1100_009",
+      "type": "en_to_zh",
+      "prompt": "continence",
+      "options": [
+        "警戒的、警慎的",
+        "冒犯、蓄意蔑視",
+        "陰險的",
+        "自制、節制"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_009.zh_to_en",
+      "wordId": "v1100_009",
+      "type": "zh_to_en",
+      "prompt": "自制、節制",
+      "options": [
+        "abrogate",
+        "carcinogen",
+        "continence",
+        "propitiation"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_009.spell",
+      "wordId": "v1100_009",
+      "type": "spelling",
+      "prompt": "自制、節制",
+      "answer": "continence",
+      "acceptedAnswers": [
+        "continence"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_010.en_to_zh",
+      "wordId": "v1100_010",
+      "type": "en_to_zh",
+      "prompt": "incontinent",
+      "options": [
+        "無節制的、放縱的",
+        "調解",
+        "聲稱、指控",
+        "強求、糾纏、不停懇求"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_010.zh_to_en",
+      "wordId": "v1100_010",
+      "type": "zh_to_en",
+      "prompt": "無節制的、放縱的",
+      "options": [
+        "incontinent",
+        "analogy",
+        "perverse",
+        "effrontery"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_010.spell",
+      "wordId": "v1100_010",
+      "type": "spelling",
+      "prompt": "無節制的、放縱的",
+      "answer": "incontinent",
+      "acceptedAnswers": [
+        "incontinent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_011.en_to_zh",
+      "wordId": "v1100_011",
+      "type": "en_to_zh",
+      "prompt": "engender",
+      "options": [
+        "起訴、告發、起訴書",
+        "產生、引起（情感、狀況）",
+        "群居性的",
+        "謠傳、傳聞"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_011.zh_to_en",
+      "wordId": "v1100_011",
+      "type": "zh_to_en",
+      "prompt": "產生、引起（情感、狀況）",
+      "options": [
+        "engender",
+        "assiduous",
+        "continent",
+        "intrepid"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_011.spell",
+      "wordId": "v1100_011",
+      "type": "spelling",
+      "prompt": "產生、引起（情感、狀況）",
+      "answer": "engender",
+      "acceptedAnswers": [
+        "engender"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_012.en_to_zh",
+      "wordId": "v1100_012",
+      "type": "en_to_zh",
+      "prompt": "genealogy",
+      "options": [
+        "無理的、荒謬的、不合情理的",
+        "世系、家譜",
+        "嚴酷、粗暴、刻薄",
+        "專心的、體貼的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_012.zh_to_en",
+      "wordId": "v1100_012",
+      "type": "zh_to_en",
+      "prompt": "世系、家譜",
+      "options": [
+        "genealogy",
+        "exculpate",
+        "solicit",
+        "alleviate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_012.spell",
+      "wordId": "v1100_012",
+      "type": "spelling",
+      "prompt": "世系、家譜",
+      "answer": "genealogy",
+      "acceptedAnswers": [
+        "genealogy"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_013.en_to_zh",
+      "wordId": "v1100_013",
+      "type": "en_to_zh",
+      "prompt": "progeny",
+      "options": [
+        "子女、後代",
+        "溺愛、縱容、沉溺",
+        "堅定地、忠誠可靠的、強壯的",
+        "使無罪、為…開脫"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_013.zh_to_en",
+      "wordId": "v1100_013",
+      "type": "zh_to_en",
+      "prompt": "子女、後代",
+      "options": [
+        "progeny",
+        "aspersion",
+        "spendthrift",
+        "effrontery"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_013.spell",
+      "wordId": "v1100_013",
+      "type": "spelling",
+      "prompt": "子女、後代",
+      "answer": "progeny",
+      "acceptedAnswers": [
+        "progeny"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_014.en_to_zh",
+      "wordId": "v1100_014",
+      "type": "en_to_zh",
+      "prompt": "progenitor",
+      "options": [
+        "使突然燃燒",
+        "祖先",
+        "降雨、沉澱、倉促行動",
+        "良心、良知"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_014.zh_to_en",
+      "wordId": "v1100_014",
+      "type": "zh_to_en",
+      "prompt": "祖先",
+      "options": [
+        "coarse",
+        "progenitor",
+        "blandishment",
+        "precipitation"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_014.spell",
+      "wordId": "v1100_014",
+      "type": "spelling",
+      "prompt": "祖先",
+      "answer": "progenitor",
+      "acceptedAnswers": [
+        "progenitor"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_015.en_to_zh",
+      "wordId": "v1100_015",
+      "type": "en_to_zh",
+      "prompt": "generator",
+      "options": [
+        "群居性的",
+        "憔悴的、瘦骨嶙峋的",
+        "發電機",
+        "傲慢無禮的、輕率的、魯莽的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_015.zh_to_en",
+      "wordId": "v1100_015",
+      "type": "zh_to_en",
+      "prompt": "發電機",
+      "options": [
+        "aggravate",
+        "generator",
+        "solicitous",
+        "gregarious"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_015.spell",
+      "wordId": "v1100_015",
+      "type": "spelling",
+      "prompt": "發電機",
+      "answer": "generator",
+      "acceptedAnswers": [
+        "generator"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_016.en_to_zh",
+      "wordId": "v1100_016",
+      "type": "en_to_zh",
+      "prompt": "carcinogen",
+      "options": [
+        "同意",
+        "強制、強迫",
+        "致癌物質",
+        "共謀、密謀"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_016.zh_to_en",
+      "wordId": "v1100_016",
+      "type": "zh_to_en",
+      "prompt": "致癌物質",
+      "options": [
+        "chastise",
+        "aspiration",
+        "insidious",
+        "carcinogen"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_016.spell",
+      "wordId": "v1100_016",
+      "type": "spelling",
+      "prompt": "致癌物質",
+      "answer": "carcinogen",
+      "acceptedAnswers": [
+        "carcinogen"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_017.en_to_zh",
+      "wordId": "v1100_017",
+      "type": "en_to_zh",
+      "prompt": "degenerate",
+      "options": [
+        "撫慰、使息怒、討好",
+        "惡化、衰退、退化",
+        "轉換、皈依",
+        "堅定地、忠誠可靠的、強壯的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_017.zh_to_en",
+      "wordId": "v1100_017",
+      "type": "zh_to_en",
+      "prompt": "惡化、衰退、退化",
+      "options": [
+        "degenerate",
+        "fastidious",
+        "aspersion",
+        "egregious"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_017.spell",
+      "wordId": "v1100_017",
+      "type": "spelling",
+      "prompt": "惡化、衰退、退化",
+      "answer": "degenerate",
+      "acceptedAnswers": [
+        "degenerate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_018.en_to_zh",
+      "wordId": "v1100_018",
+      "type": "en_to_zh",
+      "prompt": "inadvertent",
+      "options": [
+        "使突然燃燒",
+        "粗心的、疏忽的",
+        "調解",
+        "堅定地、忠誠可靠的、強壯的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_018.zh_to_en",
+      "wordId": "v1100_018",
+      "type": "zh_to_en",
+      "prompt": "粗心的、疏忽的",
+      "options": [
+        "accede",
+        "nepotism",
+        "deplore",
+        "inadvertent"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_018.spell",
+      "wordId": "v1100_018",
+      "type": "spelling",
+      "prompt": "粗心的、疏忽的",
+      "answer": "inadvertent",
+      "acceptedAnswers": [
+        "inadvertent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_019.en_to_zh",
+      "wordId": "v1100_019",
+      "type": "en_to_zh",
+      "prompt": "avert",
+      "options": [
+        "明目張膽的、極其惡劣的",
+        "避免、防止",
+        "礫石",
+        "主菜、入場許可"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_019.zh_to_en",
+      "wordId": "v1100_019",
+      "type": "zh_to_en",
+      "prompt": "避免、防止",
+      "options": [
+        "stentorian",
+        "avert",
+        "impetus",
+        "obviate"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_019.spell",
+      "wordId": "v1100_019",
+      "type": "spelling",
+      "prompt": "避免、防止",
+      "answer": "avert",
+      "acceptedAnswers": [
+        "avert"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_020.en_to_zh",
+      "wordId": "v1100_020",
+      "type": "en_to_zh",
+      "prompt": "aver",
+      "options": [
+        "反抗的、不服管教的、顽抗的",
+        "無節制的、放縱的",
+        "斷言、堅稱",
+        "懸崖"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_020.zh_to_en",
+      "wordId": "v1100_020",
+      "type": "zh_to_en",
+      "prompt": "斷言、堅稱",
+      "options": [
+        "promulgate",
+        "aver",
+        "congregation",
+        "fracture"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_020.spell",
+      "wordId": "v1100_020",
+      "type": "spelling",
+      "prompt": "斷言、堅稱",
+      "answer": "aver",
+      "acceptedAnswers": [
+        "aver"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (4 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_021.en_to_zh",
+      "wordId": "v1100_021",
+      "type": "en_to_zh",
+      "prompt": "averse",
+      "options": [
+        "放肆的、冒昧的",
+        "驗屍",
+        "不衰的、不屈不撓的、不鬆弛的",
+        "反對的、不願意的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_021.zh_to_en",
+      "wordId": "v1100_021",
+      "type": "zh_to_en",
+      "prompt": "反對的、不願意的",
+      "options": [
+        "gravel",
+        "scrupulous",
+        "consummate",
+        "averse"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_021.spell",
+      "wordId": "v1100_021",
+      "type": "spelling",
+      "prompt": "反對的、不願意的",
+      "answer": "averse",
+      "acceptedAnswers": [
+        "averse"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_022.en_to_zh",
+      "wordId": "v1100_022",
+      "type": "en_to_zh",
+      "prompt": "culvert",
+      "options": [
+        "水管",
+        "發表（演講）、處理（問題）",
+        "艱難地、費力的",
+        "裙帶關係、任人唯親"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_022.zh_to_en",
+      "wordId": "v1100_022",
+      "type": "zh_to_en",
+      "prompt": "水管",
+      "options": [
+        "perverse",
+        "culvert",
+        "indefatigable",
+        "indict"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_022.spell",
+      "wordId": "v1100_022",
+      "type": "spelling",
+      "prompt": "水管",
+      "answer": "culvert",
+      "acceptedAnswers": [
+        "culvert"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_023.en_to_zh",
+      "wordId": "v1100_023",
+      "type": "en_to_zh",
+      "prompt": "covert",
+      "options": [
+        "隱藏的",
+        "盡責的、憑良心的、嚴謹的",
+        "短途旅行",
+        "謠傳、傳聞"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_023.zh_to_en",
+      "wordId": "v1100_023",
+      "type": "zh_to_en",
+      "prompt": "隱藏的",
+      "options": [
+        "quell",
+        "wheedle",
+        "covert",
+        "tenacious"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_023.spell",
+      "wordId": "v1100_023",
+      "type": "spelling",
+      "prompt": "隱藏的",
+      "answer": "covert",
+      "acceptedAnswers": [
+        "covert"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_024.en_to_zh",
+      "wordId": "v1100_024",
+      "type": "en_to_zh",
+      "prompt": "convert",
+      "options": [
+        "轉換、皈依",
+        "嚴懲、譴責",
+        "推斷、外推",
+        "玷污、使腐敗"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_024.zh_to_en",
+      "wordId": "v1100_024",
+      "type": "zh_to_en",
+      "prompt": "轉換、皈依",
+      "options": [
+        "entreaty",
+        "convert",
+        "impromptu",
+        "fastidious"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_024.spell",
+      "wordId": "v1100_024",
+      "type": "spelling",
+      "prompt": "轉換、皈依",
+      "answer": "convert",
+      "acceptedAnswers": [
+        "convert"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_025.en_to_zh",
+      "wordId": "v1100_025",
+      "type": "en_to_zh",
+      "prompt": "overt",
+      "options": [
+        "分析、化驗",
+        "懇求、哀求",
+        "公然的",
+        "嚴懲、譴責"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_025.zh_to_en",
+      "wordId": "v1100_025",
+      "type": "zh_to_en",
+      "prompt": "公然的",
+      "options": [
+        "overt",
+        "entree",
+        "temerity",
+        "gravitas"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_025.spell",
+      "wordId": "v1100_025",
+      "type": "spelling",
+      "prompt": "公然的",
+      "answer": "overt",
+      "acceptedAnswers": [
+        "overt"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "o… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_026.en_to_zh",
+      "wordId": "v1100_026",
+      "type": "en_to_zh",
+      "prompt": "perverse",
+      "options": [
+        "哀悼、弔慰",
+        "莊嚴、嚴肅、（人格上）穩重的份量",
+        "不正當、反常、任性的",
+        "令人畏懼的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_026.zh_to_en",
+      "wordId": "v1100_026",
+      "type": "zh_to_en",
+      "prompt": "不正當、反常、任性的",
+      "options": [
+        "assay",
+        "aspire",
+        "perverse",
+        "alleviate"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_026.spell",
+      "wordId": "v1100_026",
+      "type": "spelling",
+      "prompt": "不正當、反常、任性的",
+      "answer": "perverse",
+      "acceptedAnswers": [
+        "perverse"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_027.en_to_zh",
+      "wordId": "v1100_027",
+      "type": "en_to_zh",
+      "prompt": "controvert",
+      "options": [
+        "以甜言蜜語誘惑、哄騙",
+        "辯論、反駁",
+        "世系、家譜",
+        "胡攪蠻纏的、苛刻的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_027.zh_to_en",
+      "wordId": "v1100_027",
+      "type": "zh_to_en",
+      "prompt": "辯論、反駁",
+      "options": [
+        "controvert",
+        "effrontery",
+        "conspire",
+        "opportune"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_027.spell",
+      "wordId": "v1100_027",
+      "type": "spelling",
+      "prompt": "辯論、反駁",
+      "answer": "controvert",
+      "acceptedAnswers": [
+        "controvert"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_028.en_to_zh",
+      "wordId": "v1100_028",
+      "type": "en_to_zh",
+      "prompt": "analogy",
+      "options": [
+        "即興的",
+        "發電機",
+        "產生、引起（情感、狀況）",
+        "類比、比擬"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_028.zh_to_en",
+      "wordId": "v1100_028",
+      "type": "zh_to_en",
+      "prompt": "類比、比擬",
+      "options": [
+        "analogy",
+        "protract",
+        "brandish",
+        "progeny"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_028.spell",
+      "wordId": "v1100_028",
+      "type": "spelling",
+      "prompt": "類比、比擬",
+      "answer": "analogy",
+      "acceptedAnswers": [
+        "analogy"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_029.en_to_zh",
+      "wordId": "v1100_029",
+      "type": "en_to_zh",
+      "prompt": "anthology",
+      "options": [
+        "避免、防止",
+        "節省、限制",
+        "分數、一小部分",
+        "文選、詩集"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_029.zh_to_en",
+      "wordId": "v1100_029",
+      "type": "zh_to_en",
+      "prompt": "文選、詩集",
+      "options": [
+        "castigate",
+        "conspire",
+        "laborious",
+        "anthology"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_029.spell",
+      "wordId": "v1100_029",
+      "type": "spelling",
+      "prompt": "文選、詩集",
+      "answer": "anthology",
+      "acceptedAnswers": [
+        "anthology"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_030.en_to_zh",
+      "wordId": "v1100_030",
+      "type": "en_to_zh",
+      "prompt": "extrapolate",
+      "options": [
+        "聲稱的、被指控但未證實的",
+        "反抗的、難控制的",
+        "推斷、外推",
+        "群居性的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_030.zh_to_en",
+      "wordId": "v1100_030",
+      "type": "zh_to_en",
+      "prompt": "推斷、外推",
+      "options": [
+        "treatise",
+        "extrapolate",
+        "nepotism",
+        "importunate"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_030.spell",
+      "wordId": "v1100_030",
+      "type": "spelling",
+      "prompt": "推斷、外推",
+      "answer": "extrapolate",
+      "acceptedAnswers": [
+        "extrapolate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_031.en_to_zh",
+      "wordId": "v1100_031",
+      "type": "en_to_zh",
+      "prompt": "obviate",
+      "options": [
+        "小心翼翼的、謹慎的、有良心的",
+        "威逼、強迫",
+        "排除、使不必要",
+        "違法（規則、法律）、違規行為"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_031.zh_to_en",
+      "wordId": "v1100_031",
+      "type": "zh_to_en",
+      "prompt": "排除、使不必要",
+      "options": [
+        "ameliorate",
+        "inconsolable",
+        "obviate",
+        "deflagrate"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_031.spell",
+      "wordId": "v1100_031",
+      "type": "spelling",
+      "prompt": "排除、使不必要",
+      "answer": "obviate",
+      "acceptedAnswers": [
+        "obviate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "o… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_032.en_to_zh",
+      "wordId": "v1100_032",
+      "type": "en_to_zh",
+      "prompt": "precipitation",
+      "options": [
+        "世系、家譜",
+        "使無罪、為…開脫",
+        "大陸、自制的",
+        "降雨、沉澱、倉促行動"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_032.zh_to_en",
+      "wordId": "v1100_032",
+      "type": "zh_to_en",
+      "prompt": "降雨、沉澱、倉促行動",
+      "options": [
+        "avert",
+        "ingratiate",
+        "congregation",
+        "precipitation"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_032.spell",
+      "wordId": "v1100_032",
+      "type": "spelling",
+      "prompt": "降雨、沉澱、倉促行動",
+      "answer": "precipitation",
+      "acceptedAnswers": [
+        "precipitation"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (13 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_034.en_to_zh",
+      "wordId": "v1100_034",
+      "type": "en_to_zh",
+      "prompt": "precipice",
+      "options": [
+        "反對的、不願意的",
+        "懸崖",
+        "一絲不苟的、拘泥禮節的",
+        "傲慢、不遜"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_034.zh_to_en",
+      "wordId": "v1100_034",
+      "type": "zh_to_en",
+      "prompt": "懸崖",
+      "options": [
+        "precipice",
+        "propitiate",
+        "accomplice",
+        "aggravate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_034.spell",
+      "wordId": "v1100_034",
+      "type": "spelling",
+      "prompt": "懸崖",
+      "answer": "precipice",
+      "acceptedAnswers": [
+        "precipice"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_035.en_to_zh",
+      "wordId": "v1100_035",
+      "type": "en_to_zh",
+      "prompt": "antecede",
+      "options": [
+        "先前、居前",
+        "惡化、衰退、退化",
+        "放肆的、冒昧的",
+        "減輕（痛苦）、滿足（飢渴）、安慰"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_035.zh_to_en",
+      "wordId": "v1100_035",
+      "type": "zh_to_en",
+      "prompt": "先前、居前",
+      "options": [
+        "degenerate",
+        "genealogy",
+        "propitiation",
+        "antecede"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_035.spell",
+      "wordId": "v1100_035",
+      "type": "spelling",
+      "prompt": "先前、居前",
+      "answer": "antecede",
+      "acceptedAnswers": [
+        "antecede"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_036.en_to_zh",
+      "wordId": "v1100_036",
+      "type": "en_to_zh",
+      "prompt": "accede",
+      "options": [
+        "堅持的、頑強的、固執的",
+        "減輕、緩和（心理）",
+        "同意",
+        "集會"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_036.zh_to_en",
+      "wordId": "v1100_036",
+      "type": "zh_to_en",
+      "prompt": "同意",
+      "options": [
+        "jaunt",
+        "accede",
+        "tenacious",
+        "inadvertent"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_036.spell",
+      "wordId": "v1100_036",
+      "type": "spelling",
+      "prompt": "同意",
+      "answer": "accede",
+      "acceptedAnswers": [
+        "accede"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_037.en_to_zh",
+      "wordId": "v1100_037",
+      "type": "en_to_zh",
+      "prompt": "intercede",
+      "options": [
+        "調解",
+        "堅持的、頑強的、固執的",
+        "建築物或森林大火",
+        "敏捷、迅速、機敏"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_037.zh_to_en",
+      "wordId": "v1100_037",
+      "type": "zh_to_en",
+      "prompt": "調解",
+      "options": [
+        "intercede",
+        "unflagging",
+        "formidable",
+        "flagging"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_037.spell",
+      "wordId": "v1100_037",
+      "type": "spelling",
+      "prompt": "調解",
+      "answer": "intercede",
+      "acceptedAnswers": [
+        "intercede"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_038.en_to_zh",
+      "wordId": "v1100_038",
+      "type": "en_to_zh",
+      "prompt": "substrate",
+      "options": [
+        "底層、基層、（化學、生物）基質",
+        "盡責的、憑良心的、嚴謹的",
+        "致癌物質",
+        "減輕、平息、安撫、緩和"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_038.zh_to_en",
+      "wordId": "v1100_038",
+      "type": "zh_to_en",
+      "prompt": "底層、基層、（化學、生物）基質",
+      "options": [
+        "perspire",
+        "substrate",
+        "intercede",
+        "ameliorate"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_038.spell",
+      "wordId": "v1100_038",
+      "type": "spelling",
+      "prompt": "底層、基層、（化學、生物）基質",
+      "answer": "substrate",
+      "acceptedAnswers": [
+        "substrate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_039.en_to_zh",
+      "wordId": "v1100_039",
+      "type": "en_to_zh",
+      "prompt": "promulgate",
+      "options": [
+        "使無罪、為…開脫",
+        "慷慨的、不吝啬的",
+        "共謀、密謀",
+        "發布、公布（法律、理念）"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_039.zh_to_en",
+      "wordId": "v1100_039",
+      "type": "zh_to_en",
+      "prompt": "發布、公布（法律、理念）",
+      "options": [
+        "conflagration",
+        "promulgate",
+        "brash",
+        "treatise"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_039.spell",
+      "wordId": "v1100_039",
+      "type": "spelling",
+      "prompt": "發布、公布（法律、理念）",
+      "answer": "promulgate",
+      "acceptedAnswers": [
+        "promulgate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_040.en_to_zh",
+      "wordId": "v1100_040",
+      "type": "en_to_zh",
+      "prompt": "indomitable",
+      "options": [
+        "違法（規則、法律）、違規行為",
+        "流汗、出汗",
+        "不屈不撓的、堅定不移的、不可征服的",
+        "揮霍者"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_040.zh_to_en",
+      "wordId": "v1100_040",
+      "type": "zh_to_en",
+      "prompt": "不屈不撓的、堅定不移的、不可征服的",
+      "options": [
+        "dauntless",
+        "indomitable",
+        "coercion",
+        "presumption"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_040.spell",
+      "wordId": "v1100_040",
+      "type": "spelling",
+      "prompt": "不屈不撓的、堅定不移的、不可征服的",
+      "answer": "indomitable",
+      "acceptedAnswers": [
+        "indomitable"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_041.en_to_zh",
+      "wordId": "v1100_041",
+      "type": "en_to_zh",
+      "prompt": "intrepid",
+      "options": [
+        "大膽的、無畏的、堅韌不拔的",
+        "發電機",
+        "分析、化驗",
+        "惡化、衰退、退化"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_041.zh_to_en",
+      "wordId": "v1100_041",
+      "type": "zh_to_en",
+      "prompt": "大膽的、無畏的、堅韌不拔的",
+      "options": [
+        "intrepid",
+        "attentive",
+        "solicitous",
+        "obviate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_041.spell",
+      "wordId": "v1100_041",
+      "type": "spelling",
+      "prompt": "大膽的、無畏的、堅韌不拔的",
+      "answer": "intrepid",
+      "acceptedAnswers": [
+        "intrepid"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_042.en_to_zh",
+      "wordId": "v1100_042",
+      "type": "en_to_zh",
+      "prompt": "imperious",
+      "options": [
+        "平息、鎮壓、撲滅",
+        "提供便利、容納",
+        "專橫的、傲慢的、一副高高在上的樣子",
+        "渴望、立下志向"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_042.zh_to_en",
+      "wordId": "v1100_042",
+      "type": "zh_to_en",
+      "prompt": "專橫的、傲慢的、一副高高在上的樣子",
+      "options": [
+        "unrepentant",
+        "perpetrate",
+        "imperious",
+        "impetus"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_042.spell",
+      "wordId": "v1100_042",
+      "type": "spelling",
+      "prompt": "專橫的、傲慢的、一副高高在上的樣子",
+      "answer": "imperious",
+      "acceptedAnswers": [
+        "imperious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_043.en_to_zh",
+      "wordId": "v1100_043",
+      "type": "en_to_zh",
+      "prompt": "intransigent",
+      "options": [
+        "告誡、忠告",
+        "易怒的、不受管束的",
+        "不妥協的、固執己見的",
+        "連續性"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_043.zh_to_en",
+      "wordId": "v1100_043",
+      "type": "zh_to_en",
+      "prompt": "不妥協的、固執己見的",
+      "options": [
+        "recalcitrant",
+        "chary",
+        "presumptuous",
+        "intransigent"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_043.spell",
+      "wordId": "v1100_043",
+      "type": "spelling",
+      "prompt": "不妥協的、固執己見的",
+      "answer": "intransigent",
+      "acceptedAnswers": [
+        "intransigent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_044.en_to_zh",
+      "wordId": "v1100_044",
+      "type": "en_to_zh",
+      "prompt": "affront",
+      "options": [
+        "冒犯、蓄意蔑視",
+        "轉換、皈依",
+        "志向、抱負",
+        "堅持的、頑強的、固執的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_044.zh_to_en",
+      "wordId": "v1100_044",
+      "type": "zh_to_en",
+      "prompt": "冒犯、蓄意蔑視",
+      "options": [
+        "congregate",
+        "affront",
+        "compunction",
+        "assuage"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_044.spell",
+      "wordId": "v1100_044",
+      "type": "spelling",
+      "prompt": "冒犯、蓄意蔑視",
+      "answer": "affront",
+      "acceptedAnswers": [
+        "affront"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_045.en_to_zh",
+      "wordId": "v1100_045",
+      "type": "en_to_zh",
+      "prompt": "poise",
+      "options": [
+        "莊嚴、嚴肅、（人格上）穩重的份量",
+        "小心翼翼的、謹慎的、有良心的",
+        "懸崖",
+        "平衡、沉著"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_045.zh_to_en",
+      "wordId": "v1100_045",
+      "type": "zh_to_en",
+      "prompt": "平衡、沉著",
+      "options": [
+        "refract",
+        "perverse",
+        "poise",
+        "pluck"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_045.spell",
+      "wordId": "v1100_045",
+      "type": "spelling",
+      "prompt": "平衡、沉著",
+      "answer": "poise",
+      "acceptedAnswers": [
+        "poise"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_046.en_to_zh",
+      "wordId": "v1100_046",
+      "type": "en_to_zh",
+      "prompt": "stalwart",
+      "options": [
+        "執拗的、頑固的",
+        "補償、賠償",
+        "推動力、刺激",
+        "堅定地、忠誠可靠的、強壯的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_046.zh_to_en",
+      "wordId": "v1100_046",
+      "type": "zh_to_en",
+      "prompt": "堅定地、忠誠可靠的、強壯的",
+      "options": [
+        "stalwart",
+        "petitioner",
+        "recalcitrant",
+        "inadvertent"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_046.spell",
+      "wordId": "v1100_046",
+      "type": "spelling",
+      "prompt": "堅定地、忠誠可靠的、強壯的",
+      "answer": "stalwart",
+      "acceptedAnswers": [
+        "stalwart"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_047.en_to_zh",
+      "wordId": "v1100_047",
+      "type": "en_to_zh",
+      "prompt": "formidable",
+      "options": [
+        "減輕、緩和（心理）",
+        "放肆的、冒昧的",
+        "艱難地、費力的",
+        "令人畏懼的、難以克服的、強大的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_047.zh_to_en",
+      "wordId": "v1100_047",
+      "type": "zh_to_en",
+      "prompt": "令人畏懼的、難以克服的、強大的",
+      "options": [
+        "quench",
+        "stentorian",
+        "hearsay",
+        "formidable"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_047.spell",
+      "wordId": "v1100_047",
+      "type": "spelling",
+      "prompt": "令人畏懼的、難以克服的、強大的",
+      "answer": "formidable",
+      "acceptedAnswers": [
+        "formidable"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_048.en_to_zh",
+      "wordId": "v1100_048",
+      "type": "en_to_zh",
+      "prompt": "brazen",
+      "options": [
+        "輕快得意的、神采飛揚的",
+        "厚顏無恥的",
+        "提供便利、容納",
+        "渴望、立下志向"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_048.zh_to_en",
+      "wordId": "v1100_048",
+      "type": "zh_to_en",
+      "prompt": "厚顏無恥的",
+      "options": [
+        "egregious",
+        "degenerate",
+        "brazen",
+        "carcinogen"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_048.spell",
+      "wordId": "v1100_048",
+      "type": "spelling",
+      "prompt": "厚顏無恥的",
+      "answer": "brazen",
+      "acceptedAnswers": [
+        "brazen"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_049.en_to_zh",
+      "wordId": "v1100_049",
+      "type": "en_to_zh",
+      "prompt": "effrontery",
+      "options": [
+        "厚顏無恥、放肆",
+        "起訴、告發、起訴書",
+        "流汗、出汗",
+        "建築物或森林大火"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_049.zh_to_en",
+      "wordId": "v1100_049",
+      "type": "zh_to_en",
+      "prompt": "厚顏無恥、放肆",
+      "options": [
+        "obdurate",
+        "effrontery",
+        "avert",
+        "substrate"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_049.spell",
+      "wordId": "v1100_049",
+      "type": "spelling",
+      "prompt": "厚顏無恥、放肆",
+      "answer": "effrontery",
+      "acceptedAnswers": [
+        "effrontery"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_050.en_to_zh",
+      "wordId": "v1100_050",
+      "type": "en_to_zh",
+      "prompt": "temerity",
+      "options": [
+        "傲慢無禮的、輕率的、魯莽的",
+        "胡亂的勇敢、莽勇",
+        "懇求、哀求",
+        "平衡、沉著"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_050.zh_to_en",
+      "wordId": "v1100_050",
+      "type": "zh_to_en",
+      "prompt": "胡亂的勇敢、莽勇",
+      "options": [
+        "avert",
+        "aver",
+        "fracture",
+        "temerity"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_050.spell",
+      "wordId": "v1100_050",
+      "type": "spelling",
+      "prompt": "胡亂的勇敢、莽勇",
+      "answer": "temerity",
+      "acceptedAnswers": [
+        "temerity"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "t… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_052.en_to_zh",
+      "wordId": "v1100_052",
+      "type": "en_to_zh",
+      "prompt": "daunting",
+      "options": [
+        "分析、化驗",
+        "小心翼翼的、謹慎的、有良心的",
+        "輕快得意的、神采飛揚的",
+        "令人畏懼的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_052.zh_to_en",
+      "wordId": "v1100_052",
+      "type": "zh_to_en",
+      "prompt": "令人畏懼的",
+      "options": [
+        "conscience",
+        "credentials",
+        "daunting",
+        "wheedle"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_052.spell",
+      "wordId": "v1100_052",
+      "type": "spelling",
+      "prompt": "令人畏懼的",
+      "answer": "daunting",
+      "acceptedAnswers": [
+        "daunting"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_053.en_to_zh",
+      "wordId": "v1100_053",
+      "type": "en_to_zh",
+      "prompt": "dauntless",
+      "options": [
+        "隱藏的",
+        "衰弱的、下滑的",
+        "膽大的",
+        "樂於助人的、通融的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_053.zh_to_en",
+      "wordId": "v1100_053",
+      "type": "zh_to_en",
+      "prompt": "膽大的",
+      "options": [
+        "dauntless",
+        "admonish",
+        "gregarious",
+        "precipice"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_053.spell",
+      "wordId": "v1100_053",
+      "type": "spelling",
+      "prompt": "膽大的",
+      "answer": "dauntless",
+      "acceptedAnswers": [
+        "dauntless"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_054.en_to_zh",
+      "wordId": "v1100_054",
+      "type": "en_to_zh",
+      "prompt": "jaunt",
+      "options": [
+        "反抗的、不服管教的、顽抗的",
+        "艱難地、費力的",
+        "短途旅行",
+        "使突然燃燒"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_054.zh_to_en",
+      "wordId": "v1100_054",
+      "type": "zh_to_en",
+      "prompt": "短途旅行",
+      "options": [
+        "jaunt",
+        "complicity",
+        "beseech",
+        "arduous"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_054.spell",
+      "wordId": "v1100_054",
+      "type": "spelling",
+      "prompt": "短途旅行",
+      "answer": "jaunt",
+      "acceptedAnswers": [
+        "jaunt"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "j… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_055.en_to_zh",
+      "wordId": "v1100_055",
+      "type": "en_to_zh",
+      "prompt": "jaunty",
+      "options": [
+        "不聽話的、難以處理的、難管教的",
+        "專橫的、傲慢的、一副高高在上的樣子",
+        "主菜、入場許可",
+        "輕快得意的、神采飛揚的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_055.zh_to_en",
+      "wordId": "v1100_055",
+      "type": "zh_to_en",
+      "prompt": "輕快得意的、神采飛揚的",
+      "options": [
+        "flagging",
+        "jaunty",
+        "inadvertent",
+        "effrontery"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_055.spell",
+      "wordId": "v1100_055",
+      "type": "spelling",
+      "prompt": "輕快得意的、神采飛揚的",
+      "answer": "jaunty",
+      "acceptedAnswers": [
+        "jaunty"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "j… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_056.en_to_zh",
+      "wordId": "v1100_056",
+      "type": "en_to_zh",
+      "prompt": "gaunt",
+      "options": [
+        "憔悴的、瘦骨嶙峋的",
+        "放牧、擦傷",
+        "反對的、不願意的",
+        "祈求的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_056.zh_to_en",
+      "wordId": "v1100_056",
+      "type": "zh_to_en",
+      "prompt": "憔悴的、瘦骨嶙峋的",
+      "options": [
+        "assiduous",
+        "admonition",
+        "gaunt",
+        "gregarious"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_056.spell",
+      "wordId": "v1100_056",
+      "type": "spelling",
+      "prompt": "憔悴的、瘦骨嶙峋的",
+      "answer": "gaunt",
+      "acceptedAnswers": [
+        "gaunt"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_057.en_to_zh",
+      "wordId": "v1100_057",
+      "type": "en_to_zh",
+      "prompt": "obdurate",
+      "options": [
+        "一絲不苟的、拘泥禮節的",
+        "強求、糾纏、不停懇求",
+        "執拗的、頑固的",
+        "節省、限制"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_057.zh_to_en",
+      "wordId": "v1100_057",
+      "type": "zh_to_en",
+      "prompt": "執拗的、頑固的",
+      "options": [
+        "indict",
+        "obdurate",
+        "gravel",
+        "taint"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_057.spell",
+      "wordId": "v1100_057",
+      "type": "spelling",
+      "prompt": "執拗的、頑固的",
+      "answer": "obdurate",
+      "acceptedAnswers": [
+        "obdurate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "o… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_058.en_to_zh",
+      "wordId": "v1100_058",
+      "type": "en_to_zh",
+      "prompt": "stolid",
+      "options": [
+        "足智多謀的",
+        "乏味的、單調的、冷漠的",
+        "世系、家譜",
+        "厚顏無恥、放肆"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_058.zh_to_en",
+      "wordId": "v1100_058",
+      "type": "zh_to_en",
+      "prompt": "乏味的、單調的、冷漠的",
+      "options": [
+        "vigilant",
+        "treatise",
+        "propitiate",
+        "stolid"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_058.spell",
+      "wordId": "v1100_058",
+      "type": "spelling",
+      "prompt": "乏味的、單調的、冷漠的",
+      "answer": "stolid",
+      "acceptedAnswers": [
+        "stolid"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_059.en_to_zh",
+      "wordId": "v1100_059",
+      "type": "en_to_zh",
+      "prompt": "brash",
+      "options": [
+        "暴跳、橫衝直撞",
+        "懇求、哀求",
+        "傲慢無禮的、輕率的、魯莽的",
+        "溫和的、平淡的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_059.zh_to_en",
+      "wordId": "v1100_059",
+      "type": "zh_to_en",
+      "prompt": "傲慢無禮的、輕率的、魯莽的",
+      "options": [
+        "controvert",
+        "brash",
+        "intractable",
+        "generator"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_059.spell",
+      "wordId": "v1100_059",
+      "type": "spelling",
+      "prompt": "傲慢無禮的、輕率的、魯莽的",
+      "answer": "brash",
+      "acceptedAnswers": [
+        "brash"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_060.en_to_zh",
+      "wordId": "v1100_060",
+      "type": "en_to_zh",
+      "prompt": "recalcitrant",
+      "options": [
+        "控訴、對…起訴",
+        "反抗的、不服管教的、顽抗的",
+        "發電機",
+        "類比、比擬"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_060.zh_to_en",
+      "wordId": "v1100_060",
+      "type": "zh_to_en",
+      "prompt": "反抗的、不服管教的、顽抗的",
+      "options": [
+        "hearsay",
+        "ingratiate",
+        "recalcitrant",
+        "dissent"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_060.spell",
+      "wordId": "v1100_060",
+      "type": "spelling",
+      "prompt": "反抗的、不服管教的、顽抗的",
+      "answer": "recalcitrant",
+      "acceptedAnswers": [
+        "recalcitrant"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "r… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_061.en_to_zh",
+      "wordId": "v1100_061",
+      "type": "en_to_zh",
+      "prompt": "stentorian",
+      "options": [
+        "水管",
+        "窮困的",
+        "洪亮如雷的、非常大聲的",
+        "發表（演講）、處理（問題）"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_061.zh_to_en",
+      "wordId": "v1100_061",
+      "type": "zh_to_en",
+      "prompt": "洪亮如雷的、非常大聲的",
+      "options": [
+        "brandish",
+        "stentorian",
+        "stolid",
+        "brazen"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_061.spell",
+      "wordId": "v1100_061",
+      "type": "spelling",
+      "prompt": "洪亮如雷的、非常大聲的",
+      "answer": "stentorian",
+      "acceptedAnswers": [
+        "stentorian"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_062.en_to_zh",
+      "wordId": "v1100_062",
+      "type": "en_to_zh",
+      "prompt": "haughtiness",
+      "options": [
+        "反抗的、不服管教的、顽抗的",
+        "傲慢、不遜",
+        "世系、家譜",
+        "易怒的、不受管束的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_062.zh_to_en",
+      "wordId": "v1100_062",
+      "type": "zh_to_en",
+      "prompt": "傲慢、不遜",
+      "options": [
+        "petitionary",
+        "effrontery",
+        "haughtiness",
+        "implore"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_062.spell",
+      "wordId": "v1100_062",
+      "type": "spelling",
+      "prompt": "傲慢、不遜",
+      "answer": "haughtiness",
+      "acceptedAnswers": [
+        "haughtiness"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "h… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_063.en_to_zh",
+      "wordId": "v1100_063",
+      "type": "en_to_zh",
+      "prompt": "bravado",
+      "options": [
+        "虚張聲勢、逞強的勇敢",
+        "明目張膽的、極其惡劣的",
+        "莊嚴、嚴肅、（人格上）穩重的份量",
+        "良心、良知"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_063.zh_to_en",
+      "wordId": "v1100_063",
+      "type": "zh_to_en",
+      "prompt": "虚張聲勢、逞強的勇敢",
+      "options": [
+        "antecede",
+        "bravado",
+        "bland",
+        "congregation"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_063.spell",
+      "wordId": "v1100_063",
+      "type": "spelling",
+      "prompt": "虚張聲勢、逞強的勇敢",
+      "answer": "bravado",
+      "acceptedAnswers": [
+        "bravado"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_064.en_to_zh",
+      "wordId": "v1100_064",
+      "type": "en_to_zh",
+      "prompt": "pluck",
+      "options": [
+        "懸崖",
+        "莊嚴、嚴肅、（人格上）穩重的份量",
+        "摘花、拔出、救出、勇氣",
+        "覓食、搜尋"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_064.zh_to_en",
+      "wordId": "v1100_064",
+      "type": "zh_to_en",
+      "prompt": "摘花、拔出、救出、勇氣",
+      "options": [
+        "beseech",
+        "impetus",
+        "generator",
+        "pluck"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_064.spell",
+      "wordId": "v1100_064",
+      "type": "spelling",
+      "prompt": "摘花、拔出、救出、勇氣",
+      "answer": "pluck",
+      "acceptedAnswers": [
+        "pluck"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_065.en_to_zh",
+      "wordId": "v1100_065",
+      "type": "en_to_zh",
+      "prompt": "plucky",
+      "options": [
+        "勇敢有決心的",
+        "渴望、立下志向",
+        "無節制的、放縱的",
+        "誹謗"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_065.zh_to_en",
+      "wordId": "v1100_065",
+      "type": "zh_to_en",
+      "prompt": "勇敢有決心的",
+      "options": [
+        "culprit",
+        "egregious",
+        "plucky",
+        "perpetrate"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_065.spell",
+      "wordId": "v1100_065",
+      "type": "spelling",
+      "prompt": "勇敢有決心的",
+      "answer": "plucky",
+      "acceptedAnswers": [
+        "plucky"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_066.en_to_zh",
+      "wordId": "v1100_066",
+      "type": "en_to_zh",
+      "prompt": "gravitas",
+      "options": [
+        "有抱負者、有野心者、上進的、有野心的",
+        "揮舞",
+        "極端惡劣的、聲名狼藉",
+        "莊嚴、嚴肅、（人格上）穩重的份量"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_066.zh_to_en",
+      "wordId": "v1100_066",
+      "type": "zh_to_en",
+      "prompt": "莊嚴、嚴肅、（人格上）穩重的份量",
+      "options": [
+        "nepotism",
+        "entreaty",
+        "recalcitrant",
+        "gravitas"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_066.spell",
+      "wordId": "v1100_066",
+      "type": "spelling",
+      "prompt": "莊嚴、嚴肅、（人格上）穩重的份量",
+      "answer": "gravitas",
+      "acceptedAnswers": [
+        "gravitas"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_067.en_to_zh",
+      "wordId": "v1100_067",
+      "type": "en_to_zh",
+      "prompt": "grave",
+      "options": [
+        "慷慨的、不吝啬的",
+        "堅持的、頑強的、固執的",
+        "胡攪蠻纏的、苛刻的",
+        "重大的、黯淡的、低沉的、墓穴、雕刻"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_067.zh_to_en",
+      "wordId": "v1100_067",
+      "type": "zh_to_en",
+      "prompt": "重大的、黯淡的、低沉的、墓穴、雕刻",
+      "options": [
+        "continence",
+        "coarse",
+        "temerity",
+        "grave"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_067.spell",
+      "wordId": "v1100_067",
+      "type": "spelling",
+      "prompt": "重大的、黯淡的、低沉的、墓穴、雕刻",
+      "answer": "grave",
+      "acceptedAnswers": [
+        "grave"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_068.en_to_zh",
+      "wordId": "v1100_068",
+      "type": "en_to_zh",
+      "prompt": "graze",
+      "options": [
+        "放牧、擦傷",
+        "嚴厲批評、懲罰",
+        "易怒的、不受管束的",
+        "不妥協的、固執己見的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_068.zh_to_en",
+      "wordId": "v1100_068",
+      "type": "zh_to_en",
+      "prompt": "放牧、擦傷",
+      "options": [
+        "analogy",
+        "accomplice",
+        "arduous",
+        "graze"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_068.spell",
+      "wordId": "v1100_068",
+      "type": "spelling",
+      "prompt": "放牧、擦傷",
+      "answer": "graze",
+      "acceptedAnswers": [
+        "graze"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_069.en_to_zh",
+      "wordId": "v1100_069",
+      "type": "en_to_zh",
+      "prompt": "gravel",
+      "options": [
+        "短途旅行",
+        "祈求、喚起、援引",
+        "礫石",
+        "發表（演講）、處理（問題）"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_069.zh_to_en",
+      "wordId": "v1100_069",
+      "type": "zh_to_en",
+      "prompt": "礫石",
+      "options": [
+        "poise",
+        "foment",
+        "gravel",
+        "aspirant"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_069.spell",
+      "wordId": "v1100_069",
+      "type": "spelling",
+      "prompt": "礫石",
+      "answer": "gravel",
+      "acceptedAnswers": [
+        "gravel"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_070.en_to_zh",
+      "wordId": "v1100_070",
+      "type": "en_to_zh",
+      "prompt": "aggravate",
+      "options": [
+        "衰弱的、下滑的",
+        "激怒",
+        "惡化",
+        "轉移、偏斜"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_070.zh_to_en",
+      "wordId": "v1100_070",
+      "type": "zh_to_en",
+      "prompt": "惡化",
+      "options": [
+        "jaunt",
+        "aggravate",
+        "continent",
+        "admonish"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_070.spell",
+      "wordId": "v1100_070",
+      "type": "spelling",
+      "prompt": "惡化",
+      "answer": "aggravate",
+      "acceptedAnswers": [
+        "aggravate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_071.en_to_zh",
+      "wordId": "v1100_071",
+      "type": "en_to_zh",
+      "prompt": "intractable",
+      "options": [
+        "樂於助人的、通融的",
+        "不屈不撓的、堅定不移的、不可征服的",
+        "不聽話的、難以處理的、難管教的",
+        "懇求、哀求"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_071.zh_to_en",
+      "wordId": "v1100_071",
+      "type": "zh_to_en",
+      "prompt": "不聽話的、難以處理的、難管教的",
+      "options": [
+        "refract",
+        "jaunt",
+        "intractable",
+        "aver"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_071.spell",
+      "wordId": "v1100_071",
+      "type": "spelling",
+      "prompt": "不聽話的、難以處理的、難管教的",
+      "answer": "intractable",
+      "acceptedAnswers": [
+        "intractable"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_072.en_to_zh",
+      "wordId": "v1100_072",
+      "type": "en_to_zh",
+      "prompt": "protract",
+      "options": [
+        "慷慨的、不吝啬的",
+        "祈求、喚起、援引",
+        "提供便利、容納",
+        "延長"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_072.zh_to_en",
+      "wordId": "v1100_072",
+      "type": "zh_to_en",
+      "prompt": "延長",
+      "options": [
+        "protract",
+        "generator",
+        "chastise",
+        "incontinent"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_072.spell",
+      "wordId": "v1100_072",
+      "type": "spelling",
+      "prompt": "延長",
+      "answer": "protract",
+      "acceptedAnswers": [
+        "protract"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_073.en_to_zh",
+      "wordId": "v1100_073",
+      "type": "en_to_zh",
+      "prompt": "unconscionable",
+      "options": [
+        "無理的、荒謬的、不合情理的",
+        "論文",
+        "犯人、罪犯、肇事者、問題根源",
+        "膽大的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_073.zh_to_en",
+      "wordId": "v1100_073",
+      "type": "zh_to_en",
+      "prompt": "無理的、荒謬的、不合情理的",
+      "options": [
+        "unconscionable",
+        "indulge",
+        "arduous",
+        "blatant"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_073.spell",
+      "wordId": "v1100_073",
+      "type": "spelling",
+      "prompt": "無理的、荒謬的、不合情理的",
+      "answer": "unconscionable",
+      "acceptedAnswers": [
+        "unconscionable"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "u… (14 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_074.en_to_zh",
+      "wordId": "v1100_074",
+      "type": "en_to_zh",
+      "prompt": "conscientious",
+      "options": [
+        "盡責的、憑良心的、嚴謹的",
+        "揮霍者",
+        "激怒",
+        "易怒的、不受管束的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_074.zh_to_en",
+      "wordId": "v1100_074",
+      "type": "zh_to_en",
+      "prompt": "盡責的、憑良心的、嚴謹的",
+      "options": [
+        "progenitor",
+        "compunction",
+        "conscientious",
+        "accede"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_074.spell",
+      "wordId": "v1100_074",
+      "type": "spelling",
+      "prompt": "盡責的、憑良心的、嚴謹的",
+      "answer": "conscientious",
+      "acceptedAnswers": [
+        "conscientious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (13 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_075.en_to_zh",
+      "wordId": "v1100_075",
+      "type": "en_to_zh",
+      "prompt": "conscience",
+      "options": [
+        "良心、良知",
+        "共謀、密謀",
+        "縱容的、溺愛的",
+        "控訴、對…起訴"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_075.zh_to_en",
+      "wordId": "v1100_075",
+      "type": "zh_to_en",
+      "prompt": "良心、良知",
+      "options": [
+        "egregious",
+        "indigent",
+        "conscience",
+        "scrupulous"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_075.spell",
+      "wordId": "v1100_075",
+      "type": "spelling",
+      "prompt": "良心、良知",
+      "answer": "conscience",
+      "acceptedAnswers": [
+        "conscience"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_076.en_to_zh",
+      "wordId": "v1100_076",
+      "type": "en_to_zh",
+      "prompt": "perpetrate",
+      "options": [
+        "胡亂的勇敢、莽勇",
+        "一絲不苟的、拘泥禮節的",
+        "極端惡劣的、聲名狼藉",
+        "犯下（罪行）"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_076.zh_to_en",
+      "wordId": "v1100_076",
+      "type": "zh_to_en",
+      "prompt": "犯下（罪行）",
+      "options": [
+        "disconsolate",
+        "progenitor",
+        "perpetrate",
+        "inconsolable"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_076.spell",
+      "wordId": "v1100_076",
+      "type": "spelling",
+      "prompt": "犯下（罪行）",
+      "answer": "perpetrate",
+      "acceptedAnswers": [
+        "perpetrate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_077.en_to_zh",
+      "wordId": "v1100_077",
+      "type": "en_to_zh",
+      "prompt": "alleged",
+      "options": [
+        "衰弱的、下滑的",
+        "易怒的、不受管束的",
+        "聲稱的、被指控但未證實的",
+        "偶發事件、意外情況"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_077.zh_to_en",
+      "wordId": "v1100_077",
+      "type": "zh_to_en",
+      "prompt": "聲稱的、被指控但未證實的",
+      "options": [
+        "alleged",
+        "abrogate",
+        "solicitous",
+        "petitionary"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_077.spell",
+      "wordId": "v1100_077",
+      "type": "spelling",
+      "prompt": "聲稱的、被指控但未證實的",
+      "answer": "alleged",
+      "acceptedAnswers": [
+        "alleged"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_078.en_to_zh",
+      "wordId": "v1100_078",
+      "type": "en_to_zh",
+      "prompt": "allege",
+      "options": [
+        "聲稱、指控",
+        "裙帶關係、任人唯親",
+        "小心翼翼的、謹慎的、有良心的",
+        "合時宜的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_078.zh_to_en",
+      "wordId": "v1100_078",
+      "type": "zh_to_en",
+      "prompt": "聲稱、指控",
+      "options": [
+        "assiduous",
+        "coarse",
+        "refractory",
+        "allege"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_078.spell",
+      "wordId": "v1100_078",
+      "type": "spelling",
+      "prompt": "聲稱、指控",
+      "answer": "allege",
+      "acceptedAnswers": [
+        "allege"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_079.en_to_zh",
+      "wordId": "v1100_079",
+      "type": "en_to_zh",
+      "prompt": "egregious",
+      "options": [
+        "冒犯、蓄意蔑視",
+        "極端惡劣的、聲名狼藉",
+        "使突然燃燒",
+        "文選、詩集"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_079.zh_to_en",
+      "wordId": "v1100_079",
+      "type": "zh_to_en",
+      "prompt": "極端惡劣的、聲名狼藉",
+      "options": [
+        "aver",
+        "egregious",
+        "spendthrift",
+        "solicitous"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_079.spell",
+      "wordId": "v1100_079",
+      "type": "spelling",
+      "prompt": "極端惡劣的、聲名狼藉",
+      "answer": "egregious",
+      "acceptedAnswers": [
+        "egregious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_080.en_to_zh",
+      "wordId": "v1100_080",
+      "type": "en_to_zh",
+      "prompt": "gregarious",
+      "options": [
+        "骨折、斷裂",
+        "群居性的",
+        "礫石",
+        "撫慰、使息怒、討好"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_080.zh_to_en",
+      "wordId": "v1100_080",
+      "type": "zh_to_en",
+      "prompt": "群居性的",
+      "options": [
+        "blandishment",
+        "spendthrift",
+        "solicitous",
+        "gregarious"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_080.spell",
+      "wordId": "v1100_080",
+      "type": "spelling",
+      "prompt": "群居性的",
+      "answer": "gregarious",
+      "acceptedAnswers": [
+        "gregarious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "g… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_081.en_to_zh",
+      "wordId": "v1100_081",
+      "type": "en_to_zh",
+      "prompt": "congregate",
+      "options": [
+        "聚集",
+        "盡責的、憑良心的、嚴謹的",
+        "小心翼翼的、謹慎的、有良心的",
+        "懊悔、良心不安"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_081.zh_to_en",
+      "wordId": "v1100_081",
+      "type": "zh_to_en",
+      "prompt": "聚集",
+      "options": [
+        "castigate",
+        "propitiate",
+        "taint",
+        "congregate"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_081.spell",
+      "wordId": "v1100_081",
+      "type": "spelling",
+      "prompt": "聚集",
+      "answer": "congregate",
+      "acceptedAnswers": [
+        "congregate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_082.en_to_zh",
+      "wordId": "v1100_082",
+      "type": "en_to_zh",
+      "prompt": "congregation",
+      "options": [
+        "集會",
+        "懊悔、良心不安",
+        "令人畏懼的",
+        "花言巧語、奉承話、哄誘"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_082.zh_to_en",
+      "wordId": "v1100_082",
+      "type": "zh_to_en",
+      "prompt": "集會",
+      "options": [
+        "rampage",
+        "grave",
+        "placate",
+        "congregation"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_082.spell",
+      "wordId": "v1100_082",
+      "type": "spelling",
+      "prompt": "集會",
+      "answer": "congregation",
+      "acceptedAnswers": [
+        "congregation"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_083.en_to_zh",
+      "wordId": "v1100_083",
+      "type": "en_to_zh",
+      "prompt": "accomplice",
+      "options": [
+        "令人畏懼的",
+        "共犯、同謀者",
+        "犯下（罪行）",
+        "產生、引起（情感、狀況）"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_083.zh_to_en",
+      "wordId": "v1100_083",
+      "type": "zh_to_en",
+      "prompt": "共犯、同謀者",
+      "options": [
+        "haughtiness",
+        "assiduous",
+        "resourceful",
+        "accomplice"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_083.spell",
+      "wordId": "v1100_083",
+      "type": "spelling",
+      "prompt": "共犯、同謀者",
+      "answer": "accomplice",
+      "acceptedAnswers": [
+        "accomplice"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_084.en_to_zh",
+      "wordId": "v1100_084",
+      "type": "en_to_zh",
+      "prompt": "complicity",
+      "options": [
+        "撫慰、使息怒、討好",
+        "共謀、串通",
+        "揮霍者",
+        "流汗、出汗"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_084.zh_to_en",
+      "wordId": "v1100_084",
+      "type": "zh_to_en",
+      "prompt": "共謀、串通",
+      "options": [
+        "complicity",
+        "credentials",
+        "effrontery",
+        "solicit"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_084.spell",
+      "wordId": "v1100_084",
+      "type": "spelling",
+      "prompt": "共謀、串通",
+      "answer": "complicity",
+      "acceptedAnswers": [
+        "complicity"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_085.en_to_zh",
+      "wordId": "v1100_085",
+      "type": "en_to_zh",
+      "prompt": "exculpate",
+      "options": [
+        "冒犯、蓄意蔑視",
+        "粗心的、疏忽的",
+        "使無罪、為…開脫",
+        "洪亮如雷的、非常大聲的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_085.zh_to_en",
+      "wordId": "v1100_085",
+      "type": "zh_to_en",
+      "prompt": "使無罪、為…開脫",
+      "options": [
+        "exculpate",
+        "credentials",
+        "accommodate",
+        "consummate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_085.spell",
+      "wordId": "v1100_085",
+      "type": "spelling",
+      "prompt": "使無罪、為…開脫",
+      "answer": "exculpate",
+      "acceptedAnswers": [
+        "exculpate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_086.en_to_zh",
+      "wordId": "v1100_086",
+      "type": "en_to_zh",
+      "prompt": "culpable",
+      "options": [
+        "犯下（罪行）",
+        "應受譴責的",
+        "懇求",
+        "傲慢、不遜"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_086.zh_to_en",
+      "wordId": "v1100_086",
+      "type": "zh_to_en",
+      "prompt": "應受譴責的",
+      "options": [
+        "stolid",
+        "culpable",
+        "disconsolate",
+        "ingratiate"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_086.spell",
+      "wordId": "v1100_086",
+      "type": "spelling",
+      "prompt": "應受譴責的",
+      "answer": "culpable",
+      "acceptedAnswers": [
+        "culpable"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_087.en_to_zh",
+      "wordId": "v1100_087",
+      "type": "en_to_zh",
+      "prompt": "abrogate",
+      "options": [
+        "廢除（法律、協議）、正式取消",
+        "不聽話的、難以處理的、難管教的",
+        "先前、居前",
+        "胡亂的勇敢、莽勇"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_087.zh_to_en",
+      "wordId": "v1100_087",
+      "type": "zh_to_en",
+      "prompt": "廢除（法律、協議）、正式取消",
+      "options": [
+        "treatise",
+        "fractious",
+        "stolid",
+        "abrogate"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_087.spell",
+      "wordId": "v1100_087",
+      "type": "spelling",
+      "prompt": "廢除（法律、協議）、正式取消",
+      "answer": "abrogate",
+      "acceptedAnswers": [
+        "abrogate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_088.en_to_zh",
+      "wordId": "v1100_088",
+      "type": "en_to_zh",
+      "prompt": "blatant",
+      "options": [
+        "專橫的、傲慢的、一副高高在上的樣子",
+        "隱藏的",
+        "撫慰、贖罪",
+        "公然的、明目張膽的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_088.zh_to_en",
+      "wordId": "v1100_088",
+      "type": "zh_to_en",
+      "prompt": "公然的、明目張膽的",
+      "options": [
+        "blatant",
+        "invoke",
+        "presumptuous",
+        "attentive"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_088.spell",
+      "wordId": "v1100_088",
+      "type": "spelling",
+      "prompt": "公然的、明目張膽的",
+      "answer": "blatant",
+      "acceptedAnswers": [
+        "blatant"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_091.en_to_zh",
+      "wordId": "v1100_091",
+      "type": "en_to_zh",
+      "prompt": "infraction",
+      "options": [
+        "不妥協的、固執己見的",
+        "違法（規則、法律）、違規行為",
+        "節省、限制",
+        "悲傷的、沮喪的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_091.zh_to_en",
+      "wordId": "v1100_091",
+      "type": "zh_to_en",
+      "prompt": "違法（規則、法律）、違規行為",
+      "options": [
+        "consummate",
+        "quench",
+        "stalwart",
+        "infraction"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_091.spell",
+      "wordId": "v1100_091",
+      "type": "spelling",
+      "prompt": "違法（規則、法律）、違規行為",
+      "answer": "infraction",
+      "acceptedAnswers": [
+        "infraction"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_092.en_to_zh",
+      "wordId": "v1100_092",
+      "type": "en_to_zh",
+      "prompt": "fracture",
+      "options": [
+        "骨折、斷裂",
+        "輕快得意的、神采飛揚的",
+        "先前、居前",
+        "虚張聲勢、逞強的勇敢"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_092.zh_to_en",
+      "wordId": "v1100_092",
+      "type": "zh_to_en",
+      "prompt": "骨折、斷裂",
+      "options": [
+        "engender",
+        "industrious",
+        "fracture",
+        "laborious"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_092.spell",
+      "wordId": "v1100_092",
+      "type": "spelling",
+      "prompt": "骨折、斷裂",
+      "answer": "fracture",
+      "acceptedAnswers": [
+        "fracture"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_093.en_to_zh",
+      "wordId": "v1100_093",
+      "type": "en_to_zh",
+      "prompt": "fraction",
+      "options": [
+        "集會",
+        "懇求（較正式）",
+        "花言巧語、奉承話、哄誘",
+        "分數、一小部分"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_093.zh_to_en",
+      "wordId": "v1100_093",
+      "type": "zh_to_en",
+      "prompt": "分數、一小部分",
+      "options": [
+        "contingent",
+        "conspire",
+        "fraction",
+        "dauntless"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_093.spell",
+      "wordId": "v1100_093",
+      "type": "spelling",
+      "prompt": "分數、一小部分",
+      "answer": "fraction",
+      "acceptedAnswers": [
+        "fraction"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_094.en_to_zh",
+      "wordId": "v1100_094",
+      "type": "en_to_zh",
+      "prompt": "fractious",
+      "options": [
+        "易怒的、不受管束的",
+        "起訴、告發、起訴書",
+        "勤奮的、努力的",
+        "群居性的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_094.zh_to_en",
+      "wordId": "v1100_094",
+      "type": "zh_to_en",
+      "prompt": "易怒的、不受管束的",
+      "options": [
+        "fractious",
+        "gaunt",
+        "averse",
+        "accommodate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_094.spell",
+      "wordId": "v1100_094",
+      "type": "spelling",
+      "prompt": "易怒的、不受管束的",
+      "answer": "fractious",
+      "acceptedAnswers": [
+        "fractious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_095.en_to_zh",
+      "wordId": "v1100_095",
+      "type": "en_to_zh",
+      "prompt": "refract",
+      "options": [
+        "驗屍",
+        "粗心的、疏忽的",
+        "反抗的、難控制的",
+        "折射"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_095.zh_to_en",
+      "wordId": "v1100_095",
+      "type": "zh_to_en",
+      "prompt": "折射",
+      "options": [
+        "blatant",
+        "importune",
+        "nepotism",
+        "refract"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_095.spell",
+      "wordId": "v1100_095",
+      "type": "spelling",
+      "prompt": "折射",
+      "answer": "refract",
+      "acceptedAnswers": [
+        "refract"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "r… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_096.en_to_zh",
+      "wordId": "v1100_096",
+      "type": "en_to_zh",
+      "prompt": "refractory",
+      "options": [
+        "厚顏無恥、放肆",
+        "補償、賠償",
+        "祖先",
+        "反抗的、難控制的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_096.zh_to_en",
+      "wordId": "v1100_096",
+      "type": "zh_to_en",
+      "prompt": "反抗的、難控制的",
+      "options": [
+        "refractory",
+        "exasperate",
+        "haughtiness",
+        "stentorian"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_096.spell",
+      "wordId": "v1100_096",
+      "type": "spelling",
+      "prompt": "反抗的、難控制的",
+      "answer": "refractory",
+      "acceptedAnswers": [
+        "refractory"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "r… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_097.en_to_zh",
+      "wordId": "v1100_097",
+      "type": "en_to_zh",
+      "prompt": "rampage",
+      "options": [
+        "暴跳、橫衝直撞",
+        "縱容的、溺愛的",
+        "放肆的、冒昧的",
+        "謹慎的、吝啬的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_097.zh_to_en",
+      "wordId": "v1100_097",
+      "type": "zh_to_en",
+      "prompt": "暴跳、橫衝直撞",
+      "options": [
+        "covert",
+        "accede",
+        "rampage",
+        "grave"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_097.spell",
+      "wordId": "v1100_097",
+      "type": "spelling",
+      "prompt": "暴跳、橫衝直撞",
+      "answer": "rampage",
+      "acceptedAnswers": [
+        "rampage"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "r… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_099.en_to_zh",
+      "wordId": "v1100_099",
+      "type": "en_to_zh",
+      "prompt": "indict",
+      "options": [
+        "揮舞",
+        "令人畏懼的",
+        "控訴、對…起訴",
+        "良心、良知"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_099.zh_to_en",
+      "wordId": "v1100_099",
+      "type": "zh_to_en",
+      "prompt": "控訴、對…起訴",
+      "options": [
+        "invoke",
+        "indict",
+        "insidious",
+        "assiduous"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_099.spell",
+      "wordId": "v1100_099",
+      "type": "spelling",
+      "prompt": "控訴、對…起訴",
+      "answer": "indict",
+      "acceptedAnswers": [
+        "indict"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_100.en_to_zh",
+      "wordId": "v1100_100",
+      "type": "en_to_zh",
+      "prompt": "indictment",
+      "options": [
+        "起訴、告發、起訴書",
+        "共犯、同謀者",
+        "平衡、沉著",
+        "討好、迎合"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_100.zh_to_en",
+      "wordId": "v1100_100",
+      "type": "zh_to_en",
+      "prompt": "起訴、告發、起訴書",
+      "options": [
+        "heresy",
+        "propitiate",
+        "indictment",
+        "unstinting"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_100.spell",
+      "wordId": "v1100_100",
+      "type": "spelling",
+      "prompt": "起訴、告發、起訴書",
+      "answer": "indictment",
+      "acceptedAnswers": [
+        "indictment"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_101.en_to_zh",
+      "wordId": "v1100_101",
+      "type": "en_to_zh",
+      "prompt": "reproof",
+      "options": [
+        "重大的、黯淡的、低沉的、墓穴、雕刻",
+        "不屈不撓的、堅定不移的、不可征服的",
+        "冒昧、放肆、自以為是、傲慢",
+        "責備、申飭"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_101.zh_to_en",
+      "wordId": "v1100_101",
+      "type": "zh_to_en",
+      "prompt": "責備、申飭",
+      "options": [
+        "reproof",
+        "degenerate",
+        "opportune",
+        "recalcitrant"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_101.spell",
+      "wordId": "v1100_101",
+      "type": "spelling",
+      "prompt": "責備、申飭",
+      "answer": "reproof",
+      "acceptedAnswers": [
+        "reproof"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "r… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_102.en_to_zh",
+      "wordId": "v1100_102",
+      "type": "en_to_zh",
+      "prompt": "taint",
+      "options": [
+        "減輕、緩和",
+        "廢除（法律、協議）、正式取消",
+        "玷污、使腐敗",
+        "悔恨、譴責"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_102.zh_to_en",
+      "wordId": "v1100_102",
+      "type": "zh_to_en",
+      "prompt": "玷污、使腐敗",
+      "options": [
+        "assay",
+        "taint",
+        "blatant",
+        "invoke"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_102.spell",
+      "wordId": "v1100_102",
+      "type": "spelling",
+      "prompt": "玷污、使腐敗",
+      "answer": "taint",
+      "acceptedAnswers": [
+        "taint"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "t… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_103.en_to_zh",
+      "wordId": "v1100_103",
+      "type": "en_to_zh",
+      "prompt": "empirical",
+      "options": [
+        "勤奮的、努力的",
+        "不妥協的、固執己見的",
+        "自制、節制",
+        "以經驗（或觀察）為依據的、經驗主義的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_103.zh_to_en",
+      "wordId": "v1100_103",
+      "type": "zh_to_en",
+      "prompt": "以經驗（或觀察）為依據的、經驗主義的",
+      "options": [
+        "quell",
+        "aspiration",
+        "empirical",
+        "indomitable"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_103.spell",
+      "wordId": "v1100_103",
+      "type": "spelling",
+      "prompt": "以經驗（或觀察）為依據的、經驗主義的",
+      "answer": "empirical",
+      "acceptedAnswers": [
+        "empirical"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_104.en_to_zh",
+      "wordId": "v1100_104",
+      "type": "en_to_zh",
+      "prompt": "admonish",
+      "options": [
+        "勸告、告誡",
+        "隱藏的",
+        "致癌物質",
+        "集會"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_104.zh_to_en",
+      "wordId": "v1100_104",
+      "type": "zh_to_en",
+      "prompt": "勸告、告誡",
+      "options": [
+        "admonish",
+        "egregious",
+        "extrapolate",
+        "jaunty"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_104.spell",
+      "wordId": "v1100_104",
+      "type": "spelling",
+      "prompt": "勸告、告誡",
+      "answer": "admonish",
+      "acceptedAnswers": [
+        "admonish"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_105.en_to_zh",
+      "wordId": "v1100_105",
+      "type": "en_to_zh",
+      "prompt": "admonition",
+      "options": [
+        "小心翼翼的、謹慎的、有良心的",
+        "花言巧語、奉承話、哄誘",
+        "告誡、忠告",
+        "平息、鎮壓、撲滅"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_105.zh_to_en",
+      "wordId": "v1100_105",
+      "type": "zh_to_en",
+      "prompt": "告誡、忠告",
+      "options": [
+        "coerce",
+        "accommodate",
+        "treatise",
+        "admonition"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_105.spell",
+      "wordId": "v1100_105",
+      "type": "spelling",
+      "prompt": "告誡、忠告",
+      "answer": "admonition",
+      "acceptedAnswers": [
+        "admonition"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_106.en_to_zh",
+      "wordId": "v1100_106",
+      "type": "en_to_zh",
+      "prompt": "heresy",
+      "options": [
+        "溫和的、平淡的",
+        "勤奮的、努力的",
+        "反抗的、不服管教的、顽抗的",
+        "異端、與主流信念相反的意見"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_106.zh_to_en",
+      "wordId": "v1100_106",
+      "type": "zh_to_en",
+      "prompt": "異端、與主流信念相反的意見",
+      "options": [
+        "heresy",
+        "arduous",
+        "unconscionable",
+        "autopsy"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_106.spell",
+      "wordId": "v1100_106",
+      "type": "spelling",
+      "prompt": "異端、與主流信念相反的意見",
+      "answer": "heresy",
+      "acceptedAnswers": [
+        "heresy"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "h… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_107.en_to_zh",
+      "wordId": "v1100_107",
+      "type": "en_to_zh",
+      "prompt": "hearsay",
+      "options": [
+        "聚集",
+        "謠傳、傳聞",
+        "易怒的、不受管束的",
+        "堅持的、頑強的、固執的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_107.zh_to_en",
+      "wordId": "v1100_107",
+      "type": "zh_to_en",
+      "prompt": "謠傳、傳聞",
+      "options": [
+        "gravel",
+        "avert",
+        "obviate",
+        "hearsay"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_107.spell",
+      "wordId": "v1100_107",
+      "type": "spelling",
+      "prompt": "謠傳、傳聞",
+      "answer": "hearsay",
+      "acceptedAnswers": [
+        "hearsay"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "h… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_108.en_to_zh",
+      "wordId": "v1100_108",
+      "type": "en_to_zh",
+      "prompt": "dissent",
+      "options": [
+        "調解",
+        "不同意見、異議",
+        "花言巧語、奉承話、哄誘",
+        "懇求"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_108.zh_to_en",
+      "wordId": "v1100_108",
+      "type": "zh_to_en",
+      "prompt": "不同意見、異議",
+      "options": [
+        "exasperate",
+        "conscience",
+        "dissent",
+        "aver"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_108.spell",
+      "wordId": "v1100_108",
+      "type": "spelling",
+      "prompt": "不同意見、異議",
+      "answer": "dissent",
+      "acceptedAnswers": [
+        "dissent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_109.en_to_zh",
+      "wordId": "v1100_109",
+      "type": "en_to_zh",
+      "prompt": "redress",
+      "options": [
+        "補償、賠償",
+        "大膽的、無畏的、堅韌不拔的",
+        "莊嚴、嚴肅、（人格上）穩重的份量",
+        "不知疲倦的、不懈的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_109.zh_to_en",
+      "wordId": "v1100_109",
+      "type": "zh_to_en",
+      "prompt": "補償、賠償",
+      "options": [
+        "entree",
+        "redress",
+        "poise",
+        "accomplice"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_109.spell",
+      "wordId": "v1100_109",
+      "type": "spelling",
+      "prompt": "補償、賠償",
+      "answer": "redress",
+      "acceptedAnswers": [
+        "redress"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "r… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_110.en_to_zh",
+      "wordId": "v1100_110",
+      "type": "en_to_zh",
+      "prompt": "address",
+      "options": [
+        "懊悔、良心不安",
+        "懇求、哀求",
+        "共犯、同謀者",
+        "發表（演講）、處理（問題）"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_110.zh_to_en",
+      "wordId": "v1100_110",
+      "type": "zh_to_en",
+      "prompt": "發表（演講）、處理（問題）",
+      "options": [
+        "ingratiate",
+        "address",
+        "flagging",
+        "industrious"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_110.spell",
+      "wordId": "v1100_110",
+      "type": "spelling",
+      "prompt": "發表（演講）、處理（問題）",
+      "answer": "address",
+      "acceptedAnswers": [
+        "address"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_111.en_to_zh",
+      "wordId": "v1100_111",
+      "type": "en_to_zh",
+      "prompt": "flagrant",
+      "options": [
+        "告誡、忠告",
+        "覓食、搜尋",
+        "傲慢、不遜",
+        "明目張膽的、極其惡劣的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_111.zh_to_en",
+      "wordId": "v1100_111",
+      "type": "zh_to_en",
+      "prompt": "明目張膽的、極其惡劣的",
+      "options": [
+        "inadvertent",
+        "unstinting",
+        "indulgent",
+        "flagrant"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_111.spell",
+      "wordId": "v1100_111",
+      "type": "spelling",
+      "prompt": "明目張膽的、極其惡劣的",
+      "answer": "flagrant",
+      "acceptedAnswers": [
+        "flagrant"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_112.en_to_zh",
+      "wordId": "v1100_112",
+      "type": "en_to_zh",
+      "prompt": "conflagration",
+      "options": [
+        "建築物或森林大火",
+        "以經驗（或觀察）為依據的、經驗主義的",
+        "厚顏無恥的",
+        "哀悼、弔慰"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_112.zh_to_en",
+      "wordId": "v1100_112",
+      "type": "zh_to_en",
+      "prompt": "建築物或森林大火",
+      "options": [
+        "conflagration",
+        "allege",
+        "culprit",
+        "presumptuous"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_112.spell",
+      "wordId": "v1100_112",
+      "type": "spelling",
+      "prompt": "建築物或森林大火",
+      "answer": "conflagration",
+      "acceptedAnswers": [
+        "conflagration"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (13 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_113.en_to_zh",
+      "wordId": "v1100_113",
+      "type": "en_to_zh",
+      "prompt": "deflagrate",
+      "options": [
+        "謠傳、傳聞",
+        "使突然燃燒",
+        "以經驗（或觀察）為依據的、經驗主義的",
+        "合時宜的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_113.zh_to_en",
+      "wordId": "v1100_113",
+      "type": "zh_to_en",
+      "prompt": "使突然燃燒",
+      "options": [
+        "deflagrate",
+        "blatant",
+        "plucky",
+        "beseech"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_113.spell",
+      "wordId": "v1100_113",
+      "type": "spelling",
+      "prompt": "使突然燃燒",
+      "answer": "deflagrate",
+      "acceptedAnswers": [
+        "deflagrate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_114.en_to_zh",
+      "wordId": "v1100_114",
+      "type": "en_to_zh",
+      "prompt": "nepotism",
+      "options": [
+        "無節制的、放縱的",
+        "裙帶關係、任人唯親",
+        "溫和的、平淡的",
+        "改善、改進"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_114.zh_to_en",
+      "wordId": "v1100_114",
+      "type": "zh_to_en",
+      "prompt": "裙帶關係、任人唯親",
+      "options": [
+        "perverse",
+        "abrogate",
+        "nepotism",
+        "spendthrift"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_114.spell",
+      "wordId": "v1100_114",
+      "type": "spelling",
+      "prompt": "裙帶關係、任人唯親",
+      "answer": "nepotism",
+      "acceptedAnswers": [
+        "nepotism"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "n… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_115.en_to_zh",
+      "wordId": "v1100_115",
+      "type": "en_to_zh",
+      "prompt": "culprit",
+      "options": [
+        "花言巧語、奉承話、哄誘",
+        "嚴懲、譴責",
+        "勸告、告誡",
+        "犯人、罪犯、肇事者、問題根源"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_115.zh_to_en",
+      "wordId": "v1100_115",
+      "type": "zh_to_en",
+      "prompt": "犯人、罪犯、肇事者、問題根源",
+      "options": [
+        "controvert",
+        "culprit",
+        "dissent",
+        "assay"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_115.spell",
+      "wordId": "v1100_115",
+      "type": "spelling",
+      "prompt": "犯人、罪犯、肇事者、問題根源",
+      "answer": "culprit",
+      "acceptedAnswers": [
+        "culprit"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_116.en_to_zh",
+      "wordId": "v1100_116",
+      "type": "en_to_zh",
+      "prompt": "unrepentant",
+      "options": [
+        "不知悔改的、毫無悔意的",
+        "降雨、沉澱、倉促行動",
+        "衰弱的、下滑的",
+        "敏捷、迅速、機敏"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_116.zh_to_en",
+      "wordId": "v1100_116",
+      "type": "zh_to_en",
+      "prompt": "不知悔改的、毫無悔意的",
+      "options": [
+        "perverse",
+        "intractable",
+        "coerce",
+        "unrepentant"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_116.spell",
+      "wordId": "v1100_116",
+      "type": "spelling",
+      "prompt": "不知悔改的、毫無悔意的",
+      "answer": "unrepentant",
+      "acceptedAnswers": [
+        "unrepentant"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "u… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_117.en_to_zh",
+      "wordId": "v1100_117",
+      "type": "en_to_zh",
+      "prompt": "castigate",
+      "options": [
+        "發電機",
+        "聲稱的、被指控但未證實的",
+        "轉換、皈依",
+        "嚴厲批評、懲罰"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_117.zh_to_en",
+      "wordId": "v1100_117",
+      "type": "zh_to_en",
+      "prompt": "嚴厲批評、懲罰",
+      "options": [
+        "castigate",
+        "continence",
+        "bland",
+        "egregious"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_117.spell",
+      "wordId": "v1100_117",
+      "type": "spelling",
+      "prompt": "嚴厲批評、懲罰",
+      "answer": "castigate",
+      "acceptedAnswers": [
+        "castigate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_118.en_to_zh",
+      "wordId": "v1100_118",
+      "type": "en_to_zh",
+      "prompt": "chastise",
+      "options": [
+        "冒犯、蓄意蔑視",
+        "即興的",
+        "乏味的、單調的、冷漠的",
+        "嚴懲、譴責"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_118.zh_to_en",
+      "wordId": "v1100_118",
+      "type": "zh_to_en",
+      "prompt": "嚴懲、譴責",
+      "options": [
+        "chastise",
+        "coarse",
+        "conspire",
+        "imperious"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_118.spell",
+      "wordId": "v1100_118",
+      "type": "spelling",
+      "prompt": "嚴懲、譴責",
+      "answer": "chastise",
+      "acceptedAnswers": [
+        "chastise"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_119.en_to_zh",
+      "wordId": "v1100_119",
+      "type": "en_to_zh",
+      "prompt": "industrious",
+      "options": [
+        "隱藏的",
+        "勤奮的、努力的",
+        "聲稱的、被指控但未證實的",
+        "懇求"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_119.zh_to_en",
+      "wordId": "v1100_119",
+      "type": "zh_to_en",
+      "prompt": "勤奮的、努力的",
+      "options": [
+        "propitiate",
+        "infraction",
+        "industrious",
+        "jaunty"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_119.spell",
+      "wordId": "v1100_119",
+      "type": "spelling",
+      "prompt": "勤奮的、努力的",
+      "answer": "industrious",
+      "acceptedAnswers": [
+        "industrious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_120.en_to_zh",
+      "wordId": "v1100_120",
+      "type": "en_to_zh",
+      "prompt": "indigent",
+      "options": [
+        "窮困的",
+        "群居性的",
+        "專心的、體貼的",
+        "小心翼翼的、謹慎的、有良心的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_120.zh_to_en",
+      "wordId": "v1100_120",
+      "type": "zh_to_en",
+      "prompt": "窮困的",
+      "options": [
+        "perspire",
+        "generator",
+        "indigent",
+        "allay"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_120.spell",
+      "wordId": "v1100_120",
+      "type": "spelling",
+      "prompt": "窮困的",
+      "answer": "indigent",
+      "acceptedAnswers": [
+        "indigent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_121.en_to_zh",
+      "wordId": "v1100_121",
+      "type": "en_to_zh",
+      "prompt": "indulgent",
+      "options": [
+        "縱容的、溺愛的",
+        "冒犯、蓄意蔑視",
+        "不同意見、異議",
+        "摘花、拔出、救出、勇氣"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_121.zh_to_en",
+      "wordId": "v1100_121",
+      "type": "zh_to_en",
+      "prompt": "縱容的、溺愛的",
+      "options": [
+        "dissent",
+        "progenitor",
+        "indulgent",
+        "continuity"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_121.spell",
+      "wordId": "v1100_121",
+      "type": "spelling",
+      "prompt": "縱容的、溺愛的",
+      "answer": "indulgent",
+      "acceptedAnswers": [
+        "indulgent"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_122.en_to_zh",
+      "wordId": "v1100_122",
+      "type": "en_to_zh",
+      "prompt": "indulge",
+      "options": [
+        "專橫的、傲慢的、一副高高在上的樣子",
+        "溺愛、縱容、沉溺",
+        "世系、家譜",
+        "悲傷的、沮喪的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_122.zh_to_en",
+      "wordId": "v1100_122",
+      "type": "zh_to_en",
+      "prompt": "溺愛、縱容、沉溺",
+      "options": [
+        "admonish",
+        "heresy",
+        "castigate",
+        "indulge"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_122.spell",
+      "wordId": "v1100_122",
+      "type": "spelling",
+      "prompt": "溺愛、縱容、沉溺",
+      "answer": "indulge",
+      "acceptedAnswers": [
+        "indulge"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_123.en_to_zh",
+      "wordId": "v1100_123",
+      "type": "en_to_zh",
+      "prompt": "resourceful",
+      "options": [
+        "一絲不苟的、拘泥禮節的",
+        "足智多謀的",
+        "大陸、自制的",
+        "不屈不撓的、堅定不移的、不可征服的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_123.zh_to_en",
+      "wordId": "v1100_123",
+      "type": "zh_to_en",
+      "prompt": "足智多謀的",
+      "options": [
+        "degenerate",
+        "resourceful",
+        "gaunt",
+        "wheedle"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_123.spell",
+      "wordId": "v1100_123",
+      "type": "spelling",
+      "prompt": "足智多謀的",
+      "answer": "resourceful",
+      "acceptedAnswers": [
+        "resourceful"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "r… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_124.en_to_zh",
+      "wordId": "v1100_124",
+      "type": "en_to_zh",
+      "prompt": "autopsy",
+      "options": [
+        "驗屍",
+        "傲慢、不遜",
+        "悔恨、譴責",
+        "不知悔改的、毫無悔意的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_124.zh_to_en",
+      "wordId": "v1100_124",
+      "type": "zh_to_en",
+      "prompt": "驗屍",
+      "options": [
+        "formidable",
+        "gravel",
+        "imperious",
+        "autopsy"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_124.spell",
+      "wordId": "v1100_124",
+      "type": "spelling",
+      "prompt": "驗屍",
+      "answer": "autopsy",
+      "acceptedAnswers": [
+        "autopsy"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_125.en_to_zh",
+      "wordId": "v1100_125",
+      "type": "en_to_zh",
+      "prompt": "punctilious",
+      "options": [
+        "減輕、緩和（心理）",
+        "一絲不苟的、拘泥禮節的",
+        "合時宜的",
+        "膽大的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_125.zh_to_en",
+      "wordId": "v1100_125",
+      "type": "zh_to_en",
+      "prompt": "一絲不苟的、拘泥禮節的",
+      "options": [
+        "substrate",
+        "stentorian",
+        "punctilious",
+        "haughtiness"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_125.spell",
+      "wordId": "v1100_125",
+      "type": "spelling",
+      "prompt": "一絲不苟的、拘泥禮節的",
+      "answer": "punctilious",
+      "acceptedAnswers": [
+        "punctilious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_126.en_to_zh",
+      "wordId": "v1100_126",
+      "type": "en_to_zh",
+      "prompt": "compunction",
+      "options": [
+        "短途旅行",
+        "告誡、忠告",
+        "完成、使完美、完美的、技藝高超的",
+        "懊悔、良心不安"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_126.zh_to_en",
+      "wordId": "v1100_126",
+      "type": "zh_to_en",
+      "prompt": "懊悔、良心不安",
+      "options": [
+        "laborious",
+        "solicitous",
+        "daunting",
+        "compunction"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_126.spell",
+      "wordId": "v1100_126",
+      "type": "spelling",
+      "prompt": "懊悔、良心不安",
+      "answer": "compunction",
+      "acceptedAnswers": [
+        "compunction"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_127.en_to_zh",
+      "wordId": "v1100_127",
+      "type": "en_to_zh",
+      "prompt": "vigilant",
+      "options": [
+        "推動力、刺激",
+        "折射",
+        "警戒的、警慎的",
+        "執拗的、頑固的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_127.zh_to_en",
+      "wordId": "v1100_127",
+      "type": "zh_to_en",
+      "prompt": "警戒的、警慎的",
+      "options": [
+        "stint",
+        "indigent",
+        "vigilant",
+        "formidable"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_127.spell",
+      "wordId": "v1100_127",
+      "type": "spelling",
+      "prompt": "警戒的、警慎的",
+      "answer": "vigilant",
+      "acceptedAnswers": [
+        "vigilant"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "v… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_128.en_to_zh",
+      "wordId": "v1100_128",
+      "type": "en_to_zh",
+      "prompt": "flagging",
+      "options": [
+        "衰弱的、下滑的",
+        "執拗的、頑固的",
+        "縱容的、溺愛的",
+        "厚顏無恥的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_128.zh_to_en",
+      "wordId": "v1100_128",
+      "type": "zh_to_en",
+      "prompt": "衰弱的、下滑的",
+      "options": [
+        "flagging",
+        "engender",
+        "petitionary",
+        "intercede"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_128.spell",
+      "wordId": "v1100_128",
+      "type": "spelling",
+      "prompt": "衰弱的、下滑的",
+      "answer": "flagging",
+      "acceptedAnswers": [
+        "flagging"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_129.en_to_zh",
+      "wordId": "v1100_129",
+      "type": "en_to_zh",
+      "prompt": "unflagging",
+      "options": [
+        "不衰的、不屈不撓的、不鬆弛的",
+        "胡亂的勇敢、莽勇",
+        "敏捷、迅速、機敏",
+        "揮霍者"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_129.zh_to_en",
+      "wordId": "v1100_129",
+      "type": "zh_to_en",
+      "prompt": "不衰的、不屈不撓的、不鬆弛的",
+      "options": [
+        "conscientious",
+        "indulgent",
+        "indefatigable",
+        "unflagging"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_129.spell",
+      "wordId": "v1100_129",
+      "type": "spelling",
+      "prompt": "不衰的、不屈不撓的、不鬆弛的",
+      "answer": "unflagging",
+      "acceptedAnswers": [
+        "unflagging"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "u… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_130.en_to_zh",
+      "wordId": "v1100_130",
+      "type": "en_to_zh",
+      "prompt": "attentive",
+      "options": [
+        "專心的、體貼的",
+        "控訴、對…起訴",
+        "粗心的、疏忽的",
+        "擔心的、關切的、期望的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_130.zh_to_en",
+      "wordId": "v1100_130",
+      "type": "zh_to_en",
+      "prompt": "專心的、體貼的",
+      "options": [
+        "complicity",
+        "unflagging",
+        "attentive",
+        "assay"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_130.spell",
+      "wordId": "v1100_130",
+      "type": "spelling",
+      "prompt": "專心的、體貼的",
+      "answer": "attentive",
+      "acceptedAnswers": [
+        "attentive"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_131.en_to_zh",
+      "wordId": "v1100_131",
+      "type": "en_to_zh",
+      "prompt": "unstinting",
+      "options": [
+        "流汗、出汗",
+        "驗屍",
+        "短途旅行",
+        "慷慨的、不吝啬的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_131.zh_to_en",
+      "wordId": "v1100_131",
+      "type": "zh_to_en",
+      "prompt": "慷慨的、不吝啬的",
+      "options": [
+        "unstinting",
+        "vigilant",
+        "scrupulous",
+        "dissent"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_131.spell",
+      "wordId": "v1100_131",
+      "type": "spelling",
+      "prompt": "慷慨的、不吝啬的",
+      "answer": "unstinting",
+      "acceptedAnswers": [
+        "unstinting"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "u… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_132.en_to_zh",
+      "wordId": "v1100_132",
+      "type": "en_to_zh",
+      "prompt": "stint",
+      "options": [
+        "可能發生的、分遣隊、代表團",
+        "節省、限制",
+        "謹慎的、吝啬的",
+        "平衡、沉著"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_132.zh_to_en",
+      "wordId": "v1100_132",
+      "type": "zh_to_en",
+      "prompt": "節省、限制",
+      "options": [
+        "stint",
+        "genealogy",
+        "substrate",
+        "contingent"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_132.spell",
+      "wordId": "v1100_132",
+      "type": "spelling",
+      "prompt": "節省、限制",
+      "answer": "stint",
+      "acceptedAnswers": [
+        "stint"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_133.en_to_zh",
+      "wordId": "v1100_133",
+      "type": "en_to_zh",
+      "prompt": "spendthrift",
+      "options": [
+        "小心翼翼的、謹慎的、有良心的",
+        "揮霍者",
+        "文選、詩集",
+        "建築物或森林大火"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_133.zh_to_en",
+      "wordId": "v1100_133",
+      "type": "zh_to_en",
+      "prompt": "揮霍者",
+      "options": [
+        "presumption",
+        "alleviate",
+        "spendthrift",
+        "progeny"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_133.spell",
+      "wordId": "v1100_133",
+      "type": "spelling",
+      "prompt": "揮霍者",
+      "answer": "spendthrift",
+      "acceptedAnswers": [
+        "spendthrift"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_134.en_to_zh",
+      "wordId": "v1100_134",
+      "type": "en_to_zh",
+      "prompt": "fastidious",
+      "options": [
+        "過分講究的、挑惕的",
+        "揮舞",
+        "慷慨的、不吝啬的",
+        "艱難地、費力的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_134.zh_to_en",
+      "wordId": "v1100_134",
+      "type": "zh_to_en",
+      "prompt": "過分講究的、挑惕的",
+      "options": [
+        "deflect",
+        "fastidious",
+        "aspire",
+        "genealogy"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_134.spell",
+      "wordId": "v1100_134",
+      "type": "spelling",
+      "prompt": "過分講究的、挑惕的",
+      "answer": "fastidious",
+      "acceptedAnswers": [
+        "fastidious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_135.en_to_zh",
+      "wordId": "v1100_135",
+      "type": "en_to_zh",
+      "prompt": "promptness",
+      "options": [
+        "勸告、告誡",
+        "敏捷、迅速、機敏",
+        "控訴、對…起訴",
+        "明目張膽的、極其惡劣的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_135.zh_to_en",
+      "wordId": "v1100_135",
+      "type": "zh_to_en",
+      "prompt": "敏捷、迅速、機敏",
+      "options": [
+        "avert",
+        "promptness",
+        "quench",
+        "coercion"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_135.spell",
+      "wordId": "v1100_135",
+      "type": "spelling",
+      "prompt": "敏捷、迅速、機敏",
+      "answer": "promptness",
+      "acceptedAnswers": [
+        "promptness"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_136.en_to_zh",
+      "wordId": "v1100_136",
+      "type": "en_to_zh",
+      "prompt": "impromptu",
+      "options": [
+        "使無罪、為…開脫",
+        "即興的",
+        "摘花、拔出、救出、勇氣",
+        "易怒的、不受管束的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_136.zh_to_en",
+      "wordId": "v1100_136",
+      "type": "zh_to_en",
+      "prompt": "即興的",
+      "options": [
+        "fractious",
+        "coercion",
+        "invoke",
+        "impromptu"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_136.spell",
+      "wordId": "v1100_136",
+      "type": "spelling",
+      "prompt": "即興的",
+      "answer": "impromptu",
+      "acceptedAnswers": [
+        "impromptu"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_137.en_to_zh",
+      "wordId": "v1100_137",
+      "type": "en_to_zh",
+      "prompt": "impetus",
+      "options": [
+        "起訴、告發、起訴書",
+        "明目張膽的、極其惡劣的",
+        "即興的",
+        "推動力、刺激"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_137.zh_to_en",
+      "wordId": "v1100_137",
+      "type": "zh_to_en",
+      "prompt": "推動力、刺激",
+      "options": [
+        "impetus",
+        "indict",
+        "attentive",
+        "propitiate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_137.spell",
+      "wordId": "v1100_137",
+      "type": "spelling",
+      "prompt": "推動力、刺激",
+      "answer": "impetus",
+      "acceptedAnswers": [
+        "impetus"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_138.en_to_zh",
+      "wordId": "v1100_138",
+      "type": "en_to_zh",
+      "prompt": "assiduous",
+      "options": [
+        "勤奮的、持續努力的",
+        "完成、使完美、完美的、技藝高超的",
+        "堅持的、頑強的、固執的",
+        "礫石"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_138.zh_to_en",
+      "wordId": "v1100_138",
+      "type": "zh_to_en",
+      "prompt": "勤奮的、持續努力的",
+      "options": [
+        "contingent",
+        "assiduous",
+        "invoke",
+        "jaunty"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_138.spell",
+      "wordId": "v1100_138",
+      "type": "spelling",
+      "prompt": "勤奮的、持續努力的",
+      "answer": "assiduous",
+      "acceptedAnswers": [
+        "assiduous"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_139.en_to_zh",
+      "wordId": "v1100_139",
+      "type": "en_to_zh",
+      "prompt": "insidious",
+      "options": [
+        "嚴厲批評、懲罰",
+        "專心的、體貼的",
+        "聚集",
+        "陰險的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_139.zh_to_en",
+      "wordId": "v1100_139",
+      "type": "zh_to_en",
+      "prompt": "陰險的",
+      "options": [
+        "implore",
+        "deplore",
+        "insidious",
+        "punctilious"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_139.spell",
+      "wordId": "v1100_139",
+      "type": "spelling",
+      "prompt": "陰險的",
+      "answer": "insidious",
+      "acceptedAnswers": [
+        "insidious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_140.en_to_zh",
+      "wordId": "v1100_140",
+      "type": "en_to_zh",
+      "prompt": "arduous",
+      "options": [
+        "令人畏懼的",
+        "艱難地、費力的",
+        "無節制的、放縱的",
+        "改善、改進"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_140.zh_to_en",
+      "wordId": "v1100_140",
+      "type": "zh_to_en",
+      "prompt": "艱難地、費力的",
+      "options": [
+        "accede",
+        "arduous",
+        "consummate",
+        "propitiate"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_140.spell",
+      "wordId": "v1100_140",
+      "type": "spelling",
+      "prompt": "艱難地、費力的",
+      "answer": "arduous",
+      "acceptedAnswers": [
+        "arduous"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_141.en_to_zh",
+      "wordId": "v1100_141",
+      "type": "en_to_zh",
+      "prompt": "scrupulous",
+      "options": [
+        "小心翼翼的、謹慎的、有良心的",
+        "礫石",
+        "補償、賠償",
+        "減輕（痛苦）、滿足（飢渴）、安慰"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_141.zh_to_en",
+      "wordId": "v1100_141",
+      "type": "zh_to_en",
+      "prompt": "小心翼翼的、謹慎的、有良心的",
+      "options": [
+        "scrupulous",
+        "wheedle",
+        "coarse",
+        "reproof"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_141.spell",
+      "wordId": "v1100_141",
+      "type": "spelling",
+      "prompt": "小心翼翼的、謹慎的、有良心的",
+      "answer": "scrupulous",
+      "acceptedAnswers": [
+        "scrupulous"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_143.en_to_zh",
+      "wordId": "v1100_143",
+      "type": "en_to_zh",
+      "prompt": "forage",
+      "options": [
+        "覓食、搜尋",
+        "以甜言蜜語誘惑、哄騙",
+        "祈求、喚起、援引",
+        "警戒的、警慎的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_143.zh_to_en",
+      "wordId": "v1100_143",
+      "type": "zh_to_en",
+      "prompt": "覓食、搜尋",
+      "options": [
+        "forage",
+        "indict",
+        "implore",
+        "precipice"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_143.spell",
+      "wordId": "v1100_143",
+      "type": "spelling",
+      "prompt": "覓食、搜尋",
+      "answer": "forage",
+      "acceptedAnswers": [
+        "forage"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "f… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_144.en_to_zh",
+      "wordId": "v1100_144",
+      "type": "en_to_zh",
+      "prompt": "indefatigable",
+      "options": [
+        "不知疲倦的、不懈的",
+        "警戒的、警慎的",
+        "發布、公布（法律、理念）",
+        "祈求的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_144.zh_to_en",
+      "wordId": "v1100_144",
+      "type": "zh_to_en",
+      "prompt": "不知疲倦的、不懈的",
+      "options": [
+        "indefatigable",
+        "brandish",
+        "intrepid",
+        "tenacious"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_144.spell",
+      "wordId": "v1100_144",
+      "type": "spelling",
+      "prompt": "不知疲倦的、不懈的",
+      "answer": "indefatigable",
+      "acceptedAnswers": [
+        "indefatigable"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (13 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_145.en_to_zh",
+      "wordId": "v1100_145",
+      "type": "en_to_zh",
+      "prompt": "chary",
+      "options": [
+        "祖先",
+        "謹慎的、吝啬的",
+        "粗心的、疏忽的",
+        "告誡、忠告"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_145.zh_to_en",
+      "wordId": "v1100_145",
+      "type": "zh_to_en",
+      "prompt": "謹慎的、吝啬的",
+      "options": [
+        "refract",
+        "chary",
+        "nepotism",
+        "incontinent"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_145.spell",
+      "wordId": "v1100_145",
+      "type": "spelling",
+      "prompt": "謹慎的、吝啬的",
+      "answer": "chary",
+      "acceptedAnswers": [
+        "chary"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_146.en_to_zh",
+      "wordId": "v1100_146",
+      "type": "en_to_zh",
+      "prompt": "laborious",
+      "options": [
+        "辛苦的、費力的",
+        "令人畏懼的、難以克服的、強大的",
+        "莊嚴、嚴肅、（人格上）穩重的份量",
+        "威逼、強迫"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_146.zh_to_en",
+      "wordId": "v1100_146",
+      "type": "zh_to_en",
+      "prompt": "辛苦的、費力的",
+      "options": [
+        "perspire",
+        "formidable",
+        "laborious",
+        "nepotism"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_146.spell",
+      "wordId": "v1100_146",
+      "type": "spelling",
+      "prompt": "辛苦的、費力的",
+      "answer": "laborious",
+      "acceptedAnswers": [
+        "laborious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "l… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_147.en_to_zh",
+      "wordId": "v1100_147",
+      "type": "en_to_zh",
+      "prompt": "aspire",
+      "options": [
+        "過分講究的、挑惕的",
+        "渴望、立下志向",
+        "冒昧、放肆、自以為是、傲慢",
+        "流汗、出汗"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_147.zh_to_en",
+      "wordId": "v1100_147",
+      "type": "zh_to_en",
+      "prompt": "渴望、立下志向",
+      "options": [
+        "controvert",
+        "stint",
+        "aspire",
+        "entree"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_147.spell",
+      "wordId": "v1100_147",
+      "type": "spelling",
+      "prompt": "渴望、立下志向",
+      "answer": "aspire",
+      "acceptedAnswers": [
+        "aspire"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_148.en_to_zh",
+      "wordId": "v1100_148",
+      "type": "en_to_zh",
+      "prompt": "aspiration",
+      "options": [
+        "渴望、立下志向",
+        "聚集",
+        "懸崖",
+        "志向、抱負"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_148.zh_to_en",
+      "wordId": "v1100_148",
+      "type": "zh_to_en",
+      "prompt": "志向、抱負",
+      "options": [
+        "carcinogen",
+        "assay",
+        "beseech",
+        "aspiration"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_148.spell",
+      "wordId": "v1100_148",
+      "type": "spelling",
+      "prompt": "志向、抱負",
+      "answer": "aspiration",
+      "acceptedAnswers": [
+        "aspiration"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_149.en_to_zh",
+      "wordId": "v1100_149",
+      "type": "en_to_zh",
+      "prompt": "aspirant",
+      "options": [
+        "撫慰、贖罪",
+        "有抱負者、有野心者、上進的、有野心的",
+        "強制、強迫",
+        "祖先"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_149.zh_to_en",
+      "wordId": "v1100_149",
+      "type": "zh_to_en",
+      "prompt": "有抱負者、有野心者、上進的、有野心的",
+      "options": [
+        "culpable",
+        "aspirant",
+        "flagging",
+        "arduous"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_149.spell",
+      "wordId": "v1100_149",
+      "type": "spelling",
+      "prompt": "有抱負者、有野心者、上進的、有野心的",
+      "answer": "aspirant",
+      "acceptedAnswers": [
+        "aspirant"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_150.en_to_zh",
+      "wordId": "v1100_150",
+      "type": "en_to_zh",
+      "prompt": "aspersion",
+      "options": [
+        "強求、糾纏、不停懇求",
+        "聲稱、指控",
+        "誹謗",
+        "有抱負者、有野心者、上進的、有野心的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_150.zh_to_en",
+      "wordId": "v1100_150",
+      "type": "zh_to_en",
+      "prompt": "誹謗",
+      "options": [
+        "effrontery",
+        "spendthrift",
+        "jaunt",
+        "aspersion"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_150.spell",
+      "wordId": "v1100_150",
+      "type": "spelling",
+      "prompt": "誹謗",
+      "answer": "aspersion",
+      "acceptedAnswers": [
+        "aspersion"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_151.en_to_zh",
+      "wordId": "v1100_151",
+      "type": "en_to_zh",
+      "prompt": "asperity",
+      "options": [
+        "犯下（罪行）",
+        "類比、比擬",
+        "嚴酷、粗暴、刻薄",
+        "敏捷、迅速、機敏"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_151.zh_to_en",
+      "wordId": "v1100_151",
+      "type": "zh_to_en",
+      "prompt": "嚴酷、粗暴、刻薄",
+      "options": [
+        "ameliorate",
+        "solicitous",
+        "progeny",
+        "asperity"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_151.spell",
+      "wordId": "v1100_151",
+      "type": "spelling",
+      "prompt": "嚴酷、粗暴、刻薄",
+      "answer": "asperity",
+      "acceptedAnswers": [
+        "asperity"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_152.en_to_zh",
+      "wordId": "v1100_152",
+      "type": "en_to_zh",
+      "prompt": "exasperate",
+      "options": [
+        "資格證明、證書",
+        "應受譴責的",
+        "激怒",
+        "不知悔改的、毫無悔意的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_152.zh_to_en",
+      "wordId": "v1100_152",
+      "type": "zh_to_en",
+      "prompt": "激怒",
+      "options": [
+        "ingratiate",
+        "vigilant",
+        "deplore",
+        "exasperate"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_152.spell",
+      "wordId": "v1100_152",
+      "type": "spelling",
+      "prompt": "激怒",
+      "answer": "exasperate",
+      "acceptedAnswers": [
+        "exasperate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_154.en_to_zh",
+      "wordId": "v1100_154",
+      "type": "en_to_zh",
+      "prompt": "conspire",
+      "options": [
+        "輕快得意的、神采飛揚的",
+        "共謀、密謀",
+        "良心、良知",
+        "溫和的、平淡的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_154.zh_to_en",
+      "wordId": "v1100_154",
+      "type": "zh_to_en",
+      "prompt": "共謀、密謀",
+      "options": [
+        "conspire",
+        "obviate",
+        "intercede",
+        "infraction"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_154.spell",
+      "wordId": "v1100_154",
+      "type": "spelling",
+      "prompt": "共謀、密謀",
+      "answer": "conspire",
+      "acceptedAnswers": [
+        "conspire"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_155.en_to_zh",
+      "wordId": "v1100_155",
+      "type": "en_to_zh",
+      "prompt": "perspire",
+      "options": [
+        "玷污、使腐敗",
+        "摘花、拔出、救出、勇氣",
+        "流汗、出汗",
+        "過分講究的、挑惕的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_155.zh_to_en",
+      "wordId": "v1100_155",
+      "type": "zh_to_en",
+      "prompt": "流汗、出汗",
+      "options": [
+        "dauntless",
+        "perspire",
+        "incontinent",
+        "plucky"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_155.spell",
+      "wordId": "v1100_155",
+      "type": "spelling",
+      "prompt": "流汗、出汗",
+      "answer": "perspire",
+      "acceptedAnswers": [
+        "perspire"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_156.en_to_zh",
+      "wordId": "v1100_156",
+      "type": "en_to_zh",
+      "prompt": "solicit",
+      "options": [
+        "懇求",
+        "調解",
+        "祈求的",
+        "請願人、申請人"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_156.zh_to_en",
+      "wordId": "v1100_156",
+      "type": "zh_to_en",
+      "prompt": "懇求",
+      "options": [
+        "heresy",
+        "impromptu",
+        "laborious",
+        "solicit"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_156.spell",
+      "wordId": "v1100_156",
+      "type": "spelling",
+      "prompt": "懇求",
+      "answer": "solicit",
+      "acceptedAnswers": [
+        "solicit"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_157.en_to_zh",
+      "wordId": "v1100_157",
+      "type": "en_to_zh",
+      "prompt": "solicitous",
+      "options": [
+        "擔心的、關切的、期望的",
+        "發表（演講）、處理（問題）",
+        "窮困的",
+        "樂於助人的、通融的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_157.zh_to_en",
+      "wordId": "v1100_157",
+      "type": "zh_to_en",
+      "prompt": "擔心的、關切的、期望的",
+      "options": [
+        "temerity",
+        "solicitous",
+        "protract",
+        "entreaty"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_157.spell",
+      "wordId": "v1100_157",
+      "type": "spelling",
+      "prompt": "擔心的、關切的、期望的",
+      "answer": "solicitous",
+      "acceptedAnswers": [
+        "solicitous"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "s… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_158.en_to_zh",
+      "wordId": "v1100_158",
+      "type": "en_to_zh",
+      "prompt": "tenacious",
+      "options": [
+        "責備、申飭",
+        "子女、後代",
+        "產生、引起（情感、狀況）",
+        "堅持的、頑強的、固執的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_158.zh_to_en",
+      "wordId": "v1100_158",
+      "type": "zh_to_en",
+      "prompt": "堅持的、頑強的、固執的",
+      "options": [
+        "accommodate",
+        "address",
+        "tenacious",
+        "assuage"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_158.spell",
+      "wordId": "v1100_158",
+      "type": "spelling",
+      "prompt": "堅持的、頑強的、固執的",
+      "answer": "tenacious",
+      "acceptedAnswers": [
+        "tenacious"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "t… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_159.en_to_zh",
+      "wordId": "v1100_159",
+      "type": "en_to_zh",
+      "prompt": "alleviate",
+      "options": [
+        "反抗的、難控制的",
+        "減輕、緩和",
+        "自制、節制",
+        "暴跳、橫衝直撞"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_159.zh_to_en",
+      "wordId": "v1100_159",
+      "type": "zh_to_en",
+      "prompt": "減輕、緩和",
+      "options": [
+        "redress",
+        "importunate",
+        "coercion",
+        "alleviate"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_159.spell",
+      "wordId": "v1100_159",
+      "type": "spelling",
+      "prompt": "減輕、緩和",
+      "answer": "alleviate",
+      "acceptedAnswers": [
+        "alleviate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_160.en_to_zh",
+      "wordId": "v1100_160",
+      "type": "en_to_zh",
+      "prompt": "ameliorate",
+      "options": [
+        "懇求",
+        "改善、改進",
+        "犯下（罪行）",
+        "合時宜的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_160.zh_to_en",
+      "wordId": "v1100_160",
+      "type": "zh_to_en",
+      "prompt": "改善、改進",
+      "options": [
+        "ameliorate",
+        "aspersion",
+        "genealogy",
+        "insidious"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_160.spell",
+      "wordId": "v1100_160",
+      "type": "spelling",
+      "prompt": "改善、改進",
+      "answer": "ameliorate",
+      "acceptedAnswers": [
+        "ameliorate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_161.en_to_zh",
+      "wordId": "v1100_161",
+      "type": "en_to_zh",
+      "prompt": "credentials",
+      "options": [
+        "共謀、串通",
+        "資格證明、證書",
+        "有抱負者、有野心者、上進的、有野心的",
+        "補償、賠償"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_161.zh_to_en",
+      "wordId": "v1100_161",
+      "type": "zh_to_en",
+      "prompt": "資格證明、證書",
+      "options": [
+        "engender",
+        "extrapolate",
+        "conscientious",
+        "credentials"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_161.spell",
+      "wordId": "v1100_161",
+      "type": "spelling",
+      "prompt": "資格證明、證書",
+      "answer": "credentials",
+      "acceptedAnswers": [
+        "credentials"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_162.en_to_zh",
+      "wordId": "v1100_162",
+      "type": "en_to_zh",
+      "prompt": "ingratiate",
+      "options": [
+        "自制、節制",
+        "煽動、助長（壞事）",
+        "發布、公布（法律、理念）",
+        "討好、迎合"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_162.zh_to_en",
+      "wordId": "v1100_162",
+      "type": "zh_to_en",
+      "prompt": "討好、迎合",
+      "options": [
+        "aver",
+        "protract",
+        "intractable",
+        "ingratiate"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_162.spell",
+      "wordId": "v1100_162",
+      "type": "spelling",
+      "prompt": "討好、迎合",
+      "answer": "ingratiate",
+      "acceptedAnswers": [
+        "ingratiate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_163.en_to_zh",
+      "wordId": "v1100_163",
+      "type": "en_to_zh",
+      "prompt": "accommodating",
+      "options": [
+        "公然的、明目張膽的",
+        "樂於助人的、通融的",
+        "世系、家譜",
+        "傲慢、不遜"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_163.zh_to_en",
+      "wordId": "v1100_163",
+      "type": "zh_to_en",
+      "prompt": "樂於助人的、通融的",
+      "options": [
+        "petitionary",
+        "accommodating",
+        "dissent",
+        "coerce"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_163.spell",
+      "wordId": "v1100_163",
+      "type": "spelling",
+      "prompt": "樂於助人的、通融的",
+      "answer": "accommodating",
+      "acceptedAnswers": [
+        "accommodating"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (13 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_164.en_to_zh",
+      "wordId": "v1100_164",
+      "type": "en_to_zh",
+      "prompt": "accommodate",
+      "options": [
+        "責備、申飭",
+        "提供便利、容納",
+        "勤奮的、努力的",
+        "分析、化驗"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_164.zh_to_en",
+      "wordId": "v1100_164",
+      "type": "zh_to_en",
+      "prompt": "提供便利、容納",
+      "options": [
+        "accommodate",
+        "intercede",
+        "credentials",
+        "continuity"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_164.spell",
+      "wordId": "v1100_164",
+      "type": "spelling",
+      "prompt": "提供便利、容納",
+      "answer": "accommodate",
+      "acceptedAnswers": [
+        "accommodate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_165.en_to_zh",
+      "wordId": "v1100_165",
+      "type": "en_to_zh",
+      "prompt": "entreaty",
+      "options": [
+        "小心翼翼的、謹慎的、有良心的",
+        "改善、改進",
+        "極端惡劣的、聲名狼藉",
+        "懇求、哀求"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_165.zh_to_en",
+      "wordId": "v1100_165",
+      "type": "zh_to_en",
+      "prompt": "懇求、哀求",
+      "options": [
+        "gravel",
+        "incontinent",
+        "entreaty",
+        "indefatigable"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_165.spell",
+      "wordId": "v1100_165",
+      "type": "spelling",
+      "prompt": "懇求、哀求",
+      "answer": "entreaty",
+      "acceptedAnswers": [
+        "entreaty"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_166.en_to_zh",
+      "wordId": "v1100_166",
+      "type": "en_to_zh",
+      "prompt": "entree",
+      "options": [
+        "共謀、串通",
+        "推動力、刺激",
+        "主菜、入場許可",
+        "冒犯、蓄意蔑視"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_166.zh_to_en",
+      "wordId": "v1100_166",
+      "type": "zh_to_en",
+      "prompt": "主菜、入場許可",
+      "options": [
+        "reproof",
+        "entree",
+        "jaunty",
+        "solicit"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_166.spell",
+      "wordId": "v1100_166",
+      "type": "spelling",
+      "prompt": "主菜、入場許可",
+      "answer": "entree",
+      "acceptedAnswers": [
+        "entree"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "e… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_167.en_to_zh",
+      "wordId": "v1100_167",
+      "type": "en_to_zh",
+      "prompt": "treatise",
+      "options": [
+        "粗糙的",
+        "論文",
+        "勇敢有決心的",
+        "文選、詩集"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_167.zh_to_en",
+      "wordId": "v1100_167",
+      "type": "zh_to_en",
+      "prompt": "論文",
+      "options": [
+        "treatise",
+        "ameliorate",
+        "poise",
+        "jaunty"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_167.spell",
+      "wordId": "v1100_167",
+      "type": "spelling",
+      "prompt": "論文",
+      "answer": "treatise",
+      "acceptedAnswers": [
+        "treatise"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "t… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_168.en_to_zh",
+      "wordId": "v1100_168",
+      "type": "en_to_zh",
+      "prompt": "wheedle",
+      "options": [
+        "以甜言蜜語誘惑、哄騙",
+        "放肆的、冒昧的",
+        "煽動、助長（壞事）",
+        "憔悴的、瘦骨嶙峋的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_168.zh_to_en",
+      "wordId": "v1100_168",
+      "type": "zh_to_en",
+      "prompt": "以甜言蜜語誘惑、哄騙",
+      "options": [
+        "flagging",
+        "wheedle",
+        "rampage",
+        "covert"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_168.spell",
+      "wordId": "v1100_168",
+      "type": "spelling",
+      "prompt": "以甜言蜜語誘惑、哄騙",
+      "answer": "wheedle",
+      "acceptedAnswers": [
+        "wheedle"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "w… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_169.en_to_zh",
+      "wordId": "v1100_169",
+      "type": "en_to_zh",
+      "prompt": "propitiate",
+      "options": [
+        "厚顏無恥的",
+        "冒昧、放肆、自以為是、傲慢",
+        "撫慰、使息怒、討好",
+        "煽動、助長（壞事）"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_169.zh_to_en",
+      "wordId": "v1100_169",
+      "type": "zh_to_en",
+      "prompt": "撫慰、使息怒、討好",
+      "options": [
+        "propitiate",
+        "continent",
+        "protract",
+        "egregious"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_169.spell",
+      "wordId": "v1100_169",
+      "type": "spelling",
+      "prompt": "撫慰、使息怒、討好",
+      "answer": "propitiate",
+      "acceptedAnswers": [
+        "propitiate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_170.en_to_zh",
+      "wordId": "v1100_170",
+      "type": "en_to_zh",
+      "prompt": "propitiation",
+      "options": [
+        "共謀、串通",
+        "撫慰、贖罪",
+        "裙帶關係、任人唯親",
+        "集會"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_170.zh_to_en",
+      "wordId": "v1100_170",
+      "type": "zh_to_en",
+      "prompt": "撫慰、贖罪",
+      "options": [
+        "allege",
+        "spendthrift",
+        "propitiation",
+        "antecede"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_170.spell",
+      "wordId": "v1100_170",
+      "type": "spelling",
+      "prompt": "撫慰、贖罪",
+      "answer": "propitiation",
+      "acceptedAnswers": [
+        "propitiation"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_171.en_to_zh",
+      "wordId": "v1100_171",
+      "type": "en_to_zh",
+      "prompt": "allay",
+      "options": [
+        "分析、化驗",
+        "請願人、申請人",
+        "減輕、緩和（心理）",
+        "大膽的、無畏的、堅韌不拔的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_171.zh_to_en",
+      "wordId": "v1100_171",
+      "type": "zh_to_en",
+      "prompt": "減輕、緩和（心理）",
+      "options": [
+        "allay",
+        "assay",
+        "generator",
+        "haughtiness"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_171.spell",
+      "wordId": "v1100_171",
+      "type": "spelling",
+      "prompt": "減輕、緩和（心理）",
+      "answer": "allay",
+      "acceptedAnswers": [
+        "allay"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_172.en_to_zh",
+      "wordId": "v1100_172",
+      "type": "en_to_zh",
+      "prompt": "assay",
+      "options": [
+        "志向、抱負",
+        "減輕、平息、安撫、緩和",
+        "發布、公布（法律、理念）",
+        "分析、化驗"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_172.zh_to_en",
+      "wordId": "v1100_172",
+      "type": "zh_to_en",
+      "prompt": "分析、化驗",
+      "options": [
+        "assay",
+        "foment",
+        "stint",
+        "propitiation"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_172.spell",
+      "wordId": "v1100_172",
+      "type": "spelling",
+      "prompt": "分析、化驗",
+      "answer": "assay",
+      "acceptedAnswers": [
+        "assay"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_173.en_to_zh",
+      "wordId": "v1100_173",
+      "type": "en_to_zh",
+      "prompt": "assuage",
+      "options": [
+        "減輕（痛苦）、滿足（飢渴）、安慰",
+        "胡攪蠻纏的、苛刻的",
+        "不正當、反常、任性的",
+        "祖先"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_173.zh_to_en",
+      "wordId": "v1100_173",
+      "type": "zh_to_en",
+      "prompt": "減輕（痛苦）、滿足（飢渴）、安慰",
+      "options": [
+        "assuage",
+        "stolid",
+        "assiduous",
+        "exasperate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_173.spell",
+      "wordId": "v1100_173",
+      "type": "spelling",
+      "prompt": "減輕（痛苦）、滿足（飢渴）、安慰",
+      "answer": "assuage",
+      "acceptedAnswers": [
+        "assuage"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "a… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_174.en_to_zh",
+      "wordId": "v1100_174",
+      "type": "en_to_zh",
+      "prompt": "inconsolable",
+      "options": [
+        "無法安慰的、悲痛欲絕的",
+        "節省、限制",
+        "合時宜的",
+        "隱藏的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_174.zh_to_en",
+      "wordId": "v1100_174",
+      "type": "zh_to_en",
+      "prompt": "無法安慰的、悲痛欲絕的",
+      "options": [
+        "inconsolable",
+        "entree",
+        "incontinent",
+        "reproof"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_174.spell",
+      "wordId": "v1100_174",
+      "type": "spelling",
+      "prompt": "無法安慰的、悲痛欲絕的",
+      "answer": "inconsolable",
+      "acceptedAnswers": [
+        "inconsolable"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_175.en_to_zh",
+      "wordId": "v1100_175",
+      "type": "en_to_zh",
+      "prompt": "disconsolate",
+      "options": [
+        "即興的",
+        "一絲不苟的、拘泥禮節的",
+        "易怒的、不受管束的",
+        "悲傷的、沮喪的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_175.zh_to_en",
+      "wordId": "v1100_175",
+      "type": "zh_to_en",
+      "prompt": "悲傷的、沮喪的",
+      "options": [
+        "conspire",
+        "disconsolate",
+        "conflagration",
+        "allay"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_175.spell",
+      "wordId": "v1100_175",
+      "type": "spelling",
+      "prompt": "悲傷的、沮喪的",
+      "answer": "disconsolate",
+      "acceptedAnswers": [
+        "disconsolate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_176.en_to_zh",
+      "wordId": "v1100_176",
+      "type": "en_to_zh",
+      "prompt": "petitioner",
+      "options": [
+        "粗心的、疏忽的",
+        "敏捷、迅速、機敏",
+        "請願人、申請人",
+        "以經驗（或觀察）為依據的、經驗主義的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_176.zh_to_en",
+      "wordId": "v1100_176",
+      "type": "zh_to_en",
+      "prompt": "請願人、申請人",
+      "options": [
+        "flagrant",
+        "egregious",
+        "dauntless",
+        "petitioner"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_176.spell",
+      "wordId": "v1100_176",
+      "type": "spelling",
+      "prompt": "請願人、申請人",
+      "answer": "petitioner",
+      "acceptedAnswers": [
+        "petitioner"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_177.en_to_zh",
+      "wordId": "v1100_177",
+      "type": "en_to_zh",
+      "prompt": "petitionary",
+      "options": [
+        "致癌物質",
+        "祈求的",
+        "堅持的、頑強的、固執的",
+        "以經驗（或觀察）為依據的、經驗主義的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_177.zh_to_en",
+      "wordId": "v1100_177",
+      "type": "zh_to_en",
+      "prompt": "祈求的",
+      "options": [
+        "coercion",
+        "promptness",
+        "haughtiness",
+        "petitionary"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_177.spell",
+      "wordId": "v1100_177",
+      "type": "spelling",
+      "prompt": "祈求的",
+      "answer": "petitionary",
+      "acceptedAnswers": [
+        "petitionary"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_178.en_to_zh",
+      "wordId": "v1100_178",
+      "type": "en_to_zh",
+      "prompt": "placate",
+      "options": [
+        "使突然燃燒",
+        "縱容的、溺愛的",
+        "勤奮的、持續努力的",
+        "撫慰、平息"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_178.zh_to_en",
+      "wordId": "v1100_178",
+      "type": "zh_to_en",
+      "prompt": "撫慰、平息",
+      "options": [
+        "punctilious",
+        "placate",
+        "bravado",
+        "tenacious"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_178.spell",
+      "wordId": "v1100_178",
+      "type": "spelling",
+      "prompt": "撫慰、平息",
+      "answer": "placate",
+      "acceptedAnswers": [
+        "placate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "p… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_179.en_to_zh",
+      "wordId": "v1100_179",
+      "type": "en_to_zh",
+      "prompt": "condolence",
+      "options": [
+        "水管",
+        "哀悼、弔慰",
+        "專心的、體貼的",
+        "擔心的、關切的、期望的"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_179.zh_to_en",
+      "wordId": "v1100_179",
+      "type": "zh_to_en",
+      "prompt": "哀悼、弔慰",
+      "options": [
+        "continent",
+        "intrepid",
+        "conspire",
+        "condolence"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_179.spell",
+      "wordId": "v1100_179",
+      "type": "spelling",
+      "prompt": "哀悼、弔慰",
+      "answer": "condolence",
+      "acceptedAnswers": [
+        "condolence"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (10 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_180.en_to_zh",
+      "wordId": "v1100_180",
+      "type": "en_to_zh",
+      "prompt": "quell",
+      "options": [
+        "平息、鎮壓、撲滅",
+        "嚴懲、譴責",
+        "專橫的、傲慢的、一副高高在上的樣子",
+        "傲慢無禮的、輕率的、魯莽的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_180.zh_to_en",
+      "wordId": "v1100_180",
+      "type": "zh_to_en",
+      "prompt": "平息、鎮壓、撲滅",
+      "options": [
+        "condolence",
+        "plucky",
+        "blatant",
+        "quell"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_180.spell",
+      "wordId": "v1100_180",
+      "type": "spelling",
+      "prompt": "平息、鎮壓、撲滅",
+      "answer": "quell",
+      "acceptedAnswers": [
+        "quell"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "q… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_181.en_to_zh",
+      "wordId": "v1100_181",
+      "type": "en_to_zh",
+      "prompt": "quench",
+      "options": [
+        "專心的、體貼的",
+        "發布、公布（法律、理念）",
+        "公然的、明目張膽的",
+        "熄滅火、滿足口渴"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_181.zh_to_en",
+      "wordId": "v1100_181",
+      "type": "zh_to_en",
+      "prompt": "熄滅火、滿足口渴",
+      "options": [
+        "substrate",
+        "impetus",
+        "allay",
+        "quench"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_181.spell",
+      "wordId": "v1100_181",
+      "type": "spelling",
+      "prompt": "熄滅火、滿足口渴",
+      "answer": "quench",
+      "acceptedAnswers": [
+        "quench"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "q… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_182.en_to_zh",
+      "wordId": "v1100_182",
+      "type": "en_to_zh",
+      "prompt": "blandishment",
+      "options": [
+        "花言巧語、奉承話、哄誘",
+        "礫石",
+        "減輕（痛苦）、滿足（飢渴）、安慰",
+        "傲慢、不遜"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_182.zh_to_en",
+      "wordId": "v1100_182",
+      "type": "zh_to_en",
+      "prompt": "花言巧語、奉承話、哄誘",
+      "options": [
+        "blandishment",
+        "brandish",
+        "presumptuous",
+        "recalcitrant"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_182.spell",
+      "wordId": "v1100_182",
+      "type": "spelling",
+      "prompt": "花言巧語、奉承話、哄誘",
+      "answer": "blandishment",
+      "acceptedAnswers": [
+        "blandishment"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (12 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_183.en_to_zh",
+      "wordId": "v1100_183",
+      "type": "en_to_zh",
+      "prompt": "bland",
+      "options": [
+        "慷慨的、不吝啬的",
+        "轉移、偏斜",
+        "溫和的、平淡的",
+        "堅定地、忠誠可靠的、強壯的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_183.zh_to_en",
+      "wordId": "v1100_183",
+      "type": "zh_to_en",
+      "prompt": "溫和的、平淡的",
+      "options": [
+        "taint",
+        "unflagging",
+        "bland",
+        "wheedle"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_183.spell",
+      "wordId": "v1100_183",
+      "type": "spelling",
+      "prompt": "溫和的、平淡的",
+      "answer": "bland",
+      "acceptedAnswers": [
+        "bland"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (5 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_184.en_to_zh",
+      "wordId": "v1100_184",
+      "type": "en_to_zh",
+      "prompt": "brandish",
+      "options": [
+        "揮舞",
+        "驗屍",
+        "應受譴責的",
+        "衰弱的、下滑的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_184.zh_to_en",
+      "wordId": "v1100_184",
+      "type": "zh_to_en",
+      "prompt": "揮舞",
+      "options": [
+        "propitiation",
+        "brandish",
+        "complicity",
+        "congregation"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_184.spell",
+      "wordId": "v1100_184",
+      "type": "spelling",
+      "prompt": "揮舞",
+      "answer": "brandish",
+      "acceptedAnswers": [
+        "brandish"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_185.en_to_zh",
+      "wordId": "v1100_185",
+      "type": "en_to_zh",
+      "prompt": "importune",
+      "options": [
+        "放肆的、冒昧的",
+        "良心、良知",
+        "強求、糾纏、不停懇求",
+        "無理的、荒謬的、不合情理的"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_185.zh_to_en",
+      "wordId": "v1100_185",
+      "type": "zh_to_en",
+      "prompt": "強求、糾纏、不停懇求",
+      "options": [
+        "complicity",
+        "presumptuous",
+        "hearsay",
+        "importune"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_185.spell",
+      "wordId": "v1100_185",
+      "type": "spelling",
+      "prompt": "強求、糾纏、不停懇求",
+      "answer": "importune",
+      "acceptedAnswers": [
+        "importune"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_186.en_to_zh",
+      "wordId": "v1100_186",
+      "type": "en_to_zh",
+      "prompt": "beseech",
+      "options": [
+        "懇求（較正式）",
+        "折射",
+        "窮困的",
+        "異端、與主流信念相反的意見"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_186.zh_to_en",
+      "wordId": "v1100_186",
+      "type": "zh_to_en",
+      "prompt": "懇求（較正式）",
+      "options": [
+        "industrious",
+        "beseech",
+        "presumption",
+        "chastise"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_186.spell",
+      "wordId": "v1100_186",
+      "type": "spelling",
+      "prompt": "懇求（較正式）",
+      "answer": "beseech",
+      "acceptedAnswers": [
+        "beseech"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "b… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_187.en_to_zh",
+      "wordId": "v1100_187",
+      "type": "en_to_zh",
+      "prompt": "importunate",
+      "options": [
+        "盡責的、憑良心的、嚴謹的",
+        "重大的、黯淡的、低沉的、墓穴、雕刻",
+        "胡攪蠻纏的、苛刻的",
+        "世系、家譜"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_187.zh_to_en",
+      "wordId": "v1100_187",
+      "type": "zh_to_en",
+      "prompt": "胡攪蠻纏的、苛刻的",
+      "options": [
+        "importunate",
+        "dauntless",
+        "grave",
+        "inadvertent"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_187.spell",
+      "wordId": "v1100_187",
+      "type": "spelling",
+      "prompt": "胡攪蠻纏的、苛刻的",
+      "answer": "importunate",
+      "acceptedAnswers": [
+        "importunate"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (11 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_188.en_to_zh",
+      "wordId": "v1100_188",
+      "type": "en_to_zh",
+      "prompt": "opportune",
+      "options": [
+        "不衰的、不屈不撓的、不鬆弛的",
+        "平息、鎮壓、撲滅",
+        "謹慎的、吝啬的",
+        "合時宜的"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_188.zh_to_en",
+      "wordId": "v1100_188",
+      "type": "zh_to_en",
+      "prompt": "合時宜的",
+      "options": [
+        "opportune",
+        "propitiation",
+        "exculpate",
+        "obdurate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_188.spell",
+      "wordId": "v1100_188",
+      "type": "spelling",
+      "prompt": "合時宜的",
+      "answer": "opportune",
+      "acceptedAnswers": [
+        "opportune"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "o… (9 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_189.en_to_zh",
+      "wordId": "v1100_189",
+      "type": "en_to_zh",
+      "prompt": "deflect",
+      "options": [
+        "有抱負者、有野心者、上進的、有野心的",
+        "主菜、入場許可",
+        "志向、抱負",
+        "轉移、偏斜"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_189.zh_to_en",
+      "wordId": "v1100_189",
+      "type": "zh_to_en",
+      "prompt": "轉移、偏斜",
+      "options": [
+        "deflect",
+        "daunting",
+        "aver",
+        "fastidious"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_189.spell",
+      "wordId": "v1100_189",
+      "type": "spelling",
+      "prompt": "轉移、偏斜",
+      "answer": "deflect",
+      "acceptedAnswers": [
+        "deflect"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_190.en_to_zh",
+      "wordId": "v1100_190",
+      "type": "en_to_zh",
+      "prompt": "mollify",
+      "options": [
+        "謠傳、傳聞",
+        "有抱負者、有野心者、上進的、有野心的",
+        "減輕、平息、安撫、緩和",
+        "虚張聲勢、逞強的勇敢"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_190.zh_to_en",
+      "wordId": "v1100_190",
+      "type": "zh_to_en",
+      "prompt": "減輕、平息、安撫、緩和",
+      "options": [
+        "mollify",
+        "impetus",
+        "importune",
+        "contingency"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_190.spell",
+      "wordId": "v1100_190",
+      "type": "spelling",
+      "prompt": "減輕、平息、安撫、緩和",
+      "answer": "mollify",
+      "acceptedAnswers": [
+        "mollify"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "m… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_191.en_to_zh",
+      "wordId": "v1100_191",
+      "type": "en_to_zh",
+      "prompt": "implore",
+      "options": [
+        "摘花、拔出、救出、勇氣",
+        "無法安慰的、悲痛欲絕的",
+        "底層、基層、（化學、生物）基質",
+        "懇求、哀求"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_191.zh_to_en",
+      "wordId": "v1100_191",
+      "type": "zh_to_en",
+      "prompt": "懇求、哀求",
+      "options": [
+        "implore",
+        "culvert",
+        "wheedle",
+        "perpetrate"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_191.spell",
+      "wordId": "v1100_191",
+      "type": "spelling",
+      "prompt": "懇求、哀求",
+      "answer": "implore",
+      "acceptedAnswers": [
+        "implore"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_192.en_to_zh",
+      "wordId": "v1100_192",
+      "type": "en_to_zh",
+      "prompt": "deplore",
+      "options": [
+        "厚顏無恥、放肆",
+        "虚張聲勢、逞強的勇敢",
+        "平衡、沉著",
+        "悔恨、譴責"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_192.zh_to_en",
+      "wordId": "v1100_192",
+      "type": "zh_to_en",
+      "prompt": "悔恨、譴責",
+      "options": [
+        "allege",
+        "deplore",
+        "overt",
+        "coarse"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_192.spell",
+      "wordId": "v1100_192",
+      "type": "spelling",
+      "prompt": "悔恨、譴責",
+      "answer": "deplore",
+      "acceptedAnswers": [
+        "deplore"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "d… (7 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_193.en_to_zh",
+      "wordId": "v1100_193",
+      "type": "en_to_zh",
+      "prompt": "coerce",
+      "options": [
+        "強制、強迫",
+        "共謀、串通",
+        "排除、使不必要",
+        "調解"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_193.zh_to_en",
+      "wordId": "v1100_193",
+      "type": "zh_to_en",
+      "prompt": "強制、強迫",
+      "options": [
+        "graze",
+        "congregate",
+        "industrious",
+        "coerce"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_193.spell",
+      "wordId": "v1100_193",
+      "type": "spelling",
+      "prompt": "強制、強迫",
+      "answer": "coerce",
+      "acceptedAnswers": [
+        "coerce"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_194.en_to_zh",
+      "wordId": "v1100_194",
+      "type": "en_to_zh",
+      "prompt": "coercion",
+      "options": [
+        "發電機",
+        "粗心的、疏忽的",
+        "撫慰、使息怒、討好",
+        "威逼、強迫"
+      ],
+      "correctIndex": 3,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_194.zh_to_en",
+      "wordId": "v1100_194",
+      "type": "zh_to_en",
+      "prompt": "威逼、強迫",
+      "options": [
+        "insidious",
+        "coercion",
+        "generator",
+        "impromptu"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_194.spell",
+      "wordId": "v1100_194",
+      "type": "spelling",
+      "prompt": "威逼、強迫",
+      "answer": "coercion",
+      "acceptedAnswers": [
+        "coercion"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (8 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_195.en_to_zh",
+      "wordId": "v1100_195",
+      "type": "en_to_zh",
+      "prompt": "coarse",
+      "options": [
+        "堅定地、忠誠可靠的、強壯的",
+        "揮舞",
+        "粗糙的",
+        "犯下（罪行）"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_195.zh_to_en",
+      "wordId": "v1100_195",
+      "type": "zh_to_en",
+      "prompt": "粗糙的",
+      "options": [
+        "refractory",
+        "culpable",
+        "coarse",
+        "continence"
+      ],
+      "correctIndex": 2,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_195.spell",
+      "wordId": "v1100_195",
+      "type": "spelling",
+      "prompt": "粗糙的",
+      "answer": "coarse",
+      "acceptedAnswers": [
+        "coarse"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "c… (6 letters)",
+      "gradedRequiresHint": true
+    },
+    {
+      "id": "v1100_196.en_to_zh",
+      "wordId": "v1100_196",
+      "type": "en_to_zh",
+      "prompt": "invoke",
+      "options": [
+        "祈求、喚起、援引",
+        "公然的、明目張膽的",
+        "煽動、助長（壞事）",
+        "令人畏懼的、難以克服的、強大的"
+      ],
+      "correctIndex": 0,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_196.zh_to_en",
+      "wordId": "v1100_196",
+      "type": "zh_to_en",
+      "prompt": "祈求、喚起、援引",
+      "options": [
+        "continent",
+        "invoke",
+        "daunting",
+        "laborious"
+      ],
+      "correctIndex": 1,
+      "review": "source-derived distractors; potential ambiguity needs human review"
+    },
+    {
+      "id": "v1100_196.spell",
+      "wordId": "v1100_196",
+      "type": "spelling",
+      "prompt": "祈求、喚起、援引",
+      "answer": "invoke",
+      "acceptedAnswers": [
+        "invoke"
+      ],
+      "normalize": "trim_casefold",
+      "hint": "i… (6 letters)",
+      "gradedRequiresHint": true
+    }
+  ],
+  "grading": "10 questions x 10 points; one per word per quiz; spelling requires first letter and length hint; exclude ambiguous items after human review; case-insensitive",
+  "quizMix": {
+    "en_to_zh": 5,
+    "zh_to_en": 3,
+    "spelling": 2
+  },
+  "seededOrder": true
+}

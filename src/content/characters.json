@@ -1,0 +1,127 @@
+[
+  {
+    "id": "hsiabo",
+    "displayName": "Hsiabo",
+    "hasPortrait": true
+  },
+  {
+    "id": "qvb",
+    "displayName": "QVB",
+    "hasPortrait": true
+  },
+  {
+    "id": "big_c",
+    "displayName": "Big C",
+    "hasPortrait": true
+  },
+  {
+    "id": "big_a",
+    "displayName": "Big A",
+    "hasPortrait": true
+  },
+  {
+    "id": "gia",
+    "displayName": "Gia",
+    "hasPortrait": true
+  },
+  {
+    "id": "jj",
+    "displayName": "JJ",
+    "hasPortrait": true
+  },
+  {
+    "id": "big_j",
+    "displayName": "Big J",
+    "hasPortrait": true
+  },
+  {
+    "id": "melody",
+    "displayName": "Melody",
+    "hasPortrait": true
+  },
+  {
+    "id": "bro_01",
+    "displayName": "Bro 01",
+    "hasPortrait": false
+  },
+  {
+    "id": "bro_02",
+    "displayName": "Bro 02",
+    "hasPortrait": false
+  },
+  {
+    "id": "bro_03",
+    "displayName": "Bro 03",
+    "hasPortrait": false
+  },
+  {
+    "id": "grey_girl",
+    "displayName": "Classmate",
+    "hasPortrait": false
+  },
+  {
+    "id": "teacher",
+    "displayName": "English Teacher",
+    "hasPortrait": false
+  },
+  {
+    "id": "mom",
+    "displayName": "Mom",
+    "hasPortrait": false
+  },
+  {
+    "id": "chair",
+    "displayName": "Chair",
+    "hasPortrait": false
+  },
+  {
+    "id": "delegate",
+    "displayName": "Delegate",
+    "hasPortrait": false
+  },
+  {
+    "id": "narrator",
+    "displayName": "Narrator",
+    "hasPortrait": false
+  },
+  {
+    "id": "system",
+    "displayName": "System",
+    "hasPortrait": false
+  },
+  {
+    "id": "dream_gamer",
+    "displayName": "Dream Gamer",
+    "hasPortrait": false
+  },
+  {
+    "id": "dream_trickster",
+    "displayName": "Dream Trickster",
+    "hasPortrait": false
+  },
+  {
+    "id": "bro_04",
+    "displayName": "Bro 04",
+    "hasPortrait": false
+  },
+  {
+    "id": "bro_05",
+    "displayName": "Bro 05",
+    "hasPortrait": false
+  },
+  {
+    "id": "bro_06",
+    "displayName": "Bro 06",
+    "hasPortrait": false
+  },
+  {
+    "id": "bro_07",
+    "displayName": "Bro 07",
+    "hasPortrait": false
+  },
+  {
+    "id": "bro_08",
+    "displayName": "Bro 08",
+    "hasPortrait": false
+  }
+]

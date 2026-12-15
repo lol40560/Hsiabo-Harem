@@ -1,0 +1,2659 @@
+import {
+  ALL_SCENES,
+  ANNOTATION_PRACTICE_ITEMS,
+  BRO_CHARACTER_IDS,
+  CHARACTER_BY_ID,
+  CORE_ROMANCE_CANDIDATES,
+  GAMEPLAY_CONFIG,
+  MEMORIES_BY_ID,
+  OUTING_CATALOG,
+  SCENES_BY_ID,
+  SPECIAL_RULES_CONFIG,
+  VOCAB_QUESTIONS,
+  VOCAB_WORDS,
+  VOCAB_WORDS_BY_ID,
+  type CharacterId
+} from '@hsiabo/content';
+import { evaluateAchievements } from './achievements';
+import {
+  advanceClockWithBoundaries,
+  estimateTravelMinutes,
+  getEventsForDay,
+  previewAction,
+  type ResolvedCalendarEvent
+} from './calendar';
+import {
+  getDayIndex,
+  getMinuteOfDay,
+  getNextWakeMinute,
+  getVirtualDateParts,
+  toAbsoluteMinute
+} from './clock';
+import { isDreamEligible } from './flags';
+import { evaluateConditions, startScene } from './narrative';
+import {
+  applyMemoryGiftAcceptance,
+  canAcceptRomanceWith,
+  checkAndQueueStageMemoryGift,
+  clamp0to100,
+  getEligibleStageChat,
+  getGenericRepeatMultiplier,
+  getNextEligibleRouteChapter
+} from './relationships';
+import { hashString, shuffleWithSeed } from './rng';
+import type {
+  AccountMeta,
+  ActiveQuizSession,
+  CommandResult,
+  Difficulty,
+  Facing,
+  GameState,
+  NpcScheduleInfo,
+  PendingBooking,
+  RelationshipState
+} from './types';
+
+function createInitialRelationship(familiarity: number, trust: number): RelationshipState {
+  return {
+    familiarity,
+    trust,
+    affection: 0,
+    awkwardness: 0,
+    cp: 0,
+    rawStage: 'acquaintances',
+    lastStageChangeDay: 0,
+    lastMajorRouteDay: 0,
+    dailyStageChatCount: 0,
+    dailyStageChatDay: 0,
+    dailyGenericActionCount: 0,
+    dailyGenericActionDay: 0,
+    birthdayDisclosed: false,
+    boundaryViolations: 0,
+    repairDeadlineDay: null,
+    repairWindowClosed: false,
+    repeatedBoundaryConflict: false,
+    awardedMemoryStages: [],
+    pendingGiftStage: null,
+    pendingGiftCandidateId: null
+  };
+}
+
+export function createDefaultAccountMeta(accountId = 'local_guest'): AccountMeta {
+  return {
+    accountId,
+    schemaVersion: 1,
+    galleryCgIds: [],
+    unlockedEndings: [],
+    unlockedMemoryIds: [],
+    unlockedDreamIds: [],
+    achievements: [],
+    titles: [],
+    ngPlusUnlocked: false,
+    settings: {
+      audioVolume: 0.65,
+      muted: false,
+      reducedMotion: false,
+      textSpeed: 'normal',
+      accessibleRizz: false,
+      untimedVocab: false,
+      preferGreybox: true,
+      autoSaveEnabled: true
+    }
+  };
+}
+
+export function createNewGameState(options?: {
+  timelineId?: string;
+  name?: string;
+  difficulty?: Difficulty;
+  seed?: number;
+  fictionalRomanceEnabled?: boolean;
+  giaFictionalPeerApproved?: boolean;
+  isNgPlus?: boolean;
+  ngPlusCount?: number;
+  startWithIntroScene?: boolean;
+}): GameState {
+  const nowIso = new Date().toISOString();
+  const seed = options?.seed ?? 20270301;
+  const timelineId = options?.timelineId ?? `tl_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+  const difficulty = options?.difficulty ?? 'normal';
+  const startDayParts = getVirtualDateParts(420);
+
+  const baseState: GameState = {
+    schemaVersion: 1,
+    contentVersion: '3.0.0',
+    assetVersion: 'greybox-3.0',
+    timelineId,
+    name: options?.name ?? '新時間線',
+    parentTimelineId: null,
+    revision: 1,
+    baseRevision: 0,
+    createdAtIso: nowIso,
+    updatedAtIso: nowIso,
+    virtualMinute: 420, // Day 1 07:00
+    rngSeed: seed,
+    rngCounter: 0,
+    difficulty,
+    isNgPlus: options?.isNgPlus ?? false,
+    ngPlusCount: options?.ngPlusCount ?? 0,
+    worldlineEnded: false,
+    currentMapId: 'bedroom',
+    playerCell: [1, 10],
+    playerFacing: 'se',
+    inJapan: false,
+    japanPlanApproved: false,
+    japanBudgetArranged: false,
+    japanDepartDay: null,
+    japanReturnDay: null,
+    player: {
+      energy: GAMEPLAY_CONFIG.player.initialEnergy,
+      rizz: 20,
+      cashTwd: GAMEPLAY_CONFIG.player.cashTwd,
+      cardSpentThisMonthTwd: 0,
+      cardMonthIndex: startDayParts.monthIndexFromStart,
+      cardRestricted: false,
+      nextAllowanceDay: 10,
+      skills: { ...GAMEPLAY_CONFIG.player.skills },
+      grades: {
+        average: 43,
+        literature: 43,
+        english: 55,
+        math: 75,
+        physics: 72,
+        chemistry: 70,
+        history: 60
+      },
+      gradeHistory: [
+        {
+          id: 'init_lit_43',
+          day: 1,
+          subject: 'literature',
+          score: 43,
+          source: 'tutorial',
+          note: '開學文學測驗（初始範例基準）'
+        }
+      ],
+      secretPrepScore: 0,
+      stellarJade: 1600,
+      hsrDailyDoneDay: 0,
+      hsrCollectionCount: 3,
+      fictional648Count: 0,
+      last648PurchaseDay: 0,
+      walletHistory: [
+        {
+          id: 'init_cash',
+          virtualMinute: 420,
+          label: '開學初始零用金',
+          amountTwd: GAMEPLAY_CONFIG.player.cashTwd,
+          method: 'cash'
+        }
+      ]
+    },
+    resources: {
+      qvb_mentions: 0,
+      vex_morale: 65,
+      vex_readiness: 45,
+      mun_teamwork: 0,
+      mun_readiness: 0
+    },
+    vexPrep: {
+      mechanical: 35,
+      autonomous: 30,
+      driver: 40,
+      team: 35,
+      equipment: 40,
+      matchesPlayed: 0,
+      matchesWon: 0
+    },
+    munState: {
+      registered: false,
+      paperProgress: 0,
+      paperSubmitted: false,
+      speechPracticed: false,
+      unpreparedFallbackUsed: false,
+      conferenceCompleted: false,
+      awardEarned: false
+    },
+    annotation: {
+      activeTaskId: null,
+      workMinutesDone: 0,
+      baseWorkMinutes: GAMEPLAY_CONFIG.annotation.baseWorkMinutes,
+      qualityScore: 50,
+      evidenceScore: 50,
+      dueDay: null,
+      dueMinute: null,
+      submitted: false,
+      overdueApplied: false,
+      weekendMinutesThisWeek: 0,
+      weekendWeekIndex: 1,
+      practiceIndex: 0,
+      completedCount: 0
+    },
+    vocab: {
+      seenWordIds: [],
+      wrongWordIds: [],
+      masteredWordIds: [],
+      quizCount: 0,
+      perfectQuizCount: 0,
+      lastOutcome: null,
+      activeQuiz: null,
+      classQuizDoneIds: []
+    },
+    rizzDoneClassIds: [],
+    academicReview: {
+      poorPeriodsConsecutive: 0,
+      warningIssuedDay: null,
+      recoveryDeadlineDay: null,
+      attendanceMissedThisWeek: 0,
+      attendanceTotalThisWeek: 0,
+      lastReviewedWeek: 1
+    },
+    relationships: {
+      hsiabo: createInitialRelationship(100, 100),
+      qvb: createInitialRelationship(15, 15),
+      big_c: createInitialRelationship(15, 15),
+      big_a: createInitialRelationship(15, 15),
+      gia: createInitialRelationship(5, 10),
+      jj: createInitialRelationship(5, 10),
+      big_j: createInitialRelationship(15, 15),
+      melody: createInitialRelationship(15, 15)
+    },
+    bookings: [],
+    attendedOutings: [],
+    flags: {
+      group_left: false,
+      'jj.mun_pending': false,
+      'jj.mun_accepted': false,
+      'jj.mun_declined': false
+    },
+    completedScenes: {},
+    sceneCooldownUntilDay: {},
+    dreamLastShownDay: {},
+    lastDreamNightDay: 0,
+    completedActionIds: [],
+    calendar: {
+      settledEventIds: [],
+      attendedEventIds: [],
+      missedEventIds: [],
+      declinedEventIds: [],
+      acceptedInvitationIds: [],
+      customEvents: [],
+      rescheduledOverrides: {},
+      lastEvaluatedMinute: 420,
+      missedMajorCountByDay: {},
+      remindersSeen: []
+    },
+    activeScene: null,
+    messages: {
+      groupMembers: ['hsiabo', ...BRO_CHARACTER_IDS],
+      groupLeftDay: null,
+      war1Day: null,
+      war2Day: null,
+      threads: {
+        boys_group: {
+          id: 'boys_group',
+          title: '9人男生群組 (The Boys)',
+          type: 'group',
+          participantIds: ['hsiabo', ...BRO_CHARACTER_IDS],
+          unreadCount: 1,
+          messages: [
+            {
+              id: 'm_init_boys',
+              senderId: 'bro_01',
+              senderName: 'Bro 01',
+              text: '明天又要早八了，大家記得設鬧鐘，別又遲到 🤔',
+              virtualMinute: 420,
+              isPlayer: false
+            }
+          ]
+        },
+        vex_team: {
+          id: 'vex_team',
+          title: 'VEX 機器人戰隊群',
+          type: 'vex',
+          participantIds: ['hsiabo', 'bro_01', 'bro_02', 'bro_03'],
+          unreadCount: 1,
+          messages: [
+            {
+              id: 'm_init_vex',
+              senderId: 'bro_02',
+              senderName: 'Bro 02',
+              text: '隊長 Hsiabo，週四放學 VEX 實驗室見！週六有練習賽。',
+              virtualMinute: 420,
+              isPlayer: false
+            }
+          ]
+        },
+        dm_qvb: {
+          id: 'dm_qvb',
+          title: 'QVB',
+          type: 'private',
+          participantIds: ['hsiabo', 'qvb'],
+          unreadCount: 0,
+          messages: []
+        },
+        dm_big_c: {
+          id: 'dm_big_c',
+          title: 'Big C',
+          type: 'private',
+          participantIds: ['hsiabo', 'big_c'],
+          unreadCount: 0,
+          messages: []
+        },
+        dm_big_a: {
+          id: 'dm_big_a',
+          title: 'Big A',
+          type: 'private',
+          participantIds: ['hsiabo', 'big_a'],
+          unreadCount: 0,
+          messages: []
+        },
+        dm_gia: {
+          id: 'dm_gia',
+          title: 'Gia',
+          type: 'private',
+          participantIds: ['hsiabo', 'gia'],
+          unreadCount: 0,
+          messages: []
+        },
+        dm_jj: {
+          id: 'dm_jj',
+          title: 'JJ',
+          type: 'private',
+          participantIds: ['hsiabo', 'jj'],
+          unreadCount: 0,
+          messages: []
+        },
+        dm_big_j: {
+          id: 'dm_big_j',
+          title: 'Big J（日本）',
+          type: 'private',
+          participantIds: ['hsiabo', 'big_j'],
+          unreadCount: 1,
+          messages: [
+            {
+              id: 'm_init_big_j',
+              senderId: 'big_j',
+              senderName: 'Big J',
+              text: 'Hsiabo 你開學第一天醒了嗎？問題來了：你今天打算認真上課還是偷看書？',
+              virtualMinute: 420,
+              isPlayer: false
+            }
+          ]
+        },
+        dm_melody: {
+          id: 'dm_melody',
+          title: 'Melody（日本）',
+          type: 'private',
+          participantIds: ['hsiabo', 'melody'],
+          unreadCount: 1,
+          messages: [
+            {
+              id: 'm_init_melody',
+              senderId: 'melody',
+              senderName: 'Melody',
+              text: '星旅每日任務重置囉，今天目標存多少虛擬星瓊？',
+              virtualMinute: 420,
+              isPlayer: false
+            }
+          ]
+        }
+      }
+    },
+    inventory: {
+      ownedMemoryIds: [],
+      shelfPlacements: {}
+    },
+    hsiabopedia: {
+      qvbMentions: 0,
+      secretBookMinutes: 0,
+      bookDenials: 0,
+      annotationMinutesTotal: 0,
+      headScratches: 0,
+      deadlinesMetOnTime: 0,
+      vexWins: 0,
+      munConferencesCompleted: 0,
+      munAwards: 0,
+      maxStellarJade: 1600,
+      fictional648Purchases: 0,
+      groupWarsCompleted: 0,
+      groupRejoins: 0,
+      consecutiveBeforeMidnightSleeps: 0,
+      lastSleepBeforeMidnightDay: 0,
+      consecutiveDaysAllMajorCommitments: 0,
+      japanTripsCompleted: 0,
+      hsrPlayedTodayDay: 0,
+      majorSocialConflictTodayDay: 0,
+      weekendMaxAnnotationMinutes: 0
+    },
+    daySummary: {
+      day: 1,
+      eventsAttended: [],
+      eventsMissed: [],
+      notes: ['Day 1 開始：整理書包準備去上學。'],
+      lastDreamSceneId: null
+    },
+    autopilot: {
+      enabled: false,
+      reserveFreeMinutes: GAMEPLAY_CONFIG.autopilot.reserveFreeMinutes,
+      sleepBeforeMinute: GAMEPLAY_CONFIG.autopilot.sleepBeforeMinute,
+      pauseReason: null,
+      plannedQueue: []
+    },
+    qaConfig: {
+      fictionalRomanceEnabled:
+        options?.fictionalRomanceEnabled ??
+        GAMEPLAY_CONFIG.relationships.fictionalRomanceEnabledReleaseDefault,
+      giaFictionalPeerApproved:
+        options?.giaFictionalPeerApproved ??
+        GAMEPLAY_CONFIG.relationships.giaFictionalPeerApprovedReleaseDefault,
+      isQaFixture: false
+    },
+    diagnostics: []
+  };
+
+  if (options?.startWithIntroScene !== false) {
+    const started = startScene(baseState, 'common.01', {
+      actionId: 'd01.intro',
+      sourceTrigger: 'new_game'
+    });
+    if (started.started) {
+      return {
+        ...started.state,
+        calendar: {
+          ...started.state.calendar,
+          attendedEventIds: ['d01.intro'],
+          settledEventIds: ['d01.intro']
+        }
+      };
+    }
+  }
+
+  return baseState;
+}
+
+export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
+  const mod = getMinuteOfDay(state.virtualMinute);
+  const day = getDayIndex(state.virtualMinute);
+  const parts = getVirtualDateParts(state.virtualMinute);
+  const isSchoolHours = !parts.isSchoolVacation && !parts.isWeekend && mod >= 460 && mod <= 950;
+  const isLunch = isSchoolHours && mod >= 720 && mod < 780;
+  const isVexLabTime = !parts.isSchoolVacation && parts.weekdayIndex === 4 && mod >= 960 && mod <= 1095;
+  const isVexScrimmage = day === 6 && mod >= 520 && mod <= 750;
+  const isVexRegional = (day === 13 || (day > 30 && (day - 13) % 28 === 0)) && mod >= 470 && mod <= 1020;
+  const isMunDays = (day === 20 || day === 21) && state.munState.registered && mod >= 470 && mod <= 1020;
+
+  const list: NpcScheduleInfo[] = [];
+
+  // School classmates: qvb, big_c, big_a
+  const schoolGirls: Array<{ id: CharacterId; cell: [number, number] }> = [
+    { id: 'qvb', cell: [4, 2] },
+    { id: 'big_c', cell: [6, 2] },
+    { id: 'big_a', cell: [8, 2] }
+  ];
+
+  for (const g of schoolGirls) {
+    let mapId: string | null = null;
+    let cell: [number, number] | null = null;
+    let pose = 'stand';
+    let activityLabel = '校外日常行程（私人時間）';
+
+    if (isLunch) {
+      mapId = 'cafeteria';
+      cell = [g.cell[0], 5];
+      pose = 'sit';
+      activityLabel = '在學生餐廳吃午餐';
+    } else if (isSchoolHours) {
+      mapId = 'classroom';
+      cell = g.cell;
+      pose = 'sit';
+      activityLabel = '在教室上課 / 課間休息';
+    } else if (!parts.isWeekend && !parts.isSchoolVacation && mod > 950 && mod <= 1050) {
+      mapId = g.id === 'qvb' ? 'school_library' : 'courtyard';
+      cell = g.id === 'qvb' ? [5, 5] : [10, 8];
+      pose = 'stand';
+      activityLabel = g.id === 'qvb' ? '在圖書館自習' : '放學經過中庭';
+    }
+
+    // Check active booking override
+    const activeBooking = state.bookings.find(
+      (b) => b.confirmed && b.character === g.id && b.scheduledDay === day && Math.abs(mod - b.scheduledMinute) <= 60
+    );
+    if (activeBooking) {
+      mapId = activeBooking.location;
+      cell = [6, 5];
+      pose = 'stand';
+      activityLabel = `等待與 Hsiabo 赴約 (${activeBooking.location})`;
+    }
+
+    list.push({
+      characterId: g.id,
+      displayName: CHARACTER_BY_ID[g.id]?.displayName ?? g.id,
+      mapId,
+      cell,
+      pose,
+      activityLabel,
+      availableForTalk: mapId === state.currentMapId,
+      knownAvailabilityWindow: '平日 08:00–16:30 校內，其餘時間可透過手機聯絡'
+    });
+  }
+
+  // Gia & JJ (cross-school)
+  for (const crossId of ['gia', 'jj'] as const) {
+    let mapId: string | null = null;
+    let cell: [number, number] | null = null;
+    let activityLabel = '他校上課中（可透過手機聯絡）';
+    if (isVexScrimmage || isVexRegional) {
+      mapId = 'vex_venue';
+      cell = crossId === 'gia' ? [10, 7] : [12, 7];
+      activityLabel = '參與 VEX 跨校交流／比賽';
+    } else if (crossId === 'jj' && isMunDays) {
+      mapId = 'mun_venue';
+      cell = [11, 8];
+      activityLabel = 'MUN 模擬聯合國會場';
+    } else if (crossId === 'jj' && state.munState.registered && (day === 10 || day === 17) && mod >= 960 && mod <= 1100) {
+      mapId = 'school_library';
+      cell = [7, 5];
+      activityLabel = '圖書館 MUN 雙人代表行前準備';
+    } else if (isVexLabTime && crossId === 'gia') {
+      mapId = 'vex_lab';
+      cell = [7, 5];
+      activityLabel = '跨校 VEX 技術交流';
+    }
+
+    const activeBooking = state.bookings.find(
+      (b) => b.confirmed && b.character === crossId && b.scheduledDay === day && Math.abs(mod - b.scheduledMinute) <= 60
+    );
+    if (activeBooking) {
+      mapId = activeBooking.location;
+      cell = [7, 5];
+      activityLabel = `跨校赴約 (${activeBooking.location})`;
+    }
+
+    list.push({
+      characterId: crossId,
+      displayName: CHARACTER_BY_ID[crossId]?.displayName ?? crossId,
+      mapId,
+      cell,
+      pose: 'stand',
+      activityLabel,
+      availableForTalk: mapId === state.currentMapId,
+      knownAvailabilityWindow:
+        crossId === 'gia'
+          ? '跨校 VEX 賽事、週四實驗室或假日預約見面'
+          : 'VEX 賽事、MUN 準備期間或假日預約見面'
+    });
+  }
+
+  // Big J & Melody (Japan / remote)
+  for (const jpId of ['big_j', 'melody'] as const) {
+    let mapId: string | null = null;
+    let cell: [number, number] | null = null;
+    let activityLabel = '目前在日本，透過手機／通話保持聯繫';
+    if (state.inJapan) {
+      mapId = jpId === 'big_j' ? 'japan_riverside' : 'japan_station';
+      cell = [6, 5];
+      activityLabel = '日本當地同行見面';
+    }
+    list.push({
+      characterId: jpId,
+      displayName: CHARACTER_BY_ID[jpId]?.displayName ?? jpId,
+      mapId,
+      cell,
+      pose: 'stand',
+      activityLabel,
+      availableForTalk: mapId === state.currentMapId,
+      knownAvailabilityWindow: state.inJapan ? '日本旅遊期間可實體見面' : '遠端手機聊天，赴日後可實體見面'
+    });
+  }
+
+  // 8 Bros
+  BRO_CHARACTER_IDS.forEach((broId, idx) => {
+    let mapId: string | null = null;
+    let cell: [number, number] | null = null;
+    let activityLabel = '校外休息';
+    if (isLunch) {
+      mapId = 'cafeteria';
+      cell = [3 + (idx % 4) * 2, 7 + Math.floor(idx / 4)];
+      activityLabel = '與男生群在餐廳吃午餐';
+    } else if (isSchoolHours) {
+      mapId = 'classroom';
+      cell = [2 + (idx % 4) * 2, 4 + Math.floor(idx / 4) * 2];
+      activityLabel = '在教室座位上課';
+    } else if (isVexLabTime && idx < 4) {
+      mapId = 'vex_lab';
+      cell = [3 + idx * 2, 6];
+      activityLabel = 'VEX 社團集訓';
+    } else if ((isVexScrimmage || isVexRegional) && idx < 4) {
+      mapId = 'vex_venue';
+      cell = [8 + idx * 2, 9];
+      activityLabel = 'VEX 比賽隊友';
+    }
+
+    list.push({
+      characterId: broId,
+      displayName: CHARACTER_BY_ID[broId]?.displayName ?? broId,
+      mapId,
+      cell,
+      pose: isSchoolHours ? 'sit' : 'stand',
+      activityLabel,
+      availableForTalk: mapId === state.currentMapId,
+      knownAvailabilityWindow: '平日校內 / VEX 社團時間'
+    });
+  });
+
+  return list;
+}
+
+function finalizeResult(
+  prevState: GameState,
+  nextState: GameState,
+  meta: AccountMeta,
+  message: string,
+  extraNotifications: string[] = [],
+  triggeredSceneId?: string,
+  newlyAwardedMemoryId?: string
+): { result: CommandResult; meta: AccountMeta } {
+  const updatedState: GameState = {
+    ...nextState,
+    updatedAtIso: new Date().toISOString(),
+    revision: prevState.revision + 1
+  };
+  updatedState.hsiabopedia = {
+    ...updatedState.hsiabopedia,
+    maxStellarJade: Math.max(updatedState.hsiabopedia.maxStellarJade, updatedState.player.stellarJade)
+  };
+
+  const ach = evaluateAchievements(updatedState, meta);
+  let nextMeta = ach.meta;
+  if (newlyAwardedMemoryId && !nextMeta.unlockedMemoryIds.includes(newlyAwardedMemoryId)) {
+    nextMeta = {
+      ...nextMeta,
+      unlockedMemoryIds: [...nextMeta.unlockedMemoryIds, newlyAwardedMemoryId]
+    };
+  }
+
+  return {
+    meta: nextMeta,
+    result: {
+      state: updatedState,
+      ok: true,
+      message,
+      triggeredSceneId,
+      unlockedAchievements: ach.newlyUnlocked,
+      newlyAwardedMemoryId,
+      notifications: extraNotifications
+    }
+  };
+}
+
+function adjustEnergy(state: GameState, rawDelta: number): number {
+  const mult = GAMEPLAY_CONFIG.difficulty[state.difficulty].energyCost;
+  const delta = rawDelta < 0 ? Math.round(rawDelta * mult) : rawDelta;
+  return Math.max(0, Math.min(GAMEPLAY_CONFIG.player.energyMax, state.player.energy + delta));
+}
+
+function chargeTwd(
+  state: GameState,
+  amountTwd: number,
+  label: string
+): { state: GameState; ok: boolean; error?: string; warning?: string } {
+  if (amountTwd <= 0) return { state, ok: true };
+  if (state.player.cashTwd >= amountTwd) {
+    return {
+      ok: true,
+      state: {
+        ...state,
+        player: {
+          ...state.player,
+          cashTwd: state.player.cashTwd - amountTwd,
+          walletHistory: [
+            {
+              id: `tx_${state.virtualMinute}_${state.rngCounter}`,
+              virtualMinute: state.virtualMinute,
+              label,
+              amountTwd: -amountTwd,
+              method: 'cash'
+            },
+            ...state.player.walletHistory.slice(0, 49)
+          ]
+        }
+      }
+    };
+  }
+
+  const cap = GAMEPLAY_CONFIG.player.monthlyCardBudgetTwd;
+  if (!state.player.cardRestricted && state.player.cardSpentThisMonthTwd + amountTwd <= cap) {
+    const newSpent = state.player.cardSpentThisMonthTwd + amountTwd;
+    const warning =
+      newSpent >= cap * GAMEPLAY_CONFIG.player.cardWarningFraction
+        ? `模擬副卡本月累計消費 NT$${newSpent}/${cap}，已超過 80% 警戒！`
+        : undefined;
+    return {
+      ok: true,
+      warning,
+      state: {
+        ...state,
+        player: {
+          ...state.player,
+          cardSpentThisMonthTwd: newSpent,
+          walletHistory: [
+            {
+              id: `tx_${state.virtualMinute}_${state.rngCounter}`,
+              virtualMinute: state.virtualMinute,
+              label: `${label} (模擬副卡)`,
+              amountTwd: -amountTwd,
+              method: 'card'
+            },
+            ...state.player.walletHistory.slice(0, 49)
+          ]
+        }
+      }
+    };
+  }
+
+  return {
+    ok: false,
+    state,
+    error: `現金與模擬副卡額度不足（需要 NT$${amountTwd}）`
+  };
+}
+
+export function movePlayerToMap(
+  state: GameState,
+  meta: AccountMeta,
+  targetMapId: string,
+  spawnCell: [number, number],
+  options?: { isPortalWalk?: boolean }
+): { result: CommandResult; meta: AccountMeta } {
+  if (state.worldlineEnded) {
+    return {
+      meta,
+      result: { state, ok: false, message: '目前時間線已完結，請開啟新遊戲、載入存檔或進入 NG+。', notifications: [] }
+    };
+  }
+  const travelMin = options?.isPortalWalk ? 0 : estimateTravelMinutes(state.currentMapId, targetMapId);
+  let nextState: GameState = {
+    ...state,
+    currentMapId: targetMapId,
+    playerCell: spawnCell
+  };
+
+  const notifications: string[] = [];
+  if (travelMin > 0) {
+    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + travelMin);
+    nextState = adv.state;
+    notifications.push(...adv.notifications);
+  }
+
+  // Trigger common arrival scenes when arriving at school, home, or VEX venue for the first time
+  let triggeredSceneId: string | undefined;
+  const campusMaps = ['school_gate', 'classroom', 'corridor', 'courtyard'];
+  if (
+    campusMaps.includes(targetMapId) &&
+    !nextState.completedScenes['common.02'] &&
+    evaluateConditions(nextState, SCENES_BY_ID['common.02'].conditions)
+  ) {
+    const started = startScene(nextState, 'common.02', { sourceTrigger: 'school_arrival' });
+    if (started.started) {
+      nextState = started.state;
+      nextState.calendar = {
+        ...nextState.calendar,
+        attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, 'd01.arrival'])],
+        settledEventIds: [...new Set([...nextState.calendar.settledEventIds, 'd01.arrival'])]
+      };
+      triggeredSceneId = 'common.02';
+    }
+  } else if (
+    targetMapId === 'bedroom' &&
+    nextState.completedScenes['common.02'] &&
+    !nextState.completedScenes['common.09'] &&
+    getMinuteOfDay(nextState.virtualMinute) >= 950
+  ) {
+    const started = startScene(nextState, 'common.09', { sourceTrigger: 'home_arrival' });
+    if (started.started) {
+      nextState = started.state;
+      nextState.calendar = {
+        ...nextState.calendar,
+        attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, 'd01.home'])],
+        settledEventIds: [...new Set([...nextState.calendar.settledEventIds, 'd01.home'])]
+      };
+      triggeredSceneId = 'common.09';
+    }
+  } else if (targetMapId === 'vex_venue' && !nextState.completedScenes['common.11']) {
+    const started = startScene(nextState, 'common.11', { sourceTrigger: 'vex_arrival' });
+    if (started.started) {
+      nextState = started.state;
+      nextState.calendar = {
+        ...nextState.calendar,
+        attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, 'd06.scrimmage'])],
+        settledEventIds: [...new Set([...nextState.calendar.settledEventIds, 'd06.scrimmage'])]
+      };
+      triggeredSceneId = 'common.11';
+    }
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    travelMin > 0 ? `移動至 ${targetMapId}（交通耗時 ${travelMin} 分鐘）` : `進入 ${targetMapId}`,
+    notifications,
+    triggeredSceneId
+  );
+}
+
+export function waitMinutes(
+  state: GameState,
+  meta: AccountMeta,
+  minutes: number
+): { result: CommandResult; meta: AccountMeta } {
+  const dur = Math.max(1, Math.round(minutes));
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + dur);
+  return finalizeResult(state, adv.state, meta, `等待了 ${dur} 分鐘`, adv.notifications);
+}
+
+export function attendClassAction(
+  state: GameState,
+  meta: AccountMeta,
+  event: ResolvedCalendarEvent
+): { result: CommandResult; meta: AccountMeta } {
+  if (state.calendar.attendedEventIds.includes(event.id)) {
+    return {
+      meta,
+      result: { state, ok: false, message: '這堂課已經上過了，不會重複扣時或重複計分。', notifications: [] }
+    };
+  }
+  const travelMin = estimateTravelMinutes(state.currentMapId, event.location ?? 'classroom');
+  const finishMin = state.virtualMinute + travelMin + event.durationMinutes;
+  let nextState: GameState = {
+    ...state,
+    currentMapId: event.location ?? 'classroom'
+  };
+
+  const diffEff = GAMEPLAY_CONFIG.difficulty[state.difficulty].studyEfficiency;
+  const energyFactor = state.player.energy >= 50 ? 1 : state.player.energy >= 25 ? 0.8 : 0.6;
+  const skillGain = Math.max(1, Math.round(2 * diffEff * energyFactor));
+
+  const subj = event.subject ?? 'math';
+  const skills = { ...nextState.player.skills };
+  if (subj === 'math' || subj === 'physics' || subj === 'chemistry') {
+    skills.stem = clamp0to100(skills.stem + skillGain);
+  } else if (subj === 'english' || subj === 'vocabulary' || subj === 'history') {
+    skills.english = clamp0to100(skills.english + skillGain);
+  } else {
+    skills.discipline = clamp0to100(skills.discipline + 1);
+  }
+
+  nextState = {
+    ...nextState,
+    player: {
+      ...nextState.player,
+      energy: adjustEnergy(nextState, -GAMEPLAY_CONFIG.actions.class.energyCost),
+      skills
+    },
+    academicReview: {
+      ...nextState.academicReview,
+      attendanceTotalThisWeek: nextState.academicReview.attendanceTotalThisWeek + 1
+    },
+    calendar: {
+      ...nextState.calendar,
+      attendedEventIds: [...nextState.calendar.attendedEventIds, event.id],
+      settledEventIds: [...nextState.calendar.settledEventIds, event.id]
+    }
+  };
+
+  const adv = advanceClockWithBoundaries(nextState, finishMin, { justCompletedEventId: event.id });
+  nextState = adv.state;
+  const notes = [...adv.notifications];
+
+  // Check embedded class overlays (Day 2 Literature 43 -> common.05, Day 3 Rizz -> common.07)
+  let triggeredSceneId: string | undefined;
+  const day = getDayIndex(state.virtualMinute);
+  const overlays = getEventsForDay(nextState, day).filter(
+    (e) =>
+      e.kind === 'class_overlay' &&
+      !nextState.calendar.attendedEventIds.includes(e.id) &&
+      e.absStartMinute >= state.virtualMinute &&
+      e.absStartMinute <= finishMin
+  );
+  for (const ov of overlays) {
+    nextState.calendar = {
+      ...nextState.calendar,
+      attendedEventIds: [...nextState.calendar.attendedEventIds, ov.id],
+      settledEventIds: [...nextState.calendar.settledEventIds, ov.id]
+    };
+    if (ov.sceneId && !nextState.completedScenes[ov.sceneId]) {
+      const started = startScene(nextState, ov.sceneId, {
+        externalTransaction: true,
+        sourceTrigger: ov.sceneId === 'common.05' ? 'literature_grade' : 'rizz_tutorial'
+      });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = ov.sceneId;
+      }
+    }
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `完成課程：${event.title}（${event.durationMinutes} 分鐘，技能 +${skillGain}）`,
+    notes,
+    triggeredSceneId
+  );
+}
+
+export function commitRizzResult(
+  state: GameState,
+  meta: AccountMeta,
+  payload: {
+    classEventId: string;
+    targetCharacter: CharacterId;
+    score: number;
+    misses: number;
+    simulated?: boolean;
+  }
+): { result: CommandResult; meta: AccountMeta } {
+  if (state.rizzDoneClassIds.includes(payload.classEventId)) {
+    return {
+      meta,
+      result: { state, ok: false, message: '本堂課已經練習過回頭察看，不能重複領取 Rizz 獎勵。', notifications: [] }
+    };
+  }
+  const mult = GAMEPLAY_CONFIG.difficulty[state.difficulty].rizzReward;
+  const rawGain = payload.simulated
+    ? Math.max(1, Math.round((payload.score / 25) * 0.7))
+    : Math.max(1, Math.round((payload.score / 20) * mult));
+
+  const nextState: GameState = {
+    ...state,
+    rizzDoneClassIds: [...state.rizzDoneClassIds, payload.classEventId],
+    player: {
+      ...state.player,
+      energy: adjustEnergy(state, -GAMEPLAY_CONFIG.actions.rizzOverlay.energyCost),
+      rizz: Math.min(200, state.player.rizz + rawGain),
+      skills: {
+        ...state.player.skills,
+        social: clamp0to100(state.player.skills.social + 1)
+      }
+    }
+  };
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `完成課堂 Rizz 觀察（得分 ${payload.score}，Rizz +${rawGain}${payload.simulated ? ' · 模擬不計榜' : ''}）`
+  );
+}
+
+export function buildVocabQuizSession(
+  state: GameState,
+  options: { classEventId?: string; isGraded: boolean; untimed: boolean }
+): ActiveQuizSession {
+  const day = getDayIndex(state.virtualMinute);
+  const eligibleWords = VOCAB_WORDS.filter((w) => w.gradedEligible);
+  const seed = hashString(`${state.rngSeed}:${day}:${state.vocab.quizCount}`);
+  const pickedWords = shuffleWithSeed(eligibleWords, seed).slice(0, 10);
+
+  // 5 en_to_zh, 3 zh_to_en, 2 spelling from 10 distinct words
+  const questionIds: string[] = [];
+  pickedWords.forEach((w, idx) => {
+    const qType = idx < 5 ? 'en_to_zh' : idx < 8 ? 'zh_to_en' : 'spelling';
+    const q = VOCAB_QUESTIONS.find((item) => item.wordId === w.id && item.type === qType);
+    if (q) questionIds.push(q.id);
+  });
+
+  // Fictional ask-behind event only once per timeline in classroom quiz
+  const askBehindEligible =
+    options.isGraded &&
+    !state.completedScenes['quiz.refused'] &&
+    !state.completedScenes['quiz.helped'] &&
+    !state.completedScenes['quiz.reported'];
+
+  return {
+    id: options.classEventId ?? `practice_${day}_${state.vocab.quizCount}`,
+    day,
+    subject: 'vocabulary',
+    questionIds,
+    currentIndex: 0,
+    answers: {},
+    elapsedSecondsPerItem: {},
+    helpedUsed: false,
+    helpOutcome: 'none',
+    askBehindEligible,
+    untimed: options.untimed,
+    submitted: false,
+    score: null
+  };
+}
+
+export function startVocabQuizAction(
+  state: GameState,
+  meta: AccountMeta,
+  options: { classEventId?: string; isGraded: boolean; untimed: boolean }
+): { result: CommandResult; meta: AccountMeta } {
+  if (options.classEventId && state.vocab.classQuizDoneIds.includes(options.classEventId)) {
+    return {
+      meta,
+      result: { state, ok: false, message: '本節單字測驗已完成。', notifications: [] }
+    };
+  }
+  const session = buildVocabQuizSession(state, options);
+  const nextState: GameState = {
+    ...state,
+    vocab: {
+      ...state.vocab,
+      activeQuiz: session
+    }
+  };
+  return finalizeResult(state, nextState, meta, options.isGraded ? '開始隨堂英文單字測驗（10題）' : '開始單字自由練習（不計入成績）');
+}
+
+export function resolveVocabAskBehind(
+  state: GameState,
+  meta: AccountMeta,
+  choice: 'refuse' | 'help' | 'report'
+): { result: CommandResult; meta: AccountMeta } {
+  const quiz = state.vocab.activeQuiz;
+  if (!quiz) {
+    return { meta, result: { state, ok: false, message: '沒有進行中的單字測驗。', notifications: [] } };
+  }
+  let helpOutcome: ActiveQuizSession['helpOutcome'] = 'refused';
+  let lastOutcome: GameState['vocab']['lastOutcome'] = 'refused';
+  let sceneId = 'quiz.refused';
+  const nextAnswers = { ...quiz.answers };
+
+  if (choice === 'help') {
+    helpOutcome = 'helped';
+    lastOutcome = 'helped';
+    sceneId = 'quiz.helped';
+    // Abstract help fills at most 1 current item
+    const qId = quiz.questionIds[quiz.currentIndex];
+    const q = VOCAB_QUESTIONS.find((item) => item.id === qId);
+    if (q) {
+      nextAnswers[qId] = q.type === 'spelling' ? (q.answer ?? '') : (q.correctIndex ?? 0);
+    }
+  } else if (choice === 'report') {
+    helpOutcome = 'reported';
+    lastOutcome = 'reported';
+    sceneId = 'quiz.reported';
+  }
+
+  let nextState: GameState = {
+    ...state,
+    vocab: {
+      ...state.vocab,
+      lastOutcome,
+      activeQuiz: {
+        ...quiz,
+        askBehindEligible: false,
+        helpedUsed: choice === 'help',
+        helpOutcome,
+        answers: nextAnswers
+      }
+    }
+  };
+
+  if (choice === 'report') {
+    // Score zeroed on reported branch
+    const submitted = submitVocabQuizAction(nextState, meta, nextAnswers, true);
+    nextState = submitted.result.state;
+  }
+
+  const started = startScene(nextState, sceneId, {
+    externalTransaction: true,
+    sourceTrigger: choice === 'report' ? 'quiz_result' : 'quiz_help_result'
+  });
+  if (started.started) {
+    nextState = started.state;
+  }
+
+  return finalizeResult(state, nextState, meta, `處理考試詢問事件：${choice}`, [], sceneId);
+}
+
+export function submitVocabQuizAction(
+  state: GameState,
+  meta: AccountMeta,
+  answers: Record<string, string | number>,
+  isGraded: boolean
+): { result: CommandResult; meta: AccountMeta } {
+  const quiz = state.vocab.activeQuiz;
+  if (!quiz || quiz.submitted) {
+    return { meta, result: { state, ok: false, message: '無效或已提交的測驗。', notifications: [] } };
+  }
+
+  let correctCount = 0;
+  const seen = new Set(state.vocab.seenWordIds);
+  const wrong = new Set(state.vocab.wrongWordIds);
+  const mastered = new Set(state.vocab.masteredWordIds);
+
+  for (const qId of quiz.questionIds) {
+    const q = VOCAB_QUESTIONS.find((item) => item.id === qId);
+    if (!q) continue;
+    const word = VOCAB_WORDS_BY_ID[q.wordId];
+    if (!word || !word.gradedEligible) continue; // Never score flagged/excluded words
+    seen.add(q.wordId);
+
+    const ans = answers[qId];
+    let isRight = false;
+    if (q.type === 'spelling') {
+      const normalized = String(ans ?? '').trim().toLowerCase();
+      isRight = (q.acceptedAnswers ?? [q.answer ?? '']).some(
+        (a) => a.trim().toLowerCase() === normalized
+      );
+    } else {
+      isRight = ans === q.correctIndex;
+    }
+
+    if (isRight) {
+      correctCount++;
+      wrong.delete(q.wordId);
+      mastered.add(q.wordId);
+    } else {
+      wrong.add(q.wordId);
+      mastered.delete(q.wordId);
+    }
+  }
+
+  const finalScore = quiz.helpOutcome === 'reported' ? 0 : correctCount * 10;
+  const day = getDayIndex(state.virtualMinute);
+
+  let nextState: GameState = {
+    ...state,
+    vocab: {
+      ...state.vocab,
+      seenWordIds: Array.from(seen),
+      wrongWordIds: Array.from(wrong),
+      masteredWordIds: Array.from(mastered),
+      quizCount: state.vocab.quizCount + 1,
+      perfectQuizCount:
+        isGraded && finalScore === 100
+          ? state.vocab.perfectQuizCount + 1
+          : state.vocab.perfectQuizCount,
+      lastOutcome:
+        quiz.helpOutcome === 'reported'
+          ? 'reported'
+          : finalScore >= 80
+          ? 'high_score'
+          : state.vocab.lastOutcome,
+      activeQuiz: null,
+      classQuizDoneIds: isGraded ? [...state.vocab.classQuizDoneIds, quiz.id] : state.vocab.classQuizDoneIds
+    }
+  };
+
+  let triggeredSceneId: string | undefined;
+  if (isGraded) {
+    const nextEnglish = Math.round(nextState.player.grades.english * 0.6 + finalScore * 0.4);
+    const nextAvg = Math.round(
+      (nextState.player.grades.literature +
+        nextEnglish +
+        nextState.player.grades.math +
+        nextState.player.grades.physics +
+        nextState.player.grades.chemistry +
+        nextState.player.grades.history) /
+        6
+    );
+    nextState = {
+      ...nextState,
+      player: {
+        ...nextState.player,
+        energy: adjustEnergy(nextState, -GAMEPLAY_CONFIG.actions.vocabOverlay.energyCost),
+        skills: {
+          ...nextState.player.skills,
+          english: clamp0to100(nextState.player.skills.english + (finalScore >= 70 ? 2 : 1))
+        },
+        grades: {
+          ...nextState.player.grades,
+          english: nextEnglish,
+          average: nextAvg
+        },
+        gradeHistory: [
+          ...nextState.player.gradeHistory,
+          {
+            id: `vocab_${day}_${nextState.vocab.quizCount}`,
+            day,
+            subject: 'english',
+            score: finalScore,
+            source: 'vocab_quiz',
+            note: quiz.helpOutcome === 'reported' ? '考試回報事件歸零' : `答對 ${correctCount}/10 題`
+          }
+        ]
+      }
+    };
+
+    if (finalScore >= 90 && !nextState.completedScenes['quiz.good']) {
+      const started = startScene(nextState, 'quiz.good', {
+        externalTransaction: true,
+        sourceTrigger: 'quiz_result'
+      });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = 'quiz.good';
+      }
+    }
+  } else {
+    // Practice mode consumes 15m optional time without recording exam grade
+    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + 15);
+    nextState = adv.state;
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    isGraded ? `單字測驗提交完成：${finalScore} 分` : `單字練習完成：答對 ${correctCount}/10 題（不計入成績）`,
+    [],
+    triggeredSceneId
+  );
+}
+
+export function workAnnotationAction(
+  state: GameState,
+  meta: AccountMeta,
+  payload: { minutes: 30 | 60; selectedOptionIndex?: number; autoStudy?: boolean }
+): { result: CommandResult; meta: AccountMeta } {
+  const preview = previewAction(state, {
+    actionType: 'annotation',
+    label: '進行 Annotation 作業',
+    durationMinutes: payload.minutes,
+    energyDelta: -Math.round((GAMEPLAY_CONFIG.actions.annotation.energyCost * payload.minutes) / 60)
+  });
+  if (!preview.canExecute) {
+    return { meta, result: { state, ok: false, message: preview.blockedReason ?? '無法執行', notifications: [] } };
+  }
+
+  const parts = getVirtualDateParts(state.virtualMinute);
+  const diffEff = GAMEPLAY_CONFIG.difficulty[state.difficulty].studyEfficiency;
+  const energyFactor = state.player.energy >= 50 ? 1 : state.player.energy >= 25 ? 0.8 : 0.6;
+  const progressGain = Math.round(payload.minutes * diffEff * energyFactor);
+
+  let qualityDelta = 0;
+  let evidenceDelta = 0;
+  if (payload.autoStudy) {
+    qualityDelta = Math.round((state.player.skills.english * 0.15 + 3) * energyFactor);
+    evidenceDelta = Math.round((state.player.skills.discipline * 0.12 + 2) * energyFactor);
+  } else if (payload.selectedOptionIndex !== undefined) {
+    const item =
+      ANNOTATION_PRACTICE_ITEMS[
+        state.annotation.practiceIndex % ANNOTATION_PRACTICE_ITEMS.length
+      ];
+    const correct = payload.selectedOptionIndex === item.correctIndex;
+    qualityDelta = correct ? 12 : 4;
+    evidenceDelta = correct ? 14 : 5;
+  }
+
+  const sameWeekend = parts.isWeekend && parts.weekIndex === state.annotation.weekendWeekIndex;
+  const nextWeekendMins = parts.isWeekend
+    ? (sameWeekend ? state.annotation.weekendMinutesThisWeek : 0) + payload.minutes
+    : state.annotation.weekendMinutesThisWeek;
+
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + payload.minutes);
+  let nextState: GameState = {
+    ...adv.state,
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, preview.energyDelta),
+      skills: {
+        ...adv.state.player.skills,
+        english: clamp0to100(adv.state.player.skills.english + 1),
+        discipline: clamp0to100(adv.state.player.skills.discipline + 1)
+      }
+    },
+    annotation: {
+      ...adv.state.annotation,
+      workMinutesDone: adv.state.annotation.workMinutesDone + progressGain,
+      qualityScore: clamp0to100(adv.state.annotation.qualityScore + qualityDelta),
+      evidenceScore: clamp0to100(adv.state.annotation.evidenceScore + evidenceDelta),
+      practiceIndex: adv.state.annotation.practiceIndex + (payload.autoStudy ? 0 : 1),
+      weekendMinutesThisWeek: nextWeekendMins,
+      weekendWeekIndex: parts.isWeekend ? parts.weekIndex : adv.state.annotation.weekendWeekIndex
+    },
+    hsiabopedia: {
+      ...adv.state.hsiabopedia,
+      annotationMinutesTotal: adv.state.hsiabopedia.annotationMinutesTotal + payload.minutes,
+      weekendMaxAnnotationMinutes: parts.isWeekend
+        ? Math.max(adv.state.hsiabopedia.weekendMaxAnnotationMinutes, nextWeekendMins)
+        : adv.state.hsiabopedia.weekendMaxAnnotationMinutes
+    }
+  };
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `完成 ${payload.minutes} 分鐘 Annotation（進度 +${progressGain}m）`,
+    adv.notifications
+  );
+}
+
+export function submitAnnotationAction(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  if (state.annotation.submitted) {
+    return { meta, result: { state, ok: false, message: '本週 Annotation 已繳交。', notifications: [] } };
+  }
+  const day = getDayIndex(state.virtualMinute);
+  const compRatio = Math.min(
+    1,
+    state.annotation.workMinutesDone / Math.max(1, state.annotation.baseWorkMinutes)
+  );
+  const w = GAMEPLAY_CONFIG.annotation.gradeWeights;
+  const rawScore = Math.round(
+    Math.max(
+      0,
+      Math.min(
+        100,
+        compRatio * 100 * w.completion +
+          state.annotation.qualityScore * w.analysis +
+          state.annotation.evidenceScore * w.evidence
+      )
+    )
+  );
+
+  const isOnTime =
+    state.annotation.dueDay === null ||
+    state.virtualMinute <= toAbsoluteMinute(state.annotation.dueDay, state.annotation.dueMinute ?? 480);
+
+  const finalScore = isOnTime ? rawScore : Math.max(0, rawScore - 15);
+  const nextLit = Math.round(state.player.grades.literature * 0.4 + finalScore * 0.6);
+  const nextAvg = Math.round(
+    (nextLit +
+      state.player.grades.english +
+      state.player.grades.math +
+      state.player.grades.physics +
+      state.player.grades.chemistry +
+      state.player.grades.history) /
+      6
+  );
+
+  let nextState: GameState = {
+    ...state,
+    annotation: {
+      ...state.annotation,
+      submitted: true,
+      completedCount: state.annotation.completedCount + 1
+    },
+    player: {
+      ...state.player,
+      grades: {
+        ...state.player.grades,
+        literature: nextLit,
+        average: nextAvg
+      },
+      gradeHistory: [
+        ...state.player.gradeHistory,
+        {
+          id: `ann_sub_${day}_${state.annotation.completedCount}`,
+          day,
+          subject: 'literature',
+          score: finalScore,
+          source: 'annotation',
+          note: isOnTime ? '準時繳交 Annotation' : '補交 Annotation'
+        }
+      ]
+    },
+    hsiabopedia: {
+      ...state.hsiabopedia,
+      deadlinesMetOnTime: isOnTime
+        ? state.hsiabopedia.deadlinesMetOnTime + 1
+        : state.hsiabopedia.deadlinesMetOnTime
+    }
+  };
+
+  let triggeredSceneId: string | undefined;
+  if (
+    finalScore >= 80 &&
+    !nextState.completedScenes['academic.annotation_finished'] &&
+    SCENES_BY_ID['academic.annotation_finished']
+  ) {
+    const started = startScene(nextState, 'academic.annotation_finished', {
+      externalTransaction: true,
+      sourceTrigger: 'annotation_completed'
+    });
+    if (started.started) {
+      nextState = started.state;
+      triggeredSceneId = 'academic.annotation_finished';
+    }
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `Annotation 已繳交！得分 ${finalScore} 分（${isOnTime ? '準時' : '補交'}）`,
+    [],
+    triggeredSceneId
+  );
+}
+
+export function secretStudyAction(
+  state: GameState,
+  meta: AccountMeta,
+  minutes: 30 | 60
+): { result: CommandResult; meta: AccountMeta } {
+  const energyDelta = -Math.round((GAMEPLAY_CONFIG.actions.book.energyCost * minutes) / 60);
+  const preview = previewAction(state, {
+    actionType: 'book',
+    label: '偷偷讀書（Book 瘋了）',
+    durationMinutes: minutes,
+    energyDelta
+  });
+  if (!preview.canExecute) {
+    return { meta, result: { state, ok: false, message: preview.blockedReason ?? '體力不足', notifications: [] } };
+  }
+
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + minutes);
+  const prepGain = Math.round((6 * minutes) / 60);
+  const skillGain = Math.max(1, Math.round((2 * minutes) / 60));
+
+  const nextState: GameState = {
+    ...adv.state,
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, energyDelta),
+      secretPrepScore: Math.min(100, adv.state.player.secretPrepScore + prepGain),
+      skills: {
+        ...adv.state.player.skills,
+        stem: clamp0to100(adv.state.player.skills.stem + skillGain),
+        discipline: clamp0to100(adv.state.player.skills.discipline + 1)
+      }
+    },
+    hsiabopedia: {
+      ...adv.state.hsiabopedia,
+      secretBookMinutes: adv.state.hsiabopedia.secretBookMinutes + minutes
+    }
+  };
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `偷偷讀書 ${minutes} 分鐘（準備度 +${prepGain}，Book 瘋了累計 ${nextState.hsiabopedia.secretBookMinutes}m）`,
+    adv.notifications
+  );
+}
+
+export function vexPrepAction(
+  state: GameState,
+  meta: AccountMeta,
+  focus: 'mechanical' | 'autonomous' | 'driver' | 'team' | 'equipment' | 'full_team'
+): { result: CommandResult; meta: AccountMeta } {
+  const durMap = {
+    mechanical: 60,
+    autonomous: 90,
+    driver: 60,
+    team: 30,
+    equipment: 20,
+    full_team: 120
+  };
+  const duration = durMap[focus];
+  const energyDelta = -Math.max(5, Math.round((GAMEPLAY_CONFIG.actions.vexPractice.energyCost * duration) / 120));
+  const preview = previewAction(state, {
+    actionType: 'vex',
+    label: `VEX 練習 (${focus})`,
+    durationMinutes: duration,
+    targetMapId: 'vex_lab',
+    energyDelta
+  });
+  if (!preview.canExecute) {
+    return { meta, result: { state, ok: false, message: preview.blockedReason ?? '無法執行', notifications: [] } };
+  }
+
+  const adv = advanceClockWithBoundaries(state, preview.finishMinute);
+  const nextPrep = { ...adv.state.vexPrep };
+  if (focus === 'full_team') {
+    nextPrep.mechanical = clamp0to100(nextPrep.mechanical + 6);
+    nextPrep.autonomous = clamp0to100(nextPrep.autonomous + 6);
+    nextPrep.driver = clamp0to100(nextPrep.driver + 6);
+    nextPrep.team = clamp0to100(nextPrep.team + 8);
+    nextPrep.equipment = clamp0to100(nextPrep.equipment + 5);
+  } else {
+    nextPrep[focus] = clamp0to100(nextPrep[focus] + 10);
+  }
+
+  const readiness = Math.round(
+    (nextPrep.mechanical + nextPrep.autonomous + nextPrep.driver + nextPrep.team + nextPrep.equipment) / 5
+  );
+
+  // Mark any matching VEX calendar event on this day attended
+  const day = getDayIndex(state.virtualMinute);
+  const todayVexEv = getEventsForDay(adv.state, day).find(
+    (e) => (e.id.includes('.vex') || e.id.includes('.equipment')) && !adv.state.calendar.attendedEventIds.includes(e.id)
+  );
+
+  const nextState: GameState = {
+    ...adv.state,
+    currentMapId: 'vex_lab',
+    vexPrep: nextPrep,
+    resources: {
+      ...adv.state.resources,
+      vex_readiness: readiness,
+      vex_morale: clamp0to100(adv.state.resources.vex_morale + 5)
+    },
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, energyDelta),
+      skills: {
+        ...adv.state.player.skills,
+        robotics: clamp0to100(adv.state.player.skills.robotics + 3)
+      }
+    },
+    calendar: todayVexEv
+      ? {
+          ...adv.state.calendar,
+          attendedEventIds: [...adv.state.calendar.attendedEventIds, todayVexEv.id],
+          settledEventIds: [...adv.state.calendar.settledEventIds, todayVexEv.id]
+        }
+      : adv.state.calendar
+  };
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `VEX 訓練完成 (${focus}，戰隊準備度 ${readiness})`,
+    adv.notifications
+  );
+}
+
+export function commitVexMatchAction(
+  state: GameState,
+  meta: AccountMeta,
+  payload: { score: number; opponentScore: number; simulated: boolean; calendarEventId?: string }
+): { result: CommandResult; meta: AccountMeta } {
+  const won = payload.score > payload.opponentScore;
+  const day = getDayIndex(state.virtualMinute);
+  const matchingEv =
+    payload.calendarEventId ??
+    getEventsForDay(state, day).find((e) => e.location === 'vex_venue')?.id;
+
+  let nextState: GameState = {
+    ...state,
+    vexPrep: {
+      ...state.vexPrep,
+      matchesPlayed: state.vexPrep.matchesPlayed + 1,
+      matchesWon: won ? state.vexPrep.matchesWon + 1 : state.vexPrep.matchesWon
+    },
+    resources: {
+      ...state.resources,
+      vex_morale: clamp0to100(state.resources.vex_morale + (won ? 12 : -4))
+    },
+    hsiabopedia: {
+      ...state.hsiabopedia,
+      vexWins: won ? state.hsiabopedia.vexWins + 1 : state.hsiabopedia.vexWins
+    },
+    calendar: matchingEv
+      ? {
+          ...state.calendar,
+          attendedEventIds: [...new Set([...state.calendar.attendedEventIds, matchingEv])],
+          settledEventIds: [...new Set([...state.calendar.settledEventIds, matchingEv])]
+        }
+      : state.calendar
+  };
+
+  let triggeredSceneId: string | undefined;
+  if (!nextState.completedScenes['vex.debrief']) {
+    const started = startScene(nextState, 'vex.debrief', {
+      externalTransaction: true,
+      sourceTrigger: 'vex_match_finished'
+    });
+    if (started.started) {
+      nextState = started.state;
+      triggeredSceneId = 'vex.debrief';
+    }
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `VEX 賽果：我方 ${payload.score} vs 對手 ${payload.opponentScore}（${won ? '獲勝' : '落敗'}${payload.simulated ? ' · 模擬結算' : ''}）`,
+    [],
+    triggeredSceneId
+  );
+}
+
+export function munAction(
+  state: GameState,
+  meta: AccountMeta,
+  action: 'register' | 'research' | 'write_paper' | 'practice_speech' | 'attend_day1' | 'attend_day2' | 'aftermath'
+): { result: CommandResult; meta: AccountMeta } {
+  let nextState: GameState = { ...state };
+  const notes: string[] = [];
+  let triggeredSceneId: string | undefined;
+
+  if (action === 'register') {
+    if (state.flags['jj.mun_declined'] === true) {
+      return { meta, result: { state, ok: false, message: '先前已婉拒 JJ 的 MUN 邀請。', notifications: [] } };
+    }
+    if (nextState.completedScenes['jj.mun.01']) {
+      nextState.munState = { ...nextState.munState, registered: true };
+    } else {
+      nextState.flags = { ...nextState.flags, 'jj.mun_pending': true };
+      const started = startScene(nextState, 'jj.mun.01', { sourceTrigger: 'interaction' });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = 'jj.mun.01';
+      }
+      nextState.munState = { ...nextState.munState, registered: true };
+    }
+    return finalizeResult(state, nextState, meta, '已完成 MUN 雙人代表報名確認！', notes, triggeredSceneId);
+  }
+
+  if (!nextState.munState.registered) {
+    return { meta, result: { state, ok: false, message: '尚未完成 MUN 報名，無法進行此行動。', notifications: [] } };
+  }
+
+  if (action === 'research' || action === 'write_paper') {
+    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + 60);
+    nextState = adv.state;
+    notes.push(...adv.notifications);
+    const nextProgress = Math.min(100, nextState.munState.paperProgress + 50);
+    nextState.munState = {
+      ...nextState.munState,
+      paperProgress: nextProgress,
+      paperSubmitted: nextProgress >= 100
+    };
+    nextState.resources = {
+      ...nextState.resources,
+      mun_readiness: clamp0to100(nextState.resources.mun_readiness + 18)
+    };
+    nextState.player = {
+      ...nextState.player,
+      energy: adjustEnergy(nextState, -10),
+      skills: {
+        ...nextState.player.skills,
+        speaking: clamp0to100(nextState.player.skills.speaking + 2)
+      }
+    };
+    if (!nextState.completedScenes['jj.mun.02'] && nextState.flags['jj.mun_accepted'] === true) {
+      const started = startScene(nextState, 'jj.mun.02', {
+        externalTransaction: true,
+        sourceTrigger: 'mun_prep'
+      });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = 'jj.mun.02';
+      }
+    }
+    return finalizeResult(
+      state,
+      nextState,
+      meta,
+      nextState.munState.paperSubmitted ? 'MUN 立場文件已完成並繳交！' : `MUN 研究與撰寫進度 ${nextProgress}%`,
+      notes,
+      triggeredSceneId
+    );
+  }
+
+  if (action === 'practice_speech') {
+    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + 45);
+    nextState = adv.state;
+    notes.push(...adv.notifications);
+    nextState.munState = { ...nextState.munState, speechPracticed: true };
+    nextState.resources = {
+      ...nextState.resources,
+      mun_readiness: clamp0to100(nextState.resources.mun_readiness + 15),
+      mun_teamwork: clamp0to100(nextState.resources.mun_teamwork + 15)
+    };
+    nextState.player = {
+      ...nextState.player,
+      energy: adjustEnergy(nextState, -8),
+      skills: {
+        ...nextState.player.skills,
+        speaking: clamp0to100(nextState.player.skills.speaking + 3)
+      }
+    };
+    if (
+      !nextState.completedScenes['jj.mun.03'] &&
+      nextState.completedScenes['jj.mun.02']
+    ) {
+      const started = startScene(nextState, 'jj.mun.03', {
+        externalTransaction: true,
+        sourceTrigger: 'mun_prep'
+      });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = 'jj.mun.03';
+      }
+    }
+    return finalizeResult(state, nextState, meta, '完成 MUN 演講與雙代默契排練！', notes, triggeredSceneId);
+  }
+
+  if (action === 'attend_day1') {
+    const day = getDayIndex(nextState.virtualMinute);
+    if (day < 20) {
+      return { meta, result: { state, ok: false, message: 'MUN 第一天會議將於 Day 20 開幕。', notifications: [] } };
+    }
+    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + 240, {
+      justCompletedEventId: 'd20.mun1'
+    });
+    nextState = adv.state;
+    notes.push(...adv.notifications);
+    nextState.currentMapId = 'mun_venue';
+    nextState.calendar = {
+      ...nextState.calendar,
+      attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, 'd20.mun1'])],
+      settledEventIds: [...new Set([...nextState.calendar.settledEventIds, 'd20.mun1'])]
+    };
+
+    const isPrepared =
+      Boolean(nextState.completedScenes['jj.mun.03']) && nextState.munState.paperSubmitted;
+    const sceneToStart = isPrepared ? 'jj.mun.04' : 'mun.unprepared_arrival';
+    const started = startScene(nextState, sceneToStart, {
+      externalTransaction: true,
+      sourceTrigger: isPrepared ? 'mun_arrival' : 'mun_fallback'
+    });
+    if (started.started) {
+      nextState = started.state;
+      triggeredSceneId = sceneToStart;
+    }
+    return finalizeResult(
+      state,
+      nextState,
+      meta,
+      isPrepared ? '出席 MUN 第一天議程（充分準備）' : '出席 MUN 第一天議程（未完成全部準備，觸發現場應變）',
+      notes,
+      triggeredSceneId
+    );
+  }
+
+  if (action === 'attend_day2') {
+    const day = getDayIndex(nextState.virtualMinute);
+    if (day < 21) {
+      return { meta, result: { state, ok: false, message: 'MUN 第二天決議日將於 Day 21 舉行。', notifications: [] } };
+    }
+    const adv = advanceClockWithBoundaries(nextState, nextState.virtualMinute + 240, {
+      justCompletedEventId: 'd21.mun2'
+    });
+    nextState = adv.state;
+    notes.push(...adv.notifications);
+    nextState.currentMapId = 'mun_venue';
+    nextState.calendar = {
+      ...nextState.calendar,
+      attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, 'd21.mun2'])],
+      settledEventIds: [...new Set([...nextState.calendar.settledEventIds, 'd21.mun2'])]
+    };
+
+    const composite =
+      (nextState.resources.mun_readiness + nextState.resources.mun_teamwork) / 2 +
+      nextState.player.skills.speaking * 0.2;
+    const awardEarned = composite >= 65 && !nextState.munState.unpreparedFallbackUsed;
+    nextState.munState = {
+      ...nextState.munState,
+      conferenceCompleted: true,
+      awardEarned
+    };
+    nextState.hsiabopedia = {
+      ...nextState.hsiabopedia,
+      munConferencesCompleted: nextState.hsiabopedia.munConferencesCompleted + 1,
+      munAwards: awardEarned ? nextState.hsiabopedia.munAwards + 1 : nextState.hsiabopedia.munAwards
+    };
+
+    if (SCENES_BY_ID['jj.mun.06']) {
+      const started = startScene(nextState, 'jj.mun.06', {
+        externalTransaction: true,
+        sourceTrigger: 'mun_session'
+      });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = 'jj.mun.06';
+      }
+    }
+    return finalizeResult(
+      state,
+      nextState,
+      meta,
+      awardEarned ? 'MUN 圓滿閉幕並榮獲優良代表獎！' : 'MUN 議程圓滿完成！',
+      notes,
+      triggeredSceneId
+    );
+  }
+
+  // aftermath
+  if (SCENES_BY_ID['jj.mun.07'] && !nextState.completedScenes['jj.mun.07']) {
+    const started = startScene(nextState, 'jj.mun.07', {
+      externalTransaction: true,
+      sourceTrigger: 'mun_complete'
+    });
+    if (started.started) {
+      nextState = started.state;
+      triggeredSceneId = 'jj.mun.07';
+    }
+  }
+  return finalizeResult(state, nextState, meta, 'MUN 會後檢討', notes, triggeredSceneId);
+}
+
+export function hsrDailyAction(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const day = getDayIndex(state.virtualMinute);
+  if (state.player.hsrDailyDoneDay === day) {
+    return {
+      meta,
+      result: { state, ok: false, message: '今日星旅（Astral Journey）每日任務已完成！', notifications: [] }
+    };
+  }
+  const preview = previewAction(state, {
+    actionType: 'hsrDaily',
+    label: '星旅每日任務',
+    durationMinutes: GAMEPLAY_CONFIG.actions.hsrDaily.minutes,
+    energyDelta: -GAMEPLAY_CONFIG.actions.hsrDaily.energyCost
+  });
+  if (!preview.canExecute) {
+    return { meta, result: { state, ok: false, message: preview.blockedReason ?? '體力不足', notifications: [] } };
+  }
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + GAMEPLAY_CONFIG.actions.hsrDaily.minutes);
+  const nextJade = adv.state.player.stellarJade + GAMEPLAY_CONFIG.hsr.dailyJade;
+  const nextState: GameState = {
+    ...adv.state,
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, -GAMEPLAY_CONFIG.actions.hsrDaily.energyCost),
+      stellarJade: nextJade,
+      hsrDailyDoneDay: day,
+      hsrCollectionCount: adv.state.player.hsrCollectionCount + 1,
+      skills: {
+        ...adv.state.player.skills,
+        gaming: clamp0to100(adv.state.player.skills.gaming + 1)
+      }
+    },
+    hsiabopedia: {
+      ...adv.state.hsiabopedia,
+      hsrPlayedTodayDay: day
+    }
+  };
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `完成星旅每日任務：獲得 +${GAMEPLAY_CONFIG.hsr.dailyJade} 虛擬星瓊（目前 ${nextJade}）`,
+    adv.notifications
+  );
+}
+
+export function hsrSimulated648Action(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const cost = GAMEPLAY_CONFIG.hsr.simulatedPurchaseTwd;
+  const charged = chargeTwd(state, cost, '星旅虛構資源 648 禮包（模擬記帳，無真實付款）');
+  if (!charged.ok) {
+    return { meta, result: { state, ok: false, message: charged.error ?? '額度不足', notifications: [] } };
+  }
+  const day = getDayIndex(state.virtualMinute);
+  let nextState: GameState = {
+    ...charged.state,
+    player: {
+      ...charged.state.player,
+      stellarJade: charged.state.player.stellarJade + 6480,
+      fictional648Count: charged.state.player.fictional648Count + 1,
+      last648PurchaseDay: day,
+      hsrCollectionCount: charged.state.player.hsrCollectionCount + 2
+    },
+    hsiabopedia: {
+      ...charged.state.hsiabopedia,
+      fictional648Purchases: charged.state.hsiabopedia.fictional648Purchases + 1,
+      hsrPlayedTodayDay: day
+    }
+  };
+
+  if (nextState.player.cardSpentThisMonthTwd >= GAMEPLAY_CONFIG.player.monthlyCardBudgetTwd) {
+    nextState.player = { ...nextState.player, cardRestricted: true };
+  }
+
+  let triggeredSceneId: string | undefined;
+  if (
+    !nextState.completedScenes['wallet.648'] &&
+    evaluateConditions(nextState, SCENES_BY_ID['wallet.648'].conditions)
+  ) {
+    const started = startScene(nextState, 'wallet.648', {
+      externalTransaction: true,
+      sourceTrigger: 'simulated_purchase_648'
+    });
+    if (started.started) {
+      nextState = started.state;
+      triggeredSceneId = 'wallet.648';
+    }
+  }
+
+  const notes = charged.warning ? [charged.warning] : [];
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    '模擬單機記帳 +6480 虛擬星瓊（非真實交易）',
+    notes,
+    triggeredSceneId
+  );
+}
+
+export function eatMealAction(
+  state: GameState,
+  meta: AccountMeta,
+  paidCostTwd = 120
+): { result: CommandResult; meta: AccountMeta } {
+  const charged = chargeTwd(state, paidCostTwd, '校園／街區餐點');
+  if (!charged.ok) {
+    return { meta, result: { state, ok: false, message: charged.error ?? '餘額不足，可使用免費休息回復體力', notifications: [] } };
+  }
+  const adv = advanceClockWithBoundaries(charged.state, charged.state.virtualMinute + GAMEPLAY_CONFIG.actions.meal.minutes);
+  const nextState: GameState = {
+    ...adv.state,
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, -GAMEPLAY_CONFIG.actions.meal.energyCost) // negative cost = +15 energy
+    }
+  };
+  return finalizeResult(state, nextState, meta, `用餐完畢（體力 +15，NT$${paidCostTwd}）`, adv.notifications);
+}
+
+export function restNapAction(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + GAMEPLAY_CONFIG.actions.rest.minutes);
+  const nextState: GameState = {
+    ...adv.state,
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, -GAMEPLAY_CONFIG.actions.rest.energyCost)
+    }
+  };
+  return finalizeResult(state, nextState, meta, '免費小憩 30 分鐘（體力 +15）', adv.notifications);
+}
+
+export function sleepUntilMorningAction(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const mod = getMinuteOfDay(state.virtualMinute);
+  const curDay = getDayIndex(state.virtualMinute);
+  const wakeAbs = getNextWakeMinute(state.virtualMinute);
+  const sleepMinutes = wakeAbs - state.virtualMinute;
+  const sleepHours = sleepMinutes / 60;
+  const recovered = Math.round(sleepHours * GAMEPLAY_CONFIG.player.sleepRecoveryPerHour);
+
+  // Before midnight if sleeping between 19:00 and 23:59 on the current day
+  const isBeforeMidnight = mod >= 1140 && mod <= 1439;
+  const prevConsec = state.hsiabopedia.consecutiveBeforeMidnightSleeps;
+  const nextConsec =
+    isBeforeMidnight && (state.hsiabopedia.lastSleepBeforeMidnightDay === curDay - 1 || prevConsec === 0)
+      ? prevConsec + 1
+      : isBeforeMidnight
+      ? 1
+      : 0;
+
+  const adv = advanceClockWithBoundaries(state, wakeAbs);
+  let nextState: GameState = {
+    ...adv.state,
+    currentMapId: state.inJapan ? state.currentMapId : 'bedroom',
+    playerCell: [1, 10],
+    player: {
+      ...adv.state.player,
+      energy: Math.min(GAMEPLAY_CONFIG.player.energyMax, adv.state.player.energy + recovered)
+    },
+    hsiabopedia: {
+      ...adv.state.hsiabopedia,
+      consecutiveBeforeMidnightSleeps: nextConsec,
+      lastSleepBeforeMidnightDay: isBeforeMidnight ? curDay : adv.state.hsiabopedia.lastSleepBeforeMidnightDay
+    }
+  };
+
+  // Pick at most 1 eligible dream for tonight (seeded, 7-day cooldown)
+  let triggeredSceneId: string | undefined;
+  let nextMeta = meta;
+  const eligibleDreams = SPECIAL_RULES_CONFIG.dreams
+    .map((d) => d.sceneId)
+    .filter((id) => isDreamEligible(state, id));
+
+  if (eligibleDreams.length > 0) {
+    const picked = shuffleWithSeed(eligibleDreams, hashString(`${state.rngSeed}:${curDay}:dream`))[0];
+    nextState = {
+      ...nextState,
+      lastDreamNightDay: curDay,
+      dreamLastShownDay: { ...nextState.dreamLastShownDay, [picked]: curDay },
+      daySummary: { ...nextState.daySummary, lastDreamSceneId: picked }
+    };
+    const started = startScene(nextState, picked, {
+      externalTransaction: true,
+      sourceTrigger: SCENES_BY_ID[picked]?.trigger ?? 'sleep_dream'
+    });
+    if (started.started) {
+      nextState = started.state;
+      triggeredSceneId = picked;
+      if (!nextMeta.unlockedDreamIds.includes(picked)) {
+        nextMeta = { ...nextMeta, unlockedDreamIds: [...nextMeta.unlockedDreamIds, picked] };
+      }
+    }
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    nextMeta,
+    `睡到 07:00，回復體力 +${recovered}`,
+    adv.notifications,
+    triggeredSceneId
+  );
+}
+
+export function bookOutingOrDateAction(
+  state: GameState,
+  meta: AccountMeta,
+  payload: {
+    character: CharacterId;
+    sceneId: string;
+    day: number;
+    minuteOfDay: number;
+  }
+): { result: CommandResult; meta: AccountMeta } {
+  const catalogItem = OUTING_CATALOG.find((o) => o.sceneId === payload.sceneId);
+  const scene = SCENES_BY_ID[payload.sceneId];
+  if (!scene) {
+    return { meta, result: { state, ok: false, message: '找不到該活動場景', notifications: [] } };
+  }
+
+  const minutes = catalogItem?.minutes ?? scene.activity?.minutes ?? 90;
+  const costTwd = catalogItem?.costTwd ?? (scene.activity?.type === 'date' ? scene.activity.cost : 0);
+  const rizzMin = catalogItem?.rizzThreshold ?? (scene.activity?.type === 'date' ? scene.activity.rizzMin : 0);
+  const location = catalogItem?.location ?? (scene.activity?.type === 'date' ? scene.activity.location : 'cafe');
+
+  if (catalogItem?.requiresJapan && !state.inJapan) {
+    return { meta, result: { state, ok: false, message: '需於日本旅行期間才能預約此當地約會', notifications: [] } };
+  }
+  if (state.player.rizz < rizzMin) {
+    return { meta, result: { state, ok: false, message: `Rizz 不足（需要 ${rizzMin}，目前 ${state.player.rizz}）`, notifications: [] } };
+  }
+
+  const booking: PendingBooking = {
+    id: `bk_${payload.character}_${payload.sceneId}_${payload.day}`,
+    character: payload.character,
+    type: scene.trigger === 'date_confirmed' ? 'date' : scene.trigger === 'call_confirmed' ? 'call' : scene.trigger === 'meetup_confirmed' ? 'meetup' : 'outing',
+    location,
+    sceneId: payload.sceneId,
+    scheduledDay: payload.day,
+    scheduledMinute: payload.minuteOfDay,
+    durationMinutes: minutes,
+    costTwd,
+    rizzThreshold: rizzMin,
+    confirmed: true,
+    rescheduleCount: 0
+  };
+
+  const nextState: GameState = {
+    ...state,
+    bookings: [
+      ...state.bookings.filter((b) => b.sceneId !== payload.sceneId),
+      booking
+    ]
+  };
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `已預約與 ${CHARACTER_BY_ID[payload.character]?.displayName ?? payload.character} 前往 ${location}（Day ${payload.day}，費用將於赴約時結算）`
+  );
+}
+
+export function executeBookingAction(
+  state: GameState,
+  meta: AccountMeta,
+  bookingId: string
+): { result: CommandResult; meta: AccountMeta } {
+  const booking = state.bookings.find((b) => b.id === bookingId);
+  if (!booking) {
+    return { meta, result: { state, ok: false, message: '找不到該預約行程', notifications: [] } };
+  }
+  const targetMap = booking.type === 'call' ? state.currentMapId : booking.location;
+  const preview = previewAction(state, {
+    actionType: 'outing',
+    label: `赴約：${booking.location}`,
+    durationMinutes: booking.durationMinutes,
+    targetMapId: targetMap,
+    energyDelta: -10,
+    cashCostTwd: booking.costTwd
+  });
+  if (!preview.canExecute) {
+    return { meta, result: { state, ok: false, message: preview.blockedReason ?? '無法赴約', notifications: [] } };
+  }
+
+  const charged = chargeTwd(state, booking.costTwd, `與 ${booking.character} 外出 (${booking.location})`);
+  if (!charged.ok) {
+    return { meta, result: { state, ok: false, message: charged.error ?? '費用不足', notifications: [] } };
+  }
+
+  const adv = advanceClockWithBoundaries(charged.state, preview.finishMinute, {
+    justCompletedEventId: `booking.${booking.id}`
+  });
+  let nextState: GameState = {
+    ...adv.state,
+    currentMapId: targetMap,
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, -10)
+    }
+  };
+
+  const started = startScene(nextState, booking.sceneId, {
+    externalTransaction: true,
+    sourceTrigger: SCENES_BY_ID[booking.sceneId]?.trigger ?? 'outing_confirmed',
+    actionId: `outing_${booking.id}`
+  });
+  if (started.started) {
+    nextState = started.state;
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `前往 ${booking.location} 赴約（耗時 ${booking.durationMinutes} 分鐘，花費 NT$${booking.costTwd}）`,
+    adv.notifications,
+    booking.sceneId
+  );
+}
+
+export function cancelOrRescheduleBookingAction(
+  state: GameState,
+  meta: AccountMeta,
+  bookingId: string,
+  newSlot?: { day: number; minuteOfDay: number }
+): { result: CommandResult; meta: AccountMeta } {
+  const booking = state.bookings.find((b) => b.id === bookingId);
+  if (!booking) {
+    return { meta, result: { state, ok: false, message: '找不到預約', notifications: [] } };
+  }
+  if (newSlot) {
+    const nextState: GameState = {
+      ...state,
+      bookings: state.bookings.map((b) =>
+        b.id === bookingId
+          ? {
+              ...b,
+              scheduledDay: newSlot.day,
+              scheduledMinute: newSlot.minuteOfDay,
+              rescheduleCount: b.rescheduleCount + 1
+            }
+          : b
+      )
+    };
+    return finalizeResult(state, nextState, meta, `已改期至 Day ${newSlot.day}`);
+  }
+  const nextState: GameState = {
+    ...state,
+    bookings: state.bookings.filter((b) => b.id !== bookingId)
+  };
+  return finalizeResult(state, nextState, meta, '已主動取消預約（未扣除費用）');
+}
+
+export function declineCalendarEventAction(
+  state: GameState,
+  meta: AccountMeta,
+  eventId: string
+): { result: CommandResult; meta: AccountMeta } {
+  const nextState: GameState = {
+    ...state,
+    calendar: {
+      ...state.calendar,
+      declinedEventIds: [...new Set([...state.calendar.declinedEventIds, eventId])],
+      settledEventIds: [...new Set([...state.calendar.settledEventIds, eventId])]
+    }
+  };
+  return finalizeResult(state, nextState, meta, '已禮貌婉拒邀請（未扣除任何時間或費用）');
+}
+
+export function rescheduleCalendarEventAction(
+  state: GameState,
+  meta: AccountMeta,
+  eventId: string,
+  newDay: number,
+  newMinute: number
+): { result: CommandResult; meta: AccountMeta } {
+  const nextState: GameState = {
+    ...state,
+    calendar: {
+      ...state.calendar,
+      rescheduledOverrides: {
+        ...state.calendar.rescheduledOverrides,
+        [eventId]: { eventId, newDay, newMinute }
+      }
+    }
+  };
+  return finalizeResult(state, nextState, meta, `行事曆事件已改期至 Day ${newDay}`);
+}
+
+export function talkToNpcAction(
+  state: GameState,
+  meta: AccountMeta,
+  characterId: string,
+  actionKind: 'stage_chat' | 'route_next' | 'route_finale' | 'generic_chat' | 'claim_gift' | 'qvb_meme'
+): { result: CommandResult; meta: AccountMeta } {
+  if (characterId.startsWith('bro_') && actionKind === 'qvb_meme') {
+    const adv = advanceClockWithBoundaries(state, state.virtualMinute + 5);
+    const nextState: GameState = {
+      ...adv.state,
+      resources: {
+        ...adv.state.resources,
+        qvb_mentions: adv.state.resources.qvb_mentions + 1
+      },
+      hsiabopedia: {
+        ...adv.state.hsiabopedia,
+        qvbMentions: adv.state.hsiabopedia.qvbMentions + 1
+      }
+    };
+    return finalizeResult(
+      state,
+      nextState,
+      meta,
+      `對 ${characterId} 突兀地喊了一聲 QVB（累計 ${nextState.hsiabopedia.qvbMentions} 次）`,
+      adv.notifications
+    );
+  }
+
+  const charId = characterId as CharacterId;
+  if (!(CORE_ROMANCE_CANDIDATES as readonly string[]).includes(charId)) {
+    const adv = advanceClockWithBoundaries(state, state.virtualMinute + 5);
+    return finalizeResult(state, adv.state, meta, `與 ${CHARACTER_BY_ID[characterId]?.displayName ?? characterId} 簡短寒暄`, adv.notifications);
+  }
+
+  if (actionKind === 'claim_gift') {
+    const giftRes = applyMemoryGiftAcceptance(state, charId);
+    if (!giftRes.awardedMemoryId) {
+      return { meta, result: { state, ok: false, message: '目前沒有待領取的階段紀念品', notifications: [] } };
+    }
+    const item = MEMORIES_BY_ID[giftRes.awardedMemoryId];
+    return finalizeResult(
+      state,
+      giftRes.state,
+      meta,
+      `收到 ${CHARACTER_BY_ID[charId]?.displayName} 贈送的記憶紀念品：${item?.name ?? giftRes.awardedMemoryId}`,
+      [],
+      undefined,
+      giftRes.awardedMemoryId
+    );
+  }
+
+  if (actionKind === 'stage_chat') {
+    const pick = getEligibleStageChat(state, charId, evaluateConditions);
+    if (!pick.scene) {
+      return { meta, result: { state, ok: false, message: pick.blockedReason ?? '暫無可用對話', notifications: [] } };
+    }
+    const adv = advanceClockWithBoundaries(state, state.virtualMinute + GAMEPLAY_CONFIG.actions.chat.minutes);
+    const started = startScene(adv.state, pick.scene.id, {
+      externalTransaction: true,
+      sourceTrigger: pick.scene.trigger
+    });
+    if (!started.started) {
+      return { meta, result: { state, ok: false, message: started.error ?? '無法啟動對話', notifications: [] } };
+    }
+    return finalizeResult(state, started.state, meta, `進行對話：${pick.scene.title}`, adv.notifications, pick.scene.id);
+  }
+
+  if (actionKind === 'route_next' || actionKind === 'route_finale') {
+    const pick = getNextEligibleRouteChapter(state, charId, evaluateConditions, {
+      includeFinale: actionKind === 'route_finale'
+    });
+    if (!pick.scene) {
+      return {
+        meta,
+        result: {
+          state,
+          ok: false,
+          message: pick.blockedReason ?? '目前尚無可推進的主線章節（請確認前置對話或預約條件）',
+          notifications: []
+        }
+      };
+    }
+    // Check if mutual_interest requires fictional gate
+    if (pick.scene.id.endsWith('.mutual_interest')) {
+      const romCheck = canAcceptRomanceWith(state, charId);
+      if (!romCheck.allowed) {
+        return { meta, result: { state, ok: false, message: romCheck.reason ?? '戀愛線未開啟', notifications: [] } };
+      }
+    }
+    const adv = advanceClockWithBoundaries(state, state.virtualMinute + GAMEPLAY_CONFIG.actions.chat.minutes);
+    const started = startScene(adv.state, pick.scene.id, {
+      externalTransaction: true,
+      sourceTrigger: pick.scene.trigger
+    });
+    if (!started.started) {
+      return { meta, result: { state, ok: false, message: started.error ?? '無法啟動劇情', notifications: [] } };
+    }
+    return finalizeResult(state, started.state, meta, `推進劇情：${pick.scene.title}`, adv.notifications, pick.scene.id);
+  }
+
+  // generic_chat with diminishing returns
+  const day = getDayIndex(state.virtualMinute);
+  const rel = state.relationships[charId];
+  const mult = getGenericRepeatMultiplier(state, charId);
+  const famGain = Math.max(1, Math.round(2 * mult));
+  const trustGain = mult >= 0.5 ? 1 : 0;
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + GAMEPLAY_CONFIG.actions.chat.minutes);
+
+  let nextState: GameState = {
+    ...adv.state,
+    player: {
+      ...adv.state.player,
+      energy: adjustEnergy(adv.state, -GAMEPLAY_CONFIG.actions.chat.energyCost)
+    },
+    relationships: {
+      ...adv.state.relationships,
+      [charId]: {
+        ...rel,
+        familiarity: clamp0to100(rel.familiarity + famGain),
+        trust: clamp0to100(rel.trust + trustGain),
+        dailyGenericActionDay: day,
+        dailyGenericActionCount: (rel.dailyGenericActionDay === day ? rel.dailyGenericActionCount : 0) + 1
+      }
+    }
+  };
+  nextState = checkAndQueueStageMemoryGift(nextState, charId);
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `與 ${CHARACTER_BY_ID[charId]?.displayName} 閒聊（熟悉度 +${famGain}，今日倍率 ${Math.round(mult * 100)}%）`,
+    adv.notifications
+  );
+}
+
+export function planOrDepartJapanAction(
+  state: GameState,
+  meta: AccountMeta,
+  mode: 'approve_plan' | 'depart'
+): { result: CommandResult; meta: AccountMeta } {
+  if (mode === 'approve_plan') {
+    let nextState: GameState = {
+      ...state,
+      japanPlanApproved: true,
+      japanBudgetArranged: true
+    };
+    let triggeredSceneId: string | undefined;
+    if (!nextState.completedScenes['common.13']) {
+      const started = startScene(nextState, 'common.13', {
+        externalTransaction: true,
+        sourceTrigger: 'japan_planning'
+      });
+      if (started.started) {
+        nextState = started.state;
+        triggeredSceneId = 'common.13';
+      }
+    }
+    return finalizeResult(state, nextState, meta, '家人核准日本行程與家庭贊助預算！', [], triggeredSceneId);
+  }
+
+  if (!state.japanPlanApproved || !state.japanBudgetArranged) {
+    return { meta, result: { state, ok: false, message: '需先完成日本旅行計畫與預算確認。', notifications: [] } };
+  }
+  const day = getDayIndex(state.virtualMinute);
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + 180);
+  const nextState: GameState = {
+    ...adv.state,
+    inJapan: true,
+    japanDepartDay: day,
+    japanReturnDay: day + GAMEPLAY_CONFIG.japan.durationDays,
+    currentMapId: 'japan_station',
+    playerCell: [1, 10]
+  };
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `出發前往日本！預計進行 ${GAMEPLAY_CONFIG.japan.durationDays} 日行程（Day ${day}–${day + GAMEPLAY_CONFIG.japan.durationDays}）`,
+    adv.notifications
+  );
+}
+
+export function startGroupSceneAction(
+  state: GameState,
+  meta: AccountMeta,
+  sceneId: string
+): { result: CommandResult; meta: AccountMeta } {
+  if (state.flags['group_left'] === true && sceneId !== 'boys.war.rejoin') {
+    return { meta, result: { state, ok: false, message: '目前已離開男生群組，僅可先嘗試重新加入或私聊個別成員。', notifications: [] } };
+  }
+  const scene = SCENES_BY_ID[sceneId];
+  if (!scene) {
+    return { meta, result: { state, ok: false, message: '找不到群組對話場景', notifications: [] } };
+  }
+  if (!evaluateConditions(state, scene.conditions)) {
+    return { meta, result: { state, ok: false, message: '尚未滿足觸發條件（例如重返冷卻時間未滿 60 天）。', notifications: [] } };
+  }
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + GAMEPLAY_CONFIG.actions.groupChat.minutes);
+  const started = startScene(adv.state, sceneId, {
+    externalTransaction: true,
+    sourceTrigger: scene.trigger
+  });
+  if (!started.started) {
+    return { meta, result: { state, ok: false, message: started.error ?? '啟動失敗', notifications: [] } };
+  }
+  return finalizeResult(state, started.state, meta, `開啟群聊事件：${scene.title}`, adv.notifications, sceneId);
+}
+
+export function triggerAnyEligibleEnding(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const candidate = ALL_SCENES.find(
+    (s) =>
+      s.category === 'endings' &&
+      !state.completedScenes[s.id] &&
+      evaluateConditions(state, s.conditions)
+  );
+  if (!candidate) {
+    return { meta, result: { state, ok: false, message: '目前尚無可結算的新結局條件達成。', notifications: [] } };
+  }
+  const started = startScene(state, candidate.id, {
+    externalTransaction: true,
+    sourceTrigger: 'ending_ready'
+  });
+  if (!started.started) {
+    return { meta, result: { state, ok: false, message: started.error ?? '無法開啟結局', notifications: [] } };
+  }
+  return finalizeResult(state, started.state, meta, `觸發結局：${candidate.title}`, [], candidate.id);
+}
+
+export function createNgPlusFromState(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  if (!meta.ngPlusUnlocked && meta.unlockedEndings.length === 0) {
+    return { meta, result: { state, ok: false, message: '需先達成至少一個主線或人生結局才可開啟 New Game+。', notifications: [] } };
+  }
+  const fresh = createNewGameState({
+    name: `${state.name} (NG+)`,
+    difficulty: state.difficulty,
+    seed: state.rngSeed + 101,
+    fictionalRomanceEnabled: state.qaConfig.fictionalRomanceEnabled,
+    giaFictionalPeerApproved: state.qaConfig.giaFictionalPeerApproved,
+    isNgPlus: true,
+    ngPlusCount: state.ngPlusCount + 1,
+    startWithIntroScene: false
+  });
+  const started = startScene(fresh, 'special.ngplus', {
+    externalTransaction: true,
+    sourceTrigger: 'special_calendar'
+  });
+  const finalState = started.started ? started.state : fresh;
+  return finalizeResult(
+    state,
+    finalState,
+    { ...meta, ngPlusUnlocked: true },
+    '已啟動 New Game+ 時間線（保留圖鑑、成就與稱號，重置日期、好感、金錢與房間）',
+    [],
+    'special.ngplus'
+  );
+}
+
+export function computeNextAutopilotStep(state: GameState): {
+  canRun: boolean;
+  pauseReason: string | null;
+  stepType: 'attend_class' | 'annotation' | 'rest' | 'sleep' | 'hsr_daily' | 'secret_book' | 'wait' | null;
+  label: string;
+  event?: ResolvedCalendarEvent;
+} {
+  if (state.worldlineEnded) {
+    return { canRun: false, pauseReason: '時間線已完結', stepType: null, label: '停止' };
+  }
+  if (state.activeScene) {
+    return { canRun: false, pauseReason: '遇到劇情對話或選擇，已暫停交給玩家決定', stepType: null, label: '劇情等待中' };
+  }
+  if (state.vocab.activeQuiz) {
+    return { canRun: false, pauseReason: '單字小遊戲進行中，Autopilot 暫停', stepType: null, label: '測驗等待中' };
+  }
+
+  const day = getDayIndex(state.virtualMinute);
+  const mod = getMinuteOfDay(state.virtualMinute);
+  const events = getEventsForDay(state, day);
+
+  // Stop on story / invitation / appointment requiring player choice or confirmation
+  const urgentManual = events.find(
+    (e) =>
+      !state.calendar.settledEventIds.includes(e.id) &&
+      !state.calendar.attendedEventIds.includes(e.id) &&
+      !state.calendar.declinedEventIds.includes(e.id) &&
+      (e.kind === 'invitation' || e.kind === 'story' || e.kind === 'appointment') &&
+      Math.abs(e.absStartMinute - state.virtualMinute) <= 30
+  );
+  if (urgentManual) {
+    return {
+      canRun: false,
+      pauseReason: `遇見重要事件或邀請「${urgentManual.title}」，須由玩家親自確認`,
+      stepType: null,
+      label: urgentManual.title
+    };
+  }
+
+  // Low energy -> free rest
+  if (state.player.energy < 20) {
+    return { canRun: true, pauseReason: null, stepType: 'rest', label: '免費休息恢復體力 (+15)' };
+  }
+
+  // Current/upcoming ordinary class
+  const curClass = events.find(
+    (e) =>
+      e.kind === 'class' &&
+      !state.calendar.attendedEventIds.includes(e.id) &&
+      mod >= e.startMinute - 10 &&
+      mod <= e.startMinute + 15
+  );
+  if (curClass) {
+    return { canRun: true, pauseReason: null, stepType: 'attend_class', label: `上課：${curClass.title}`, event: curClass };
+  }
+
+  // Urgent annotation homework if unfinished
+  if (
+    !state.annotation.submitted &&
+    state.annotation.workMinutesDone < state.annotation.baseWorkMinutes &&
+    mod >= 960
+  ) {
+    return { canRun: true, pauseReason: null, stepType: 'annotation', label: '自動趕工 Annotation (30m)' };
+  }
+
+  // Sleep before midnight (leave 120m free reserve before 22:00/24:00)
+  if (mod >= 1320 || mod < 360) {
+    return { canRun: true, pauseReason: null, stepType: 'sleep', label: '睡覺至明日 07:00' };
+  }
+
+  // Optional HSR daily if evening and not done
+  if (mod >= 1080 && state.player.hsrDailyDoneDay !== day) {
+    return { canRun: true, pauseReason: null, stepType: 'hsr_daily', label: '完成星旅每日任務 (60m)' };
+  }
+
+  // Otherwise study 60m or wait 30m until next class
+  const nextClass = events.find(
+    (e) => e.kind === 'class' && !state.calendar.attendedEventIds.includes(e.id) && e.startMinute > mod
+  );
+  if (nextClass && nextClass.startMinute - mod <= 60) {
+    return { canRun: true, pauseReason: null, stepType: 'wait', label: `等待至下一堂課 (${nextClass.title})` };
+  }
+
+  return { canRun: true, pauseReason: null, stepType: 'secret_book', label: '自習讀書 (60m)' };
+}
+
+export function stepAutopilotAction(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const plan = computeNextAutopilotStep(state);
+  if (!plan.canRun || !plan.stepType) {
+    const paused: GameState = {
+      ...state,
+      autopilot: {
+        ...state.autopilot,
+        enabled: false,
+        pauseReason: plan.pauseReason
+      }
+    };
+    return {
+      meta,
+      result: {
+        state: paused,
+        ok: false,
+        message: plan.pauseReason ?? 'Autopilot 已暫停',
+        notifications: []
+      }
+    };
+  }
+
+  switch (plan.stepType) {
+    case 'attend_class':
+      return attendClassAction(state, meta, plan.event!);
+    case 'annotation':
+      return workAnnotationAction(state, meta, { minutes: 30, autoStudy: true });
+    case 'rest':
+      return restNapAction(state, meta);
+    case 'sleep':
+      return sleepUntilMorningAction(state, meta);
+    case 'hsr_daily':
+      return hsrDailyAction(state, meta);
+    case 'secret_book':
+      return secretStudyAction(state, meta, 60);
+    case 'wait':
+      return waitMinutes(state, meta, Math.max(5, (plan.event?.startMinute ?? getMinuteOfDay(state.virtualMinute) + 15) - getMinuteOfDay(state.virtualMinute)));
+  }
+}
+
+export function setDifficultyAction(
+  state: GameState,
+  meta: AccountMeta,
+  difficulty: Difficulty
+): { result: CommandResult; meta: AccountMeta } {
+  return finalizeResult(
+    state,
+    { ...state, difficulty },
+    meta,
+    `遊戲難度已切換為 ${difficulty.toUpperCase()}`
+  );
+}
+
+export function setPlayerPositionInMap(
+  state: GameState,
+  cell: [number, number],
+  facing: Facing
+): GameState {
+  return {
+    ...state,
+    playerCell: cell,
+    playerFacing: facing
+  };
+}
+
+export function applyScratchHeadCosmetic(state: GameState, meta: AccountMeta): { result: CommandResult; meta: AccountMeta } {
+  return finalizeResult(
+    state,
+    {
+      ...state,
+      hsiabopedia: {
+        ...state.hsiabopedia,
+        headScratches: state.hsiabopedia.headScratches + 1
+      }
+    },
+    meta,
+    'Hsiabo 抓了抓頭 🤔'
+  );
+}

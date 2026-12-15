@@ -1,0 +1,284 @@
+export type CharacterId =
+  | 'hsiabo'
+  | 'qvb'
+  | 'big_c'
+  | 'big_a'
+  | 'gia'
+  | 'jj'
+  | 'big_j'
+  | 'melody';
+
+export type RelationshipStat = 'trust' | 'familiarity' | 'affection' | 'awkwardness' | 'cp';
+export type RawStage = 'friend' | 'mutual_interest' | 'relationship' | 'route_closed';
+export type NormalizedStage =
+  | 'acquaintances'
+  | 'friends'
+  | 'close_friends'
+  | 'mutual_interest'
+  | 'dating'
+  | 'relationship';
+
+export type ResourceKey =
+  | 'qvb_mentions'
+  | 'vex_morale'
+  | 'vex_readiness'
+  | 'mun_teamwork'
+  | 'mun_readiness';
+
+export type SceneCondition =
+  | { type: 'scene_completed'; sceneId: string }
+  | { type: 'flag_equals'; key: string; value: boolean | string | number | null }
+  | { type: 'relationship_at_least'; character: CharacterId; stat: RelationshipStat; value: number };
+
+export type SceneEffect =
+  | { type: 'relationship_delta'; character: CharacterId; stat: RelationshipStat; value: number }
+  | { type: 'set_flag'; key: string; value: boolean | string | number | null }
+  | { type: 'resource_delta'; resource: ResourceKey; value: number }
+  | { type: 'set_stage'; character: CharacterId; stage: RawStage }
+  | { type: 'unlock_ending'; endingId: string };
+
+export interface SceneChoiceOption {
+  label: string;
+  effects: SceneEffect[];
+  conditions: SceneCondition[];
+  next: string;
+}
+
+export type SceneNode =
+  | {
+      id: string;
+      type: 'line';
+      speaker: string;
+      text: string;
+      expression: string | null;
+      portrait: string | null;
+      next: string;
+    }
+  | {
+      id: string;
+      type: 'choice';
+      choices: SceneChoiceOption[];
+    }
+  | {
+      id: string;
+      type: 'end';
+      end: true;
+      effects: SceneEffect[];
+    };
+
+export type SceneActivity =
+  | null
+  | {
+      type: 'date';
+      location: string;
+      minutes: number;
+      cost: number;
+      rizzMin: number;
+      externalTransaction: true;
+    }
+  | {
+      type: 'mun_prep';
+      minutes: number;
+      externalTransaction: true;
+    };
+
+export interface AuthoredScene {
+  id: string;
+  title: string;
+  category: 'story' | 'dialogue' | 'routes' | 'events' | 'endings';
+  character: string | null;
+  mode: 'vn' | 'phone';
+  background: string;
+  entry: string;
+  trigger: string;
+  priority: number;
+  once: boolean;
+  cooldownDays: number;
+  conditions: SceneCondition[];
+  activity: SceneActivity;
+  nodes: SceneNode[];
+  endingType?: 'global_bad' | 'route_bad' | 'romance' | 'friendship' | 'secret' | 'life';
+  endsWorldline?: boolean;
+}
+
+export interface CharacterDefinition {
+  id: string;
+  displayName: string;
+  hasPortrait: boolean;
+}
+
+export interface CalendarEventTemplate {
+  id: string;
+  title: string;
+  kind:
+    | 'appointment'
+    | 'class'
+    | 'class_overlay'
+    | 'deadline'
+    | 'fixed'
+    | 'free_window'
+    | 'invitation'
+    | 'notice'
+    | 'opportunity'
+    | 'story'
+    | 'task_issued';
+  startMinute: number;
+  durationMinutes: number;
+  sceneId?: string;
+  location?: string;
+  subject?: string;
+  requires?: string[];
+  onMiss?: string;
+  quiz?: boolean;
+  quizMinutesIncluded?: number;
+}
+
+export interface CalendarDay {
+  day: number;
+  virtualDate: string;
+  weekday: string;
+  focus: string;
+  wakeMinute: number;
+  schoolDay: boolean;
+  events: CalendarEventTemplate[];
+}
+
+export interface First30Calendar {
+  version: number;
+  virtualEpoch: string;
+  weekdayAnchor: string;
+  timePolicy: string;
+  dailyWakeMinute: number;
+  weekTemplate: {
+    periodStarts: string[];
+    weekdaySubjects: string[][];
+    classDuration: number;
+    lunchWindow: [number, number];
+  };
+  days: CalendarDay[];
+}
+
+export interface OutingCatalogItem {
+  sceneId: string;
+  character: CharacterId;
+  location: string;
+  candidateMemoryId: string;
+  minutes: number;
+  costTwd: number;
+  rizzThreshold: number;
+  requiresConfirmedBooking: boolean;
+  requiresJapan: boolean;
+}
+
+export interface MemoryItem {
+  id: string;
+  character: CharacterId;
+  name: string;
+  sourceSceneId: string | null;
+  eligibleFlag: string | null;
+  description: string;
+  assetKey: string;
+  fallbackIcon: string;
+  placement: string;
+  tradeable: boolean;
+}
+
+export interface VocabWord {
+  id: string;
+  sourceOrder: number;
+  wordOriginal: string;
+  word: string;
+  meaningZhOriginal: string;
+  reviewStatus: string;
+  suggestedSpellingUnverified: string | null;
+  gradedEligible: boolean;
+}
+
+export interface VocabQuestion {
+  id: string;
+  wordId: string;
+  type: 'en_to_zh' | 'zh_to_en' | 'spelling';
+  prompt: string;
+  options?: string[];
+  correctIndex?: number;
+  answer?: string;
+  acceptedAnswers?: string[];
+  normalize?: string;
+  hint?: string;
+  gradedRequiresHint?: boolean;
+  review?: string;
+}
+
+export interface WorldPropDef {
+  id: string;
+  assetKey: string;
+  cell: [number, number];
+  footprint: [number, number];
+  interaction: string | null;
+}
+
+export interface WorldPortalDef {
+  to: string;
+  cell: [number, number];
+  spawn: [number, number];
+}
+
+export interface WorldSceneTemplate {
+  size: [number, number];
+  camera: 'fixed' | 'follow';
+  spawn: [number, number];
+  props: WorldPropDef[];
+  portals: WorldPortalDef[];
+  travelMenu: boolean;
+}
+
+export interface AssetRegistryEntry {
+  kind: string;
+  placeholderPath: string;
+  approvedPath: string | null;
+  status: string;
+  width: number;
+  height: number;
+  anchor: [number, number];
+  pack: string;
+  label: string;
+  rights: string;
+}
+
+export interface AssetRegistryData {
+  schemaVersion: number;
+  rootRelativeToHandoff: boolean;
+  policy: string;
+  entries: Record<string, AssetRegistryEntry>;
+}
+
+export interface ResolvedAsset {
+  logicalKey: string;
+  url: string;
+  mimeType: string;
+  width: number;
+  height: number;
+  anchor: [number, number];
+  kind: string;
+  pack: string;
+  label: string;
+  isFallback: boolean;
+  isApproved: boolean;
+}
+
+export interface AchievementDefinition {
+  id: string;
+  name: string;
+  counter: string;
+  threshold: number;
+  visibility: 'opt_in' | 'private';
+}
+
+export interface AnnotationPracticeItem {
+  id: string;
+  passage: string;
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}

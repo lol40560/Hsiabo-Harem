@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "vocabularyEntries": 196,
+  "eligibleEntries": 189,
+  "questions": 567,
+  "days": 30,
+  "calendarEvents": 221,
+  "memories": 70,
+  "outings": 35,
+  "limits": [
+    "not dictionary verified; distractors require semantic review",
+    "no runtime scheduling or balance tests",
+    "assets not verified",
+    "no actual birthday data"
+  ]
+}

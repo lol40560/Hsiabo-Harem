@@ -1,0 +1,821 @@
+{
+  "note": "Provisional fictional greybox layouts; agent should complete interaction and collision design, NPC seats and return spawn mapping. Geometry is independent of art.",
+  "tile": [
+    64,
+    32
+  ],
+  "scenes": {
+    "bedroom": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [
+        {
+          "id": "bed",
+          "assetKey": "world/props/bed.png",
+          "cell": [
+            2,
+            2
+          ],
+          "footprint": [
+            2,
+            3
+          ],
+          "interaction": "sleep"
+        },
+        {
+          "id": "desk",
+          "assetKey": "world/props/desk.png",
+          "cell": [
+            9,
+            2
+          ],
+          "footprint": [
+            3,
+            2
+          ],
+          "interaction": "book"
+        },
+        {
+          "id": "pc",
+          "assetKey": "world/props/pc.png",
+          "cell": [
+            10,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": "hsr"
+        },
+        {
+          "id": "memory_shelf",
+          "assetKey": "world/props/memory_shelf.png",
+          "cell": [
+            2,
+            8
+          ],
+          "footprint": [
+            3,
+            1
+          ],
+          "interaction": "memories"
+        }
+      ],
+      "portals": [],
+      "travelMenu": true
+    },
+    "school_gate": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "courtyard",
+          "cell": [
+            13,
+            2
+          ],
+          "spawn": [
+            12,
+            2
+          ]
+        }
+      ],
+      "travelMenu": true
+    },
+    "classroom": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [
+        {
+          "id": "desk_0",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            2,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": "class"
+        },
+        {
+          "id": "desk_1",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            4,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_2",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            6,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_3",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            8,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_4",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            10,
+            2
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_5",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            2,
+            4
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_6",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            4,
+            4
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_7",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            6,
+            4
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_8",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            8,
+            4
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_9",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            10,
+            4
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_10",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            2,
+            6
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_11",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            4,
+            6
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_12",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            6,
+            6
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_13",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            8,
+            6
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        },
+        {
+          "id": "desk_14",
+          "assetKey": "world/props/school_desk.png",
+          "cell": [
+            10,
+            6
+          ],
+          "footprint": [
+            1,
+            1
+          ],
+          "interaction": null
+        }
+      ],
+      "portals": [
+        {
+          "to": "corridor",
+          "cell": [
+            13,
+            2
+          ],
+          "spawn": [
+            12,
+            2
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "corridor": {
+      "size": [
+        24,
+        18
+      ],
+      "camera": "follow",
+      "spawn": [
+        1,
+        16
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "courtyard",
+          "cell": [
+            23,
+            2
+          ],
+          "spawn": [
+            22,
+            2
+          ]
+        },
+        {
+          "to": "classroom",
+          "cell": [
+            23,
+            4
+          ],
+          "spawn": [
+            22,
+            4
+          ]
+        },
+        {
+          "to": "school_library",
+          "cell": [
+            23,
+            6
+          ],
+          "spawn": [
+            22,
+            6
+          ]
+        },
+        {
+          "to": "science_lab",
+          "cell": [
+            23,
+            8
+          ],
+          "spawn": [
+            22,
+            8
+          ]
+        },
+        {
+          "to": "english_classroom",
+          "cell": [
+            23,
+            10
+          ],
+          "spawn": [
+            22,
+            10
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "school_library": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "corridor",
+          "cell": [
+            13,
+            2
+          ],
+          "spawn": [
+            12,
+            2
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "cafeteria": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "courtyard",
+          "cell": [
+            13,
+            2
+          ],
+          "spawn": [
+            12,
+            2
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "science_lab": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "corridor",
+          "cell": [
+            13,
+            2
+          ],
+          "spawn": [
+            12,
+            2
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "english_classroom": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "corridor",
+          "cell": [
+            13,
+            2
+          ],
+          "spawn": [
+            12,
+            2
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "vex_lab": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "courtyard",
+          "cell": [
+            13,
+            2
+          ],
+          "spawn": [
+            12,
+            2
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "sports_field": {
+      "size": [
+        24,
+        18
+      ],
+      "camera": "follow",
+      "spawn": [
+        1,
+        16
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "courtyard",
+          "cell": [
+            23,
+            2
+          ],
+          "spawn": [
+            22,
+            2
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "courtyard": {
+      "size": [
+        24,
+        18
+      ],
+      "camera": "follow",
+      "spawn": [
+        1,
+        16
+      ],
+      "props": [],
+      "portals": [
+        {
+          "to": "school_gate",
+          "cell": [
+            23,
+            2
+          ],
+          "spawn": [
+            22,
+            2
+          ]
+        },
+        {
+          "to": "corridor",
+          "cell": [
+            23,
+            4
+          ],
+          "spawn": [
+            22,
+            4
+          ]
+        },
+        {
+          "to": "sports_field",
+          "cell": [
+            23,
+            6
+          ],
+          "spawn": [
+            22,
+            6
+          ]
+        },
+        {
+          "to": "cafeteria",
+          "cell": [
+            23,
+            8
+          ],
+          "spawn": [
+            22,
+            8
+          ]
+        },
+        {
+          "to": "vex_lab",
+          "cell": [
+            23,
+            10
+          ],
+          "spawn": [
+            22,
+            10
+          ]
+        }
+      ],
+      "travelMenu": false
+    },
+    "cafe": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "park": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "cinema": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "arcade": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "restaurant": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "mall": {
+      "size": [
+        24,
+        18
+      ],
+      "camera": "follow",
+      "spawn": [
+        1,
+        16
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "amusement_park": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "vex_venue": {
+      "size": [
+        24,
+        18
+      ],
+      "camera": "follow",
+      "spawn": [
+        1,
+        16
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "mun_venue": {
+      "size": [
+        24,
+        18
+      ],
+      "camera": "follow",
+      "spawn": [
+        1,
+        16
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "airport": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "japan_station": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "japan_street": {
+      "size": [
+        24,
+        18
+      ],
+      "camera": "follow",
+      "spawn": [
+        1,
+        16
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    },
+    "japan_riverside": {
+      "size": [
+        14,
+        12
+      ],
+      "camera": "fixed",
+      "spawn": [
+        1,
+        10
+      ],
+      "props": [],
+      "portals": [],
+      "travelMenu": true
+    }
+  },
+  "aliases": {
+    "library": "school_library",
+    "school_cafeteria": "cafeteria",
+    "school_corridor": "corridor",
+    "school_entrance": "school_gate",
+    "mun_committee": "mun_venue"
+  },
+  "travelFromCampusMinutes": {
+    "bedroom": 25,
+    "cafe": 20,
+    "mall": 30,
+    "cinema": 25,
+    "arcade": 30,
+    "vex_venue": 45,
+    "mun_venue": 40,
+    "park": 20,
+    "restaurant": 30,
+    "amusement_park": 60
+  }
+}

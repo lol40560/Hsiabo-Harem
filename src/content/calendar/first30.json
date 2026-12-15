@@ -1,0 +1,2983 @@
+{
+  "version": 2,
+  "virtualEpoch": "Year 1 March 1 Monday",
+  "weekdayAnchor": "2027-03-01 (internal arithmetic only, not shown as a real date)",
+  "timePolicy": "action-based; close game pauses world clock",
+  "dailyWakeMinute": 420,
+  "weekTemplate": {
+    "periodStarts": [
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "13:00",
+      "14:00",
+      "15:00"
+    ],
+    "weekdaySubjects": [
+      [
+        "math",
+        "english",
+        "chemistry",
+        "physics",
+        "history",
+        "english",
+        "pe"
+      ],
+      [
+        "physics",
+        "math",
+        "english",
+        "history",
+        "chemistry",
+        "pe",
+        "study"
+      ],
+      [
+        "math",
+        "physics",
+        "vocabulary",
+        "chemistry",
+        "english",
+        "math",
+        "history"
+      ],
+      [
+        "chemistry",
+        "math",
+        "english",
+        "history",
+        "physics",
+        "chemistry",
+        "study"
+      ],
+      [
+        "math",
+        "physics",
+        "vocabulary",
+        "english",
+        "chemistry",
+        "english",
+        "study"
+      ]
+    ],
+    "classDuration": 50,
+    "lunchWindow": [
+      720,
+      780
+    ]
+  },
+  "days": [
+    {
+      "day": 1,
+      "virtualDate": "Y1-03-01",
+      "weekday": "Monday",
+      "focus": "Onboarding & classroom",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d01.intro",
+          "title": "First morning",
+          "kind": "story",
+          "startMinute": 420,
+          "durationMinutes": 0,
+          "sceneId": "common.01",
+          "requires": [],
+          "onMiss": "none"
+        },
+        {
+          "id": "d01.arrival",
+          "title": "School arrival",
+          "kind": "story",
+          "startMinute": 460,
+          "durationMinutes": 0,
+          "sceneId": "common.02",
+          "requires": [],
+          "onMiss": "none"
+        },
+        {
+          "id": "d01.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d01.period2",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d01.period3",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d01.notes",
+          "title": "Volume control",
+          "kind": "opportunity",
+          "startMinute": 650,
+          "durationMinutes": 5,
+          "sceneId": "common.03",
+          "requires": [],
+          "onMiss": "none"
+        },
+        {
+          "id": "d01.period4",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d01.lunch",
+          "title": "The Boys lunch",
+          "kind": "opportunity",
+          "startMinute": 720,
+          "durationMinutes": 40,
+          "sceneId": "common.06",
+          "requires": [],
+          "onMiss": "none"
+        },
+        {
+          "id": "d01.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d01.period5",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d01.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d01.period7",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d01.home",
+          "title": "First evening",
+          "kind": "story",
+          "startMinute": 1020,
+          "durationMinutes": 0,
+          "sceneId": "common.09",
+          "requires": [],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "virtualDate": "Y1-03-02",
+      "weekday": "Tuesday",
+      "focus": "Notes and literature feedback",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d02.period1",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d02.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d02.literature",
+          "title": "Literature feedback",
+          "kind": "class_overlay",
+          "startMinute": 600,
+          "durationMinutes": 0,
+          "sceneId": "common.05",
+          "requires": [],
+          "onMiss": "none",
+          "parentPeriod": 2,
+          "engineTrigger": "literature_grade",
+          "introGrade": 43
+        },
+        {
+          "id": "d02.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d02.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d02.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d02.name",
+          "title": "QVB running gag",
+          "kind": "opportunity",
+          "startMinute": 765,
+          "durationMinutes": 5,
+          "sceneId": "common.04",
+          "requires": [],
+          "onMiss": "none"
+        },
+        {
+          "id": "d02.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d02.period6",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d02.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "virtualDate": "Y1-03-03",
+      "weekday": "Wednesday",
+      "focus": "Vocabulary + reaction tutorial",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d03.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d03.rizz",
+          "title": "Classroom reaction tutorial",
+          "kind": "class_overlay",
+          "startMinute": 480,
+          "durationMinutes": 0,
+          "sceneId": "common.07",
+          "requires": [],
+          "onMiss": "none",
+          "parentPeriod": 0
+        },
+        {
+          "id": "d03.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d03.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d03.period4",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d03.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d03.period5",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d03.period6",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d03.period7",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "virtualDate": "Y1-03-04",
+      "weekday": "Thursday",
+      "focus": "Club preparation",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d04.period1",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d04.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d04.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d04.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d04.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d04.period5",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d04.period6",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d04.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d04.vex",
+          "title": "VEX practice",
+          "kind": "fixed",
+          "startMinute": 975,
+          "durationMinutes": 120,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "vex_morale_minus_8",
+          "location": "vex_lab"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "virtualDate": "Y1-03-05",
+      "weekday": "Friday",
+      "focus": "First annotation",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d05.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d05.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d05.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d05.period4",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d05.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d05.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d05.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d05.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d05.annotation",
+          "title": "Annotation assigned",
+          "kind": "task_issued",
+          "startMinute": 960,
+          "durationMinutes": 0,
+          "sceneId": "common.08",
+          "requires": [],
+          "onMiss": "none",
+          "taskId": "annotation_5",
+          "workMinutes": 420,
+          "dueDay": 8,
+          "dueMinute": 480
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "virtualDate": "Y1-03-06",
+      "weekday": "Saturday",
+      "focus": "Cross-school introduction",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d06.scrimmage",
+          "title": "Cross-school VEX scrimmage",
+          "kind": "fixed",
+          "startMinute": 540,
+          "durationMinutes": 180,
+          "sceneId": "common.11",
+          "requires": [],
+          "onMiss": "vex_morale_minus_10",
+          "location": "vex_venue",
+          "travelMinutes": 45
+        },
+        {
+          "id": "d06.gia",
+          "title": "Catch up with Gia",
+          "kind": "opportunity",
+          "startMinute": 730,
+          "durationMinutes": 10,
+          "sceneId": "gia.route.01",
+          "requires": [
+            "attended:d06.scrimmage"
+          ],
+          "onMiss": "none"
+        },
+        {
+          "id": "d06.jj",
+          "title": "Catch up with JJ",
+          "kind": "opportunity",
+          "startMinute": 745,
+          "durationMinutes": 10,
+          "sceneId": "jj.route.01",
+          "requires": [
+            "attended:d06.scrimmage"
+          ],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "virtualDate": "Y1-03-07",
+      "weekday": "Sunday",
+      "focus": "MUN invitation and homework",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d07.mun_invite",
+          "title": "Double delegate invitation",
+          "kind": "invitation",
+          "startMinute": 780,
+          "durationMinutes": 5,
+          "sceneId": "jj.route.02",
+          "requires": [
+            "scene_completed:jj.route.01"
+          ],
+          "onMiss": "offer_expires_day_9",
+          "offerExpiresDay": 9
+        },
+        {
+          "id": "d07.weekend",
+          "title": "Optional study session",
+          "kind": "opportunity",
+          "startMinute": 840,
+          "durationMinutes": 60,
+          "sceneId": "qvb.route.03",
+          "requires": [
+            "scene_completed:qvb.route.02"
+          ],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "virtualDate": "Y1-03-08",
+      "weekday": "Monday",
+      "focus": "Submit assignment",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d08.annotation_due",
+          "title": "Annotation due",
+          "kind": "deadline",
+          "startMinute": 480,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "grade_partial_or_late",
+          "taskId": "annotation_5"
+        },
+        {
+          "id": "d08.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d08.period2",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d08.period3",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d08.period4",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d08.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d08.period5",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d08.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d08.period7",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d08.mun_register",
+          "title": "MUN registration decision",
+          "kind": "opportunity",
+          "startMinute": 1170,
+          "durationMinutes": 5,
+          "sceneId": "jj.mun.01",
+          "requires": [
+            "flag:jj.mun_pending"
+          ],
+          "onMiss": "none",
+          "optionalIfAlreadyAccepted": true
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "virtualDate": "Y1-03-09",
+      "weekday": "Tuesday",
+      "focus": "Registration decision",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d09.period1",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d09.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d09.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d09.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d09.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d09.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d09.period6",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d09.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d09.mun_close",
+          "title": "MUN registration closes",
+          "kind": "deadline",
+          "startMinute": 1260,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [
+            "scene_completed:jj.route.02"
+          ],
+          "onMiss": "registration_closes_unconfirmed_only",
+          "taskId": "mun_registration"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "virtualDate": "Y1-03-10",
+      "weekday": "Wednesday",
+      "focus": "MUN research",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d10.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d10.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d10.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d10.period4",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d10.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d10.period5",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d10.period6",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d10.period7",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d10.mun_prep",
+          "title": "Position paper preparation",
+          "kind": "appointment",
+          "startMinute": 990,
+          "durationMinutes": 90,
+          "sceneId": "jj.mun.02",
+          "requires": [
+            "flag:mun_registration_confirmed"
+          ],
+          "onMiss": "mun_teamwork_minus_10",
+          "location": "school_library",
+          "travelMinutes": 15,
+          "requiresConfirmation": true
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "virtualDate": "Y1-03-11",
+      "weekday": "Thursday",
+      "focus": "Robot preparation",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d11.period1",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d11.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d11.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d11.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d11.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d11.period5",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d11.period6",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d11.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d11.vex",
+          "title": "Precompetition practice",
+          "kind": "fixed",
+          "startMinute": 975,
+          "durationMinutes": 120,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "vex_morale_minus_8",
+          "location": "vex_lab"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "virtualDate": "Y1-03-12",
+      "weekday": "Friday",
+      "focus": "Competition readiness",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d12.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d12.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d12.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d12.period4",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d12.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d12.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d12.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d12.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d12.annotation",
+          "title": "Annotation assigned",
+          "kind": "task_issued",
+          "startMinute": 960,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none",
+          "taskId": "annotation_12",
+          "workMinutes": 420,
+          "dueDay": 15,
+          "dueMinute": 480
+        },
+        {
+          "id": "d12.equipment",
+          "title": "Equipment check",
+          "kind": "opportunity",
+          "startMinute": 975,
+          "durationMinutes": 20,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none",
+          "location": "vex_lab"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "virtualDate": "Y1-03-13",
+      "weekday": "Saturday",
+      "focus": "Regional competition",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d13.regional",
+          "title": "VEX regional competition",
+          "kind": "fixed",
+          "startMinute": 480,
+          "durationMinutes": 540,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "competition_missed",
+          "location": "vex_venue",
+          "travelMinutes": 45,
+          "postSceneId": "vex.debrief"
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "virtualDate": "Y1-03-14",
+      "weekday": "Sunday",
+      "focus": "Recovery / free outings",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d14.rest",
+          "title": "Free Sunday / optional outings",
+          "kind": "notice",
+          "startMinute": 660,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "virtualDate": "Y1-03-15",
+      "weekday": "Monday",
+      "focus": "Paper deadline",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d15.annotation_due",
+          "title": "Annotation due",
+          "kind": "deadline",
+          "startMinute": 480,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "grade_partial_or_late",
+          "taskId": "annotation_12"
+        },
+        {
+          "id": "d15.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d15.period2",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d15.period3",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d15.period4",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d15.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d15.period5",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d15.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d15.period7",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d15.mun_paper",
+          "title": "MUN position paper due",
+          "kind": "deadline",
+          "startMinute": 1439,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [
+            "flag:mun_registration_confirmed"
+          ],
+          "onMiss": "mun_readiness_minus_20",
+          "taskId": "mun_position_paper"
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "virtualDate": "Y1-03-16",
+      "weekday": "Tuesday",
+      "focus": "First rare group conflict opportunity",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d16.period1",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d16.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d16.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d16.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d16.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d16.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d16.period6",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d16.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d16.boys",
+          "title": "Group chat: fictional report dispute",
+          "kind": "opportunity",
+          "startMinute": 1200,
+          "durationMinutes": 15,
+          "sceneId": "boys.war.01",
+          "requires": [
+            "flag:war1_ready",
+            "not_group_left"
+          ],
+          "onMiss": "none",
+          "once": true,
+          "windowEndMinute": 1320
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "virtualDate": "Y1-03-17",
+      "weekday": "Wednesday",
+      "focus": "Speech rehearsal",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d17.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d17.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d17.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d17.period4",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d17.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d17.period5",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d17.period6",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d17.period7",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d17.speech",
+          "title": "Opening speech rehearsal",
+          "kind": "appointment",
+          "startMinute": 1020,
+          "durationMinutes": 60,
+          "sceneId": "jj.mun.03",
+          "requires": [
+            "flag:mun_registration_confirmed",
+            "scene_completed:jj.mun.02"
+          ],
+          "onMiss": "mun_teamwork_minus_10",
+          "location": "school_library",
+          "travelMinutes": 15,
+          "requiresConfirmation": true
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "virtualDate": "Y1-03-18",
+      "weekday": "Thursday",
+      "focus": "VEX practice",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d18.period1",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d18.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d18.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d18.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d18.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d18.period5",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d18.period6",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d18.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d18.vex",
+          "title": "VEX practice",
+          "kind": "fixed",
+          "startMinute": 975,
+          "durationMinutes": 120,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "vex_morale_minus_8",
+          "location": "vex_lab"
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "virtualDate": "Y1-03-19",
+      "weekday": "Friday",
+      "focus": "Conference preparation",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d19.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d19.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d19.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d19.period4",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d19.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d19.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d19.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d19.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d19.annotation",
+          "title": "Annotation assigned",
+          "kind": "task_issued",
+          "startMinute": 960,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none",
+          "taskId": "annotation_19",
+          "workMinutes": 420,
+          "dueDay": 22,
+          "dueMinute": 480
+        },
+        {
+          "id": "d19.mun_check",
+          "title": "Conference logistics",
+          "kind": "opportunity",
+          "startMinute": 1140,
+          "durationMinutes": 20,
+          "sceneId": null,
+          "requires": [
+            "flag:mun_registration_confirmed"
+          ],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "virtualDate": "Y1-03-20",
+      "weekday": "Saturday",
+      "focus": "Conference session 1",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d20.mun1",
+          "title": "MUN conference day 1",
+          "kind": "fixed",
+          "startMinute": 480,
+          "durationMinutes": 540,
+          "sceneId": "jj.mun.04",
+          "requires": [
+            "flag:mun_registration_confirmed"
+          ],
+          "onMiss": "mun_conference_missed",
+          "location": "mun_venue",
+          "travelMinutes": 40,
+          "sessionSceneIds": [
+            "jj.mun.05"
+          ],
+          "fallbackIfSceneIneligible": "mun.unprepared_arrival"
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "virtualDate": "Y1-03-21",
+      "weekday": "Sunday",
+      "focus": "Conference session 2",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d21.mun2",
+          "title": "MUN conference day 2",
+          "kind": "fixed",
+          "startMinute": 480,
+          "durationMinutes": 540,
+          "sceneId": "jj.mun.06",
+          "requires": [
+            "flag:mun_registration_confirmed"
+          ],
+          "onMiss": "mun_conference_missed",
+          "location": "mun_venue",
+          "travelMinutes": 40,
+          "fallbackIfSceneIneligible": "mun.unprepared_arrival"
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "virtualDate": "Y1-03-22",
+      "weekday": "Monday",
+      "focus": "Aftermath",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d22.annotation_due",
+          "title": "Annotation due",
+          "kind": "deadline",
+          "startMinute": 480,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "grade_partial_or_late",
+          "taskId": "annotation_19"
+        },
+        {
+          "id": "d22.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d22.period2",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d22.period3",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d22.period4",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d22.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d22.period5",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d22.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d22.period7",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d22.mun_after",
+          "title": "Conference aftermath",
+          "kind": "opportunity",
+          "startMinute": 975,
+          "durationMinutes": 30,
+          "sceneId": "jj.mun.07",
+          "requires": [
+            "scene_completed:jj.mun.06"
+          ],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "virtualDate": "Y1-03-23",
+      "weekday": "Tuesday",
+      "focus": "Remote friendship",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d23.period1",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d23.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d23.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d23.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d23.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d23.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d23.period6",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d23.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d23.remote",
+          "title": "Optional call planning",
+          "kind": "opportunity",
+          "startMinute": 1200,
+          "durationMinutes": 5,
+          "sceneId": "big_j.route.05",
+          "requires": [
+            "scene_completed:big_j.route.04"
+          ],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "virtualDate": "Y1-03-24",
+      "weekday": "Wednesday",
+      "focus": "Study plan",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d24.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d24.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d24.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d24.period4",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d24.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d24.period5",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d24.period6",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d24.period7",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d24.study",
+          "title": "Mid-month study planning",
+          "kind": "notice",
+          "startMinute": 960,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 25,
+      "virtualDate": "Y1-03-25",
+      "weekday": "Thursday",
+      "focus": "VEX practice",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d25.period1",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d25.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d25.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d25.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d25.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d25.period5",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d25.period6",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d25.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d25.vex",
+          "title": "VEX practice",
+          "kind": "fixed",
+          "startMinute": 975,
+          "durationMinutes": 120,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "vex_morale_minus_8",
+          "location": "vex_lab"
+        }
+      ]
+    },
+    {
+      "day": 26,
+      "virtualDate": "Y1-03-26",
+      "weekday": "Friday",
+      "focus": "Holiday plans",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d26.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d26.period2",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d26.period3",
+          "title": "vocabulary",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "vocabulary",
+          "onMiss": "attendance_penalty",
+          "quiz": true,
+          "quizMinutesIncluded": 15
+        },
+        {
+          "id": "d26.period4",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d26.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d26.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d26.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d26.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d26.annotation",
+          "title": "Annotation assigned",
+          "kind": "task_issued",
+          "startMinute": 960,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none",
+          "taskId": "annotation_26",
+          "workMinutes": 420,
+          "dueDay": 29,
+          "dueMinute": 480
+        },
+        {
+          "id": "d26.trip",
+          "title": "Holiday travel planning",
+          "kind": "opportunity",
+          "startMinute": 1200,
+          "durationMinutes": 20,
+          "sceneId": "common.13",
+          "requires": [
+            "flag:japan_planning_ready"
+          ],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 27,
+      "virtualDate": "Y1-03-27",
+      "weekday": "Saturday",
+      "focus": "Group outing",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d27.boys",
+          "title": "The Boys group outing offer",
+          "kind": "invitation",
+          "startMinute": 780,
+          "durationMinutes": 180,
+          "sceneId": null,
+          "requires": [
+            "not_group_left"
+          ],
+          "onMiss": "none",
+          "requiresConfirmation": true,
+          "travelMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": 28,
+      "virtualDate": "Y1-03-28",
+      "weekday": "Sunday",
+      "focus": "Homework & rest",
+      "wakeMinute": 420,
+      "schoolDay": false,
+      "events": [
+        {
+          "id": "d28.week",
+          "title": "Review upcoming deadlines",
+          "kind": "notice",
+          "startMinute": 1140,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 29,
+      "virtualDate": "Y1-03-29",
+      "weekday": "Monday",
+      "focus": "Academic check",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d29.annotation_due",
+          "title": "Annotation due",
+          "kind": "deadline",
+          "startMinute": 480,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "grade_partial_or_late",
+          "taskId": "annotation_26"
+        },
+        {
+          "id": "d29.period1",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d29.period2",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d29.period3",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d29.period4",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d29.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d29.period5",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d29.period6",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d29.period7",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d29.month",
+          "title": "Academic progress checkpoint",
+          "kind": "notice",
+          "startMinute": 960,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none"
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "virtualDate": "Y1-03-30",
+      "weekday": "Tuesday",
+      "focus": "First month review",
+      "wakeMinute": 420,
+      "schoolDay": true,
+      "events": [
+        {
+          "id": "d30.period1",
+          "title": "physics",
+          "kind": "class",
+          "startMinute": 480,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "physics",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d30.period2",
+          "title": "math",
+          "kind": "class",
+          "startMinute": 540,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "math",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d30.period3",
+          "title": "english",
+          "kind": "class",
+          "startMinute": 600,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "english",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d30.period4",
+          "title": "history",
+          "kind": "class",
+          "startMinute": 660,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "history",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d30.lunch_window",
+          "title": "Lunch break",
+          "kind": "free_window",
+          "startMinute": 720,
+          "durationMinutes": 60,
+          "onMiss": "none"
+        },
+        {
+          "id": "d30.period5",
+          "title": "chemistry",
+          "kind": "class",
+          "startMinute": 780,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "chemistry",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d30.period6",
+          "title": "pe",
+          "kind": "class",
+          "startMinute": 840,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "pe",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d30.period7",
+          "title": "study",
+          "kind": "class",
+          "startMinute": 900,
+          "durationMinutes": 50,
+          "location": "classroom",
+          "subject": "study",
+          "onMiss": "attendance_penalty",
+          "quiz": false,
+          "quizMinutesIncluded": 0
+        },
+        {
+          "id": "d30.report",
+          "title": "First 30 days report",
+          "kind": "notice",
+          "startMinute": 1200,
+          "durationMinutes": 0,
+          "sceneId": null,
+          "requires": [],
+          "onMiss": "none"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "eventKinds": {
+      "class": "must attend or record absence",
+      "class_overlay": "zero additional time, attach to parent class index",
+      "fixed": "fixed start, must travel beforehand",
+      "deadline": "zero-time evaluation at exact minute",
+      "task_issued": "create progress task",
+      "appointment": "requires explicit confirmation; otherwise remains proposed",
+      "invitation": "offer only, does not reserve time before acceptance",
+      "opportunity": "optional; never auto-charge merely because visible",
+      "story": "run once if eligible; no duplicate action time",
+      "notice": "informational",
+      "free_window": "not an action"
+    },
+    "tieOrder": [
+      "deadline",
+      "fixed_start",
+      "notification",
+      "story"
+    ],
+    "defaultGraceMinutes": {
+      "easy": 30,
+      "normal": 15,
+      "hard": 5
+    },
+    "fixedExamGraceMinutes": 0,
+    "missedEventIdempotency": "event instance ID; settle once",
+    "travelCosts": "separate action, never charge again inside VN",
+    "calendarAdvance": "process all crossed boundaries in order; pause for decisions; no wall-clock advancement",
+    "war2EarliestDay": 90,
+    "war2AfterFirstDays": 60,
+    "rejoinMinimumDays": 60,
+    "war2RequiresCurrentGroupMembership": true,
+    "munIfUnprepared": "conference remains available if registered; fallback low-readiness scene if story prerequisites not satisfied, never silently skip the event",
+    "overflow": "postpone missed optional route opportunities to a valid next slot; no forced relationship progress",
+    "fixedGrace": "event-specific; default 0 for exams and official competition start; appointments use difficulty grace",
+    "repeatAfterDay30": "generate school template, Friday annotations, recurring VEX and authored optional events; preserve date arithmetic and unique instance IDs",
+    "remindersMinutes": [
+      10080,
+      4320,
+      1440,
+      60
+    ]
+  }
+}

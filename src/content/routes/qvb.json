@@ -1,0 +1,2056 @@
+[
+  {
+    "id": "qvb.route.01",
+    "title": "Borrowed notes",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.03"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，你剛剛那題有抄到嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊，等一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他翻到筆記的下一頁。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_0"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "把那一頁借給她。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "說下課再給她。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 1
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我等一下整理好再給妳。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好啊，不急。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這裡，老師有補一個例子。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔喔，我剛剛漏掉那個。謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "講台上還留著上一節課的板書，值日生已經拿起板擦。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "等一下，右邊那個也有寫嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有，這裡。老師後來改了一個數字。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔，難怪我怎麼算都不一樣。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我剛開始也算錯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "真的喔？我還以為你都會。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啦，有些題目也是要想一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她把筆記放在桌上，對照兩個版本。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你等下還要用這本嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "下一節不用。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_10"
+      },
+      {
+        "id": "x0_10",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那我只抄這一小段，不會很久。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      }
+    ]
+  },
+  {
+    "id": "qvb.route.02",
+    "title": "Just a smile",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n011",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n011",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "謝謝你傳筆記給我！",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_0"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "晚安 🙂",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 看了一眼訊息。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "晚安！",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 2
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "問她怎麼常用那個表情。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 2
+              }
+            ],
+            "conditions": [],
+            "next": "n006"
+          },
+          {
+            "label": "明天再回覆。",
+            "effects": [],
+            "conditions": [],
+            "next": "n007"
+          }
+        ]
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把手機放到桌上，先完成剩下的事情。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "欸妳是不是很常用這個 emoji？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "有嗎？哈哈，可能習慣了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "晚安！",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他放下手機，開始整理書包。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "手機螢幕亮了一下。Hsiabo 已經打完 daily，原本準備關電腦。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳那題後來有算出來嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "有！我把符號改掉就對了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔，那就好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你也記得看一下明天的作業喔。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤，明天有作業？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "老師下午有說，應該是第二頁。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 打開行事曆，發現那格真的有一個紅點。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "差點忘記了，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "不客氣。你先忙吧。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n010"
+      }
+    ]
+  },
+  {
+    "id": "qvb.route.03",
+    "title": "Library seats",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_library_day.webp",
+    "entry": "n010",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "這裡有人坐嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有，妳可以坐。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，我想先把這章讀完。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人各自打開課本。過了一會兒，QVB 指著一題。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_0"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "一起看這題。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "trust",
+                "value": 4
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "先完成自己的部分。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 1
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我先把這個寫完，等一下再看？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，我先試試看。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也是卡在這裡。等一下，應該是這個條件。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "啊，對耶。我剛剛看反了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "圖書館的空調很冷。窗邊的位置幾乎坐滿了。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你要讀哪一科？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Physics，然後可能看一下英文。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我先做數學好了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "過了二十分鐘，兩人都沒有說話。Hsiabo 翻頁的聲音比平常還輕。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你這本是自己的還是學校發的？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "自己的，之前買的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "內容好像比我們課本詳細欸。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有些例題不錯，但後面有點難。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_10"
+      },
+      {
+        "id": "x0_10",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那等一下可以看一下嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_11"
+      },
+      {
+        "id": "x0_11",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      }
+    ]
+  },
+  {
+    "id": "qvb.route.04",
+    "title": "The name incident",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n009",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.03"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "common.04"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "QVB。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "你幹嘛？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸？你們叫我嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔沒有，他在亂講。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔好，我以為你們要問我事情。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她繼續往教室走。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你自己平常講的啊。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_0"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好了啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Bro 02 本來在找橡皮擦，聽到名字後也抬頭。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "欸，他昨天也突然講這個。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我求你了，你們不要再講了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你們到底在講什麼？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒事，他們在玩一個很無聊的梗。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔……好吧。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "QVB 把剛借到的講義放進書包，沒有繼續追問。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "Anyway, 橡皮擦呢？",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "你桌上啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "喔，真的欸。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_10"
+      },
+      {
+        "id": "x0_10",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "上課鐘響了。這次沒有人再提那個名字。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      }
+    ]
+  },
+  {
+    "id": "qvb.route.05",
+    "title": "A cafe invitation",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n008",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.04"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "欸，妳星期六有空嗎？",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "下午應該有，怎麼了？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_0"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "問她要不要去咖啡廳。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "qvb.cafe_invited",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "說只是想問作業。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "trust",
+                "value": 2
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "想問妳要不要一起準備英文。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔，可以在學校啊。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "想去附近那間咖啡廳，妳有興趣嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "可以啊，我先確認一下時間，再跟你說。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 剛看完週末的行事曆，發現星期六下午有一段空白。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "上午我有事，下午要看一下時間。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔，不急。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你是想讀書還是去吃東西？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "都可以，我看到附近有一家店。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你有去過嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有，朋友有提到。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "如果很遠我可能沒辦法待太晚。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那就找近一點的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他沒有替她決定時間，先把兩個可選時段記下來。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      }
+    ]
+  },
+  {
+    "id": "qvb.route.06",
+    "title": "One quiet table",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n028",
+    "trigger": "date_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.05"
+      },
+      {
+        "type": "flag_equals",
+        "key": "qvb.cafe_confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n028",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人到達咖啡廳。QVB 看了看菜單。",
+        "expression": null,
+        "portrait": null,
+        "next": "n027"
+      },
+      {
+        "id": "n027",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你之前有來過嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n026"
+      },
+      {
+        "id": "n026",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有，第一次。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n025"
+      },
+      {
+        "id": "n025",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那我們先看看有什麼。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n024"
+      },
+      {
+        "id": "n024",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳要喝什麼？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n023"
+      },
+      {
+        "id": "n023",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "應該是茶吧，我今天不太想喝咖啡。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_0"
+      },
+      {
+        "id": "n022",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "分享自己想點的飲料。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 2
+              }
+            ],
+            "conditions": [],
+            "next": "n019"
+          },
+          {
+            "label": "請她推薦。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 2
+              }
+            ],
+            "conditions": [],
+            "next": "n021"
+          }
+        ]
+      },
+      {
+        "id": "n021",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳平常都喝什麼茶？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n020"
+      },
+      {
+        "id": "n020",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我比較喜歡紅茶，有時候喝烏龍。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n017"
+      },
+      {
+        "id": "n019",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我可能點拿鐵。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n018"
+      },
+      {
+        "id": "n018",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔，這家看起來滿好喝的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n017"
+      },
+      {
+        "id": "n017",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "飲料送上桌。窗外有人牽著狗走過。",
+        "expression": null,
+        "portrait": null,
+        "next": "n016"
+      },
+      {
+        "id": "n016",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你平常假日都在做什麼？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n015"
+      },
+      {
+        "id": "n015",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "VEX 啊，有時候打遊戲。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n014"
+      },
+      {
+        "id": "n014",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你們不是常常比賽嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n013"
+      },
+      {
+        "id": "n013",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對，但最近還要讀書。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n012"
+      },
+      {
+        "id": "n012",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那你時間怎麼排？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n011"
+      },
+      {
+        "id": "n011",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "說實話，最近有點忙。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "trust",
+                "value": 3
+              }
+            ],
+            "conditions": [],
+            "next": "n008"
+          },
+          {
+            "label": "問她假日的安排。",
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "trust",
+                "value": 2
+              }
+            ],
+            "conditions": [],
+            "next": "n010"
+          }
+        ]
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳呢？平常假日都在幹嘛？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "看情況，有時候就想待在家。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有時候排不完，尤其英文作業。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那你不要全部擠在最後一天。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "杯子逐漸見底。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我等一下還要回家拿東西。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔好，那差不多了？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "嗯，今天謝謝你。",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不會，路上小心。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "affection",
+            "value": 4
+          },
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "cp",
+            "value": 5
+          }
+        ]
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "靠窗的桌子上有一小瓶水，外面有人牽著狗經過。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "這裡比我想像中安靜。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，還以為會很多人。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你平常週末都在做什麼？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有時候 VEX，有時候就待在家。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你不是也會打遊戲？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "會啊，HSR。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我不太懂那個，你們好像都在講抽卡。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，就是收集角色之類的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "聽起來需要很多時間。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_10"
+      },
+      {
+        "id": "x0_10",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，有時候會玩太久。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_11"
+      },
+      {
+        "id": "x0_11",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "飲料送上來，兩人暫時停止討論遊戲。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_12"
+      },
+      {
+        "id": "x0_12",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你那杯看起來滿好喝的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_13"
+      },
+      {
+        "id": "x0_13",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n022"
+      }
+    ]
+  },
+  {
+    "id": "qvb.route.07",
+    "title": "No need to guess",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_sunset.webp",
+    "entry": "n007",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.05"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你有時候回訊息是不是會想很久？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有嗎？可能不知道怎麼回吧。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "其實不用每次都想很多。平常講話就好啊。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，知道了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那明天見。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_0"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "明天見。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "trust",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "像上次你傳一個訊息，後來又補了兩句，我還以為你有漏講什麼。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，那個……只是怕我打得不清楚。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "看得懂啦。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳有時候回得很正式，我以為要很正式回。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "沒有啊，我平常就是那樣打。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 把原本要說的長篇解釋收回去。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我以後就正常講好了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "對啊。你也不用每次都秒回，我上課也不會看手機。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，了解。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "對了，你明天那本書記得帶。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_10"
+      },
+      {
+        "id": "x0_10",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      }
+    ]
+  },
+  {
+    "id": "qvb.route.08",
+    "title": "An honest conversation",
+    "category": "routes",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_sunset.webp",
+    "entry": "n010",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.07"
+      },
+      {
+        "type": "flag_equals",
+        "key": "qvb.outcome",
+        "value": null
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，你今天怎麼還沒回去？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "想跟妳講一下話。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "嗯，怎麼了？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_0"
+      },
+      {
+        "id": "n007",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "在已經確認雙方有意願的前提下，提出交往。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "qvb.outcome",
+                "value": "romance"
+              },
+              {
+                "type": "set_flag",
+                "key": "exclusive_commitment",
+                "value": "qvb"
+              },
+              {
+                "type": "set_stage",
+                "character": "qvb",
+                "stage": "relationship"
+              },
+              {
+                "type": "relationship_delta",
+                "character": "qvb",
+                "stat": "cp",
+                "value": 25
+              }
+            ],
+            "conditions": [
+              {
+                "type": "relationship_at_least",
+                "character": "qvb",
+                "stat": "trust",
+                "value": 25
+              },
+              {
+                "type": "relationship_at_least",
+                "character": "qvb",
+                "stat": "familiarity",
+                "value": 25
+              },
+              {
+                "type": "relationship_at_least",
+                "character": "qvb",
+                "stat": "affection",
+                "value": 4
+              },
+              {
+                "type": "flag_equals",
+                "key": "fictional_romance_enabled",
+                "value": true
+              },
+              {
+                "type": "flag_equals",
+                "key": "qvb.romance_interest_confirmed",
+                "value": true
+              },
+              {
+                "type": "flag_equals",
+                "key": "exclusive_commitment",
+                "value": null
+              },
+              {
+                "type": "scene_completed",
+                "sceneId": "qvb.route.06"
+              }
+            ],
+            "next": "n004"
+          },
+          {
+            "label": "選擇維持友情。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "qvb.outcome",
+                "value": "friendship"
+              },
+              {
+                "type": "set_stage",
+                "character": "qvb",
+                "stage": "friend"
+              }
+            ],
+            "conditions": [],
+            "next": "n006"
+          }
+        ]
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒什麼，就是覺得很高興跟妳變熟了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我也是啊，以後還是可以一起讀書。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得跟妳相處滿舒服的。如果妳也想，我想試著交往看看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "嗯，我也有這個想法。我們慢慢來吧。",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "夕陽把走廊照得有點橘，教室裡只剩值日生。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我們可以邊走邊講，不然等等校門要關了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你最近好像比較敢直接問我事情了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "以前真的會想太多。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我覺得現在這樣比較自然。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，跟妳聊天滿開心的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他停了一下，沒有把沉默當成答案。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你慢慢講就好。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我想先知道妳怎麼看我們的關係。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "x0_10"
+      },
+      {
+        "id": "x0_10",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，我們可以說清楚。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n007"
+      }
+    ]
+  }
+]

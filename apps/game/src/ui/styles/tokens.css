@@ -1,0 +1,52 @@
+:root {
+  --bg-midnight: #292638;
+  --bg-midnight-deep: #1e1b2b;
+  --bg-midnight-glass: rgba(41, 38, 56, 0.92);
+  --surface-ivory: #fff7ec;
+  --surface-ivory-soft: #f7ecdc;
+  --accent-sakura: #e5a9bd;
+  --accent-sakura-dark: #c97f98;
+  --accent-sky: #9dbcd8;
+  --accent-lavender: #b5a3d1;
+  --text-dark: #292638;
+  --text-muted: #5f5878;
+  --text-light: #fff7ec;
+  --border-subtle: rgba(157, 188, 216, 0.35);
+  --border-sakura: rgba(229, 169, 189, 0.55);
+  --shadow-modal: 0 24px 60px rgba(18, 15, 28, 0.55);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --rail-width: 94px;
+  --rail-collapsed-width: 58px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-midnight);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent-sakura);
+  outline-offset: 2px;
+}
+
+.reduced-motion * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}

@@ -1,0 +1,8 @@
+node_modules/
+**/dist/
+apps/game/public/assets/
+.DS_Store
+*.log
+/tmp/
+playwright-report/
+test-results/

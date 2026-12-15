@@ -1,0 +1,224 @@
+[
+  {
+    "id": "big_j.daily.01",
+    "title": "Random question",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n006",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你現在有穿外套嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那你那邊冷嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還好吧。怎麼了？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "沒有，突然想到。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.daily.02",
+    "title": "What would you do",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "如果明天不用上課，你會幹嘛？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "睡覺吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "睡到幾點？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不知道，睡醒再說。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.daily.03",
+    "title": "A small decision",
+    "category": "dialogue",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你說你有三個作業，那你覺得哪個最容易先做完？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Math 吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你是不是可以先做那個？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "也可以。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+]

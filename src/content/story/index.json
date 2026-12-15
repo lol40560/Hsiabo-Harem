@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "common.01",
+    "title": "A perfectly normal morning",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_morning.webp",
+    "entry": "n006",
+    "trigger": "new_game",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "鬧鐘響了第二次。窗外已經亮了。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "kill me…",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把手機拿起來，看了一眼時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "system",
+        "text": "今天有課。你可以先安排早上的活動，再出門。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，先起來。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.02",
+    "title": "Book allegations",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n009",
+    "trigger": "school_arrival",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你昨天有讀 physics 嗎？",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "我讀了兩個小時還是不會。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "book 瘋了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你書包裡那本是什麼？",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，那是之前的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "書頁間露出一整排昨天才貼上的標籤。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "嗯哼。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.03",
+    "title": "Volume control",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n008",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，早。你知道今天第一節是什麼嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Math 吧，好像有換教室。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔好，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你剛剛不是講話超大聲？",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哪有。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "我們兩個站在這邊都聽不到你講什麼。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "你們很閒是不是。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.04",
+    "title": "QVB.",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n008",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.03"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你等一下吃什麼？",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "QVB。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "蛤？",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "我在問午餐欸。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，那你們決定。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩個人對看了一下，繼續討論午餐。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "resource_delta",
+            "resource": "qvb_mentions",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "common.05",
+    "title": "Forty-something",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n010",
+    "trigger": "literature_grade",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "teacher",
+        "text": "Please read the feedback before starting your next annotation.",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 翻開作業。43。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "多少？",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "四十三。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "蛤？",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我昨天寫到很晚欸。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，他有寫要怎麼改嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有，但我不太懂他的意思。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "那下課再看一下啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "set_flag",
+            "key": "intro_literature_seen",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "common.06",
+    "title": "Lunch decisions",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/school_cafeteria_day.webp",
+    "entry": "n007",
+    "trigger": "lunch",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "要不要去買飯？",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "先不要走，我東西還沒收完。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "你們慢慢來。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "誰要幫我留位子？",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "自己找啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "最後四個人還是在同一桌坐下。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.07",
+    "title": "Reaction tutorial",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n005",
+    "trigger": "rizz_tutorial",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "上課鐘響了。大家陸續坐好。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "system",
+        "text": "反應挑戰：留意畫面中的動作提示，在提示出現時放開按鍵。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "system",
+        "text": "角色如果表示不想被打擾，挑戰立即結束。也可直接跳過挑戰。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，上課。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.08",
+    "title": "The weekend calendar",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n007",
+    "trigger": "assignment_issued",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.05"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "手機上同時出現了作業提醒、隊伍訊息和遊戲通知。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "teacher",
+        "text": "Annotations are due on Monday.",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "週六來不來 lab？",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "melody",
+        "text": "did you see the banner",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我還有七個小時的 annotation 欸。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "作業可以分段完成。請在行事曆安排你的時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.09",
+    "title": "An ordinary evening",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n005",
+    "trigger": "home_arrival",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "房間終於安靜下來。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "今天到底做了什麼……",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "書桌、電腦和手機都在等著他。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "自由生活已開啟：可讀書、遊戲、回覆訊息或休息。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.10",
+    "title": "An actual plan",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n007",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.08"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你到底想要交女朋友還是想要每天讀書？",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "兩個又不衝突。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "你的行事曆看起來滿衝突的。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我排一下啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你先把星期一的作業交出來。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道啦。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.11",
+    "title": "Competition morning",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/vex_venue_day.webp",
+    "entry": "n007",
+    "trigger": "vex_arrival",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "Captain，等下第一場。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先確認電池跟 autonomous，然後去排隊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "你等一下還要去找其他學校的人嗎？",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有空再去啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "場地裡傳來另一隊機器人的聲音。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "跨校交流事件已開啟，請保留足夠的比賽準備時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.12",
+    "title": "Two invitations",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n008",
+    "trigger": "schedule_conflict",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩個活動的時間剛好撞在一起。",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "欸，這樣不行。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "先確認兩邊的時間，再做決定。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "schedule_conflict_addressed",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n003"
+          },
+          {
+            "label": "暫時不答應任何一邊。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "schedule_conflict_addressed",
+                "value": true
+              }
+            ],
+            "conditions": [],
+            "next": "n005"
+          }
+        ]
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我今天可能沒辦法先答應。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他把兩個活動都標記為待確認。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他先打開行事曆，再回覆兩個邀約。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我確認一下，晚點跟你說。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.13",
+    "title": "Japan planning",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n006",
+    "trigger": "japan_planning",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "mom",
+        "text": "你想去日本的話，先把日期跟行程整理好。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，我先看假期。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "mom",
+        "text": "作業也要先處理。到那邊怎麼移動要先說清楚。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "system",
+        "text": "旅行需要假期、預算、家長同意及見面邀約確認。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "common.14",
+    "title": "Something real",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n005",
+    "trigger": "milestone",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "major_arc_complete",
+        "value": true
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "平常急著找話題的 Hsiabo，今天沒有急著打開手機。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我好像之前一直想著要交女朋友。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "但其實每天有事情做，也有朋友可以聊，就滿好了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "明天還有課。今天的故事暫時停在這裡。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  }
+]

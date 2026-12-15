@@ -1,0 +1,215 @@
+[
+  {
+    "id": "big_c.daily.01",
+    "title": "Look at the clock",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n005",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，你怎麼現在才到？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還沒上課啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她看向旁邊的女生，兩個人笑了一下。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔，原來還有一分鐘。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.daily.02",
+    "title": "The wrong page",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n005",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這題答案是多少？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你那個不是昨天的嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "旁邊的人笑出聲。",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，我翻錯頁了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.daily.03",
+    "title": "The lunch table",
+    "category": "dialogue",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_cafeteria_day.webp",
+    "entry": "n005",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，你們今天又吃一樣的喔？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不知道要吃什麼啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔，滿專一的。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她跟旁邊的女生對看，笑了一下。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+]

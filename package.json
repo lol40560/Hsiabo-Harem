@@ -1,0 +1,25 @@
+{
+  "name": "hsiabos-harem-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:assets": "node scripts/sync-assets.mjs",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "dev": "pnpm run sync:assets && pnpm --filter @hsiabo/game dev",
+    "build": "pnpm run sync:assets && pnpm --filter @hsiabo/content build && pnpm --filter @hsiabo/game-core build && pnpm --filter @hsiabo/cloud-client build && pnpm --filter @hsiabo/game build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run-e2e.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.52.0",
+    "@types/node": "22.15.3",
+    "fake-indexeddb": "6.0.1",
+    "jsdom": "26.1.0",
+    "tsx": "4.19.3",
+    "typescript": "5.8.3",
+    "vitest": "3.1.2",
+    "zod": "3.24.3"
+  }
+}

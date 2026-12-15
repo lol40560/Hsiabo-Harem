@@ -1,0 +1,83 @@
+{
+  "note": "Original short fictional practice passages, not actual class assignments. Reuse seeded for preview. Do not claim a full literature curriculum.",
+  "items": [
+    {
+      "id": "unopened_letter",
+      "passage": "The hallway was silent, though the clock continued to announce each passing second. He looked at the unopened letter on his desk, then turned towards the window. Outside, the city carried on as if nothing had happened.",
+      "prompt": "Which detail most directly suggests an unresolved issue?",
+      "options": [
+        "The silent hallway",
+        "The unopened letter",
+        "The passing seconds",
+        "The city outside"
+      ],
+      "correctIndex": 1,
+      "explanation": "The unopened letter is a concrete object he avoids confronting."
+    },
+    {
+      "id": "rain",
+      "passage": "Rain tapped the classroom windows. Mei carefully erased her first answer, then wrote the same number again. The bell rang before she put down her pencil.",
+      "prompt": "What does the repeated answer most strongly suggest?",
+      "options": [
+        "She is uncertain despite her effort",
+        "She cannot hear the bell",
+        "She has finished early",
+        "She dislikes rain"
+      ],
+      "correctIndex": 0,
+      "explanation": "Erasing and rewriting the same number suggests hesitation."
+    },
+    {
+      "id": "empty_chair",
+      "passage": "The table was set for three, but only two chairs were pulled out. Lin placed the third cup back in the cupboard without saying a word.",
+      "prompt": "Which detail best supports the inference that someone is absent?",
+      "options": [
+        "The table is set",
+        "The cupboard exists",
+        "The third cup is put away",
+        "Lin is standing"
+      ],
+      "correctIndex": 2,
+      "explanation": "Putting away the unused cup suggests the expected third person is absent."
+    },
+    {
+      "id": "robot",
+      "passage": "The robot moved exactly as planned until it reached the last tile. The team held its breath. When the wheel slipped, the captain picked up his notebook instead of shouting.",
+      "prompt": "What does the captain’s response suggest?",
+      "options": [
+        "He wants to abandon the team",
+        "He is looking for a practical solution",
+        "He has already won",
+        "He did not see the robot"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reaching for a notebook indicates a focus on diagnosing the problem."
+    },
+    {
+      "id": "library",
+      "passage": "The library was nearly empty. A student read the same paragraph three times, then closed the book and stared at the timetable on her phone.",
+      "prompt": "Which inference is best supported?",
+      "options": [
+        "She is distracted by something upcoming",
+        "She has memorized the book",
+        "She is leaving the school forever",
+        "She dislikes the librarian"
+      ],
+      "correctIndex": 0,
+      "explanation": "Repeated reading and checking a timetable suggest attention is elsewhere."
+    },
+    {
+      "id": "train",
+      "passage": "As the train left the station, the buildings grew smaller. He folded the map along its old creases and slipped it into his pocket.",
+      "prompt": "Which detail most clearly evokes a familiar journey?",
+      "options": [
+        "The train leaves",
+        "Buildings grow smaller",
+        "The old creases in the map",
+        "The pocket"
+      ],
+      "correctIndex": 2,
+      "explanation": "Old creases imply the map has been used repeatedly."
+    }
+  ]
+}

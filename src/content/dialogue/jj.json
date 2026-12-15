@@ -1,0 +1,206 @@
+[
+  {
+    "id": "jj.daily.01",
+    "title": "Photo of a snack",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n006",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你看這個！！！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "什麼東西？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我剛剛買的甜點，超大欸！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳吃得完喔？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "HAHAHA 我試試看。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.daily.02",
+    "title": "Where did everyone go",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/vex_venue_day.webp",
+    "entry": "n004",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸！我剛剛在找我朋友，結果她在另一邊。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳有找到她嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "有啊！然後她又叫我去買水，笑死。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.daily.03",
+    "title": "MUN reminder",
+    "category": "dialogue",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n004",
+    "trigger": "interaction",
+    "priority": 10,
+    "once": false,
+    "cooldownDays": 5,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我剛剛在看一個 conference 的資料！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "什麼時候的？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "jj",
+        "text": "還沒確定要不要去，我先看看 topic。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  }
+]

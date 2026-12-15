@@ -1,0 +1,1328 @@
+[
+  {
+    "id": "boys.expansion.01",
+    "title": "Lunch poll",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "誰要去吃飯",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "吃什麼",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "都可以",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "麥當勞",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "又麥當勞",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "我已經買便當了",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "那你在投票幹嘛",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "參與民主",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🧐",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.02",
+    "title": "The 1 AM online status",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "bro why are you online",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "剛打完 daily",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "你明天不是有 chemistry",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你是不是在讀",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "他桌上那本書自己打開的",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "好了啦都去睡",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🫩",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.03",
+    "title": "The random noun",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_06",
+        "text": "這題要先算 acceleration 嗎",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "然後呢",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "QVB",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "???",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "哪一步有 QVB",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有 繼續",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "新物理單位",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我求你了",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "resource_delta",
+            "resource": "qvb_mentions",
+            "value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.04",
+    "title": "Nine boys one plan",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "星期六要不要出去",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "幾點",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "下午",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "我要讀書",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "book 瘋了",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "你星期六不是也要讀",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我可能不會讀啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "screenshot taken",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "先確認日期啦",
+        "expression": null,
+        "portrait": null,
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.05",
+    "title": "The exam score",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "你 physics 幾分",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "98",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你昨天說沒讀",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就看一下而已",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "🧐",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "看一下 = 4 hours",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "academic weapon",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "叫！",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "我只想知道錯哪題",
+        "expression": null,
+        "portrait": null,
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.06",
+    "title": "The print queue",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "誰可以幫我印一張",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "印表機壞了",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "真的假的",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "它只是沒紙",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "天才",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "你們先放紙啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "fixed",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "好 現在誰要先印",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.07",
+    "title": "The forgotten lunch",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "欸你在哪",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "教室",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "我們已經去買東西了",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "蛤",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "bro didn't check the chat",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "要幫你買嗎",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以嗎",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "你要什麼",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "都可以",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "最難買的品項",
+        "expression": null,
+        "portrait": null,
+        "next": "n011"
+      },
+      {
+        "id": "n011",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.08",
+    "title": "VEX checklist",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "Captain checklist",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下先確認機器",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "我有帶電池",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_06",
+        "text": "我負責 autonomous",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "那先分工",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "我負責精神支持",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "最重要的部分",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好了啦認真",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "還有三十分鐘",
+        "expression": null,
+        "portrait": null,
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.09",
+    "title": "The new keyboard",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "我買新鍵盤了",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "多少",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "不便宜",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🤔",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "648? ",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "不是",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "hsia knows one price",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哪有",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "給我看照片",
+        "expression": null,
+        "portrait": null,
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.10",
+    "title": "Who actually slept",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "你們昨天幾點睡",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "十二點",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "一點",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "兩點",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "打 HSR?",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "寫作業",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "plot twist",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "今天早點睡啦",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.11",
+    "title": "The wrong room",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "剛才誰走錯教室",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "不是我",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "我看到你了",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "我只是去看看",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "field research",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "下一節到底在哪",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "原本教室",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "boys.expansion.12",
+    "title": "The quiet group",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 50,
+    "once": false,
+    "cooldownDays": 7,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "anyone alive",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "no",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "那你怎麼回",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "scheduled message",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🧐",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "我在讀書",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "book 瘋了",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "又來了",
+        "expression": null,
+        "portrait": null,
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "明天見",
+        "expression": null,
+        "portrait": null,
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scenes": 307,
+  "placeholderKeys": 1150,
+  "svgFiles": 1150,
+  "calendarEvents": 221,
+  "words": 196,
+  "questions": 567,
+  "memories": 70,
+  "mapTemplates": 24,
+  "errors": [],
+  "limitations": [
+    "static only; no actual game implementation or runtime tests",
+    "map templates and balance are proposed",
+    "vocabulary semantic review pending",
+    "no Muse final art, real account credentials, live backend, installers or deployment"
+  ]
+}

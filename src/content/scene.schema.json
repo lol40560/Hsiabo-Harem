@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hsiabo authored scene array v1",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "enum": [
+          "story",
+          "dialogue",
+          "routes",
+          "events",
+          "endings"
+        ]
+      },
+      "character": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mode": {
+        "enum": [
+          "vn",
+          "phone"
+        ]
+      },
+      "background": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entry": {
+        "type": "string",
+        "minLength": 1
+      },
+      "trigger": {
+        "type": "string",
+        "minLength": 1
+      },
+      "priority": {
+        "type": "integer"
+      },
+      "once": {
+        "type": "boolean"
+      },
+      "cooldownDays": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "conditions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/condition"
+        }
+      },
+      "activity": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "date"
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cost": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rizzMin": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "externalTransaction": {
+                "const": true
+              }
+            },
+            "required": [
+              "type",
+              "location",
+              "minutes",
+              "cost",
+              "rizzMin",
+              "externalTransaction"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "mun_prep"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "externalTransaction": {
+                "const": true
+              }
+            },
+            "required": [
+              "type",
+              "minutes",
+              "externalTransaction"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "nodes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/node"
+        },
+        "minItems": 2
+      },
+      "endingType": {
+        "enum": [
+          "global_bad",
+          "route_bad",
+          "romance",
+          "friendship",
+          "secret",
+          "life"
+        ]
+      },
+      "endsWorldline": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "category",
+      "character",
+      "mode",
+      "background",
+      "entry",
+      "trigger",
+      "priority",
+      "once",
+      "cooldownDays",
+      "conditions",
+      "activity",
+      "nodes"
+    ],
+    "additionalProperties": false
+  },
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "scene_completed"
+            },
+            "sceneId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "sceneId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "flag_equals"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "string",
+                "null",
+                "integer"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "relationship_at_least"
+            },
+            "character": {
+              "enum": [
+                "hsiabo",
+                "qvb",
+                "big_c",
+                "big_a",
+                "gia",
+                "jj",
+                "big_j",
+                "melody"
+              ]
+            },
+            "stat": {
+              "enum": [
+                "trust",
+                "familiarity",
+                "affection",
+                "awkwardness",
+                "cp"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "character",
+            "stat",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "effect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "relationship_delta"
+            },
+            "character": {
+              "enum": [
+                "hsiabo",
+                "qvb",
+                "big_c",
+                "big_a",
+                "gia",
+                "jj",
+                "big_j",
+                "melody"
+              ]
+            },
+            "stat": {
+              "enum": [
+                "trust",
+                "familiarity",
+                "affection",
+                "awkwardness",
+                "cp"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "character",
+            "stat",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "set_flag"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "string",
+                "null",
+                "integer"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "resource_delta"
+            },
+            "resource": {
+              "enum": [
+                "qvb_mentions",
+                "vex_morale",
+                "vex_readiness",
+                "mun_teamwork",
+                "mun_readiness"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "resource",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "set_stage"
+            },
+            "character": {
+              "enum": [
+                "hsiabo",
+                "qvb",
+                "big_c",
+                "big_a",
+                "gia",
+                "jj",
+                "big_j",
+                "melody"
+              ]
+            },
+            "stage": {
+              "enum": [
+                "friend",
+                "mutual_interest",
+                "relationship",
+                "route_closed"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "character",
+            "stage"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "unlock_ending"
+            },
+            "endingId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "endingId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "choice": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "label",
+        "effects",
+        "conditions",
+        "next"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "line"
+            },
+            "speaker": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expression": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "portrait": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "next": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "speaker",
+            "text",
+            "expression",
+            "portrait",
+            "next"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "choice"
+            },
+            "choices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/choice"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "choices"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "end"
+            },
+            "end": {
+              "const": true
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "end",
+            "effects"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

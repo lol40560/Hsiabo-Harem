@@ -1,0 +1,185 @@
+import { z } from 'zod';
+import { createDefaultAccountMeta, createNewGameState } from './activities';
+import type { AccountMeta, GameState } from './types';
+
+export const CURRENT_SAVE_SCHEMA_VERSION = 1;
+
+export interface SaveEnvelope {
+  format: 'hsiabo_save_v1';
+  checksum: string;
+  exportedAtIso: string;
+  state: GameState;
+}
+
+const SaveStateMinimalSchema = z.object({
+  schemaVersion: z.number().int().min(0),
+  timelineId: z.string().min(1),
+  name: z.string().min(1),
+  virtualMinute: z.number().int().min(0),
+  rngSeed: z.number().int(),
+  difficulty: z.enum(['easy', 'normal', 'hard']),
+  currentMapId: z.string().min(1),
+  player: z.object({
+    energy: z.number().min(0).max(100),
+    cashTwd: z.number(),
+    skills: z.record(z.number()),
+    grades: z.record(z.number())
+  }).passthrough(),
+  relationships: z.record(z.any()),
+  flags: z.record(z.union([z.boolean(), z.string(), z.number(), z.null()])),
+  completedScenes: z.record(z.any())
+}).passthrough();
+
+const AccountMetaSchema = z.object({
+  accountId: z.string().min(1),
+  schemaVersion: z.number().int().min(1),
+  galleryCgIds: z.array(z.string()),
+  unlockedEndings: z.array(z.string()),
+  unlockedMemoryIds: z.array(z.string()),
+  unlockedDreamIds: z.array(z.string()),
+  achievements: z.array(z.string()),
+  titles: z.array(z.string()),
+  ngPlusUnlocked: z.boolean(),
+  settings: z.object({
+    audioVolume: z.number().min(0).max(1),
+    muted: z.boolean(),
+    reducedMotion: z.boolean(),
+    textSpeed: z.enum(['slow', 'normal', 'fast']),
+    accessibleRizz: z.boolean(),
+    untimedVocab: z.boolean(),
+    preferGreybox: z.boolean(),
+    autoSaveEnabled: z.boolean()
+  })
+});
+
+export function computeSaveChecksum(raw: unknown): string {
+  const str = JSON.stringify(raw);
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return ((4294967296 * (2097151 & h2) + (h1 >>> 0)) >>> 0).toString(16).padStart(8, '0');
+}
+
+export function migrateGameState(raw: unknown): {
+  ok: boolean;
+  state?: GameState;
+  migratedFrom?: number;
+  error?: string;
+} {
+  try {
+    if (!raw || typeof raw !== 'object') {
+      return { ok: false, error: '存檔格式無效：非 JSON 物件' };
+    }
+    const obj = raw as Record<string, unknown>;
+    const rawVersion = typeof obj.schemaVersion === 'number' ? obj.schemaVersion : 0;
+
+    if (rawVersion > CURRENT_SAVE_SCHEMA_VERSION) {
+      return {
+        ok: false,
+        error: `存檔版本 (${rawVersion}) 高於目前引擎版本 (${CURRENT_SAVE_SCHEMA_VERSION})，不可覆蓋`
+      };
+    }
+
+    // Build baseline template for missing fields in v0 legacy fixtures
+    const template = createNewGameState({ startWithIntroScene: false });
+    const merged: Record<string, unknown> = {
+      ...template,
+      ...obj,
+      schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
+      player: {
+        ...template.player,
+        ...(typeof obj.player === 'object' && obj.player ? (obj.player as Record<string, unknown>) : {})
+      },
+      resources: {
+        ...template.resources,
+        ...(typeof obj.resources === 'object' && obj.resources ? (obj.resources as Record<string, unknown>) : {})
+      },
+      hsiabopedia: {
+        ...template.hsiabopedia,
+        ...(typeof obj.hsiabopedia === 'object' && obj.hsiabopedia ? (obj.hsiabopedia as Record<string, unknown>) : {})
+      },
+      qaConfig: {
+        ...template.qaConfig,
+        ...(typeof obj.qaConfig === 'object' && obj.qaConfig ? (obj.qaConfig as Record<string, unknown>) : {})
+      }
+    };
+
+    const parsed = SaveStateMinimalSchema.safeParse(merged);
+    if (!parsed.success) {
+      return {
+        ok: false,
+        error: `存檔結構驗證失敗：${parsed.error.issues[0]?.message ?? 'unknown'}`
+      };
+    }
+
+    return {
+      ok: true,
+      migratedFrom: rawVersion,
+      state: parsed.data as unknown as GameState
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      error: `遷移例外錯誤：${err instanceof Error ? err.message : String(err)}`
+    };
+  }
+}
+
+export function exportSaveJson(state: GameState): string {
+  const envelope: SaveEnvelope = {
+    format: 'hsiabo_save_v1',
+    checksum: computeSaveChecksum(state),
+    exportedAtIso: new Date().toISOString(),
+    state
+  };
+  return JSON.stringify(envelope, null, 2);
+}
+
+export function importSaveJson(jsonText: string): {
+  ok: boolean;
+  state?: GameState;
+  error?: string;
+  rawPreserved?: string;
+} {
+  try {
+    const parsed = JSON.parse(jsonText) as Partial<SaveEnvelope> & Record<string, unknown>;
+    if (parsed && parsed.format === 'hsiabo_save_v1' && parsed.state) {
+      const expected = computeSaveChecksum(parsed.state);
+      if (parsed.checksum && parsed.checksum !== expected) {
+        return {
+          ok: false,
+          error: '存檔校驗和 (checksum) 不符，檔案可能已毀損或遭竄改',
+          rawPreserved: jsonText
+        };
+      }
+      const mig = migrateGameState(parsed.state);
+      if (!mig.ok || !mig.state) {
+        return { ok: false, error: mig.error, rawPreserved: jsonText };
+      }
+      return { ok: true, state: mig.state };
+    }
+    const mig = migrateGameState(parsed);
+    if (!mig.ok || !mig.state) {
+      return { ok: false, error: mig.error, rawPreserved: jsonText };
+    }
+    return { ok: true, state: mig.state };
+  } catch (err) {
+    return {
+      ok: false,
+      error: `JSON 解析錯誤：${err instanceof Error ? err.message : String(err)}`,
+      rawPreserved: jsonText
+    };
+  }
+}
+
+export function validateAccountMeta(raw: unknown): AccountMeta {
+  const parsed = AccountMetaSchema.safeParse(raw);
+  if (parsed.success) return parsed.data;
+  return createDefaultAccountMeta();
+}

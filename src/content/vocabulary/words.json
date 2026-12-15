@@ -1,0 +1,1968 @@
+{
+  "sourceTitle": "V1100 301-800 (G11 Fall 2nd)",
+  "sourceFilename": "V1100_301-800_edited.txt",
+  "count": 196,
+  "notes": "Sequential order in supplied file; not original V1100 index. No dictionary verification performed. Chinese meanings retained exactly. Flagged spellings excluded pending review.",
+  "words": [
+    {
+      "id": "v1100_001",
+      "sourceOrder": 1,
+      "wordOriginal": "Consummate",
+      "word": "consummate",
+      "meaningZhOriginal": "完成、使完美、完美的、技藝高超的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_002",
+      "sourceOrder": 2,
+      "wordOriginal": "presumptuous",
+      "word": "presumptuous",
+      "meaningZhOriginal": "放肆的、冒昧的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_003",
+      "sourceOrder": 3,
+      "wordOriginal": "presumption",
+      "word": "presumption",
+      "meaningZhOriginal": "冒昧、放肆、自以為是、傲慢",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_004",
+      "sourceOrder": 4,
+      "wordOriginal": "Foment",
+      "word": "foment",
+      "meaningZhOriginal": "煽動、助長（壞事）",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_005",
+      "sourceOrder": 5,
+      "wordOriginal": "contingency",
+      "word": "contingency",
+      "meaningZhOriginal": "偶發事件、意外情況",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_006",
+      "sourceOrder": 6,
+      "wordOriginal": "Contingent",
+      "word": "contingent",
+      "meaningZhOriginal": "可能發生的、分遣隊、代表團",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_007",
+      "sourceOrder": 7,
+      "wordOriginal": "Continuity",
+      "word": "continuity",
+      "meaningZhOriginal": "連續性",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_008",
+      "sourceOrder": 8,
+      "wordOriginal": "Continent",
+      "word": "continent",
+      "meaningZhOriginal": "大陸、自制的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_009",
+      "sourceOrder": 9,
+      "wordOriginal": "continence",
+      "word": "continence",
+      "meaningZhOriginal": "自制、節制",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_010",
+      "sourceOrder": 10,
+      "wordOriginal": "Incontinent",
+      "word": "incontinent",
+      "meaningZhOriginal": "無節制的、放縱的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_011",
+      "sourceOrder": 11,
+      "wordOriginal": "engender",
+      "word": "engender",
+      "meaningZhOriginal": "產生、引起（情感、狀況）",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_012",
+      "sourceOrder": 12,
+      "wordOriginal": "genealogy",
+      "word": "genealogy",
+      "meaningZhOriginal": "世系、家譜",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_013",
+      "sourceOrder": 13,
+      "wordOriginal": "Progeny",
+      "word": "progeny",
+      "meaningZhOriginal": "子女、後代",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_014",
+      "sourceOrder": 14,
+      "wordOriginal": "progenitor",
+      "word": "progenitor",
+      "meaningZhOriginal": "祖先",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_015",
+      "sourceOrder": 15,
+      "wordOriginal": "generator",
+      "word": "generator",
+      "meaningZhOriginal": "發電機",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_016",
+      "sourceOrder": 16,
+      "wordOriginal": "Carcinogen",
+      "word": "carcinogen",
+      "meaningZhOriginal": "致癌物質",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_017",
+      "sourceOrder": 17,
+      "wordOriginal": "degenerate",
+      "word": "degenerate",
+      "meaningZhOriginal": "惡化、衰退、退化",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_018",
+      "sourceOrder": 18,
+      "wordOriginal": "inadvertent",
+      "word": "inadvertent",
+      "meaningZhOriginal": "粗心的、疏忽的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_019",
+      "sourceOrder": 19,
+      "wordOriginal": "Avert",
+      "word": "avert",
+      "meaningZhOriginal": "避免、防止",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_020",
+      "sourceOrder": 20,
+      "wordOriginal": "aver",
+      "word": "aver",
+      "meaningZhOriginal": "斷言、堅稱",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_021",
+      "sourceOrder": 21,
+      "wordOriginal": "averse",
+      "word": "averse",
+      "meaningZhOriginal": "反對的、不願意的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_022",
+      "sourceOrder": 22,
+      "wordOriginal": "Culvert",
+      "word": "culvert",
+      "meaningZhOriginal": "水管",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_023",
+      "sourceOrder": 23,
+      "wordOriginal": "covert",
+      "word": "covert",
+      "meaningZhOriginal": "隱藏的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_024",
+      "sourceOrder": 24,
+      "wordOriginal": "convert",
+      "word": "convert",
+      "meaningZhOriginal": "轉換、皈依",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_025",
+      "sourceOrder": 25,
+      "wordOriginal": "overt",
+      "word": "overt",
+      "meaningZhOriginal": "公然的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_026",
+      "sourceOrder": 26,
+      "wordOriginal": "perverse",
+      "word": "perverse",
+      "meaningZhOriginal": "不正當、反常、任性的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_027",
+      "sourceOrder": 27,
+      "wordOriginal": "Controvert",
+      "word": "controvert",
+      "meaningZhOriginal": "辯論、反駁",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_028",
+      "sourceOrder": 28,
+      "wordOriginal": "Analogy",
+      "word": "analogy",
+      "meaningZhOriginal": "類比、比擬",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_029",
+      "sourceOrder": 29,
+      "wordOriginal": "anthology",
+      "word": "anthology",
+      "meaningZhOriginal": "文選、詩集",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_030",
+      "sourceOrder": 30,
+      "wordOriginal": "extrapolate",
+      "word": "extrapolate",
+      "meaningZhOriginal": "推斷、外推",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_031",
+      "sourceOrder": 31,
+      "wordOriginal": "obviate",
+      "word": "obviate",
+      "meaningZhOriginal": "排除、使不必要",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_032",
+      "sourceOrder": 32,
+      "wordOriginal": "precipitation",
+      "word": "precipitation",
+      "meaningZhOriginal": "降雨、沉澱、倉促行動",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_033",
+      "sourceOrder": 33,
+      "wordOriginal": "precipituous",
+      "word": "precipituous",
+      "meaningZhOriginal": "陡峭的",
+      "reviewStatus": "needs_review",
+      "suggestedSpellingUnverified": "precipitous",
+      "gradedEligible": false
+    },
+    {
+      "id": "v1100_034",
+      "sourceOrder": 34,
+      "wordOriginal": "precipice",
+      "word": "precipice",
+      "meaningZhOriginal": "懸崖",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_035",
+      "sourceOrder": 35,
+      "wordOriginal": "antecede",
+      "word": "antecede",
+      "meaningZhOriginal": "先前、居前",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_036",
+      "sourceOrder": 36,
+      "wordOriginal": "Accede",
+      "word": "accede",
+      "meaningZhOriginal": "同意",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_037",
+      "sourceOrder": 37,
+      "wordOriginal": "Intercede",
+      "word": "intercede",
+      "meaningZhOriginal": "調解",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_038",
+      "sourceOrder": 38,
+      "wordOriginal": "substrate",
+      "word": "substrate",
+      "meaningZhOriginal": "底層、基層、（化學、生物）基質",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_039",
+      "sourceOrder": 39,
+      "wordOriginal": "Promulgate",
+      "word": "promulgate",
+      "meaningZhOriginal": "發布、公布（法律、理念）",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_040",
+      "sourceOrder": 40,
+      "wordOriginal": "Indomitable",
+      "word": "indomitable",
+      "meaningZhOriginal": "不屈不撓的、堅定不移的、不可征服的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_041",
+      "sourceOrder": 41,
+      "wordOriginal": "intrepid",
+      "word": "intrepid",
+      "meaningZhOriginal": "大膽的、無畏的、堅韌不拔的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_042",
+      "sourceOrder": 42,
+      "wordOriginal": "imperious",
+      "word": "imperious",
+      "meaningZhOriginal": "專橫的、傲慢的、一副高高在上的樣子",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_043",
+      "sourceOrder": 43,
+      "wordOriginal": "intransigent",
+      "word": "intransigent",
+      "meaningZhOriginal": "不妥協的、固執己見的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_044",
+      "sourceOrder": 44,
+      "wordOriginal": "affront",
+      "word": "affront",
+      "meaningZhOriginal": "冒犯、蓄意蔑視",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_045",
+      "sourceOrder": 45,
+      "wordOriginal": "Poise",
+      "word": "poise",
+      "meaningZhOriginal": "平衡、沉著",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_046",
+      "sourceOrder": 46,
+      "wordOriginal": "stalwart",
+      "word": "stalwart",
+      "meaningZhOriginal": "堅定地、忠誠可靠的、強壯的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_047",
+      "sourceOrder": 47,
+      "wordOriginal": "formidable",
+      "word": "formidable",
+      "meaningZhOriginal": "令人畏懼的、難以克服的、強大的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_048",
+      "sourceOrder": 48,
+      "wordOriginal": "brazen",
+      "word": "brazen",
+      "meaningZhOriginal": "厚顏無恥的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_049",
+      "sourceOrder": 49,
+      "wordOriginal": "Effrontery",
+      "word": "effrontery",
+      "meaningZhOriginal": "厚顏無恥、放肆",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_050",
+      "sourceOrder": 50,
+      "wordOriginal": "Temerity",
+      "word": "temerity",
+      "meaningZhOriginal": "胡亂的勇敢、莽勇",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_051",
+      "sourceOrder": 51,
+      "wordOriginal": "Umdaunted",
+      "word": "umdaunted",
+      "meaningZhOriginal": "不被嚇到的、毫不氣餒的",
+      "reviewStatus": "needs_review",
+      "suggestedSpellingUnverified": "undaunted",
+      "gradedEligible": false
+    },
+    {
+      "id": "v1100_052",
+      "sourceOrder": 52,
+      "wordOriginal": "Daunting",
+      "word": "daunting",
+      "meaningZhOriginal": "令人畏懼的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_053",
+      "sourceOrder": 53,
+      "wordOriginal": "Dauntless",
+      "word": "dauntless",
+      "meaningZhOriginal": "膽大的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_054",
+      "sourceOrder": 54,
+      "wordOriginal": "Jaunt",
+      "word": "jaunt",
+      "meaningZhOriginal": "短途旅行",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_055",
+      "sourceOrder": 55,
+      "wordOriginal": "Jaunty",
+      "word": "jaunty",
+      "meaningZhOriginal": "輕快得意的、神采飛揚的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_056",
+      "sourceOrder": 56,
+      "wordOriginal": "gaunt",
+      "word": "gaunt",
+      "meaningZhOriginal": "憔悴的、瘦骨嶙峋的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_057",
+      "sourceOrder": 57,
+      "wordOriginal": "Obdurate",
+      "word": "obdurate",
+      "meaningZhOriginal": "執拗的、頑固的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_058",
+      "sourceOrder": 58,
+      "wordOriginal": "Stolid",
+      "word": "stolid",
+      "meaningZhOriginal": "乏味的、單調的、冷漠的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_059",
+      "sourceOrder": 59,
+      "wordOriginal": "Brash",
+      "word": "brash",
+      "meaningZhOriginal": "傲慢無禮的、輕率的、魯莽的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_060",
+      "sourceOrder": 60,
+      "wordOriginal": "Recalcitrant",
+      "word": "recalcitrant",
+      "meaningZhOriginal": "反抗的、不服管教的、顽抗的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_061",
+      "sourceOrder": 61,
+      "wordOriginal": "Stentorian",
+      "word": "stentorian",
+      "meaningZhOriginal": "洪亮如雷的、非常大聲的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_062",
+      "sourceOrder": 62,
+      "wordOriginal": "Haughtiness",
+      "word": "haughtiness",
+      "meaningZhOriginal": "傲慢、不遜",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_063",
+      "sourceOrder": 63,
+      "wordOriginal": "bravado",
+      "word": "bravado",
+      "meaningZhOriginal": "虚張聲勢、逞強的勇敢",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_064",
+      "sourceOrder": 64,
+      "wordOriginal": "Pluck",
+      "word": "pluck",
+      "meaningZhOriginal": "摘花、拔出、救出、勇氣",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_065",
+      "sourceOrder": 65,
+      "wordOriginal": "plucky",
+      "word": "plucky",
+      "meaningZhOriginal": "勇敢有決心的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_066",
+      "sourceOrder": 66,
+      "wordOriginal": "Gravitas",
+      "word": "gravitas",
+      "meaningZhOriginal": "莊嚴、嚴肅、（人格上）穩重的份量",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_067",
+      "sourceOrder": 67,
+      "wordOriginal": "Grave",
+      "word": "grave",
+      "meaningZhOriginal": "重大的、黯淡的、低沉的、墓穴、雕刻",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_068",
+      "sourceOrder": 68,
+      "wordOriginal": "graze",
+      "word": "graze",
+      "meaningZhOriginal": "放牧、擦傷",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_069",
+      "sourceOrder": 69,
+      "wordOriginal": "Gravel",
+      "word": "gravel",
+      "meaningZhOriginal": "礫石",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_070",
+      "sourceOrder": 70,
+      "wordOriginal": "aggravate",
+      "word": "aggravate",
+      "meaningZhOriginal": "惡化",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_071",
+      "sourceOrder": 71,
+      "wordOriginal": "Intractable",
+      "word": "intractable",
+      "meaningZhOriginal": "不聽話的、難以處理的、難管教的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_072",
+      "sourceOrder": 72,
+      "wordOriginal": "protract",
+      "word": "protract",
+      "meaningZhOriginal": "延長",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_073",
+      "sourceOrder": 73,
+      "wordOriginal": "Unconscionable",
+      "word": "unconscionable",
+      "meaningZhOriginal": "無理的、荒謬的、不合情理的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_074",
+      "sourceOrder": 74,
+      "wordOriginal": "Conscientious",
+      "word": "conscientious",
+      "meaningZhOriginal": "盡責的、憑良心的、嚴謹的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_075",
+      "sourceOrder": 75,
+      "wordOriginal": "Conscience",
+      "word": "conscience",
+      "meaningZhOriginal": "良心、良知",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_076",
+      "sourceOrder": 76,
+      "wordOriginal": "Perpetrate",
+      "word": "perpetrate",
+      "meaningZhOriginal": "犯下（罪行）",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_077",
+      "sourceOrder": 77,
+      "wordOriginal": "alleged",
+      "word": "alleged",
+      "meaningZhOriginal": "聲稱的、被指控但未證實的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_078",
+      "sourceOrder": 78,
+      "wordOriginal": "Allege",
+      "word": "allege",
+      "meaningZhOriginal": "聲稱、指控",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_079",
+      "sourceOrder": 79,
+      "wordOriginal": "egregious",
+      "word": "egregious",
+      "meaningZhOriginal": "極端惡劣的、聲名狼藉",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_080",
+      "sourceOrder": 80,
+      "wordOriginal": "Gregarious",
+      "word": "gregarious",
+      "meaningZhOriginal": "群居性的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_081",
+      "sourceOrder": 81,
+      "wordOriginal": "Congregate",
+      "word": "congregate",
+      "meaningZhOriginal": "聚集",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_082",
+      "sourceOrder": 82,
+      "wordOriginal": "Congregation",
+      "word": "congregation",
+      "meaningZhOriginal": "集會",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_083",
+      "sourceOrder": 83,
+      "wordOriginal": "Accomplice",
+      "word": "accomplice",
+      "meaningZhOriginal": "共犯、同謀者",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_084",
+      "sourceOrder": 84,
+      "wordOriginal": "complicity",
+      "word": "complicity",
+      "meaningZhOriginal": "共謀、串通",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_085",
+      "sourceOrder": 85,
+      "wordOriginal": "Exculpate",
+      "word": "exculpate",
+      "meaningZhOriginal": "使無罪、為…開脫",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_086",
+      "sourceOrder": 86,
+      "wordOriginal": "Culpable",
+      "word": "culpable",
+      "meaningZhOriginal": "應受譴責的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_087",
+      "sourceOrder": 87,
+      "wordOriginal": "Abrogate",
+      "word": "abrogate",
+      "meaningZhOriginal": "廢除（法律、協議）、正式取消",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_088",
+      "sourceOrder": 88,
+      "wordOriginal": "blatant",
+      "word": "blatant",
+      "meaningZhOriginal": "公然的、明目張膽的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_089",
+      "sourceOrder": 89,
+      "wordOriginal": "expargate",
+      "word": "expargate",
+      "meaningZhOriginal": "刪去不當內容、淨化（文字）",
+      "reviewStatus": "needs_review",
+      "suggestedSpellingUnverified": "expurgate",
+      "gradedEligible": false
+    },
+    {
+      "id": "v1100_090",
+      "sourceOrder": 90,
+      "wordOriginal": "Boundlerize",
+      "word": "boundlerize",
+      "meaningZhOriginal": "刪去「可能令人反感」的部分",
+      "reviewStatus": "needs_review",
+      "suggestedSpellingUnverified": "bowdlerize",
+      "gradedEligible": false
+    },
+    {
+      "id": "v1100_091",
+      "sourceOrder": 91,
+      "wordOriginal": "infraction",
+      "word": "infraction",
+      "meaningZhOriginal": "違法（規則、法律）、違規行為",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_092",
+      "sourceOrder": 92,
+      "wordOriginal": "Fracture",
+      "word": "fracture",
+      "meaningZhOriginal": "骨折、斷裂",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_093",
+      "sourceOrder": 93,
+      "wordOriginal": "Fraction",
+      "word": "fraction",
+      "meaningZhOriginal": "分數、一小部分",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_094",
+      "sourceOrder": 94,
+      "wordOriginal": "Fractious",
+      "word": "fractious",
+      "meaningZhOriginal": "易怒的、不受管束的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_095",
+      "sourceOrder": 95,
+      "wordOriginal": "Refract",
+      "word": "refract",
+      "meaningZhOriginal": "折射",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_096",
+      "sourceOrder": 96,
+      "wordOriginal": "Refractory",
+      "word": "refractory",
+      "meaningZhOriginal": "反抗的、難控制的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_097",
+      "sourceOrder": 97,
+      "wordOriginal": "Rampage",
+      "word": "rampage",
+      "meaningZhOriginal": "暴跳、橫衝直撞",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_098",
+      "sourceOrder": 98,
+      "wordOriginal": "Jeoperdize",
+      "word": "jeoperdize",
+      "meaningZhOriginal": "使危險",
+      "reviewStatus": "needs_review",
+      "suggestedSpellingUnverified": "jeopardize",
+      "gradedEligible": false
+    },
+    {
+      "id": "v1100_099",
+      "sourceOrder": 99,
+      "wordOriginal": "Indict",
+      "word": "indict",
+      "meaningZhOriginal": "控訴、對…起訴",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_100",
+      "sourceOrder": 100,
+      "wordOriginal": "indictment",
+      "word": "indictment",
+      "meaningZhOriginal": "起訴、告發、起訴書",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_101",
+      "sourceOrder": 101,
+      "wordOriginal": "reproof",
+      "word": "reproof",
+      "meaningZhOriginal": "責備、申飭",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_102",
+      "sourceOrder": 102,
+      "wordOriginal": "Taint",
+      "word": "taint",
+      "meaningZhOriginal": "玷污、使腐敗",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_103",
+      "sourceOrder": 103,
+      "wordOriginal": "Empirical",
+      "word": "empirical",
+      "meaningZhOriginal": "以經驗（或觀察）為依據的、經驗主義的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_104",
+      "sourceOrder": 104,
+      "wordOriginal": "Admonish",
+      "word": "admonish",
+      "meaningZhOriginal": "勸告、告誡",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_105",
+      "sourceOrder": 105,
+      "wordOriginal": "Admonition",
+      "word": "admonition",
+      "meaningZhOriginal": "告誡、忠告",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_106",
+      "sourceOrder": 106,
+      "wordOriginal": "Heresy",
+      "word": "heresy",
+      "meaningZhOriginal": "異端、與主流信念相反的意見",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_107",
+      "sourceOrder": 107,
+      "wordOriginal": "hearsay",
+      "word": "hearsay",
+      "meaningZhOriginal": "謠傳、傳聞",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_108",
+      "sourceOrder": 108,
+      "wordOriginal": "dissent",
+      "word": "dissent",
+      "meaningZhOriginal": "不同意見、異議",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_109",
+      "sourceOrder": 109,
+      "wordOriginal": "Redress",
+      "word": "redress",
+      "meaningZhOriginal": "補償、賠償",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_110",
+      "sourceOrder": 110,
+      "wordOriginal": "Address",
+      "word": "address",
+      "meaningZhOriginal": "發表（演講）、處理（問題）",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_111",
+      "sourceOrder": 111,
+      "wordOriginal": "flagrant",
+      "word": "flagrant",
+      "meaningZhOriginal": "明目張膽的、極其惡劣的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_112",
+      "sourceOrder": 112,
+      "wordOriginal": "conflagration",
+      "word": "conflagration",
+      "meaningZhOriginal": "建築物或森林大火",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_113",
+      "sourceOrder": 113,
+      "wordOriginal": "deflagrate",
+      "word": "deflagrate",
+      "meaningZhOriginal": "使突然燃燒",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_114",
+      "sourceOrder": 114,
+      "wordOriginal": "nepotism",
+      "word": "nepotism",
+      "meaningZhOriginal": "裙帶關係、任人唯親",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_115",
+      "sourceOrder": 115,
+      "wordOriginal": "Culprit",
+      "word": "culprit",
+      "meaningZhOriginal": "犯人、罪犯、肇事者、問題根源",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_116",
+      "sourceOrder": 116,
+      "wordOriginal": "Unrepentant",
+      "word": "unrepentant",
+      "meaningZhOriginal": "不知悔改的、毫無悔意的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_117",
+      "sourceOrder": 117,
+      "wordOriginal": "Castigate",
+      "word": "castigate",
+      "meaningZhOriginal": "嚴厲批評、懲罰",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_118",
+      "sourceOrder": 118,
+      "wordOriginal": "Chastise",
+      "word": "chastise",
+      "meaningZhOriginal": "嚴懲、譴責",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_119",
+      "sourceOrder": 119,
+      "wordOriginal": "industrious",
+      "word": "industrious",
+      "meaningZhOriginal": "勤奮的、努力的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_120",
+      "sourceOrder": 120,
+      "wordOriginal": "indigent",
+      "word": "indigent",
+      "meaningZhOriginal": "窮困的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_121",
+      "sourceOrder": 121,
+      "wordOriginal": "indulgent",
+      "word": "indulgent",
+      "meaningZhOriginal": "縱容的、溺愛的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_122",
+      "sourceOrder": 122,
+      "wordOriginal": "Indulge",
+      "word": "indulge",
+      "meaningZhOriginal": "溺愛、縱容、沉溺",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_123",
+      "sourceOrder": 123,
+      "wordOriginal": "Resourceful",
+      "word": "resourceful",
+      "meaningZhOriginal": "足智多謀的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_124",
+      "sourceOrder": 124,
+      "wordOriginal": "Autopsy",
+      "word": "autopsy",
+      "meaningZhOriginal": "驗屍",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_125",
+      "sourceOrder": 125,
+      "wordOriginal": "Punctilious",
+      "word": "punctilious",
+      "meaningZhOriginal": "一絲不苟的、拘泥禮節的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_126",
+      "sourceOrder": 126,
+      "wordOriginal": "Compunction",
+      "word": "compunction",
+      "meaningZhOriginal": "懊悔、良心不安",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_127",
+      "sourceOrder": 127,
+      "wordOriginal": "Vigilant",
+      "word": "vigilant",
+      "meaningZhOriginal": "警戒的、警慎的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_128",
+      "sourceOrder": 128,
+      "wordOriginal": "flagging",
+      "word": "flagging",
+      "meaningZhOriginal": "衰弱的、下滑的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_129",
+      "sourceOrder": 129,
+      "wordOriginal": "Unflagging",
+      "word": "unflagging",
+      "meaningZhOriginal": "不衰的、不屈不撓的、不鬆弛的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_130",
+      "sourceOrder": 130,
+      "wordOriginal": "attentive",
+      "word": "attentive",
+      "meaningZhOriginal": "專心的、體貼的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_131",
+      "sourceOrder": 131,
+      "wordOriginal": "unstinting",
+      "word": "unstinting",
+      "meaningZhOriginal": "慷慨的、不吝啬的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_132",
+      "sourceOrder": 132,
+      "wordOriginal": "stint",
+      "word": "stint",
+      "meaningZhOriginal": "節省、限制",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_133",
+      "sourceOrder": 133,
+      "wordOriginal": "Spendthrift",
+      "word": "spendthrift",
+      "meaningZhOriginal": "揮霍者",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_134",
+      "sourceOrder": 134,
+      "wordOriginal": "fastidious",
+      "word": "fastidious",
+      "meaningZhOriginal": "過分講究的、挑惕的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_135",
+      "sourceOrder": 135,
+      "wordOriginal": "Promptness",
+      "word": "promptness",
+      "meaningZhOriginal": "敏捷、迅速、機敏",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_136",
+      "sourceOrder": 136,
+      "wordOriginal": "Impromptu",
+      "word": "impromptu",
+      "meaningZhOriginal": "即興的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_137",
+      "sourceOrder": 137,
+      "wordOriginal": "impetus",
+      "word": "impetus",
+      "meaningZhOriginal": "推動力、刺激",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_138",
+      "sourceOrder": 138,
+      "wordOriginal": "Assiduous",
+      "word": "assiduous",
+      "meaningZhOriginal": "勤奮的、持續努力的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_139",
+      "sourceOrder": 139,
+      "wordOriginal": "insidious",
+      "word": "insidious",
+      "meaningZhOriginal": "陰險的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_140",
+      "sourceOrder": 140,
+      "wordOriginal": "Arduous",
+      "word": "arduous",
+      "meaningZhOriginal": "艱難地、費力的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_141",
+      "sourceOrder": 141,
+      "wordOriginal": "Scrupulous",
+      "word": "scrupulous",
+      "meaningZhOriginal": "小心翼翼的、謹慎的、有良心的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_142",
+      "sourceOrder": 142,
+      "wordOriginal": "inscrupulous",
+      "word": "inscrupulous",
+      "meaningZhOriginal": "不擇手段",
+      "reviewStatus": "needs_review",
+      "suggestedSpellingUnverified": "unscrupulous",
+      "gradedEligible": false
+    },
+    {
+      "id": "v1100_143",
+      "sourceOrder": 143,
+      "wordOriginal": "Forage",
+      "word": "forage",
+      "meaningZhOriginal": "覓食、搜尋",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_144",
+      "sourceOrder": 144,
+      "wordOriginal": "Indefatigable",
+      "word": "indefatigable",
+      "meaningZhOriginal": "不知疲倦的、不懈的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_145",
+      "sourceOrder": 145,
+      "wordOriginal": "Chary",
+      "word": "chary",
+      "meaningZhOriginal": "謹慎的、吝啬的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_146",
+      "sourceOrder": 146,
+      "wordOriginal": "laborious",
+      "word": "laborious",
+      "meaningZhOriginal": "辛苦的、費力的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_147",
+      "sourceOrder": 147,
+      "wordOriginal": "aspire",
+      "word": "aspire",
+      "meaningZhOriginal": "渴望、立下志向",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_148",
+      "sourceOrder": 148,
+      "wordOriginal": "aspiration",
+      "word": "aspiration",
+      "meaningZhOriginal": "志向、抱負",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_149",
+      "sourceOrder": 149,
+      "wordOriginal": "aspirant",
+      "word": "aspirant",
+      "meaningZhOriginal": "有抱負者、有野心者、上進的、有野心的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_150",
+      "sourceOrder": 150,
+      "wordOriginal": "Aspersion",
+      "word": "aspersion",
+      "meaningZhOriginal": "誹謗",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_151",
+      "sourceOrder": 151,
+      "wordOriginal": "Asperity",
+      "word": "asperity",
+      "meaningZhOriginal": "嚴酷、粗暴、刻薄",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_152",
+      "sourceOrder": 152,
+      "wordOriginal": "Exasperate",
+      "word": "exasperate",
+      "meaningZhOriginal": "激怒",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_153",
+      "sourceOrder": 153,
+      "wordOriginal": "Consipracy",
+      "word": "consipracy",
+      "meaningZhOriginal": "陰謀",
+      "reviewStatus": "needs_review",
+      "suggestedSpellingUnverified": "conspiracy",
+      "gradedEligible": false
+    },
+    {
+      "id": "v1100_154",
+      "sourceOrder": 154,
+      "wordOriginal": "Conspire",
+      "word": "conspire",
+      "meaningZhOriginal": "共謀、密謀",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_155",
+      "sourceOrder": 155,
+      "wordOriginal": "Perspire",
+      "word": "perspire",
+      "meaningZhOriginal": "流汗、出汗",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_156",
+      "sourceOrder": 156,
+      "wordOriginal": "solicit",
+      "word": "solicit",
+      "meaningZhOriginal": "懇求",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_157",
+      "sourceOrder": 157,
+      "wordOriginal": "Solicitous",
+      "word": "solicitous",
+      "meaningZhOriginal": "擔心的、關切的、期望的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_158",
+      "sourceOrder": 158,
+      "wordOriginal": "Tenacious",
+      "word": "tenacious",
+      "meaningZhOriginal": "堅持的、頑強的、固執的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_159",
+      "sourceOrder": 159,
+      "wordOriginal": "Alleviate",
+      "word": "alleviate",
+      "meaningZhOriginal": "減輕、緩和",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_160",
+      "sourceOrder": 160,
+      "wordOriginal": "ameliorate",
+      "word": "ameliorate",
+      "meaningZhOriginal": "改善、改進",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_161",
+      "sourceOrder": 161,
+      "wordOriginal": "credentials",
+      "word": "credentials",
+      "meaningZhOriginal": "資格證明、證書",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_162",
+      "sourceOrder": 162,
+      "wordOriginal": "Ingratiate",
+      "word": "ingratiate",
+      "meaningZhOriginal": "討好、迎合",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_163",
+      "sourceOrder": 163,
+      "wordOriginal": "Accommodating",
+      "word": "accommodating",
+      "meaningZhOriginal": "樂於助人的、通融的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_164",
+      "sourceOrder": 164,
+      "wordOriginal": "Accommodate",
+      "word": "accommodate",
+      "meaningZhOriginal": "提供便利、容納",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_165",
+      "sourceOrder": 165,
+      "wordOriginal": "entreaty",
+      "word": "entreaty",
+      "meaningZhOriginal": "懇求、哀求",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_166",
+      "sourceOrder": 166,
+      "wordOriginal": "entree",
+      "word": "entree",
+      "meaningZhOriginal": "主菜、入場許可",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_167",
+      "sourceOrder": 167,
+      "wordOriginal": "Treatise",
+      "word": "treatise",
+      "meaningZhOriginal": "論文",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_168",
+      "sourceOrder": 168,
+      "wordOriginal": "Wheedle",
+      "word": "wheedle",
+      "meaningZhOriginal": "以甜言蜜語誘惑、哄騙",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_169",
+      "sourceOrder": 169,
+      "wordOriginal": "Propitiate",
+      "word": "propitiate",
+      "meaningZhOriginal": "撫慰、使息怒、討好",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_170",
+      "sourceOrder": 170,
+      "wordOriginal": "Propitiation",
+      "word": "propitiation",
+      "meaningZhOriginal": "撫慰、贖罪",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_171",
+      "sourceOrder": 171,
+      "wordOriginal": "Allay",
+      "word": "allay",
+      "meaningZhOriginal": "減輕、緩和（心理）",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_172",
+      "sourceOrder": 172,
+      "wordOriginal": "Assay",
+      "word": "assay",
+      "meaningZhOriginal": "分析、化驗",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_173",
+      "sourceOrder": 173,
+      "wordOriginal": "Assuage",
+      "word": "assuage",
+      "meaningZhOriginal": "減輕（痛苦）、滿足（飢渴）、安慰",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_174",
+      "sourceOrder": 174,
+      "wordOriginal": "inconsolable",
+      "word": "inconsolable",
+      "meaningZhOriginal": "無法安慰的、悲痛欲絕的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_175",
+      "sourceOrder": 175,
+      "wordOriginal": "disconsolate",
+      "word": "disconsolate",
+      "meaningZhOriginal": "悲傷的、沮喪的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_176",
+      "sourceOrder": 176,
+      "wordOriginal": "petitioner",
+      "word": "petitioner",
+      "meaningZhOriginal": "請願人、申請人",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_177",
+      "sourceOrder": 177,
+      "wordOriginal": "petitionary",
+      "word": "petitionary",
+      "meaningZhOriginal": "祈求的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_178",
+      "sourceOrder": 178,
+      "wordOriginal": "Placate",
+      "word": "placate",
+      "meaningZhOriginal": "撫慰、平息",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_179",
+      "sourceOrder": 179,
+      "wordOriginal": "Condolence",
+      "word": "condolence",
+      "meaningZhOriginal": "哀悼、弔慰",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_180",
+      "sourceOrder": 180,
+      "wordOriginal": "Quell",
+      "word": "quell",
+      "meaningZhOriginal": "平息、鎮壓、撲滅",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_181",
+      "sourceOrder": 181,
+      "wordOriginal": "Quench",
+      "word": "quench",
+      "meaningZhOriginal": "熄滅火、滿足口渴",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_182",
+      "sourceOrder": 182,
+      "wordOriginal": "blandishment",
+      "word": "blandishment",
+      "meaningZhOriginal": "花言巧語、奉承話、哄誘",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_183",
+      "sourceOrder": 183,
+      "wordOriginal": "bland",
+      "word": "bland",
+      "meaningZhOriginal": "溫和的、平淡的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_184",
+      "sourceOrder": 184,
+      "wordOriginal": "brandish",
+      "word": "brandish",
+      "meaningZhOriginal": "揮舞",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_185",
+      "sourceOrder": 185,
+      "wordOriginal": "importune",
+      "word": "importune",
+      "meaningZhOriginal": "強求、糾纏、不停懇求",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_186",
+      "sourceOrder": 186,
+      "wordOriginal": "beseech",
+      "word": "beseech",
+      "meaningZhOriginal": "懇求（較正式）",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_187",
+      "sourceOrder": 187,
+      "wordOriginal": "importunate",
+      "word": "importunate",
+      "meaningZhOriginal": "胡攪蠻纏的、苛刻的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_188",
+      "sourceOrder": 188,
+      "wordOriginal": "opportune",
+      "word": "opportune",
+      "meaningZhOriginal": "合時宜的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_189",
+      "sourceOrder": 189,
+      "wordOriginal": "deflect",
+      "word": "deflect",
+      "meaningZhOriginal": "轉移、偏斜",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_190",
+      "sourceOrder": 190,
+      "wordOriginal": "mollify",
+      "word": "mollify",
+      "meaningZhOriginal": "減輕、平息、安撫、緩和",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_191",
+      "sourceOrder": 191,
+      "wordOriginal": "implore",
+      "word": "implore",
+      "meaningZhOriginal": "懇求、哀求",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_192",
+      "sourceOrder": 192,
+      "wordOriginal": "deplore",
+      "word": "deplore",
+      "meaningZhOriginal": "悔恨、譴責",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_193",
+      "sourceOrder": 193,
+      "wordOriginal": "coerce",
+      "word": "coerce",
+      "meaningZhOriginal": "強制、強迫",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_194",
+      "sourceOrder": 194,
+      "wordOriginal": "coercion",
+      "word": "coercion",
+      "meaningZhOriginal": "威逼、強迫",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_195",
+      "sourceOrder": 195,
+      "wordOriginal": "coarse",
+      "word": "coarse",
+      "meaningZhOriginal": "粗糙的",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    },
+    {
+      "id": "v1100_196",
+      "sourceOrder": 196,
+      "wordOriginal": "invoke",
+      "word": "invoke",
+      "meaningZhOriginal": "祈求、喚起、援引",
+      "reviewStatus": "as_provided",
+      "suggestedSpellingUnverified": null,
+      "gradedEligible": true
+    }
+  ]
+}

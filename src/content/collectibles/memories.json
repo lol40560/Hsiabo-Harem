@@ -1,0 +1,924 @@
+{
+  "items": [
+    {
+      "id": "qvb.bookmark",
+      "character": "qvb",
+      "name": "Bookmark",
+      "sourceSceneId": "qvb.outing.library.01",
+      "eligibleFlag": "memory_eligible.qvb.bookmark",
+      "description": "與 QVB 的虛構故事紀念品：The borrowed bookmark。",
+      "assetKey": "world/props/memories/bookmark.png",
+      "fallbackIcon": "bookmark",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.leaf_card",
+      "character": "qvb",
+      "name": "Park memory card",
+      "sourceSceneId": "qvb.outing.park.01",
+      "eligibleFlag": "memory_eligible.qvb.leaf_card",
+      "description": "與 QVB 的虛構故事紀念品：An ordinary afternoon。",
+      "assetKey": "world/props/memories/leaf_card.png",
+      "fallbackIcon": "leaf_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.ticket",
+      "character": "qvb",
+      "name": "Movie ticket stub",
+      "sourceSceneId": "qvb.outing.cinema.01",
+      "eligibleFlag": "memory_eligible.qvb.ticket",
+      "description": "與 QVB 的虛構故事紀念品：The ending discussion。",
+      "assetKey": "world/props/memories/ticket.png",
+      "fallbackIcon": "ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.cafe_card",
+      "character": "qvb",
+      "name": "Cafe postcard",
+      "sourceSceneId": "qvb.outing.cafe.01",
+      "eligibleFlag": "memory_eligible.qvb.cafe_card",
+      "description": "與 QVB 的虛構故事紀念品：Tea instead。",
+      "assetKey": "world/props/memories/cafe_card.png",
+      "fallbackIcon": "cafe_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.menu_card",
+      "character": "qvb",
+      "name": "Menu souvenir",
+      "sourceSceneId": "qvb.outing.restaurant.01",
+      "eligibleFlag": "memory_eligible.qvb.menu_card",
+      "description": "與 QVB 的虛構故事紀念品：The last dumpling。",
+      "assetKey": "world/props/memories/menu_card.png",
+      "fallbackIcon": "menu_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.notebook",
+      "character": "qvb",
+      "name": "Notebook",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "QVB 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/notebook.png",
+      "fallbackIcon": "notebook",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.pencil",
+      "character": "qvb",
+      "name": "Pencil",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "QVB 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/pencil.png",
+      "fallbackIcon": "pencil",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.sticky_note",
+      "character": "qvb",
+      "name": "Sticky Note",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "QVB 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/sticky_note.png",
+      "fallbackIcon": "sticky_note",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.thank_you_card",
+      "character": "qvb",
+      "name": "Thank You Card",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "QVB 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/thank_you_card.png",
+      "fallbackIcon": "thank_you_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "qvb.tea_charm",
+      "character": "qvb",
+      "name": "Tea Charm",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "QVB 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/tea_charm.png",
+      "fallbackIcon": "tea_charm",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.meme_bookmark",
+      "character": "big_c",
+      "name": "Meme bookmark",
+      "sourceSceneId": "big_c.outing.library.01",
+      "eligibleFlag": "memory_eligible.big_c.meme_bookmark",
+      "description": "與 Big C 的虛構故事紀念品：The suspicious textbook。",
+      "assetKey": "world/props/memories/meme_bookmark.png",
+      "fallbackIcon": "meme_bookmark",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.arcade_keychain",
+      "character": "big_c",
+      "name": "Arcade keychain",
+      "sourceSceneId": "big_c.outing.arcade.01",
+      "eligibleFlag": "memory_eligible.big_c.arcade_keychain",
+      "description": "與 Big C 的虛構故事紀念品：The comeback。",
+      "assetKey": "world/props/memories/arcade_keychain.png",
+      "fallbackIcon": "arcade_keychain",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.ticket",
+      "character": "big_c",
+      "name": "Movie ticket stub",
+      "sourceSceneId": "big_c.outing.cinema.01",
+      "eligibleFlag": "memory_eligible.big_c.ticket",
+      "description": "與 Big C 的虛構故事紀念品：Predictable plot。",
+      "assetKey": "world/props/memories/ticket.png",
+      "fallbackIcon": "ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.meme_sticker",
+      "character": "big_c",
+      "name": "Meme sticker",
+      "sourceSceneId": "big_c.outing.cafe.01",
+      "eligibleFlag": "memory_eligible.big_c.meme_sticker",
+      "description": "與 Big C 的虛構故事紀念品：The unpronounceable drink。",
+      "assetKey": "world/props/memories/meme_sticker.png",
+      "fallbackIcon": "meme_sticker",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.park_postcard",
+      "character": "big_c",
+      "name": "Park postcard",
+      "sourceSceneId": "big_c.outing.park.01",
+      "eligibleFlag": "memory_eligible.big_c.park_postcard",
+      "description": "與 Big C 的虛構故事紀念品：A joke left behind。",
+      "assetKey": "world/props/memories/park_postcard.png",
+      "fallbackIcon": "park_postcard",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.novelty_toy",
+      "character": "big_c",
+      "name": "Novelty Toy",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big C 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/novelty_toy.png",
+      "fallbackIcon": "novelty_toy",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.joke_card",
+      "character": "big_c",
+      "name": "Joke Card",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big C 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/joke_card.png",
+      "fallbackIcon": "joke_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.sticker_sheet",
+      "character": "big_c",
+      "name": "Sticker Sheet",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big C 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/sticker_sheet.png",
+      "fallbackIcon": "sticker_sheet",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.game_token",
+      "character": "big_c",
+      "name": "Game Token",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big C 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/game_token.png",
+      "fallbackIcon": "game_token",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_c.puzzle_pin",
+      "character": "big_c",
+      "name": "Puzzle Pin",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big C 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/puzzle_pin.png",
+      "fallbackIcon": "puzzle_pin",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.study_card",
+      "character": "big_a",
+      "name": "Vocabulary study card",
+      "sourceSceneId": "big_a.outing.library.01",
+      "eligibleFlag": "memory_eligible.big_a.study_card",
+      "description": "與 Big A 的虛構故事紀念品：Two vocab cards。",
+      "assetKey": "world/props/memories/study_card.png",
+      "fallbackIcon": "study_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.cup_charm",
+      "character": "big_a",
+      "name": "Cup charm",
+      "sourceSceneId": "big_a.outing.cafe.01",
+      "eligibleFlag": "memory_eligible.big_a.cup_charm",
+      "description": "與 Big A 的虛構故事紀念品：Not about homework。",
+      "assetKey": "world/props/memories/cup_charm.png",
+      "fallbackIcon": "cup_charm",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.leaf_card",
+      "character": "big_a",
+      "name": "Park memory card",
+      "sourceSceneId": "big_a.outing.park.01",
+      "eligibleFlag": "memory_eligible.big_a.leaf_card",
+      "description": "與 Big A 的虛構故事紀念品：Half an hour of nothing。",
+      "assetKey": "world/props/memories/leaf_card.png",
+      "fallbackIcon": "leaf_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.menu_card",
+      "character": "big_a",
+      "name": "Menu souvenir",
+      "sourceSceneId": "big_a.outing.restaurant.01",
+      "eligibleFlag": "memory_eligible.big_a.menu_card",
+      "description": "與 Big A 的虛構故事紀念品：A shared menu。",
+      "assetKey": "world/props/memories/menu_card.png",
+      "fallbackIcon": "menu_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.ticket",
+      "character": "big_a",
+      "name": "Movie ticket stub",
+      "sourceSceneId": "big_a.outing.cinema.01",
+      "eligibleFlag": "memory_eligible.big_a.ticket",
+      "description": "與 Big A 的虛構故事紀念品：Quiet credits。",
+      "assetKey": "world/props/memories/ticket.png",
+      "fallbackIcon": "ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.encouragement_card",
+      "character": "big_a",
+      "name": "Encouragement Card",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big A 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/encouragement_card.png",
+      "fallbackIcon": "encouragement_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.pen",
+      "character": "big_a",
+      "name": "Pen",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big A 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/pen.png",
+      "fallbackIcon": "pen",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.tea_bag",
+      "character": "big_a",
+      "name": "Tea Bag",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big A 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/tea_bag.png",
+      "fallbackIcon": "tea_bag",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.notebook",
+      "character": "big_a",
+      "name": "Notebook",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big A 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/notebook.png",
+      "fallbackIcon": "notebook",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_a.snack_wrapper",
+      "character": "big_a",
+      "name": "Snack Wrapper",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big A 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/snack_wrapper.png",
+      "fallbackIcon": "snack_wrapper",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.cafe_card",
+      "character": "gia",
+      "name": "Cafe postcard",
+      "sourceSceneId": "gia.outing.cafe.01",
+      "eligibleFlag": "memory_eligible.gia.cafe_card",
+      "description": "與 Gia 的虛構故事紀念品：The three dessert problem。",
+      "assetKey": "world/props/memories/cafe_card.png",
+      "fallbackIcon": "cafe_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.leaf_card",
+      "character": "gia",
+      "name": "Park memory card",
+      "sourceSceneId": "gia.outing.park.01",
+      "eligibleFlag": "memory_eligible.gia.leaf_card",
+      "description": "與 Gia 的虛構故事紀念品：The long route。",
+      "assetKey": "world/props/memories/leaf_card.png",
+      "fallbackIcon": "leaf_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.menu_card",
+      "character": "gia",
+      "name": "Menu souvenir",
+      "sourceSceneId": "gia.outing.restaurant.01",
+      "eligibleFlag": "memory_eligible.gia.menu_card",
+      "description": "與 Gia 的虛構故事紀念品：A recommendation tested。",
+      "assetKey": "world/props/memories/menu_card.png",
+      "fallbackIcon": "menu_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.ticket",
+      "character": "gia",
+      "name": "Movie ticket stub",
+      "sourceSceneId": "gia.outing.cinema.01",
+      "eligibleFlag": "memory_eligible.gia.ticket",
+      "description": "與 Gia 的虛構故事紀念品：More than the trailer。",
+      "assetKey": "world/props/memories/ticket.png",
+      "fallbackIcon": "ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.figurine",
+      "character": "gia",
+      "name": "Mini figurine",
+      "sourceSceneId": "gia.outing.arcade.01",
+      "eligibleFlag": "memory_eligible.gia.figurine",
+      "description": "與 Gia 的虛構故事紀念品：Unexpected prizes。",
+      "assetKey": "world/props/memories/figurine.png",
+      "fallbackIcon": "figurine",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.souvenir_pin",
+      "character": "gia",
+      "name": "Souvenir Pin",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Gia 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/souvenir_pin.png",
+      "fallbackIcon": "souvenir_pin",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.postcard",
+      "character": "gia",
+      "name": "Postcard",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Gia 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/postcard.png",
+      "fallbackIcon": "postcard",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.mini_figurine",
+      "character": "gia",
+      "name": "Mini Figurine",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Gia 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/mini_figurine.png",
+      "fallbackIcon": "mini_figurine",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.stationery",
+      "character": "gia",
+      "name": "Stationery",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Gia 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/stationery.png",
+      "fallbackIcon": "stationery",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "gia.travel_charm",
+      "character": "gia",
+      "name": "Travel Charm",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Gia 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/travel_charm.png",
+      "fallbackIcon": "travel_charm",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.arcade_keychain",
+      "character": "jj",
+      "name": "Arcade keychain",
+      "sourceSceneId": "jj.outing.arcade.01",
+      "eligibleFlag": "memory_eligible.jj.arcade_keychain",
+      "description": "與 JJ 的虛構故事紀念品：The cooperative round。",
+      "assetKey": "world/props/memories/arcade_keychain.png",
+      "fallbackIcon": "arcade_keychain",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.leaf_card",
+      "character": "jj",
+      "name": "Park memory card",
+      "sourceSceneId": "jj.outing.park.01",
+      "eligibleFlag": "memory_eligible.jj.leaf_card",
+      "description": "與 JJ 的虛構故事紀念品：The rain finally stopped。",
+      "assetKey": "world/props/memories/leaf_card.png",
+      "fallbackIcon": "leaf_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.speech_card",
+      "character": "jj",
+      "name": "Speech practice card",
+      "sourceSceneId": "jj.outing.cafe.01",
+      "eligibleFlag": "memory_eligible.jj.speech_card",
+      "description": "與 JJ 的虛構故事紀念品：Position paper and cake。",
+      "assetKey": "world/props/memories/speech_card.png",
+      "fallbackIcon": "speech_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.ticket",
+      "character": "jj",
+      "name": "Movie ticket stub",
+      "sourceSceneId": "jj.outing.cinema.01",
+      "eligibleFlag": "memory_eligible.jj.ticket",
+      "description": "與 JJ 的虛構故事紀念品：No spoilers。",
+      "assetKey": "world/props/memories/ticket.png",
+      "fallbackIcon": "ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.park_badge",
+      "character": "jj",
+      "name": "Amusement park badge",
+      "sourceSceneId": "jj.outing.amusement_park.01",
+      "eligibleFlag": "memory_eligible.jj.park_badge",
+      "description": "與 JJ 的虛構故事紀念品：Three rides not six。",
+      "assetKey": "world/props/memories/park_badge.png",
+      "fallbackIcon": "park_badge",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.mun_badge",
+      "character": "jj",
+      "name": "Mun Badge",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "JJ 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/mun_badge.png",
+      "fallbackIcon": "mun_badge",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.delegate_card",
+      "character": "jj",
+      "name": "Delegate Card",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "JJ 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/delegate_card.png",
+      "fallbackIcon": "delegate_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.lanyard",
+      "character": "jj",
+      "name": "Lanyard",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "JJ 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/lanyard.png",
+      "fallbackIcon": "lanyard",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.event_pin",
+      "character": "jj",
+      "name": "Event Pin",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "JJ 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/event_pin.png",
+      "fallbackIcon": "event_pin",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "jj.yellow_charm",
+      "character": "jj",
+      "name": "Yellow Charm",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "JJ 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/yellow_charm.png",
+      "fallbackIcon": "yellow_charm",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.river_postcard",
+      "character": "big_j",
+      "name": "Riverside postcard",
+      "sourceSceneId": "big_j.outing.park.01",
+      "eligibleFlag": "memory_eligible.big_j.river_postcard",
+      "description": "與 Big J 的虛構故事紀念品：A question by the river。",
+      "assetKey": "world/props/memories/river_postcard.png",
+      "fallbackIcon": "river_postcard",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.cafe_card",
+      "character": "big_j",
+      "name": "Cafe postcard",
+      "sourceSceneId": "big_j.outing.cafe.01",
+      "eligibleFlag": "memory_eligible.big_j.cafe_card",
+      "description": "與 Big J 的虛構故事紀念品：Question about cups。",
+      "assetKey": "world/props/memories/cafe_card.png",
+      "fallbackIcon": "cafe_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.menu_card",
+      "character": "big_j",
+      "name": "Menu souvenir",
+      "sourceSceneId": "big_j.outing.restaurant.01",
+      "eligibleFlag": "memory_eligible.big_j.menu_card",
+      "description": "與 Big J 的虛構故事紀念品：The menu interview。",
+      "assetKey": "world/props/memories/menu_card.png",
+      "fallbackIcon": "menu_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.ticket",
+      "character": "big_j",
+      "name": "Movie ticket stub",
+      "sourceSceneId": "big_j.outing.cinema.01",
+      "eligibleFlag": "memory_eligible.big_j.ticket",
+      "description": "與 Big J 的虛構故事紀念品：The unanswered question。",
+      "assetKey": "world/props/memories/ticket.png",
+      "fallbackIcon": "ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.arcade_keychain",
+      "character": "big_j",
+      "name": "Arcade keychain",
+      "sourceSceneId": "big_j.outing.arcade.01",
+      "eligibleFlag": "memory_eligible.big_j.arcade_keychain",
+      "description": "與 Big J 的虛構故事紀念品：Why that button。",
+      "assetKey": "world/props/memories/arcade_keychain.png",
+      "fallbackIcon": "arcade_keychain",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.omamori_style_charm",
+      "character": "big_j",
+      "name": "Omamori Style Charm",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big J 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/omamori_style_charm.png",
+      "fallbackIcon": "omamori_style_charm",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.station_card",
+      "character": "big_j",
+      "name": "Station Card",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big J 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/station_card.png",
+      "fallbackIcon": "station_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.train_ticket",
+      "character": "big_j",
+      "name": "Train Ticket",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big J 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/train_ticket.png",
+      "fallbackIcon": "train_ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.travel_pin",
+      "character": "big_j",
+      "name": "Travel Pin",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big J 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/travel_pin.png",
+      "fallbackIcon": "travel_pin",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "big_j.origami",
+      "character": "big_j",
+      "name": "Origami",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Big J 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/origami.png",
+      "fallbackIcon": "origami",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.arcade_keychain",
+      "character": "melody",
+      "name": "Arcade keychain",
+      "sourceSceneId": "melody.outing.arcade.01",
+      "eligibleFlag": "memory_eligible.melody.arcade_keychain",
+      "description": "與 Melody 的虛構故事紀念品：Difficulty selection。",
+      "assetKey": "world/props/memories/arcade_keychain.png",
+      "fallbackIcon": "arcade_keychain",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.cafe_card",
+      "character": "melody",
+      "name": "Cafe postcard",
+      "sourceSceneId": "melody.outing.cafe.01",
+      "eligibleFlag": "memory_eligible.melody.cafe_card",
+      "description": "與 Melody 的虛構故事紀念品：Offline daily。",
+      "assetKey": "world/props/memories/cafe_card.png",
+      "fallbackIcon": "cafe_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.river_postcard",
+      "character": "melody",
+      "name": "Riverside postcard",
+      "sourceSceneId": "melody.outing.park.01",
+      "eligibleFlag": "memory_eligible.melody.river_postcard",
+      "description": "與 Melody 的虛構故事紀念品：No loading screen。",
+      "assetKey": "world/props/memories/river_postcard.png",
+      "fallbackIcon": "river_postcard",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.menu_card",
+      "character": "melody",
+      "name": "Menu souvenir",
+      "sourceSceneId": "melody.outing.restaurant.01",
+      "eligibleFlag": "memory_eligible.melody.menu_card",
+      "description": "與 Melody 的虛構故事紀念品：The 648 joke。",
+      "assetKey": "world/props/memories/menu_card.png",
+      "fallbackIcon": "menu_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.ticket",
+      "character": "melody",
+      "name": "Movie ticket stub",
+      "sourceSceneId": "melody.outing.cinema.01",
+      "eligibleFlag": "memory_eligible.melody.ticket",
+      "description": "與 Melody 的虛構故事紀念品：Unexpected plot twist。",
+      "assetKey": "world/props/memories/ticket.png",
+      "fallbackIcon": "ticket",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.star_charm",
+      "character": "melody",
+      "name": "Star Charm",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Melody 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/star_charm.png",
+      "fallbackIcon": "star_charm",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.controller_pin",
+      "character": "melody",
+      "name": "Controller Pin",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Melody 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/controller_pin.png",
+      "fallbackIcon": "controller_pin",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.game_card",
+      "character": "melody",
+      "name": "Game Card",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Melody 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/game_card.png",
+      "fallbackIcon": "game_card",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.mini_figurine",
+      "character": "melody",
+      "name": "Mini Figurine",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Melody 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/mini_figurine.png",
+      "fallbackIcon": "mini_figurine",
+      "placement": "memory_shelf",
+      "tradeable": false
+    },
+    {
+      "id": "melody.pixel_sticker",
+      "character": "melody",
+      "name": "Pixel Sticker",
+      "sourceSceneId": null,
+      "eligibleFlag": null,
+      "description": "Melody 路線的普通階段紀念品。",
+      "assetKey": "world/props/memories/pixel_sticker.png",
+      "fallbackIcon": "pixel_sticker",
+      "placement": "memory_shelf",
+      "tradeable": false
+    }
+  ],
+  "awardStages": [
+    "friends",
+    "close_friends",
+    "mutual_interest",
+    "dating",
+    "relationship"
+  ],
+  "awardRule": "one unique item per newly reached stage per character per worldline; explicit gift scene required; prefer unlocked story-linked item then eligible general pool; seeded choice; no duplicates; stage regression never re-awards",
+  "giftDialogue": {
+    "qvb": [
+      {
+        "speaker": "qvb",
+        "text": "欸，這個給你。上次剛好有多一個。"
+      },
+      {
+        "speaker": "hsiabo",
+        "text": "喔好啊，謝謝妳。"
+      }
+    ],
+    "big_c": [
+      {
+        "speaker": "big_c",
+        "text": "這個給你啦，我剛剛看到就想到那件事。"
+      },
+      {
+        "speaker": "hsiabo",
+        "text": "喔好啊，謝謝妳。"
+      }
+    ],
+    "big_a": [
+      {
+        "speaker": "big_a",
+        "text": "欸你，這個可以拿去用，我有多的。"
+      },
+      {
+        "speaker": "hsiabo",
+        "text": "喔好啊，謝謝妳。"
+      }
+    ],
+    "gia": [
+      {
+        "speaker": "gia",
+        "text": "欸我看到這個覺得滿適合留作紀念的，你要嗎？"
+      },
+      {
+        "speaker": "hsiabo",
+        "text": "喔好啊，謝謝妳。"
+      }
+    ],
+    "jj": [
+      {
+        "speaker": "jj",
+        "text": "欸欸！這個超可愛！你要不要留一個？"
+      },
+      {
+        "speaker": "hsiabo",
+        "text": "喔好啊，謝謝妳。"
+      }
+    ],
+    "big_j": [
+      {
+        "speaker": "big_j",
+        "text": "你覺得這個適合放在哪裡？你要留著嗎？"
+      },
+      {
+        "speaker": "hsiabo",
+        "text": "喔好啊，謝謝妳。"
+      }
+    ],
+    "melody": [
+      {
+        "speaker": "melody",
+        "text": "HAHAHA 這個滿有梗的 你要嗎"
+      },
+      {
+        "speaker": "hsiabo",
+        "text": "喔好啊，謝謝妳。"
+      }
+    ]
+  }
+}

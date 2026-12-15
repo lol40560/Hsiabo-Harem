@@ -1,0 +1,152 @@
+{
+  "note": "Starter concrete achievement definitions; 120 is later production target. Thresholds are proposed. Count committed gameplay only, dedup account meta. No public romance stats.",
+  "definitions": [
+    {
+      "id": "book",
+      "name": "Book 瘋了",
+      "counter": "secretBookMinutes",
+      "threshold": 6000,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "annotate10",
+      "name": "The Annotation Survivor",
+      "counter": "annotationTasksCompleted",
+      "threshold": 10,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "weekend",
+      "name": "Weekend Deleted",
+      "counter": "maxWeekendAnnotationMinutes",
+      "threshold": 420,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "vexwin",
+      "name": "Captain.exe",
+      "counter": "vexWins",
+      "threshold": 1,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "mun",
+      "name": "Double Trouble",
+      "counter": "munConferencesCompleted",
+      "threshold": 1,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "munaward",
+      "name": "The Honorable Delegate",
+      "counter": "munAwards",
+      "threshold": 1,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "jade",
+      "name": "Stellar Jade Millionaire",
+      "counter": "maxStellarJade",
+      "threshold": 1000000,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "648",
+      "name": "648 Incident",
+      "counter": "fictional648Purchases",
+      "threshold": 1,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "qvb",
+      "name": "QVB.",
+      "counter": "qvbMentions",
+      "threshold": 10,
+      "visibility": "private"
+    },
+    {
+      "id": "war",
+      "name": "World War Veteran",
+      "counter": "groupWarsCompleted",
+      "threshold": 2,
+      "visibility": "private"
+    },
+    {
+      "id": "rejoin",
+      "name": "He’s Back",
+      "counter": "groupRejoins",
+      "threshold": 1,
+      "visibility": "private"
+    },
+    {
+      "id": "sleep",
+      "name": "Actually Went to Sleep",
+      "counter": "consecutiveBeforeMidnightSleeps",
+      "threshold": 7,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "planner",
+      "name": "Professional Planner",
+      "counter": "consecutiveDaysAllMajorCommitments",
+      "threshold": 30,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "vocab100",
+      "name": "Academic Weapon",
+      "counter": "perfectVocabularyQuizzes",
+      "threshold": 1,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "memory",
+      "name": "A Shelf of Memories",
+      "counter": "uniqueMemories",
+      "threshold": 10,
+      "visibility": "private"
+    },
+    {
+      "id": "day30",
+      "name": "First Month",
+      "counter": "daysSurvived",
+      "threshold": 30,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "day100",
+      "name": "Still Here",
+      "counter": "daysSurvived",
+      "threshold": 100,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "day365",
+      "name": "A Whole Year",
+      "counter": "daysSurvived",
+      "threshold": 365,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "japan",
+      "name": "Across the Sea",
+      "counter": "japanTripsCompleted",
+      "threshold": 1,
+      "visibility": "opt_in"
+    },
+    {
+      "id": "ending",
+      "name": "The End?",
+      "counter": "uniqueEndings",
+      "threshold": 1,
+      "visibility": "private"
+    },
+    {
+      "id": "allending",
+      "name": "Timeline Collector",
+      "counter": "uniqueEndings",
+      "threshold": 32,
+      "visibility": "private"
+    }
+  ]
+}

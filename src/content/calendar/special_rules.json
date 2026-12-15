@@ -1,0 +1,86 @@
+{
+  "holidays": [
+    {
+      "date": "02-14",
+      "sceneId": "special.valentine"
+    },
+    {
+      "date": "03-15",
+      "sceneId": "special.lantern",
+      "note": "fictional festival date, not actual lunar calendar"
+    },
+    {
+      "date": "09-25",
+      "sceneId": "special.moon",
+      "note": "fictional festival date"
+    },
+    {
+      "date": "12-25",
+      "sceneId": "special.christmas"
+    },
+    {
+      "date": "01-01",
+      "sceneId": "special.new_year"
+    }
+  ],
+  "birthdayScene": "special.birthday_npc",
+  "playerBirthdayScene": "special.birthday_player",
+  "semesterStartScene": "special.new_semester",
+  "midtermWeek": 9,
+  "midtermScene": "special.midterm_week",
+  "dreams": [
+    {
+      "sceneId": "special.dream_annotation",
+      "condition": "annotationRemainingMinutes >= 240"
+    },
+    {
+      "sceneId": "special.dream_robot",
+      "condition": "nextVexCompetitionWithinDays <= 3"
+    },
+    {
+      "sceneId": "special.dream_qvb",
+      "condition": "qvbMentions >= 5"
+    },
+    {
+      "sceneId": "special.dream_648",
+      "condition": "fictional648PurchaseToday"
+    },
+    {
+      "sceneId": "dream.skill_issue",
+      "condition": "hsrPlayedToday"
+    },
+    {
+      "sceneId": "dream.what_if",
+      "condition": "majorSocialConflictToday"
+    }
+  ],
+  "dreamPolicy": "seeded eligible selection at sleep, at most one per night, 7 day per-scene cooldown; no time or resources charged; condition labels must map to engine allowlist, never eval",
+  "secretEndings": [
+    {
+      "id": "secret.calendar",
+      "flag": "secret_calendar_ready",
+      "rule": "3 major missed commitments in one game day"
+    },
+    {
+      "id": "secret.sleep",
+      "flag": "secret_sleep_ready",
+      "rule": "7 consecutive days bedtime before midnight"
+    },
+    {
+      "id": "secret.book",
+      "flag": "secret_book_ready",
+      "rule": "100 hours secret book and 5 book-denial dialogue events"
+    },
+    {
+      "id": "secret.annotation",
+      "flag": "annotation_meme_ready",
+      "rule": "7 hours annotation in one weekend"
+    },
+    {
+      "id": "secret.qvb",
+      "flag": "qvb_meme_ready",
+      "rule": "10 genuine group-dialogue QVB mentions, never count replay"
+    }
+  ],
+  "ngPlusScene": "special.ngplus"
+}

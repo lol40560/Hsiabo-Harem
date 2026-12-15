@@ -1,0 +1,5727 @@
+[
+  {
+    "id": "qvb.outing.library.01",
+    "title": "The borrowed bookmark",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_library_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.qvb.library.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "library",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 15,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你有看到那本藍色封面的書嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這本嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "對，我剛才找了很久。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人找到位置，各自讀了半小時。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我有多一張書籤，你需要嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔好，謝謝。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "下次就不用一直找讀到哪裡了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，真的。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "問她想不想交換讀書心得。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "各自安靜讀書。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好啊，等我把這段看完。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，我也想先把這章看完。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.qvb.bookmark",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.outing.park.01",
+    "title": "An ordinary afternoon",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.qvb.park.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "park",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 25,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "這條路好像比另一邊安靜。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我們走這邊好了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人停在長椅旁，看著風吹動樹葉。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你平常有空會出來走嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "很少，通常都在家。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "偶爾出來走一下也不錯。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，今天滿舒服的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，那我們慢慢走回去。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "走短路線，留時間休息。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "詢問她想走哪一條。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，慢慢走就好。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我想走有樹蔭的那條。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.qvb.leaf_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.outing.cinema.01",
+    "title": "The ending discussion",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/cinema_lobby_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.qvb.cinema.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cinema",
+      "minutes": 150,
+      "cost": 650,
+      "rizzMin": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你覺得剛剛最後那段是什麼意思？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得他應該有改變想法。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我以為他一開始就知道了。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，也有可能。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人邊走邊討論，不急著決定哪個解讀才對。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "這部還滿值得看的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "票根你要留著嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "分享自己不同的解讀。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "先聽她的想法。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔，這樣想也有道理。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我覺得前面那句台詞滿重要的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.qvb.ticket",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.outing.cafe.01",
+    "title": "Tea instead",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.qvb.cafe.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "這杯茶好像比上次那杯淡一點。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳比較喜歡哪個？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "上次那杯吧。不過今天的也還好。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 注意到牆上有一張小卡片。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那個可以拿嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "應該是店家的明信片。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那我拿一張好了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好啊，滿好看的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "詢問她下次想喝什麼。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "聊聊今天看到的明信片。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "可能還是茶吧，哈哈。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那張圖真的滿好看的。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.qvb.cafe_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qvb.outing.restaurant.01",
+    "title": "The last dumpling",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/restaurant_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.qvb.restaurant.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "restaurant",
+      "minutes": 120,
+      "cost": 800,
+      "rizzMin": 75,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "最後一個你要吃嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳吃就好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我已經飽了欸。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，那我吃。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人笑了一下，繼續聊學校附近的店。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "下次可以點少一點。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，今天真的太多。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "嗯，記一下這間店吧。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "記下份量避免下次點太多。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她最喜歡哪一道。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "對，兩個人不用點那麼多。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我覺得剛剛那個湯不錯。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "qvb",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.qvb.menu_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.outing.library.01",
+    "title": "The suspicious textbook",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_library_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_c.library.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "library",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 15,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你不是來看書的嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "那你為什麼拿了三本？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她看向書架旁的同學，兩人笑了一下。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我只是比較一下內容。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔～比較一下。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好了啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "哈哈，這張搞笑書籤給你看。",
+        "expression": "laugh",
+        "portrait": "characters/big_c/vn/laugh.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "承認自己真的有在讀。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "邀請她一起比較例題。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "嗯哼，終於承認了。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好啊，哪一題？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_c.meme_bookmark",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.outing.arcade.01",
+    "title": "The comeback",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/arcade_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_c.arcade.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "arcade",
+      "minutes": 120,
+      "cost": 400,
+      "rizzMin": 45,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你確定這次不是選錯模式？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "確定。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "倒數結束，Hsiabo 以一分之差獲勝。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "嗯……",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳剛剛是不是說我不會贏？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "我沒有說啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她笑著把多出來的小獎品放在櫃台。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "這個給你，反正我拿兩個了。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "接受獎品並道謝。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "先問她自己要不要留。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "哈哈，不用那麼正式。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "我有另一個啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_c.arcade_keychain",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.outing.cinema.01",
+    "title": "Predictable plot",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/cinema_lobby_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_c.cinema.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cinema",
+      "minutes": 150,
+      "cost": 650,
+      "rizzMin": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你剛剛是不是猜到結局？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "差不多吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔，電影專家。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啦，那個提示太明顯了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她忍住笑，兩人走出影廳。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "那下一部你來選啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你先不要選什麼三小時的。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "選一部兩人都沒看過的。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "讓下次行程先保留。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好，這次不要先看劇透。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好啊，有空再說。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_c.ticket",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.outing.cafe.01",
+    "title": "The unpronounceable drink",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_c.cafe.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你會念這個名字嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "應該會吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你念啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Hsiabo 念到一半停住。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "算了，我指給店員看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "哈哈哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/big_c/vn/laugh.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳自己也不會吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "嗯哼。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "笑自己念錯。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "請店員推薦。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "哈哈哈，我也不會啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "對欸，這樣最快。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_c.meme_sticker",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_c.outing.park.01",
+    "title": "A joke left behind",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_c.park.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "park",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 25,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你今天怎麼沒有一直看手機？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "在外面啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人經過一群正在玩球的人。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳平常會來這裡嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "有時候跟朋友來。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，這邊不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "分享最近的日常。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "保留安靜的散步時間。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喔，原來你最近在忙那個。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "嗯，今天這樣也不錯。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_c",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_c.park_postcard",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.outing.library.01",
+    "title": "Two vocab cards",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_library_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_a.library.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "library",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 15,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，這個字跟旁邊那個差在哪？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "一個是名詞，一個是形容詞。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "喔，難怪。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人各寫下幾個容易混淆的字。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你這張卡要不要留著？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊，考前可以看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "那下次換你出題。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "輪流出一題複習。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "先整理容易混淆的字。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸好啊，不要出太難的。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "對欸，這幾個真的很像。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_a.study_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.outing.cafe.01",
+    "title": "Not about homework",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_a.cafe.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，今天先不要聊 annotation 喔。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，好。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "你最近有沒有看什麼好看的東西？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有一部電影想看，還沒去。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "什麼電影？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我找一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "這次聊天沒有任何作業內容。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸，這樣放學才像放學嘛。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "聊電影。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她最近有什麼開心的事。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你傳片名給我，我想看一下。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "喔！我上次那個報告終於交了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_a.cup_charm",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.outing.park.01",
+    "title": "Half an hour of nothing",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_a.park.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "park",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 25,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，這邊坐一下好不好？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人看著公園裡來回走動的人。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "今天真的不想再趕下一個地方。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也是。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "那我們等一下就回家吧。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，今天有休息到。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "坐一下再回去。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "先確認回家時間。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "好，今天不想再趕了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸對，我等一下還有事。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_a.leaf_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.outing.restaurant.01",
+    "title": "A shared menu",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/restaurant_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_a.restaurant.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "restaurant",
+      "minutes": 120,
+      "cost": 800,
+      "rizzMin": 75,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你要點什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我還在看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "這個份量好像很大欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那點兩樣就好了吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "餐點送到，份量果然超出預期。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "哈哈，我就說。",
+        "expression": "laugh",
+        "portrait": "characters/big_a/vn/laugh.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "下次記得不要點那麼多。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "好啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "把餐點份量記下來。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她最想再吃哪一道。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "哈哈，下次不要忘記。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "我覺得那個小菜滿好吃的。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_a.menu_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_a.outing.cinema.01",
+    "title": "Quiet credits",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/cinema_lobby_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_a.cinema.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cinema",
+      "minutes": 150,
+      "cost": 650,
+      "rizzMin": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，剛剛那段你有看懂嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有一點吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "我覺得那個角色其實滿累的。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對，他一直沒有跟別人講。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人留到片尾字幕快結束才起身。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸，這部滿好看的。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，我也喜歡。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "下次可以再找別部。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "聊角色的選擇。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "分享另一個喜歡的片段。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸對，我覺得他後來有改變。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "喔，那段我也有印象。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_a",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_a.ticket",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.outing.cafe.01",
+    "title": "The three dessert problem",
+    "category": "events",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.gia.cafe.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我看了半天還是想點三個。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳吃得完嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "應該不行哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她把菜單翻回第一頁。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那先點一個，下次再試。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "gia",
+        "text": "有道理，我最想吃這個。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸這間店有小明信片欸，拿一張吧。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "聊她推薦的下一家店。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "先選今天最想吃的。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸我還有一份清單可以找給你。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好，那就先這個！",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.gia.cafe_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.outing.park.01",
+    "title": "The long route",
+    "category": "events",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.gia.park.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "park",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 25,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我朋友說這邊有一條路會繞到另一個出口。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那要走多久？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "不知道，但看起來不會太遠。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人確認地圖後選擇短路線。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "gia",
+        "text": "還好有先看，不然我一定走過頭。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸那邊的花滿好看的。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，今天也沒有很熱。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "按照原路返回。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她有沒有推薦其他散步地點。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好啊，免得等等走太遠。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "有啊！我朋友上次帶我去另一個地方。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.gia.leaf_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.outing.restaurant.01",
+    "title": "A recommendation tested",
+    "category": "events",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/restaurant_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.gia.restaurant.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "restaurant",
+      "minutes": 120,
+      "cost": 800,
+      "rizzMin": 75,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我上次說的就是這道。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，看起來跟照片差不多。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "對啊，我朋友每次來都點。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人各自選擇想吃的餐點。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這個真的不錯欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "gia",
+        "text": "對吧！旁邊那家也很好吃。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳到底去過幾家？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "gia",
+        "text": "很多啊，哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "分享自己喜歡的餐點。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她怎麼發現這間店。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸那個我也想試試看。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我朋友先看到，然後我們就約來吃。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.gia.menu_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.outing.cinema.01",
+    "title": "More than the trailer",
+    "category": "events",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/cinema_lobby_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.gia.cinema.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cinema",
+      "minutes": 150,
+      "cost": 650,
+      "rizzMin": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我本來以為這部是喜劇欸。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也是，預告片看起來很好笑。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "結果後面那段還滿認真的。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人走到大廳，開始比較印象最深的場景。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得前面有埋伏筆。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哪裡？我可能沒看到。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就那個角色第一次出現的時候。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔喔，有道理！",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "解釋自己看到的伏筆。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她最喜歡的片段。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔！我完全沒注意那裡。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "應該是中間那段吧，我還滿意外的。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.gia.ticket",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gia.outing.arcade.01",
+    "title": "Unexpected prizes",
+    "category": "events",
+    "character": "gia",
+    "mode": "vn",
+    "background": "backgrounds/vn/arcade_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.gia.arcade.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "arcade",
+      "minutes": 120,
+      "cost": 400,
+      "rizzMin": 45,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸這個機器是不是要用力按？",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "應該是看時間。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔！難怪我都按不到。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人嘗試了幾次，終於得到足夠的獎券。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "gia",
+        "text": "這個小公仔滿可愛的。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那就換這個吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好啊，我朋友也喜歡這種。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，下次可以推薦她來。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "先確認獎券可以換什麼。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "玩完就去吃東西。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好啊，我想看那邊的小公仔。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好！我剛好有點餓了。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "gia",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.gia.figurine",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.outing.arcade.01",
+    "title": "The cooperative round",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/arcade_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.jj.arcade.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "arcade",
+      "minutes": 120,
+      "cost": 400,
+      "rizzMin": 45,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸欸這台可以兩個人一起玩！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，那我們先看規則。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈好！不然等一下又亂按。",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "第一局兩人同時選錯路線。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這次妳左邊我右邊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Okay！欸成功了！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "真的欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我們去換一個紀念品！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "再玩一局合作模式。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "保留剩餘時間休息。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "jj",
+        "text": "YES！這次一定更高分！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好啊！我們去買水！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.jj.arcade_keychain",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.outing.park.01",
+    "title": "The rain finally stopped",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.jj.park.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "park",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 25,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你看，今天終於沒有下雨！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，之前都沒辦法來。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我想走到那個橋再回來！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人先確認返回時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以，應該來得及。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好！欸那邊還有一隻狗！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "今天滿好玩的欸！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "去橋上看看。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "選短路線。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好！但我們先看一下時間！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Okay！下次再走遠一點！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.jj.leaf_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.outing.cafe.01",
+    "title": "Position paper and cake",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.jj.cafe.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "jj.mun_accepted",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸我們先不要打開文件，我想吃蛋糕！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "今天不是說要練 speech？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "那等一下再練啊，我們還有時間！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人先吃點心，再用最後一段時間練習。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳剛剛那句滿順的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "jj",
+        "text": "真的喔！那你也講一次。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，我試一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Nice！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "練一次 opening speech。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "先把兩人的分工寫下。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好！我幫你聽哪裡卡住！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "對欸，這樣比較不會忘記！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.jj.speech_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.outing.cinema.01",
+    "title": "No spoilers",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/cinema_lobby_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.jj.cinema.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cinema",
+      "minutes": 150,
+      "cost": 650,
+      "rizzMin": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸你不要跟我講結局喔！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也沒看過啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈我以為你看過！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "電影結束，JJ 一口氣講了三個喜歡的片段。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下，妳剛剛不是在講第一段嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "jj",
+        "text": "喔對！我跳太快了。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈，妳慢慢講。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好啦，第一段是——",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "請她從第一段慢慢講。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "分享自己最喜歡的一段。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈好！我重新講一次！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "OH 那個我也喜歡！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.jj.ticket",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jj.outing.amusement_park.01",
+    "title": "Three rides not six",
+    "category": "events",
+    "character": "jj",
+    "mode": "vn",
+    "background": "backgrounds/vn/amusement_park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.jj.amusement_park.confirmed",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "amusement_park",
+      "minutes": 300,
+      "cost": 1200,
+      "rizzMin": 100,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸那個跟那個還有那個我都想玩！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我們時間好像不夠。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈，那選三個！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人按照各自想玩的項目安排路線。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先去排比較短的？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好！等一下還要吃東西喔。",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "jj",
+        "text": "今天有玩到就很開心了！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "按照兩人選的三項走。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "先休息，少玩一項。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好！還有時間就去吃東西！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "Okay！不用全部都玩到啦！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "jj",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.jj.park_badge",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.outing.park.01",
+    "title": "A question by the river",
+    "category": "events",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_j.park.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "park",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 25,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你覺得這邊的水看起來像什麼顏色？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "藍綠色吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，我覺得比較灰欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人看著河面上的倒影。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你如果明天還有空，會想再來嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可能會啊，這邊滿安靜的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "為什麼你喜歡安靜的地方？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不用一直趕時間啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "回答她為什麼喜歡安靜。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "反問她喜歡什麼地方。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那你平常會找這種地方嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "我覺得看當天心情吧。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_j.river_postcard",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.outing.cafe.01",
+    "title": "Question about cups",
+    "category": "events",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_j.cafe.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你覺得這個杯子好拿嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還可以啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那如果沒有把手呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "熱的就不好拿。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她看了看自己的杯子，笑了一下。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "好像也是。你平常會來咖啡廳嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "偶爾吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你下次來日本還會想來這間嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "問她平常喝什麼。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "聊杯子的設計。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "看天氣啊。你呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你覺得哪個形狀最好拿？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_j.cafe_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.outing.restaurant.01",
+    "title": "The menu interview",
+    "category": "events",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/restaurant_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_j.restaurant.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "restaurant",
+      "minutes": 120,
+      "cost": 800,
+      "rizzMin": 75,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你最想吃哪個？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這個吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "為什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "看起來滿好吃的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那你如果只能吃一樣呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "也是這個啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人終於決定餐點，將菜單還給店員。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "哈哈，好。",
+        "expression": "laugh",
+        "portrait": "characters/big_j/vn/laugh.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "問她想吃什麼。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "各自選餐點。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "我還在想，你覺得哪個比較好？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "好，那我點這個。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_j.menu_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.outing.cinema.01",
+    "title": "The unanswered question",
+    "category": "events",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/cinema_lobby_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_j.cinema.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cinema",
+      "minutes": 150,
+      "cost": 650,
+      "rizzMin": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你覺得他最後為什麼沒有回去？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可能他不想再做同一件事。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那如果是你呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我可能會先想一下。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "電影沒有提供唯一答案，兩人各自提出想法。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那你喜歡這種結局嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還不錯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "嗯，我也是。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "分享自己的選擇。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她怎麼看結局。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那如果事情反過來呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "我覺得沒有一定要回去吧。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_j.ticket",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big_j.outing.arcade.01",
+    "title": "Why that button",
+    "category": "events",
+    "character": "big_j",
+    "mode": "vn",
+    "background": "backgrounds/vn/arcade_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.big_j.arcade.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "arcade",
+      "minutes": 120,
+      "cost": 400,
+      "rizzMin": 45,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你為什麼一直按這個？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "因為它會亮啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那另一個亮的呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那是下一輪的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她照著規則試了一次，成功通關。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，原來如此。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊，不難。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你為什麼剛剛輸了？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "承認剛剛沒看懂規則。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "邀請她一起看規則。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，那你現在看懂了嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "好，你覺得這句是什麼意思？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "big_j",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.big_j.arcade_keychain",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.outing.arcade.01",
+    "title": "Difficulty selection",
+    "category": "events",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/arcade_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.melody.arcade.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "arcade",
+      "minutes": 120,
+      "cost": 400,
+      "rizzMin": 45,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "bro 你確定不是 hard mode?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這次不是",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人確認螢幕上的模式名稱。",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay good HAHAHA",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳不要又提前按",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "melody",
+        "text": "我上次是意外",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "第二局兩人的分數都有進步。",
+        "expression": null,
+        "portrait": null,
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA finally",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "換另一台簡單的。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "再合作挑戰一次。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA good idea",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay this time read the instructions",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.melody.arcade_keychain",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.outing.cafe.01",
+    "title": "Offline daily",
+    "category": "events",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/cafe_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.melody.cafe.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cafe",
+      "minutes": 90,
+      "cost": 350,
+      "rizzMin": 40,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你今天 daily 做了沒",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "還沒",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 你終於沒先打",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "回去再做啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人把手機收起來，看看店內的甜點。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "melody",
+        "text": "欸這個看起來不錯",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那妳點這個啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "聊一部最近看過的作品。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她最近忙什麼。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "melody",
+        "text": "ohhh 我還沒看那個",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "melody",
+        "text": "有一個作業剛弄完 HAHA",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.melody.cafe_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.outing.park.01",
+    "title": "No loading screen",
+    "category": "events",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/park_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.melody.park.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "park",
+      "minutes": 60,
+      "cost": 0,
+      "rizzMin": 25,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "這邊畫面滿好看的欸",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳講得像遊戲",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHAHA real life graphics",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人走過河邊的步道。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這邊滿安靜的",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "melody",
+        "text": "yeah 而且不用一直看手機",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "melody",
+        "text": "等一下去買喝的？",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "把手機收起來散步。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "提議先去買飲料。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "melody",
+        "text": "yeah no daily for now",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay 我也渴了",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.melody.river_postcard",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.outing.restaurant.01",
+    "title": "The 648 joke",
+    "category": "events",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/restaurant_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.melody.restaurant.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "restaurant",
+      "minutes": 120,
+      "cost": 800,
+      "rizzMin": 75,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你看這個套餐多少",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "648",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHAHA 你熟悉的數字",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🧐",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人笑完後重新比較菜單與預算。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我覺得點這個就好",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "melody",
+        "text": "yeah 不用點那麼多",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "按照預算點餐。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "問她最想點哪一道。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA financial responsibility",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "melody",
+        "text": "這個吧 看起來不錯",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.melody.menu_card",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "melody.outing.cinema.01",
+    "title": "Unexpected plot twist",
+    "category": "events",
+    "character": "melody",
+    "mode": "vn",
+    "background": "backgrounds/vn/cinema_lobby_day.webp",
+    "entry": "n001",
+    "trigger": "outing_confirmed",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "flag_equals",
+        "key": "booking.melody.cinema.confirmed",
+        "value": true
+      },
+      {
+        "type": "flag_equals",
+        "key": "japan_arrived",
+        "value": true
+      }
+    ],
+    "activity": {
+      "type": "date",
+      "location": "cinema",
+      "minutes": 150,
+      "cost": 650,
+      "rizzMin": 60,
+      "externalTransaction": true
+    },
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 你剛剛有猜到嗎",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有欸",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "我也是 那段真的很突然",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "前面好像有提示",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "兩人開始討論前後呼應的細節。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "melody",
+        "text": "ohhh 那我剛剛沒注意",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也是後來才想到",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "melody",
+        "text": "下次再找一部來看",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "outing_choice"
+      },
+      {
+        "id": "outing_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "聊前面伏筆。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_0"
+          },
+          {
+            "label": "分享下一次想看的電影。",
+            "effects": [],
+            "conditions": [],
+            "next": "option_1"
+          }
+        ]
+      },
+      {
+        "id": "option_0",
+        "type": "line",
+        "speaker": "melody",
+        "text": "OH 原來那句是這個意思",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "option_1",
+        "type": "line",
+        "speaker": "melody",
+        "text": "okay 有空再去 HAHA",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "trust",
+            "value": 2
+          },
+          {
+            "type": "relationship_delta",
+            "character": "melody",
+            "stat": "familiarity",
+            "value": 2
+          },
+          {
+            "type": "set_flag",
+            "key": "memory_eligible.melody.ticket",
+            "value": true
+          }
+        ]
+      }
+    ]
+  }
+]

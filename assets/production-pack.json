@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "packVersion": "3.6b-visible-art",
+  "packVersion": "3.6c-chibi-complete",
   "status": "pilot_overlay_active",
-  "generatedAtIso": "2026-12-15T14:57:33.048Z",
+  "generatedAtIso": "2026-12-15T23:22:17.005Z",
   "pipelineConfigSha256": "995d21732e0f90a505a6c97dd8f4edea67b575fe13e7cd9f10f0cddc2016908e",
   "entries": {
     "backgrounds/pov/classroom_forward.webp": {
@@ -8284,13 +8284,1849 @@
         "sha256": "cafdd533cb05218518f888268085c250d9db5a343091a2fb414c78e8f82883c6",
         "format": "webp"
       }
+    },
+    "characters/big_j/chibi/nw/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "36425079b377055d57e2ec66a895df9dad1c20f40dbfd65af282d54b14d132b0",
+      "desktop": {
+        "path": "./assets/runtime/characters/big_j/chibi/nw/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22536,
+        "decodedBytes": 262144,
+        "sha256": "17f304ada4da7bec776ac23e5fc77cdc0305f9686f0b41c8865f55194e1a16b4",
+        "format": "webp"
+      }
+    },
+    "characters/big_j/chibi/nw/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "39e0a15354206d2a8a2e8c53b4b7d7ac954b59011ac08f536be9b44960917375",
+      "desktop": {
+        "path": "./assets/runtime/characters/big_j/chibi/nw/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21030,
+        "decodedBytes": 262144,
+        "sha256": "36b77341be9148dfcc4a2fed8470ded1a51585ffcdc3bd8d9ea20e3fe98ed654",
+        "format": "webp"
+      }
+    },
+    "characters/big_j/chibi/nw/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "cf091b507d960ff94dc29b984f3de492896cba8a3085f1e19cd664e24ba0a676",
+      "desktop": {
+        "path": "./assets/runtime/characters/big_j/chibi/nw/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20834,
+        "decodedBytes": 262144,
+        "sha256": "3ffd3e9d3b05d05bfdb213f6d40c9d045f1fa2e0a258e5e22031391af935460e",
+        "format": "webp"
+      }
+    },
+    "characters/big_j/chibi/nw/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "80533d337873364316b0a0c93360bfba335638f1f8d7176778abcaa03a24331b",
+      "desktop": {
+        "path": "./assets/runtime/characters/big_j/chibi/nw/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21906,
+        "decodedBytes": 262144,
+        "sha256": "b56d6d95d6fa26d27022802a807cba8467dc03e45c89af55d3a6b2108eb96b84",
+        "format": "webp"
+      }
+    },
+    "characters/big_j/chibi/nw/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "60402be395718a41504ed46a44422cea8ea7263f0122f52ae642fb309534741f",
+      "desktop": {
+        "path": "./assets/runtime/characters/big_j/chibi/nw/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 21264,
+        "decodedBytes": 262144,
+        "sha256": "1e2a69b3f2b9fd19b025cae95dbf2dadce7c6aa19a833e887b39918bd9e3e2d2",
+        "format": "webp"
+      }
+    },
+    "characters/big_j/chibi/nw/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "386bad1abb43d995675fa2e710f54ad0b8ad2c77069692c4cd3300ab161b826e",
+      "desktop": {
+        "path": "./assets/runtime/characters/big_j/chibi/nw/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20978,
+        "decodedBytes": 262144,
+        "sha256": "1ff9238016a401843510690f68f0658d394329ba2d3b0757b7f310778922e2f8",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "423120338a1fdd1b32da1861099abf08697b3e2d7a262364c54ff080d00b3eee",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22516,
+        "decodedBytes": 262144,
+        "sha256": "e8b69a1670ca26c78bba4c5a900a3b1339983d20d34da4874eab2bb61ed9915f",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "54230550691ce536995eb0a7011ccc1a03e7040b7678c4a4971d837735a2f78e",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23342,
+        "decodedBytes": 262144,
+        "sha256": "f185acec81dc8212f2064ef1ec135f0e84788d6f80db4256da458b91fdd54ba2",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "dbdb0f1faa2986443f948c3cfcd14142edb133bf68d044fa783b38f7cbc21c14",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23240,
+        "decodedBytes": 262144,
+        "sha256": "631792b1989cd0521d51a544141d9bae80e4d8521b97a469de61a58078e84f0e",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "37e19412c34550d7fe49fc5a499f00936e855743009083014733b6a56e24bdce",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22514,
+        "decodedBytes": 262144,
+        "sha256": "fad97356a19f5e52ec91aa00254b09498566cbf95b8218dbe320a5e67db4733c",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a223fe170059f14bed735e2ee1b9615bedf418be1ea223018b37ed6109bde87d",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23792,
+        "decodedBytes": 262144,
+        "sha256": "0cd82326ddaefaec599b2d7d22cc7b04835a5b7134f5610bfd49a95160a60169",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "64973376a0db6c389393afb9cf925a89d2771f6be45463c63992a993bad1ceb0",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22814,
+        "decodedBytes": 262144,
+        "sha256": "0208c2eb334bc6d50fb172a5032a56595ec870377cb7ce0d102816000bfb9b53",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "24f528832a92da1f23bd1590d69b090bace7879472daa08bd2a0c3e0c9787d81",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22668,
+        "decodedBytes": 262144,
+        "sha256": "e80eaabeb8260bfe4ffe31969475268edb449ad46ffc588570fcedeaace5c7d3",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "370f6872964254f516fe1fd43ebced957494e5a34f223b26ad8c3cda85679abd",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22754,
+        "decodedBytes": 262144,
+        "sha256": "9eea5d335ea2a00c93ae0400f6dcd4856aa55eb4c4496ba98a44331d8a8a32be",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a86e9e8aafe0d30174ad7c1180bfeea0c6d0c073255a8775be60ba9b6da8a9b4",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22372,
+        "decodedBytes": 262144,
+        "sha256": "2cae9ffcf7e809b941c984b14b638c432ed8aeb99fa14fbff60a01b9a4250db6",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/ne/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "c48e1d7730e1b1729e540cbc7227c67fecc35d1d5efa7f9396d55371f75038fb",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/ne/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22880,
+        "decodedBytes": 262144,
+        "sha256": "e83a04572107e5fa7e0025f403a2f657088c7d22bc54caa92f10bada87208714",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "aa59fd92d06a8dec45ac4d5109a369379ab7f81765975902013a436ee5b96f1e",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23406,
+        "decodedBytes": 262144,
+        "sha256": "673bafe539d26e7adb0108dc2d223e0ca2f7dbc6517218acab202a0b886e5e36",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "37a54b15a2e64921e9776a5625ec916a1689435dd3f48ff5daa6ecf40dce7c09",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23514,
+        "decodedBytes": 262144,
+        "sha256": "d74a67853ba9b67009f778e3148befa77b07218e93c25c7a3f09383726f100a4",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "0f8c38a75b2979ef50952e8b8c337f582487dcb652523c3b7cf7c2ea8a519957",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23818,
+        "decodedBytes": 262144,
+        "sha256": "6b233b992c5afc510ce83078646188e78d0b3a15873a7bab9aa5071b0aff48c5",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "c981e46aa351ea705d08bf6978f5e2f640ca91848fcf04205e4b59710be72fdb",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23212,
+        "decodedBytes": 262144,
+        "sha256": "42ff73c6d6e5b6109c1a7d1acc39d98af9302b3e4d283ade01ac202ec222eb14",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "91b51e1dd3049c694d9dee6c55e34685d6fb54a6c7f65a11db4801bbc0bc28aa",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 24208,
+        "decodedBytes": 262144,
+        "sha256": "36cc9aa7911b5271cbe8e24e7a8d7ddb0f32cf9452fc1df5a9f9cbe417bfafff",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "3522b3e2cd188c7f484dcdb01753d6f272bd62ebe2c03089030e5799c6938c65",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22824,
+        "decodedBytes": 262144,
+        "sha256": "4be7723e928cded6771b76266e119cbd727b07993c4fe9200f4b397e56fcc623",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "71ec26460e1527e324303897bfc229dd190a56347c75b47c2c47b67b3e0ab11b",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22436,
+        "decodedBytes": 262144,
+        "sha256": "8b540bd24e500ede77652f928e69ce74e8c4176de93a9b6415b377eb1b7fb26b",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "5f7bbc70d2cb339bff0d9d7de955dae6eb3b76b08ae902632ae1112de59cb44e",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 23428,
+        "decodedBytes": 262144,
+        "sha256": "1cbe3a508c7bf7f350c4497545eee7957a9832d75bafbfb6dc3486f1ea9ffb2f",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "59595b25e02bfc6d9e07ce3014553667e8388e6a8267675b8f9276b9d9ad95e2",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22572,
+        "decodedBytes": 262144,
+        "sha256": "07a30c48cae304722e36e5df53ebb20dd8edede97235cf2c25fb0efb2e9ed318",
+        "format": "webp"
+      }
+    },
+    "characters/melody/chibi/nw/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "japan",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "48698a3e7119015c89b5331acc12a164e833e543bfb1cb958b76710608bf3ae8",
+      "desktop": {
+        "path": "./assets/runtime/characters/melody/chibi/nw/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 22546,
+        "decodedBytes": 262144,
+        "sha256": "0876270e5fdc7bedf9e9d2877502c44d7dabaf947e6f57986157bcc941103e4a",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "7569695612569b1223eff0312699cc9b19df4dc511647df676375a4a221c617a",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16924,
+        "decodedBytes": 262144,
+        "sha256": "8b0f0f349100f38305884ca1711102e6b9d4a83dc05ffb3f001e0be27fad15fc",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "bda3eafea349cb3c6895020f4210eed523d470e94f72a0c5b707f160f3dfbdbd",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17462,
+        "decodedBytes": 262144,
+        "sha256": "9616a5e7aa6865e77d888775e3ba15fbaaf0e441aa683e8275f252cb43615bf7",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "3bd21161cd5e80d9ef82d7256cb9c8795576df6863d49bbd39ddaa8ba9694111",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17838,
+        "decodedBytes": 262144,
+        "sha256": "c01e2ab650b8ef4eae4152dfa6b95b2101d2c765ea351ef477e297c6f8631509",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "697e32355a5c58407316224f3e6d7f3c74e6b1bde58feac6963088dc73d928d4",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17008,
+        "decodedBytes": 262144,
+        "sha256": "1742cc8ca50d5cb303b52f61c0f3d1d18c7d313e6253d2faf90b9c65d55fe239",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "41758f8b6f449bc8303d5a29c79ee142a489802ad40e6b1f22ecc3f2ed3fa08f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18308,
+        "decodedBytes": 262144,
+        "sha256": "001ad5720a8e877ffef209f990dd58c4377d0cb591337fecc61a6314b48751d2",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "88e0fa5efe9594404c60dc5239b1faaa6356b7f8208b8a1e06382446cd01ca74",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16682,
+        "decodedBytes": 262144,
+        "sha256": "5e135b0defec26b0b5a9e0d4a10584af6a2333eb1087a0dc798b7cc1fe78198a",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "156a21297366fe4c85a71450e2dadbfc12b09e4575983f7fe5d110c3789212e6",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18604,
+        "decodedBytes": 262144,
+        "sha256": "1e7c773fe520afcbfa0513264752d1a778af5296bb076e964a8ee3302c271c33",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "12c65d6536bc4679907256d4a5a555e8c1509f75a8a9958af8742c7dea0c952f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18246,
+        "decodedBytes": 262144,
+        "sha256": "57e32f7d83bb349ef82bb90058daeb0956d1fea38abf088c7998bfc6799b6815",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "ff5a970563efcb18eb0d7819e8284efa609308c6b9e3401b0be207f6dbd9438f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16794,
+        "decodedBytes": 262144,
+        "sha256": "c7f70ca1a298e6df5a5300a0494e9771b0430594e46da40eef178a0848719bbc",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/ne/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "9b41c0f1f0e834acdae6c090e8a34561313780a054b5aeb7f452faf0afafc2f7",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/ne/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18096,
+        "decodedBytes": 262144,
+        "sha256": "97024c17ef4cceb0f933c440a0b752cd5686622ca7e4f0f3c33600feb62375fa",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "5b02a6db1777f39a07e7a98710fdbec264f16092dd0996593ffa62a0645ae928",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16524,
+        "decodedBytes": 262144,
+        "sha256": "a54c91d7f31ea0d7ff2d8c2a1a96b76fe8704867276d25334ba276242684296c",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "c69edd1fc0bf6279f53c0f87909e77e7731e5c4a2101a8298c4079c2d487975b",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18110,
+        "decodedBytes": 262144,
+        "sha256": "1327f33c8cd08a792bf520ac4408ff251b42e41f5f97b3b47bcfd2269996171d",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "2a006098b1edf933c88f785bfa7b6dcd4a7d624f1e343c60b69995167bc61334",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18720,
+        "decodedBytes": 262144,
+        "sha256": "0050594975bb52cc0c89fad881e3775aabd86fc38091926432784ffc5f239188",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "aa03eeb902903d11749fd7db17ea67a0eb28f5e33b4028ca112931b7ec60f00d",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16442,
+        "decodedBytes": 262144,
+        "sha256": "14ef42eac714c769dba7d84ab06247d3ef174c4c219e6e7f918e221914caed41",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "14d53c8cfc865ce57783ff8930f3cb2f9e1a730d64ace9c5cba80c542fb73dd9",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19546,
+        "decodedBytes": 262144,
+        "sha256": "1cf7b46b5a405c1b210165f01d41e3963524e10507bfd9123b9ed2caa553d7c8",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "d761ad5d30cbf3e156fead358c6f6b2230cf9f577af2f6f188664a51d83467b0",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17588,
+        "decodedBytes": 262144,
+        "sha256": "b23831f703fdab706e03ee17f26e1d661db3c48a221243a0e0adc0064136ef84",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "fa66fdbe0817d62bc7f8fd3487e8ec1c7006e84b3a14a1376b365fb4a3a497ac",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18890,
+        "decodedBytes": 262144,
+        "sha256": "17bb6a38fa7f5bd19810f66dd0257697137169805b8bd0e6b9b0d96f07546d60",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "e944ec7f24e03acb991215c6c3365436bca337f5bb0bca05e49de7e9acee6825",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19592,
+        "decodedBytes": 262144,
+        "sha256": "87a9fd4a18a7da59ceda8fde855b997d9d7083ab091cb3995eb234c63c079348",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "d1e707b96cb0538d538e6c79d275faa8aacc8d237b88214bfca2406bbbc96c2b",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17410,
+        "decodedBytes": 262144,
+        "sha256": "30111479995341c5e27e6a6e38d55e50eab254b991e0f79786f271b78570f081",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/nw/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "b9b3297cf650010ca3c2e09f3c069e6e857cfff91e0c4302569c2c1d10a1e5c6",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/nw/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19042,
+        "decodedBytes": 262144,
+        "sha256": "8b20acc2ca77708717119a84f5ef44c521f774d5f61eb16bb477fcb91a2e2fb8",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "da905bd1a943fa6edfb446b96eaef1a4da32bfee4c1dab88478089b3b458c8b9",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19416,
+        "decodedBytes": 262144,
+        "sha256": "6d830beff77eeb3338fc89679a51f0c7ecb6607ea1fb119e057b6a71a7d0016c",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "2bfb7ac7976b7ad37eec8272b41d6c15af40fd2c44268676bdf631baba36da4e",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19512,
+        "decodedBytes": 262144,
+        "sha256": "14d2cfc68e968b908b10adbf3f54866b75a43265ba9dd85f79fdbb3f514492ef",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "6d05c0843904ac2a1bfd751e82883a77fd582f2f0bd0769c8929a48e9b233577",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19328,
+        "decodedBytes": 262144,
+        "sha256": "5330a426e402578ee4d03d63977bd19cb14b4bde2cd48a14cc60245d2614561d",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "30c04b1ed2285e4d5dfa8f09c079d260da0c8414456c58fa02fb95d53ffe5652",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19408,
+        "decodedBytes": 262144,
+        "sha256": "2cadf838692805f1df7b87745676d2790f5bb49f93dcad60f3af1eb27f1e70f9",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "752074f4a9d7de73ddc3c95056d6175f6833f77a0ca95257c647614ca904cb42",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19878,
+        "decodedBytes": 262144,
+        "sha256": "4b39c8c583ac2337481af0141b7a384e15af677b1203c1b83f83492b614af4fd",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "565ee550de96263b72dee3d962e8678c7cc25633835b79ff6edb25b7f9be2cab",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19226,
+        "decodedBytes": 262144,
+        "sha256": "6ee567de660d4f1b701c4247765715c757489fd51c40e83b0cf403603eed8120",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "27e38c786a1eedf1f3cdf9c2cae6ce9c6b450c9671c3d9c062d97768364e02dd",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20224,
+        "decodedBytes": 262144,
+        "sha256": "4c3da0d119c6ff680f7ea2771bf7c2ecf36164964678f717eb36d1a1663e1a93",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "705e4b9ae8ac89be4392834b86a3e18d5801c1148b0e0233bb3316bdab181926",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20194,
+        "decodedBytes": 262144,
+        "sha256": "d8e719cd9b8f53ad366401679794af9f6c79bb2639b720bbc5f76d39a06500d8",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "347630bb2c8a15309f8f5d5fbacf997fd7c39bb68d76d592489b397d88698631",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19004,
+        "decodedBytes": 262144,
+        "sha256": "e1ff3b3d8b285f0881342dfa546bbd4bbfa4f8bf56119b9bbdcc25988725e906",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/se/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "5edccc848e0f099279d076fbe615d43c2cbfdc32c750a22167c0f7d897df12b1",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/se/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 20106,
+        "decodedBytes": 262144,
+        "sha256": "94dff2bbed3d5f74f7809db18c58168aa828d8688339ca72228eb80b718cb8dc",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "86de60e96670ec56f4ab7072c94e26873ce6398ab0dbeeebb4ff30daeb6094b2",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19424,
+        "decodedBytes": 262144,
+        "sha256": "188bcacdb70cb398a3a3355fb1ef587a2ffb71670802fd8f757b0d82cf8336eb",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "70d02e9ed108ebd650861e9456aaffbd7e72680105fc9a5a8d4869ce0134e069",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19586,
+        "decodedBytes": 262144,
+        "sha256": "6b31232b5cf41884d521330ac388665586974285bc45d3d66fb88c2edca5e7a5",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "5b5288ecdea49d5e8d24e1a55b72b7092e92f8218d4d5ae8a5f58a2bd4a7bfc4",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19416,
+        "decodedBytes": 262144,
+        "sha256": "3bc5379d008d51e0ea9cd16b6784f6d2d0992e3191905d69bcb18b82bee09641",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a3a72922cee67ede04d0e7d74b6658faa4a69f1ffd4a58679cec0182c6b9c19f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19586,
+        "decodedBytes": 262144,
+        "sha256": "223c4a99856ec272200edcf57b51665b19c7f7e0f83b31c0db480ed6106b985e",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "591a678d3369c544353c99783971ce0b06caf55d617b2e99697a5d72748aa06d",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19364,
+        "decodedBytes": 262144,
+        "sha256": "991e8e8a674fb04cdc8fb4435c8c8cb57c5b77f7bf91a02809100e7ce6a98d89",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "39667112109eb39b9bb4763da290ec37f7b0542be168913ef174adb95dd67327",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18646,
+        "decodedBytes": 262144,
+        "sha256": "4c55854d131855b7f996c08b6fb12d0587affa13dcf8df5c9c955217715c0289",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "54017898f784e21598fd47382790fe32acfc037b8e09f3ea6d71f98d0bd9e2bf",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18730,
+        "decodedBytes": 262144,
+        "sha256": "b9ccfe3bb12e63109a7fad3c1cc3f2472886d61ef87e63502ab1dcba28986807",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "44da4805da02fa979a5708771259195d8f6d9beba9f2777674f08e92cf3a8c52",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18064,
+        "decodedBytes": 262144,
+        "sha256": "50771bc32596fe7a4be625958d20f010738cdcbc41cd49059a97705a9ebae4b4",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "2eebcd1ebc38e27c7020c279eb5216abbb272e851972a66f7d536e8a11eb07b7",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18880,
+        "decodedBytes": 262144,
+        "sha256": "edbca740d5dd59a1980280737e8076b31ce6275529a65cf139eb11d7a7375b21",
+        "format": "webp"
+      }
+    },
+    "characters/npc_female_gray/chibi/sw/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "70e0c5089b69bf6df738b661f90912f4d7040207b027a8df16d87c3a0356ac64",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_female_gray/chibi/sw/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 19450,
+        "decodedBytes": 262144,
+        "sha256": "b157ecdfe45c8e726b952697f2384616b920aa9e3073a06cb7f9e948ba75da24",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "cf99c63c237451e565bad9c24a5114837622e4d07647e14ea2eda8059e37640f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15064,
+        "decodedBytes": 262144,
+        "sha256": "f138b87811eb7073435d38f6998adfbdc537ad5faa20d018544d3e3905e43152",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "4ae0ab14501af1f9a940591e39cd4c259e1a1d1d0e64fc4689abbfe472d4ae1f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15324,
+        "decodedBytes": 262144,
+        "sha256": "2e8541a1bc1191f814b9edac8c88cd5f854c8c18e53d37954bd38bc6ea00d8f6",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "bdf09c37bc9256a93c96a86f9093d99cf7709861b774c67035a0cba6361c534a",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15802,
+        "decodedBytes": 262144,
+        "sha256": "347292b0bc4a9fba9be7922fce6404d74b9ca9648292bc206349e5f9054fda1e",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "5a951f34f7c0deddfeb485e8b2d4a0bbe8323d297870a2b8f35317722e1d6622",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15090,
+        "decodedBytes": 262144,
+        "sha256": "9853bdfe9efa009878f2273ba0278971da30684b475df9aaf9ca803ac3bc8380",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "bc1c7ad987831005af7337b3882d5623a862638ad1f0c3b4195d081f311b44a4",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17668,
+        "decodedBytes": 262144,
+        "sha256": "58e656767f5fd3e330a17253bfaacae1a28d54193ec150a182beae75bc0b0cd6",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "63862c5fe722dfb592fc26ce3c298ba97298d05fe5d4038bb19ad1244ed0541e",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15502,
+        "decodedBytes": 262144,
+        "sha256": "516cb795072d23b473aa886ec5816d60bfb8b8d7f90eb9c60337dae414c7e0c2",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "59562091f8ab4b58314a22f05c458dcc12af275fc57672ea22c80998ada28d6f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15728,
+        "decodedBytes": 262144,
+        "sha256": "be74d9800c8efd5f6dd3ffb68f68fac6463a5319639934235c6c13915c546529",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "b58092f0cce97f17249414f00fd485b61af4fabe8f0e11a299809efde591d8f3",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15788,
+        "decodedBytes": 262144,
+        "sha256": "f524b16ef1eeab4a6ccf3c3933369438554f34e84e3b8d287a1b6c6252ed6066",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "324e924acc3fd2bf0abb43773fa25df019506b3866a25165f9fd5c550b315ef5",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15692,
+        "decodedBytes": 262144,
+        "sha256": "ff07b1e5e410df6cd82a0e936f0c6b7c8f15b682518715314383e81f26fb2ee7",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/ne/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "0822149f722309021039da05d58d2ded1480aeada66081a3487ccad29d56a71f",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/ne/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15778,
+        "decodedBytes": 262144,
+        "sha256": "c3670a9e78c72227f3060e08d956736a899fb62d4c98269da2b06646257cfcba",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a00cdb8290eb2837d7fe80f08eabb294db3b2e146e6fb714b9802838cc6d881c",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 14614,
+        "decodedBytes": 262144,
+        "sha256": "517b778b74881a620a391443873a44af81a49c3ee40d4b84c12dd5d022edef37",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a9a0079ccb849f97bb07bb6de3635555374cc7eff4c2aabf2852957b81c8b9f4",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 14884,
+        "decodedBytes": 262144,
+        "sha256": "bc90bb3b6924f5d8984df691e105717069009e963fa82f4d96316187bac6eac2",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "716d64817b96fac7d6356c4b2270a7cb5011644f0445b941293e0c37fc282059",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 14786,
+        "decodedBytes": 262144,
+        "sha256": "e920d10ad9ff3c886a71ce0462189fa605bdd5f985a7c89acf20916e27af737a",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "3408d39a6ee6aac3f7e4927fac12acc6620393f3f0b1e6d7bd3a95467a564eac",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 14546,
+        "decodedBytes": 262144,
+        "sha256": "622b5c35f2572e13957b46b3ad79a7ae37c0dd182c026e5b00e4e37ceeb57459",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "dff801f47ed8a99f117af12680fef5bc6b4d74f353f739b2b8caf7036311f031",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15116,
+        "decodedBytes": 262144,
+        "sha256": "cba44731ee038267428320eb6a5d24b6261a2005cbd90c5c244ad64c7d9f9523",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "0502f3e8e33a8c649e9afe936f58461ce1d2850371ca81815adf3bec83992050",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15442,
+        "decodedBytes": 262144,
+        "sha256": "977ea57d5a98430984ac790530ecc9e20b8a3c290ab4236cbca46c980a6c27d8",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "890ce502b191b2d241addd365fedbafc80667c259b9a83905b34922225a1f03e",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16096,
+        "decodedBytes": 262144,
+        "sha256": "c69439d6175f3a93cffdf6682406f8141048a0efedcc58144c36b08d93671726",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "ca477cc34c2b286030b0c43b4fe2179190568dbe9435947f0ca6ac7cd5267d30",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15126,
+        "decodedBytes": 262144,
+        "sha256": "7f6622f12213be4e025991953d58e7fac04cf4093009c4b5032a8756448270ff",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "863b9e5eda1457879af3f5c03677e6961272404e7f658816193490524772349c",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15082,
+        "decodedBytes": 262144,
+        "sha256": "791f9204d0019584168c7961222588015d20e7fb147140025cbae656c7f912d8",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/nw/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "6317e772fa00b907f09ef1ac0182fd3a9d8f346efa18455c354c13b19a345b39",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/nw/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15870,
+        "decodedBytes": 262144,
+        "sha256": "25cbfa12e632955b013cff23d84615ac5ee8ec7bc9b6ddccdab3662c15dbbff2",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/se/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "964d39332d616318cf5bed045f972c1bcf441fbd24db98e471a767c495f2d12a",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/se/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17380,
+        "decodedBytes": 262144,
+        "sha256": "d0b3dea81ad3059141136832a4fa21571abfc3faae52f8ca557e4da6a910c8d4",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/se/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "927ce023605d9d53b4a870a85d1bef491f981cd28ac2825f7b28952ae82c1c6a",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/se/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15198,
+        "decodedBytes": 262144,
+        "sha256": "b9ac89fe32167440637682990d6f727f6e70543e296d57a08955ae6a5ccee665",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/se/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a3ca23a1cc801136b085e4772898d75efec9f11ebda7bdc06f020f584a72586a",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/se/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17618,
+        "decodedBytes": 262144,
+        "sha256": "ab01e60cd72a67ed7096d595f496e71ac6506fe35b2eefc0a8dac19ed8b274df",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/se/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "eee4e0741e1cf7bfd3dbc0062972fb1dd190e1d7177912dcfb8532f804ed743a",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/se/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16304,
+        "decodedBytes": 262144,
+        "sha256": "e8765a0a15af990be00c7f0308da0b9c33e7e96bc98f1c6ad8674e1a81c2b209",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/se/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "4348205fbb62c55bbdb999675aefb4075ce12523073bfbe1d5b735466987dfc5",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/se/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 15830,
+        "decodedBytes": 262144,
+        "sha256": "9ee51ffb377cb82d7ae2d5493505c4b6c633da685a24864c7f303894ae26fdb4",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/se/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "983d3c079fec782c94656d1f56ba77e87ee6de621d6b71e9977b774316c9a20e",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/se/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17494,
+        "decodedBytes": 262144,
+        "sha256": "891d39985c099a874e78ac43873d23ee064842e73c6c92952a2f5c465b32fdc6",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/idle_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a1d69616c2cd85c202e6178ad5db0c08a0923e9d622787eefcc3539c3d245eab",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/idle_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16344,
+        "decodedBytes": 262144,
+        "sha256": "07b00e8391c3de095ff9bde14c9b577f797ace296d01c01f5dcd41afbe473db5",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/idle_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "119b0ecb7c4af5b22a03e9ccad19b78e49c0e9fcdbc64efe652e987a153819e5",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/idle_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16174,
+        "decodedBytes": 262144,
+        "sha256": "f7cfe557be365da322d189fcabfcf056d1a399a22bfa6ed3b3fc1ea7be0703c2",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/idle_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "96d59693f92f3968d5bd2eac4a426b0a0136d0ad598415647a9ded0f3ec1afd2",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/idle_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16170,
+        "decodedBytes": 262144,
+        "sha256": "6a68c4f7c528910e429bdfaf33847a6a975db652ed1307cd520251d043c2c33c",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/idle_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "1983844f89e7119097e95355ed4d360438bcc7ef75eba12c9b1ed56b3a5de280",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/idle_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16232,
+        "decodedBytes": 262144,
+        "sha256": "4b6c1b8d3525bf2d86e1b328d4b3fbb9de59615e3bcc2d7bc3dcc68f46e042ae",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/walk_00.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "c425f89ee426e05a2842472ac64c69761f57812616f812a74e5e5cee927a2972",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/walk_00.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17338,
+        "decodedBytes": 262144,
+        "sha256": "9aa508041522784fffea6484b4eb81b992d65597abd82070ff7e49022e14e2c4",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/walk_01.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a8920c4aa6d5ca6f407afdc60a48b4a5e3847103066191917a97841a29eef7d1",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/walk_01.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16476,
+        "decodedBytes": 262144,
+        "sha256": "d594efc380861f848eac92aaba48be5f679b067a43d2c9a470d22cb4aa456009",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/walk_02.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "f982901686e7d66ff651c27a06bf3b1ff1e34cd698c8468b15196662bf3e4f60",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/walk_02.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 17044,
+        "decodedBytes": 262144,
+        "sha256": "cbf4f9a8a33ecaa51c63c8fbbbdd4c534c634251e09fec265f21fc2203308485",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/walk_03.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "116523174faa5966091ab2a651f1bb9f7b5ebfaddb8302d3f1006bb0a11a8004",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/walk_03.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16280,
+        "decodedBytes": 262144,
+        "sha256": "1897406dd3e1e5ed1ca0827b3a60230112cdc02a766e214f762af0f2c31efa7c",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/walk_04.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "a65772707079de4d8b4e82ffa70ec3001295aae5e1dfc36114d5114fc276f3cd",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/walk_04.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 16680,
+        "decodedBytes": 262144,
+        "sha256": "e682031685fe6e07074ac3bdddf5888949248dbe1d6c4d6877cde8f3eaada594",
+        "format": "webp"
+      }
+    },
+    "characters/npc_male_gray/chibi/sw/walk_05.png": {
+      "status": "approved",
+      "loadingGroup": "school",
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "sourceSha256": "148a8bacb8f4f04dd7358f1ee04a2e4df8149f3a42091a6542efa6037a1c4d6d",
+      "desktop": {
+        "path": "./assets/runtime/characters/npc_male_gray/chibi/sw/walk_05.desktop.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 18010,
+        "decodedBytes": 262144,
+        "sha256": "c562fa7c2c0610a9bf234fa34ecd9828d8cd5d84341545ab8db8e6119b06d58b",
+        "format": "webp"
+      }
     }
   },
   "uiSlots": {},
   "summary": {
-    "approvedCount": 412,
+    "approvedCount": 514,
     "uiSlotCount": 0,
-    "totalTransferBytes": 21207364,
-    "totalDecodedBytes": 578535424
+    "totalTransferBytes": 23117606,
+    "totalDecodedBytes": 605274112
   }
 }

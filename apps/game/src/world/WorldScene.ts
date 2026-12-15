@@ -88,6 +88,16 @@ export class WorldScene extends Phaser.Scene {
   private isMoving = false;
 
   private npcContainers = new Map<string, Phaser.GameObjects.Container>();
+  private npcSpriteMeta = new Map<
+    string,
+    {
+      sprite: Phaser.GameObjects.Image;
+      rect: Phaser.GameObjects.Rectangle;
+      chibiCharKey: string;
+      facing: Facing;
+      phaseOffset: number;
+    }
+  >();
   private sceneObjects: Phaser.GameObjects.GameObject[] = [];
   private propHoverTags = new Map<string, Phaser.GameObjects.Text>();
   private occludableProps: Array<{
@@ -891,6 +901,7 @@ export class WorldScene extends Phaser.Scene {
         cont.destroy();
       }
       this.npcContainers.clear();
+      this.npcSpriteMeta.clear();
     }
     const npcs = getNpcSchedules(gs).filter((n) => n.mapId === this.currentMapId && n.cell);
     const activeIds = new Set(npcs.map((n) => n.characterId));
@@ -899,10 +910,12 @@ export class WorldScene extends Phaser.Scene {
       if (!activeIds.has(id)) {
         cont.destroy();
         this.npcContainers.delete(id);
+        this.npcSpriteMeta.delete(id);
       }
     }
 
-    for (const npc of npcs) {
+    for (let idx = 0; idx < npcs.length; idx += 1) {
+      const npc = npcs[idx];
       if (!npc.cell) continue;
       const { x, y } = isoToScreen(npc.cell[0], npc.cell[1]);
       let cont = this.npcContainers.get(npc.characterId);
@@ -927,15 +940,38 @@ export class WorldScene extends Phaser.Scene {
         this.npcContainers.set(npc.characterId, cont);
 
         const chibiCharKey = isBro ? 'npc_male_gray' : npc.characterId;
-        const assetKey = `characters/${chibiCharKey}/chibi/se/idle_00.png`;
-        this.ensureAssetTexture(assetKey, 110, 110, (texKey) => {
-          if (!sprite.scene) return;
-          sprite.setTexture(texKey).setDisplaySize(68, 68).setVisible(true);
-          rect.setVisible(false);
+        this.npcSpriteMeta.set(npc.characterId, {
+          sprite,
+          rect,
+          chibiCharKey,
+          facing: 'se',
+          phaseOffset: idx % 4
         });
+        this.updateNpcIdleTexture(npc.characterId);
       }
       cont.setPosition(x, y);
       cont.setDepth(y + 12);
+    }
+  }
+
+  private updateNpcIdleTexture(characterId: string): void {
+    const meta = this.npcSpriteMeta.get(characterId);
+    if (!meta || !meta.sprite.scene) return;
+    // Mobile keeps 2-frame breathing (idle_00/idle_02) to stay well within the 24-texture GPU cap; desktop uses full 4 frames.
+    const isMobile = this.getViewportTier() === 'mobile';
+    const rawIdx = (this.idleFrame + meta.phaseOffset) % 4;
+    const frameIdx = isMobile ? (rawIdx % 2 === 0 ? 0 : 2) : rawIdx;
+    const assetKey = `characters/${meta.chibiCharKey}/chibi/${meta.facing}/idle_0${frameIdx}.png`;
+    this.ensureAssetTexture(assetKey, 110, 110, (texKey) => {
+      if (!meta.sprite.scene) return;
+      meta.sprite.setTexture(texKey).setDisplaySize(68, 68).setVisible(true);
+      meta.rect.setVisible(false);
+    });
+  }
+
+  private updateAllNpcTextures(): void {
+    for (const characterId of this.npcSpriteMeta.keys()) {
+      this.updateNpcIdleTexture(characterId);
     }
   }
 
@@ -1140,6 +1176,7 @@ export class WorldScene extends Phaser.Scene {
         this.walkFrame = (this.walkFrame + 1) % 6;
       } else {
         this.idleFrame = (this.idleFrame + 1) % 4;
+        this.updateAllNpcTextures();
       }
       this.updatePlayerTexture();
       this.syncDebugSnapshot();

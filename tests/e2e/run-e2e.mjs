@@ -7,10 +7,11 @@ const BASE_URL = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
 const SHOT_DIR = path.resolve(process.cwd(), 'tests/e2e/screenshots');
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 
-async function advanceVnToEnd(page, maxSteps = 40) {
+async function advanceVnToEnd(page, maxSteps = 50) {
   for (let i = 0; i < maxSteps; i++) {
-    const vis = await page.getByTestId('vn-overlay').isVisible().catch(() => false);
-    if (!vis) break;
+    const vnVis = await page.getByTestId('vn-overlay').isVisible().catch(() => false);
+    const phoneVis = await page.getByTestId('vn-phone-overlay').isVisible().catch(() => false);
+    if (!vnVis && !phoneVis) break;
     const choiceVisible = await page.getByTestId('vn-choice-0').isVisible().catch(() => false);
     if (choiceVisible) {
       await page.getByTestId('vn-choice-0').click();
@@ -150,6 +151,9 @@ async function run() {
   await page.getByTestId('phone-app-messages').click();
   const phoneTxt = await page.getByTestId('phone-os').textContent();
   assert.match(phoneTxt || '', /9人男生群組/);
+  await page.getByTestId('phone-boys-dynamic-btn').click();
+  await page.getByTestId('vn-phone-overlay').waitFor({ state: 'visible' });
+  await advanceVnToEnd(page);
 
   await page.getByTestId('rail-btn-calendar').click();
   await page.getByTestId('calendar-view').waitFor({ state: 'visible' });
@@ -197,7 +201,7 @@ async function run() {
   await page.getByTestId('conflict-fork-btn').click();
   await page.getByTestId('menu-modal').waitFor({ state: 'visible' });
 
-  console.log('[E2E] 10. Testing QA Asset Swap & World Debug toggle...');
+  console.log('[E2E] 10. Testing QA Asset Swap, 1000-scene Coverage Dashboard & Multi-character Expansion VN...');
   await page.getByTestId('open-dev-qa-btn').click();
   await page.getByRole('button', { name: 'Asset Swap 與貼圖監測' }).click();
   await page.getByTestId('qa-swap-portrait-btn').click();
@@ -206,6 +210,42 @@ async function run() {
     .locator('img[data-logical-key="characters/qvb/vn/neutral.png"]')
     .getAttribute('src');
   assert.ok(swappedSrc && swappedSrc.includes('swap_test_badge.svg'), 'Portrait swap badge should render');
+  // Restore QVB portrait before capturing clean VN screenshot
+  await page.getByRole('button', { name: '還原' }).first().click();
+
+  await page.getByTestId('qa-tab-coverage').click();
+  await page.getByTestId('coverage-dashboard').waitFor({ state: 'visible' });
+  const covTxt = await page.getByTestId('coverage-dashboard').textContent();
+  assert.match(covTxt || '', /\/ 1000/);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'coverage_dashboard_1280x720.png') });
+
+  // Preview 4-speaker expansion scene (exp3.mixed.001) and verify multi-speaker rotation
+  await page.getByTestId('qa-tab-scenes').click();
+  await page.getByTestId('qa-scene-search').fill('exp3.mixed.001');
+  await page.getByTestId('qa-replay-exp3.mixed.001').click();
+  await page.getByTestId('vn-overlay').waitFor({ state: 'visible' });
+  await page.getByTestId('vn-multicast-pill').waitFor({ state: 'visible' });
+  await page.waitForTimeout(350);
+  await page.getByTestId('vn-advance-btn').click();
+  await page.waitForTimeout(100);
+  await page.getByTestId('vn-advance-btn').click();
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'exp3_multichar_vn_1280x720.png') });
+  await page.getByRole('button', { name: /退出/ }).click();
+
+  // Reopen Dev QA and preview multi-character Boys Group expansion phone scene (exp3.group.001)
+  await page.getByTestId('rail-btn-menu').click();
+  await page.getByTestId('open-dev-qa-btn').click();
+  await page.getByTestId('qa-tab-scenes').click();
+  await page.getByTestId('qa-scene-search').fill('exp3.group.001');
+  await page.getByTestId('qa-replay-exp3.group.001').click();
+  await page.getByTestId('vn-phone-overlay').waitFor({ state: 'visible' });
+  await page.getByTestId('vn-advance-btn').click();
+  await page.waitForTimeout(150);
+  await page.getByTestId('vn-advance-btn').click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'exp3_group_phone_1280x720.png') });
+  await page.getByRole('button', { name: '退出重播' }).click();
 
   assert.deepEqual(failedResponses, [], `HTTP >= 400 responses: ${failedResponses.join('; ')}`);
   assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);

@@ -11,6 +11,7 @@ import {
   type NormalizedStage
 } from '@hsiabo/content';
 import { getDayIndex } from './clock';
+import { evaluateExpansionSceneEligibility } from './expansionDispatcher';
 import { computeNormalizedStage, resolveFlag } from './flags';
 import { hashString, shuffleWithSeed } from './rng';
 import type { GameState, RelationshipState } from './types';
@@ -202,9 +203,11 @@ export function canAcceptRomanceWith(
 export function getEligibleStageChat(
   state: GameState,
   charId: CharacterId,
-  evaluateConditionsFn: (s: GameState, conds: AuthoredScene['conditions']) => boolean
+  evaluateConditionsFn: (s: GameState, conds: AuthoredScene['conditions']) => boolean,
+  options?: { contextMode?: 'in_person' | 'phone' }
 ): { scene: AuthoredScene | null; blockedReason: string | null } {
   const day = getDayIndex(state.virtualMinute);
+  const contextMode = options?.contextMode ?? 'in_person';
   const rel = state.relationships[charId];
   if (rel.rawStage === 'route_closed') {
     return { scene: null, blockedReason: '雙方目前保持距離，階段日常對話暫停。' };
@@ -220,20 +223,21 @@ export function getEligibleStageChat(
   const stage = computeNormalizedStage(charId, state);
   const stageCandidates = ALL_SCENES.filter(
     (s) =>
+      !s.id.startsWith('exp3.') &&
       s.trigger === 'stage_chat' &&
       s.character === charId &&
       s.id.includes(`.stage.${stage}.`) &&
       evaluateConditionsFn(state, s.conditions)
   );
 
-  // Also include *.daily.* scenes with trigger 'interaction' when unseen or cooled down
-  const dailyCandidates = ALL_SCENES.filter(
-    (s) =>
-      s.trigger === 'interaction' &&
-      s.character === charId &&
-      s.id.includes('.daily.') &&
-      evaluateConditionsFn(state, s.conditions)
-  );
+  // Base *.daily.* and expansion exp3.daily.* vetted by expansion scheduler metadata
+  const dailyCandidates = ALL_SCENES.filter((s) => {
+    if (s.character !== charId) return false;
+    if (s.id.startsWith('exp3.daily.')) {
+      return evaluateExpansionSceneEligibility(state, s.id, { contextMode }).eligible;
+    }
+    return s.trigger === 'interaction' && s.id.includes('.daily.') && evaluateConditionsFn(state, s.conditions);
+  });
 
   const combined = [...stageCandidates, ...dailyCandidates].filter((s) => {
     const cooldownDay = state.sceneCooldownUntilDay[s.id] ?? 0;
@@ -270,6 +274,7 @@ export function getNextEligibleRouteChapter(
 
   const routeScenes = ALL_SCENES.filter(
     (s) =>
+      !s.id.startsWith('exp3.') &&
       (s.category === 'routes' || s.id === `${charId}.mutual_interest`) &&
       s.character === charId &&
       s.trigger === 'interaction'

@@ -41,7 +41,12 @@ import {
   setDifficultyAction,
   setPlayerPositionInMap,
   sleepUntilMorningAction,
+  startDynamicBoysGroupChatAction,
   startGroupSceneAction,
+  startMixedCampusSceneAction,
+  startNgPlusSceneAction,
+  startOptInRemoteGroupChatAction,
+  startOptionalArcChapterAction,
   startScene,
   startVocabQuizAction,
   stepAutopilotAction,
@@ -49,6 +54,7 @@ import {
   submitVocabQuizAction,
   talkToNpcAction,
   triggerAnyEligibleEnding,
+  attendSpecialCalendarEventAction,
   vexPrepAction,
   waitMinutes,
   workAnnotationAction,
@@ -220,7 +226,17 @@ export interface GameStoreState {
   cancelOrRescheduleBooking: (bookingId: string, newSlot?: { day: number; minuteOfDay: number }) => void;
   declineCalendarEvent: (eventId: string) => void;
   rescheduleCalendarEvent: (eventId: string, newDay: number, newMinute: number) => void;
-  talkToNpc: (charId: string, kind: 'stage_chat' | 'route_next' | 'route_finale' | 'generic_chat' | 'claim_gift' | 'qvb_meme') => void;
+  talkToNpc: (
+    charId: string,
+    kind: 'stage_chat' | 'route_next' | 'route_finale' | 'generic_chat' | 'claim_gift' | 'qvb_meme',
+    contextMode?: 'in_person' | 'phone'
+  ) => void;
+  startOptionalArcChapter: (sceneId: string, opts?: { contextMode?: 'in_person' | 'phone'; insideActivity?: boolean }) => void;
+  startDynamicBoysGroupChat: () => void;
+  startOptInRemoteGroupChat: () => void;
+  startMixedCampusScene: (preferredSceneId?: string) => void;
+  startNgPlusScene: (opts: { characterId?: CharacterId; contextMode: 'in_person' | 'phone' | 'boys_group' }) => void;
+  attendSpecialCalendarEvent: (eventId: string) => void;
   planOrDepartJapan: (mode: 'approve_plan' | 'depart') => void;
   startGroupScene: (sceneId: string) => void;
   checkAndTriggerEnding: () => void;
@@ -788,7 +804,17 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       applyCoreCommand((s, m) => declineCalendarEventAction(s, m, eventId)),
     rescheduleCalendarEvent: (eventId, newDay, newMinute) =>
       applyCoreCommand((s, m) => rescheduleCalendarEventAction(s, m, eventId, newDay, newMinute)),
-    talkToNpc: (charId, kind) => applyCoreCommand((s, m) => talkToNpcAction(s, m, charId, kind)),
+    talkToNpc: (charId, kind, contextMode) =>
+      applyCoreCommand((s, m) => talkToNpcAction(s, m, charId, kind, contextMode)),
+    startOptionalArcChapter: (sceneId, opts) =>
+      applyCoreCommand((s, m) => startOptionalArcChapterAction(s, m, sceneId, opts)),
+    startDynamicBoysGroupChat: () => applyCoreCommand((s, m) => startDynamicBoysGroupChatAction(s, m)),
+    startOptInRemoteGroupChat: () => applyCoreCommand((s, m) => startOptInRemoteGroupChatAction(s, m)),
+    startMixedCampusScene: (preferredSceneId) =>
+      applyCoreCommand((s, m) => startMixedCampusSceneAction(s, m, preferredSceneId)),
+    startNgPlusScene: (opts) => applyCoreCommand((s, m) => startNgPlusSceneAction(s, m, opts)),
+    attendSpecialCalendarEvent: (eventId) =>
+      applyCoreCommand((s, m) => attendSpecialCalendarEventAction(s, m, eventId)),
     planOrDepartJapan: (mode) => applyCoreCommand((s, m) => planOrDepartJapanAction(s, m, mode)),
     startGroupScene: (sceneId) => applyCoreCommand((s, m) => startGroupSceneAction(s, m, sceneId)),
     checkAndTriggerEnding: () => applyCoreCommand((s, m) => triggerAnyEligibleEnding(s, m)),

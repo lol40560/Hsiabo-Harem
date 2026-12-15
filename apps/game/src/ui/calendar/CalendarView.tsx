@@ -30,6 +30,7 @@ export function CalendarView() {
   const cancelOrRescheduleBooking = useGameStore((s) => s.cancelOrRescheduleBooking);
   const declineCalendarEvent = useGameStore((s) => s.declineCalendarEvent);
   const rescheduleCalendarEvent = useGameStore((s) => s.rescheduleCalendarEvent);
+  const attendSpecialCalendarEvent = useGameStore((s) => s.attendSpecialCalendarEvent);
   const waitTime = useGameStore((s) => s.waitTime);
   const openModal = useGameStore((s) => s.openModal);
 
@@ -89,6 +90,15 @@ export function CalendarView() {
           {ev.kind === 'class' && !attended && !missed && isToday && (
             <button type="button" className="btn btn-primary btn-sm" onClick={() => attendClass(ev.id)}>
               前往上課
+            </button>
+          )}
+          {ev.sceneId && (ev.kind === 'opportunity' || ev.kind === 'notice') && !attended && isToday && (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => attendSpecialCalendarEvent(ev.id)}
+            >
+              參與活動
             </button>
           )}
           {ev.kind === 'invitation' && !declined && !attended && (

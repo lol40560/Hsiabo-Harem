@@ -32,7 +32,7 @@ const MODAL_TITLES: Record<string, string> = {
   hsr: '星旅 Astral Journey (PC)',
   conflict: '同步分歧衝突處理',
   sleep_report: '每日就寢結算報告',
-  dev_qa: 'QA 工具與 307 場景瀏覽器'
+  dev_qa: 'QA 工具與 1,000 場景瀏覽器'
 };
 
 export function ModalHost() {

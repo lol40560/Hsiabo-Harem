@@ -143,23 +143,32 @@ export function VNOverlay() {
     return () => window.removeEventListener('keydown', onKey);
   }, [active, node, hideUi, showLog, handleAdvanceOrFinishType, cancelCurrentScene, openModal, chooseSceneOption]);
 
-  // Multi-character staging from scene speakers
-  const stageCast = useMemo(() => {
+  // Multi-character staging across all portrait speakers in scene (dynamic >3 speaker rotation)
+  const stageCastAll = useMemo(() => {
     if (!scene) return [];
-    const seen = new Set<string>();
-    const cast: Array<{ id: string; lastExpr: string | null; lastPortrait: string | null }> = [];
-    for (const n of scene.nodes) {
-      if (n.type === 'line' && CHARACTER_BY_ID[n.speaker]?.hasPortrait && !seen.has(n.speaker)) {
-        seen.add(n.speaker);
-        cast.push({
-          id: n.speaker,
-          lastExpr: n.expression,
-          lastPortrait: n.portrait
-        });
+    const seen = new Map<string, { id: string; lastExpr: string | null; lastPortrait: string | null; order: number }>();
+    const activeIdx = active ? scene.nodes.findIndex((n) => n.id === active.nodeId) : 0;
+    const scanUpTo = activeIdx >= 0 ? activeIdx : 0;
+
+    scene.nodes.forEach((n, idx) => {
+      if (n.type === 'line' && CHARACTER_BY_ID[n.speaker]?.hasPortrait) {
+        const prev = seen.get(n.speaker);
+        if (!prev) {
+          seen.set(n.speaker, {
+            id: n.speaker,
+            lastExpr: n.expression,
+            lastPortrait: n.portrait,
+            order: idx
+          });
+        } else if (idx <= scanUpTo) {
+          prev.lastExpr = n.expression ?? prev.lastExpr;
+          prev.lastPortrait = n.portrait ?? prev.lastPortrait;
+          prev.order = idx;
+        }
       }
-    }
-    return cast.slice(0, 3);
-  }, [scene]);
+    });
+    return [...seen.values()];
+  }, [scene, active?.nodeId]);
 
   if (!gameState || !active || !scene || !node) return null;
 
@@ -173,9 +182,22 @@ export function VNOverlay() {
       lineSpeakerId
     );
 
-  // Build visible portraits on stage (up to 3)
+  // Build visible portraits on stage (up to 3; dynamically rotates when >3 speakers appear)
   const activeSpeakerId = !isNarration ? lineSpeakerId : null;
-  const stagePortraits = stageCast.map((member) => {
+  const visibleStageCast = (() => {
+    if (stageCastAll.length <= 3) return stageCastAll;
+    // Always keep the active speaker + 2 most recently active speakers
+    const ranked = [...stageCastAll].sort((a, b) => {
+      if (a.id === activeSpeakerId) return -1;
+      if (b.id === activeSpeakerId) return 1;
+      return b.order - a.order;
+    });
+    const picked = ranked.slice(0, 3);
+    // Stabilize stage order alphabetically by ID unless rotating new speakers in
+    return picked.sort((a, b) => a.id.localeCompare(b.id));
+  })();
+
+  const stagePortraits = visibleStageCast.map((member) => {
     const isActive = member.id === activeSpeakerId;
     const expr = isActive && node.type === 'line' ? node.expression : member.lastExpr;
     const portraitKey =
@@ -240,31 +262,75 @@ export function VNOverlay() {
           <div className="modal-body phone-wallpaper" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {active.history.map((h, i) => {
               const isSelf = h.speaker === 'Hsiabo' || h.speaker === '選擇';
+              const speakerDef = Object.values(CHARACTER_BY_ID).find((c) => c.displayName === h.speaker || c.id === h.speaker);
               return (
                 <div
                   key={i}
                   style={{
                     alignSelf: isSelf ? 'flex-end' : 'flex-start',
-                    maxWidth: '84%',
+                    maxWidth: '86%',
                     display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: isSelf ? 'flex-end' : 'flex-start',
-                    gap: 2
+                    alignItems: 'flex-end',
+                    flexDirection: isSelf ? 'row-reverse' : 'row',
+                    gap: 8
                   }}
                 >
-                  <span style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>{h.speaker}</span>
+                  {!isSelf && speakerDef && (
+                    speakerDef.hasPortrait ? (
+                      <AssetImage
+                        logicalKey={`characters/${speakerDef.id}/vn/neutral.png`}
+                        alt={speakerDef.displayName}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          borderRadius: 99,
+                          objectFit: 'cover',
+                          background: 'rgba(255,247,236,0.14)',
+                          flexShrink: 0
+                        }}
+                      />
+                    ) : (
+                      <span
+                        style={{
+                          width: 26,
+                          height: 26,
+                          borderRadius: 99,
+                          background: 'rgba(157, 188, 216, 0.25)',
+                          color: 'var(--accent-sky)',
+                          fontSize: 10,
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0
+                        }}
+                      >
+                        {h.speaker.slice(0, 2)}
+                      </span>
+                    )
+                  )}
                   <div
                     style={{
-                      background: isSelf ? 'linear-gradient(135deg, #f3bfd0, #e5a9bd)' : 'var(--surface-ivory)',
-                      color: 'var(--text-dark)',
-                      padding: '9px 13px',
-                      borderRadius: isSelf ? '15px 15px 4px 15px' : '15px 15px 15px 4px',
-                      fontSize: 13,
-                      lineHeight: 1.5,
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.22)'
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: isSelf ? 'flex-end' : 'flex-start',
+                      gap: 2
                     }}
                   >
-                    {h.text}
+                    <span style={{ fontSize: 10, color: 'var(--text-light-muted)' }}>{h.speaker}</span>
+                    <div
+                      style={{
+                        background: isSelf ? 'linear-gradient(135deg, #f3bfd0, #e5a9bd)' : 'var(--surface-ivory)',
+                        color: 'var(--text-dark)',
+                        padding: '9px 13px',
+                        borderRadius: isSelf ? '15px 15px 4px 15px' : '15px 15px 15px 4px',
+                        fontSize: 13,
+                        lineHeight: 1.5,
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.22)'
+                      }}
+                    >
+                      {h.text}
+                    </div>
                   </div>
                 </div>
               );
@@ -279,6 +345,7 @@ export function VNOverlay() {
                   type="button"
                   className="btn btn-primary"
                   disabled={!available}
+                  data-testid={`vn-choice-${originalIndex}`}
                   onClick={() => chooseSceneOption(originalIndex)}
                 >
                   {choice.label} {!available ? '（條件未達）' : ''}
@@ -353,6 +420,11 @@ export function VNOverlay() {
           >
             <div className="hud-pill" style={{ gap: 8 }}>
               <strong>{scene.title}</strong>
+              {stageCastAll.length > 3 && (
+                <span className="badge badge-lavender" data-testid="vn-multicast-pill">
+                  同場 {stageCastAll.length} 人（動態輪替）
+                </span>
+              )}
               {developerMode && <span className="badge">{scene.id}</span>}
               {active.replayMode && <span className="badge badge-warn">唯讀回憶重播</span>}
             </div>

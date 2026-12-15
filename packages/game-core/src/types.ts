@@ -309,6 +309,11 @@ export interface GameState {
     giaFictionalPeerApproved: boolean;
     isQaFixture: boolean;
   };
+  expansionDispatch: {
+    dailyPoolCounts: Record<string, { day: number; count: number }>;
+    migratedFromContentVersion: string | null;
+    migrationDay: number | null;
+  };
   diagnostics: string[];
   lastSaveMeta?: {
     slotId: string;

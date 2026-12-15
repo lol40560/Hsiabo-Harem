@@ -3,6 +3,8 @@ import {
   ALL_SCENES,
   ASSET_REGISTRY,
   AssetResolver,
+  EXPANSION_ARCS,
+  EXPANSION_SCENE_META,
   FIRST30_CALENDAR,
   MEMORIES_CATALOG,
   NARRATIVE_MANIFEST,
@@ -20,9 +22,9 @@ import {
   startScene
 } from '@hsiabo/game-core';
 
-describe('Static Content Counts, Assets & Graph Integrity (Acceptance #1 & #9)', () => {
-  it('matches canonical counts for scenes, lines, choices, calendar, vocab, memories, maps', () => {
-    expect(ALL_SCENES).toHaveLength(307);
+describe('Static Content Counts, Assets & Graph Integrity (1,000 Scenes)', () => {
+  it('matches canonical counts for scenes, lines, choices, calendar, vocab, memories, maps, and expansion metadata', () => {
+    expect(ALL_SCENES).toHaveLength(1000);
     let lines = 0;
     let choices = 0;
     let options = 0;
@@ -37,10 +39,12 @@ describe('Static Content Counts, Assets & Graph Integrity (Acceptance #1 & #9)',
         }
       }
     }
-    expect(lines).toBe(2684);
-    expect(choices).toBe(92);
-    expect(options).toBe(191);
+    expect(lines).toBe(6859);
+    expect(choices).toBe(162);
+    expect(options).toBe(331);
     expect(endings).toBe(32);
+    expect(EXPANSION_ARCS).toHaveLength(35);
+    expect(Object.keys(EXPANSION_SCENE_META)).toHaveLength(693);
     expect(FIRST30_CALENDAR.days).toHaveLength(30);
     expect(FIRST30_CALENDAR.days.reduce((a, d) => a + d.events.length, 0)).toBe(221);
     expect(MEMORIES_CATALOG).toHaveLength(70);
@@ -74,7 +78,7 @@ describe('Static Content Counts, Assets & Graph Integrity (Acceptance #1 & #9)',
     expect(resolver.getMissingDiagnostics()).toContain('characters/nonexistent/vn/smile.png');
   });
 
-  it('can start and walk every one of all 307 scenes cleanly to an end node in isolated QA mode', () => {
+  it('can start and walk every one of all 1,000 scenes cleanly to an end node in isolated QA mode', () => {
     for (const scene of ALL_SCENES) {
       let state = createNewGameState({ startWithIntroScene: false });
       const started = startScene(state, scene.id, { replayMode: true });

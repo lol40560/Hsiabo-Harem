@@ -1,0 +1,3882 @@
+[
+  {
+    "id": "exp3.ngplus.qvb.01",
+    "title": "另一種版本",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你這次拿到的講義有完整嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有欸。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那就不用再去印。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我怎麼覺得好像以前印過。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "可能之前有類似的講義吧。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.qvb.02",
+    "title": "熟悉的座位",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "這個位置有空，你要坐嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，這邊好像很熟悉。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你昨天不是也坐這附近？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可能吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "先把自己的書拿出來。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.qvb.03",
+    "title": "少猜一次",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我回訊息可能只打一個表情。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我知道，不一定有意思。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "喔，對。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那我先去忙。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.qvb.04",
+    "title": "早一點",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "你今天有看行事曆嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有，先確認了。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那很好。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這次應該不會排到同一天。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "哪一次？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……沒事。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.qvb.05",
+    "title": "一張新的紙",
+    "category": "events",
+    "character": "qvb",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "qvb.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "這張紙是空白的，你要用嗎？",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "上面不用寫太多，先寫重點。",
+        "expression": "neutral",
+        "portrait": "characters/qvb/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "他想起其他可能的開局，卻沒有把它當成她的回憶。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這次自己來。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_c.01",
+    "title": "熟悉的笑聲",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Big C：（她和旁邊同學笑了起來。）",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "這次我不猜在笑什麼。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "蛤，我們在講海報。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你今天怎麼突然那麼正常？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "叫！",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_c.02",
+    "title": "沒有重賽",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你要再比一次嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不用，今天先這樣。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "難得。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我好像以前玩太多次。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你自己知道就好。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🧐",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_c.03",
+    "title": "舊的藉口",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你桌上那本書是什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Physics。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你竟然直接承認喔？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Big C：（她看向同學笑了一下。）",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就這樣吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_c.04",
+    "title": "預防性笑話",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "我還沒講話欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我知道。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你怎麼已經準備好回覆了？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "習慣。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好喔。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_c.05",
+    "title": "不一樣的回覆",
+    "category": "events",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_c.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "今天那個笑話我不懂欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也不懂。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你不打算假裝懂了？",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有必要。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "合理。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "世界線可以不同，玩笑不需要照劇本重演。",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_a.01",
+    "title": "先聽",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_a.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，我有件事想說。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳想要我聽還是給建議？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸，先聽好了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "你今天好有效率喔。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_a.02",
+    "title": "分成小段",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_a.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，英文是不是又很多？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對，我先分段做。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "喔，這次沒有先抱怨半小時。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Kill me 還是會啦。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/big_a/vn/laugh.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "然後就去寫。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_a.03",
+    "title": "不要全部",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_a.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，你今天不需要幫我全部弄好。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我知道，妳自己決定。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "嗯，我只想問一個問題。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "這樣剛好。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_a.04",
+    "title": "不同的週末",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_a.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，這週末有安排嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "留了一段自由時間。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "喔，很好欸。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "之前好像太滿。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "那就不用再加了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_a.05",
+    "title": "相同的鐘聲",
+    "category": "events",
+    "character": "big_a",
+    "mode": "vn",
+    "background": "backgrounds/vn/classroom_morning.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_a.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，打鐘了。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "每次都這個聲音。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "不然還要換音樂喔？",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "走啦。",
+        "expression": "neutral",
+        "portrait": "characters/big_a/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.gia.01",
+    "title": "雨天新故事",
+    "category": "events",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我今天有帶傘！",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有記得拿嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "有啊，為什麼突然問？",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就想到可能會忘。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哈哈，我今天真的有拿。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.gia.02",
+    "title": "不只一間店",
+    "category": "events",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我找到一間新的點心店。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先查公休？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我還沒講完欸！哈哈。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔抱歉。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我有查，今天有開。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "Nice。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.gia.03",
+    "title": "不趕行程",
+    "category": "events",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我今天只能聊一下。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，妳先忙。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔，你不用等我回覆。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "gia",
+        "text": "改天再講故事。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.gia.04",
+    "title": "新的話題",
+    "category": "events",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我昨天看到一個很漂亮的杯子。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳有買嗎？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "沒有，拍照就好。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "很好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "gia",
+        "text": "你怎麼知道我要說這個？",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "猜的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.gia.05",
+    "title": "自己的清單",
+    "category": "events",
+    "character": "gia",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "gia.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我想找一天自己去走走。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "gia",
+        "text": "有時候自己走比較自由。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "gia",
+        "text": "下次再分享看到的東西。",
+        "expression": "neutral",
+        "portrait": "characters/gia/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.jj.01",
+    "title": "先查路線",
+    "category": "events",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸欸我找到一個地方！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先看營業時間。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈我還沒講在哪！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔對。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "好，我先查！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.jj.02",
+    "title": "少一個計畫",
+    "category": "events",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸我們可以排五個地方！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "選兩個？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈好！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "留點時間休息。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "對！我這次不要跑！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "希望如此。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.jj.03",
+    "title": "新稿子",
+    "category": "events",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸我想練一段 speech！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，先設計時器。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "喔對！不然我會講太久！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "這次我要兩分鐘！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "加油。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.jj.04",
+    "title": "三件新事",
+    "category": "events",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸我今天有三件事要講！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我猜妳會忘一件。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈真的忘了！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🧐",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "等我想一下！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.jj.05",
+    "title": "不同的一天",
+    "category": "events",
+    "character": "jj",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "jj.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "jj",
+        "text": "欸今天什麼都沒安排！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那就休息。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈好！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不用一定要發生什麼。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "jj",
+        "text": "對欸！",
+        "expression": "neutral",
+        "portrait": "characters/jj/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "新世界線也可以有一個普通的下午。",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_j.01",
+    "title": "又是星期二",
+    "category": "events",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你覺得星期二是什麼顏色？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "藍色。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你怎麼答那麼快？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不知道。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，我今天覺得是綠色。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_j.02",
+    "title": "新的答案",
+    "category": "events",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你今天第一件事要做什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "關鬧鐘。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "第二個呢？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "真的起床。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，你改了。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對啊。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_j.03",
+    "title": "清單順序",
+    "category": "events",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你先做哪個作業？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先到期的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那是什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "英文。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "好，這樣不是很清楚？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_j.04",
+    "title": "不同路",
+    "category": "events",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "如果有兩條一樣長的路，你會走哪條？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "以前沒走過的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "為什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "想看看。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "喔，合理。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.big_j.05",
+    "title": "沒有答案的問題",
+    "category": "events",
+    "character": "big_j",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "big_j.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "你覺得同一件事可以有不同結尾嗎？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以吧。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "那你今天想做什麼？",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先把作業寫完。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/big_j/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "過去的存檔只屬於玩家，不是 NPC 的記憶。",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.melody.01",
+    "title": "還是囤",
+    "category": "events",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "jade count?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "剛開始而已。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "very sad",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "叫！",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "melody",
+        "text": "save it then",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.melody.02",
+    "title": "先看規則",
+    "category": "events",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "arcade next time?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先看規則。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "wow",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我知道會按錯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "melody",
+        "text": "you haven't played that machine yet",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……喔。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.melody.03",
+    "title": "早睡",
+    "category": "events",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "daily?",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "今天先睡。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "WHAT",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "明天有課。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "melody",
+        "text": "character development",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.melody.04",
+    "title": "不同裝備",
+    "category": "events",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "send build",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我這次想試不一樣的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "ok test one thing first",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "melody",
+        "text": "don't spend all night",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.melody.05",
+    "title": "新選擇",
+    "category": "events",
+    "character": "melody",
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "interaction",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "scene_completed",
+        "sceneId": "melody.route.01"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "melody",
+        "text": "你今天不打？",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對，想做別的。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "melody",
+        "text": "nice",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳呢？",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "melody",
+        "text": "watching a movie",
+        "expression": "neutral",
+        "portrait": "characters/melody/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "enjoy。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.01",
+    "title": "熟悉的投票",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "午餐吃哪",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我先投便當",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "他今天有答案欸",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "timeline divergence",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "🧐",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "好，那有空的再來。",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.02",
+    "title": "不再否認",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "你有讀 physics 嗎",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "蛤",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "repeat that",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有啦",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "historical archive created",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.03",
+    "title": "早睡歷史",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "你今天十一點睡？",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "不要立 flag",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "那先去休息啦",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "the rare good decision",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.04",
+    "title": "舊的梗",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "新的物理單位是什麼",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "不要亂講",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "他知道我們要講什麼",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "蛤",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就這樣吧",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "回到正題",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.05",
+    "title": "分工成功",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_06",
+        "text": "還缺一個人做圖",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我只負責檢查",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "好我做圖",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "沒有全包欸",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "efficient delegation",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "叫！",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.06",
+    "title": "行程空白",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "星期六有空嗎",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我先看 calendar",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "很合理",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "他有在看 calendar",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "確認再答覆",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.07",
+    "title": "不參戰",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_06",
+        "text": "我們先確認哪個版本",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先不要吵，查原檔",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "對，慢慢講",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "這次和平解決",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "我找到了",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "就這樣吧",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.08",
+    "title": "另一個結果",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "考完了",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "不要問分數",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "ok",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "今天先休息",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "new ending: lunch",
+        "expression": null,
+        "portrait": null,
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.09",
+    "title": "群組音量",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你跟大家講話聲音都不一樣",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有啦",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "我們今天不分析",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "很好",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "audio patch",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我求你了",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  },
+  {
+    "id": "exp3.ngplus.boys.10",
+    "title": "一個普通日子",
+    "category": "events",
+    "character": null,
+    "mode": "phone",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "n001",
+    "trigger": "boys_chat",
+    "priority": 15,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "special.ngplus"
+      },
+      {
+        "type": "flag_equals",
+        "key": "group_left",
+        "value": false
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "n001",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "今天有什麼大事嗎",
+        "expression": null,
+        "portrait": null,
+        "next": "n002"
+      },
+      {
+        "id": "n002",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒有",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "n003"
+      },
+      {
+        "id": "n003",
+        "type": "line",
+        "speaker": "bro_05",
+        "text": "我也沒有",
+        "expression": null,
+        "portrait": null,
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "先去寫作業",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "bro_08",
+        "text": "normal day achieved",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "end": true,
+        "effects": []
+      }
+    ]
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "schemaVersion": 1,
   "sceneFiles": [
     "dialogue/big_a.json",
@@ -22,21 +22,27 @@
     "dialogue/stage_pools.json",
     "events/outings.json",
     "events/boys_expansion.json",
-    "events/special.json"
+    "events/special.json",
+    "routes/expansion_v3.json",
+    "dialogue/expansion_v3.json",
+    "events/exp3_outings.json",
+    "events/exp3_campus.json",
+    "events/exp3_special.json",
+    "events/exp3_ngplus.json"
   ],
   "counts": {
-    "dialogue": 105,
+    "dialogue": 285,
     "endings": 32,
-    "events": 100,
-    "routes": 56,
+    "events": 403,
+    "routes": 266,
     "story": 14
   },
   "nodes": {
-    "line": 2684,
-    "end": 307,
-    "choice": 92
+    "line": 6859,
+    "end": 1000,
+    "choice": 162
   },
-  "choiceOptions": 191,
+  "choiceOptions": 331,
   "assetKeys": [
     "backgrounds/vn/amusement_park_day.webp",
     "backgrounds/vn/arcade_day.webp",

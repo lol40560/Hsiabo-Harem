@@ -4,11 +4,11 @@ import {
   BRO_CHARACTER_IDS,
   CHARACTER_BY_ID,
   CORE_ROMANCE_CANDIDATES,
+  EXPANSION_SCENE_META,
   GAMEPLAY_CONFIG,
   MEMORIES_BY_ID,
   OUTING_CATALOG,
   SCENES_BY_ID,
-  SPECIAL_RULES_CONFIG,
   VOCAB_QUESTIONS,
   VOCAB_WORDS,
   VOCAB_WORDS_BY_ID,
@@ -29,8 +29,18 @@ import {
   getVirtualDateParts,
   toAbsoluteMinute
 } from './clock';
-import { isDreamEligible } from './flags';
+import {
+  evaluateExpansionSceneEligibility,
+  getAvailableCoPresentCampusScenes,
+  selectBoysGroupScene,
+  selectDreamSceneForNight,
+  selectNgPlusScene,
+  selectOptInGroupScene,
+  selectOutingSceneForBooking,
+  selectSpecialEventScene
+} from './expansionDispatcher';
 import { evaluateConditions, startScene } from './narrative';
+import { getNpcSchedules } from './npcSchedule';
 import {
   applyMemoryGiftAcceptance,
   canAcceptRomanceWith,
@@ -48,7 +58,6 @@ import type {
   Difficulty,
   Facing,
   GameState,
-  NpcScheduleInfo,
   PendingBooking,
   RelationshipState
 } from './types';
@@ -397,6 +406,14 @@ export function createNewGameState(options?: {
               isPlayer: false
             }
           ]
+        },
+        opt_in_group: {
+          id: 'opt_in_group',
+          title: '跨海小群（Big J · Melody）',
+          type: 'group',
+          participantIds: ['hsiabo', 'big_j', 'melody'],
+          unreadCount: 0,
+          messages: []
         }
       }
     },
@@ -449,6 +466,11 @@ export function createNewGameState(options?: {
         GAMEPLAY_CONFIG.relationships.giaFictionalPeerApprovedReleaseDefault,
       isQaFixture: false
     },
+    expansionDispatch: {
+      dailyPoolCounts: {},
+      migratedFromContentVersion: null,
+      migrationDay: null
+    },
     diagnostics: []
   };
 
@@ -472,178 +494,7 @@ export function createNewGameState(options?: {
   return baseState;
 }
 
-export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
-  const mod = getMinuteOfDay(state.virtualMinute);
-  const day = getDayIndex(state.virtualMinute);
-  const parts = getVirtualDateParts(state.virtualMinute);
-  const isSchoolHours = !parts.isSchoolVacation && !parts.isWeekend && mod >= 460 && mod <= 950;
-  const isLunch = isSchoolHours && mod >= 720 && mod < 780;
-  const isVexLabTime = !parts.isSchoolVacation && parts.weekdayIndex === 4 && mod >= 960 && mod <= 1095;
-  const isVexScrimmage = day === 6 && mod >= 520 && mod <= 750;
-  const isVexRegional = (day === 13 || (day > 30 && (day - 13) % 28 === 0)) && mod >= 470 && mod <= 1020;
-  const isMunDays = (day === 20 || day === 21) && state.munState.registered && mod >= 470 && mod <= 1020;
-
-  const list: NpcScheduleInfo[] = [];
-
-  // School classmates: qvb, big_c, big_a
-  const schoolGirls: Array<{ id: CharacterId; cell: [number, number] }> = [
-    { id: 'qvb', cell: [4, 2] },
-    { id: 'big_c', cell: [6, 2] },
-    { id: 'big_a', cell: [8, 2] }
-  ];
-
-  for (const g of schoolGirls) {
-    let mapId: string | null = null;
-    let cell: [number, number] | null = null;
-    let pose = 'stand';
-    let activityLabel = '校外日常行程（私人時間）';
-
-    if (isLunch) {
-      mapId = 'cafeteria';
-      cell = [g.cell[0], 5];
-      pose = 'sit';
-      activityLabel = '在學生餐廳吃午餐';
-    } else if (isSchoolHours) {
-      mapId = 'classroom';
-      cell = g.cell;
-      pose = 'sit';
-      activityLabel = '在教室上課 / 課間休息';
-    } else if (!parts.isWeekend && !parts.isSchoolVacation && mod > 950 && mod <= 1050) {
-      mapId = g.id === 'qvb' ? 'school_library' : 'courtyard';
-      cell = g.id === 'qvb' ? [5, 5] : [10, 8];
-      pose = 'stand';
-      activityLabel = g.id === 'qvb' ? '在圖書館自習' : '放學經過中庭';
-    }
-
-    // Check active booking override
-    const activeBooking = state.bookings.find(
-      (b) => b.confirmed && b.character === g.id && b.scheduledDay === day && Math.abs(mod - b.scheduledMinute) <= 60
-    );
-    if (activeBooking) {
-      mapId = activeBooking.location;
-      cell = [6, 5];
-      pose = 'stand';
-      activityLabel = `等待與 Hsiabo 赴約 (${activeBooking.location})`;
-    }
-
-    list.push({
-      characterId: g.id,
-      displayName: CHARACTER_BY_ID[g.id]?.displayName ?? g.id,
-      mapId,
-      cell,
-      pose,
-      activityLabel,
-      availableForTalk: mapId === state.currentMapId,
-      knownAvailabilityWindow: '平日 08:00–16:30 校內，其餘時間可透過手機聯絡'
-    });
-  }
-
-  // Gia & JJ (cross-school)
-  for (const crossId of ['gia', 'jj'] as const) {
-    let mapId: string | null = null;
-    let cell: [number, number] | null = null;
-    let activityLabel = '他校上課中（可透過手機聯絡）';
-    if (isVexScrimmage || isVexRegional) {
-      mapId = 'vex_venue';
-      cell = crossId === 'gia' ? [10, 7] : [12, 7];
-      activityLabel = '參與 VEX 跨校交流／比賽';
-    } else if (crossId === 'jj' && isMunDays) {
-      mapId = 'mun_venue';
-      cell = [11, 8];
-      activityLabel = 'MUN 模擬聯合國會場';
-    } else if (crossId === 'jj' && state.munState.registered && (day === 10 || day === 17) && mod >= 960 && mod <= 1100) {
-      mapId = 'school_library';
-      cell = [7, 5];
-      activityLabel = '圖書館 MUN 雙人代表行前準備';
-    } else if (isVexLabTime && crossId === 'gia') {
-      mapId = 'vex_lab';
-      cell = [7, 5];
-      activityLabel = '跨校 VEX 技術交流';
-    }
-
-    const activeBooking = state.bookings.find(
-      (b) => b.confirmed && b.character === crossId && b.scheduledDay === day && Math.abs(mod - b.scheduledMinute) <= 60
-    );
-    if (activeBooking) {
-      mapId = activeBooking.location;
-      cell = [7, 5];
-      activityLabel = `跨校赴約 (${activeBooking.location})`;
-    }
-
-    list.push({
-      characterId: crossId,
-      displayName: CHARACTER_BY_ID[crossId]?.displayName ?? crossId,
-      mapId,
-      cell,
-      pose: 'stand',
-      activityLabel,
-      availableForTalk: mapId === state.currentMapId,
-      knownAvailabilityWindow:
-        crossId === 'gia'
-          ? '跨校 VEX 賽事、週四實驗室或假日預約見面'
-          : 'VEX 賽事、MUN 準備期間或假日預約見面'
-    });
-  }
-
-  // Big J & Melody (Japan / remote)
-  for (const jpId of ['big_j', 'melody'] as const) {
-    let mapId: string | null = null;
-    let cell: [number, number] | null = null;
-    let activityLabel = '目前在日本，透過手機／通話保持聯繫';
-    if (state.inJapan) {
-      mapId = jpId === 'big_j' ? 'japan_riverside' : 'japan_station';
-      cell = [6, 5];
-      activityLabel = '日本當地同行見面';
-    }
-    list.push({
-      characterId: jpId,
-      displayName: CHARACTER_BY_ID[jpId]?.displayName ?? jpId,
-      mapId,
-      cell,
-      pose: 'stand',
-      activityLabel,
-      availableForTalk: mapId === state.currentMapId,
-      knownAvailabilityWindow: state.inJapan ? '日本旅遊期間可實體見面' : '遠端手機聊天，赴日後可實體見面'
-    });
-  }
-
-  // 8 Bros
-  BRO_CHARACTER_IDS.forEach((broId, idx) => {
-    let mapId: string | null = null;
-    let cell: [number, number] | null = null;
-    let activityLabel = '校外休息';
-    if (isLunch) {
-      mapId = 'cafeteria';
-      cell = [3 + (idx % 4) * 2, 7 + Math.floor(idx / 4)];
-      activityLabel = '與男生群在餐廳吃午餐';
-    } else if (isSchoolHours) {
-      mapId = 'classroom';
-      cell = [2 + (idx % 4) * 2, 4 + Math.floor(idx / 4) * 2];
-      activityLabel = '在教室座位上課';
-    } else if (isVexLabTime && idx < 4) {
-      mapId = 'vex_lab';
-      cell = [3 + idx * 2, 6];
-      activityLabel = 'VEX 社團集訓';
-    } else if ((isVexScrimmage || isVexRegional) && idx < 4) {
-      mapId = 'vex_venue';
-      cell = [8 + idx * 2, 9];
-      activityLabel = 'VEX 比賽隊友';
-    }
-
-    list.push({
-      characterId: broId,
-      displayName: CHARACTER_BY_ID[broId]?.displayName ?? broId,
-      mapId,
-      cell,
-      pose: isSchoolHours ? 'sit' : 'stand',
-      activityLabel,
-      availableForTalk: mapId === state.currentMapId,
-      knownAvailabilityWindow: '平日校內 / VEX 社團時間'
-    });
-  });
-
-  return list;
-}
+export { getNpcSchedules };
 
 function finalizeResult(
   prevState: GameState,
@@ -2003,30 +1854,34 @@ export function sleepUntilMorningAction(
     }
   };
 
-  // Pick at most 1 eligible dream for tonight (seeded, 7-day cooldown)
+  // Pick at most 1 eligible dream for tonight (unseen parent or unseen variant, 7-day cooldown)
   let triggeredSceneId: string | undefined;
   let nextMeta = meta;
-  const eligibleDreams = SPECIAL_RULES_CONFIG.dreams
-    .map((d) => d.sceneId)
-    .filter((id) => isDreamEligible(state, id));
+  const dreamPick = selectDreamSceneForNight(state);
 
-  if (eligibleDreams.length > 0) {
-    const picked = shuffleWithSeed(eligibleDreams, hashString(`${state.rngSeed}:${curDay}:dream`))[0];
+  if (dreamPick) {
     nextState = {
       ...nextState,
       lastDreamNightDay: curDay,
-      dreamLastShownDay: { ...nextState.dreamLastShownDay, [picked]: curDay },
-      daySummary: { ...nextState.daySummary, lastDreamSceneId: picked }
+      dreamLastShownDay: {
+        ...nextState.dreamLastShownDay,
+        [dreamPick.parentId]: curDay,
+        [dreamPick.sceneId]: curDay
+      },
+      daySummary: { ...nextState.daySummary, lastDreamSceneId: dreamPick.sceneId }
     };
-    const started = startScene(nextState, picked, {
+    const started = startScene(nextState, dreamPick.sceneId, {
       externalTransaction: true,
-      sourceTrigger: SCENES_BY_ID[picked]?.trigger ?? 'sleep_dream'
+      sourceTrigger: SCENES_BY_ID[dreamPick.sceneId]?.trigger ?? 'sleep_dream'
     });
     if (started.started) {
       nextState = started.state;
-      triggeredSceneId = picked;
-      if (!nextMeta.unlockedDreamIds.includes(picked)) {
-        nextMeta = { ...nextMeta, unlockedDreamIds: [...nextMeta.unlockedDreamIds, picked] };
+      triggeredSceneId = dreamPick.sceneId;
+      if (!nextMeta.unlockedDreamIds.includes(dreamPick.sceneId)) {
+        nextMeta = {
+          ...nextMeta,
+          unlockedDreamIds: [...nextMeta.unlockedDreamIds, dreamPick.sceneId]
+        };
       }
     }
   }
@@ -2138,9 +1993,10 @@ export function executeBookingAction(
     }
   };
 
-  const started = startScene(nextState, booking.sceneId, {
+  const targetSceneId = selectOutingSceneForBooking(nextState, booking.sceneId);
+  const started = startScene(nextState, targetSceneId, {
     externalTransaction: true,
-    sourceTrigger: SCENES_BY_ID[booking.sceneId]?.trigger ?? 'outing_confirmed',
+    sourceTrigger: SCENES_BY_ID[targetSceneId]?.trigger ?? 'outing_confirmed',
     actionId: `outing_${booking.id}`
   });
   if (started.started) {
@@ -2153,7 +2009,7 @@ export function executeBookingAction(
     meta,
     `前往 ${booking.location} 赴約（耗時 ${booking.durationMinutes} 分鐘，花費 NT$${booking.costTwd}）`,
     adv.notifications,
-    booking.sceneId
+    targetSceneId
   );
 }
 
@@ -2230,7 +2086,8 @@ export function talkToNpcAction(
   state: GameState,
   meta: AccountMeta,
   characterId: string,
-  actionKind: 'stage_chat' | 'route_next' | 'route_finale' | 'generic_chat' | 'claim_gift' | 'qvb_meme'
+  actionKind: 'stage_chat' | 'route_next' | 'route_finale' | 'generic_chat' | 'claim_gift' | 'qvb_meme',
+  contextMode: 'in_person' | 'phone' = 'in_person'
 ): { result: CommandResult; meta: AccountMeta } {
   if (characterId.startsWith('bro_') && actionKind === 'qvb_meme') {
     const adv = advanceClockWithBoundaries(state, state.virtualMinute + 5);
@@ -2278,7 +2135,7 @@ export function talkToNpcAction(
   }
 
   if (actionKind === 'stage_chat') {
-    const pick = getEligibleStageChat(state, charId, evaluateConditions);
+    const pick = getEligibleStageChat(state, charId, evaluateConditions, { contextMode });
     if (!pick.scene) {
       return { meta, result: { state, ok: false, message: pick.blockedReason ?? '暫無可用對話', notifications: [] } };
     }
@@ -2655,5 +2512,214 @@ export function applyScratchHeadCosmetic(state: GameState, meta: AccountMeta): {
     },
     meta,
     'Hsiabo 抓了抓頭 🤔'
+  );
+}
+
+export function startOptionalArcChapterAction(
+  state: GameState,
+  meta: AccountMeta,
+  sceneId: string,
+  options?: { contextMode?: 'in_person' | 'phone'; insideActivity?: boolean }
+): { result: CommandResult; meta: AccountMeta } {
+  const scene = SCENES_BY_ID[sceneId];
+  const expMeta = EXPANSION_SCENE_META[sceneId];
+  if (!scene || !expMeta || expMeta.pool !== 'arcs') {
+    return { meta, result: { state, ok: false, message: '找不到該支線章節', notifications: [] } };
+  }
+
+  const check = evaluateExpansionSceneEligibility(state, sceneId, {
+    contextMode: options?.contextMode ?? 'any'
+  });
+  if (!check.eligible) {
+    return { meta, result: { state, ok: false, message: check.reason ?? '目前無法開啟此支線章節', notifications: [] } };
+  }
+
+  const minutes = options?.insideActivity ? 0 : expMeta.minutes ?? 5;
+  const adv = minutes > 0
+    ? advanceClockWithBoundaries(state, state.virtualMinute + minutes)
+    : { state, notifications: [] };
+
+  const started = startScene(adv.state, sceneId, {
+    externalTransaction: true,
+    sourceTrigger: scene.trigger
+  });
+  if (!started.started) {
+    return { meta, result: { state, ok: false, message: started.error ?? '啟動支線失敗', notifications: [] } };
+  }
+  return finalizeResult(
+    state,
+    started.state,
+    meta,
+    `支線章節：${expMeta.arcTitle ?? scene.title} (${expMeta.chapter ?? 1}/6)`,
+    adv.notifications,
+    sceneId
+  );
+}
+
+export function startDynamicBoysGroupChatAction(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const picked = selectBoysGroupScene(state);
+  if (!picked.scene) {
+    return { meta, result: { state, ok: false, message: picked.blockedReason ?? '暫無可用群聊事件', notifications: [] } };
+  }
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + GAMEPLAY_CONFIG.actions.groupChat.minutes);
+  const started = startScene(adv.state, picked.scene.id, {
+    externalTransaction: true,
+    sourceTrigger: picked.scene.trigger
+  });
+  if (!started.started) {
+    return { meta, result: { state, ok: false, message: started.error ?? '啟動群聊失敗', notifications: [] } };
+  }
+  return finalizeResult(
+    state,
+    started.state,
+    meta,
+    `群聊日常：${picked.scene.title}`,
+    adv.notifications,
+    picked.scene.id
+  );
+}
+
+export function startOptInRemoteGroupChatAction(
+  state: GameState,
+  meta: AccountMeta
+): { result: CommandResult; meta: AccountMeta } {
+  const picked = selectOptInGroupScene(state);
+  if (!picked.scene) {
+    return { meta, result: { state, ok: false, message: picked.blockedReason ?? '暫無跨海群聊事件', notifications: [] } };
+  }
+  const minutes = EXPANSION_SCENE_META[picked.scene.id]?.minutes ?? 10;
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + minutes);
+  const started = startScene(adv.state, picked.scene.id, {
+    externalTransaction: true,
+    sourceTrigger: picked.scene.trigger
+  });
+  if (!started.started) {
+    return { meta, result: { state, ok: false, message: started.error ?? '啟動跨海群聊失敗', notifications: [] } };
+  }
+  return finalizeResult(
+    state,
+    started.state,
+    meta,
+    `跨海群聊：${picked.scene.title}`,
+    adv.notifications,
+    picked.scene.id
+  );
+}
+
+export function startMixedCampusSceneAction(
+  state: GameState,
+  meta: AccountMeta,
+  preferredSceneId?: string
+): { result: CommandResult; meta: AccountMeta } {
+  const candidates = getAvailableCoPresentCampusScenes(state);
+  const target = preferredSceneId
+    ? candidates.find((c) => c.id === preferredSceneId)
+    : candidates[0];
+  if (!target) {
+    return {
+      meta,
+      result: { state, ok: false, message: '目前所在位置或同場角色暫無可用的多人事件', notifications: [] }
+    };
+  }
+  const minutes = EXPANSION_SCENE_META[target.id]?.minutes ?? 10;
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + minutes);
+  const started = startScene(adv.state, target.id, {
+    externalTransaction: true,
+    sourceTrigger: target.trigger
+  });
+  if (!started.started) {
+    return { meta, result: { state, ok: false, message: started.error ?? '啟動群體事件失敗', notifications: [] } };
+  }
+  return finalizeResult(
+    state,
+    started.state,
+    meta,
+    `校園群體事件：${target.title}`,
+    adv.notifications,
+    target.id
+  );
+}
+
+export function startNgPlusSceneAction(
+  state: GameState,
+  meta: AccountMeta,
+  options: { characterId?: CharacterId; contextMode: 'in_person' | 'phone' | 'boys_group' }
+): { result: CommandResult; meta: AccountMeta } {
+  const target = selectNgPlusScene(state, options);
+  if (!target) {
+    return {
+      meta,
+      result: { state, ok: false, message: '目前無可用的 New Game+ 特別對話（或已達今日上限）', notifications: [] }
+    };
+  }
+  const minutes = EXPANSION_SCENE_META[target.id]?.minutes ?? 5;
+  const adv = advanceClockWithBoundaries(state, state.virtualMinute + minutes);
+  const started = startScene(adv.state, target.id, {
+    externalTransaction: true,
+    sourceTrigger: target.trigger
+  });
+  if (!started.started) {
+    return { meta, result: { state, ok: false, message: started.error ?? '啟動 NG+ 對話失敗', notifications: [] } };
+  }
+  return finalizeResult(
+    state,
+    started.state,
+    meta,
+    `New Game+：${target.title}`,
+    adv.notifications,
+    target.id
+  );
+}
+
+export function attendSpecialCalendarEventAction(
+  state: GameState,
+  meta: AccountMeta,
+  eventId: string
+): { result: CommandResult; meta: AccountMeta } {
+  const day = getDayIndex(state.virtualMinute);
+  const ev = getEventsForDay(state, day).find((e) => e.id === eventId);
+  if (!ev || !ev.sceneId) {
+    return { meta, result: { state, ok: false, message: '找不到今日對應的行事曆特別活動', notifications: [] } };
+  }
+  if (state.calendar.attendedEventIds.includes(ev.id)) {
+    return { meta, result: { state, ok: false, message: '此活動今日已參與過了', notifications: [] } };
+  }
+
+  const targetSceneId = selectSpecialEventScene(state, ev.sceneId);
+  const duration = Math.max(0, ev.durationMinutes);
+  const adv =
+    duration > 0
+      ? advanceClockWithBoundaries(state, state.virtualMinute + duration, { justCompletedEventId: ev.id })
+      : { state, notifications: [] };
+
+  let nextState: GameState = {
+    ...adv.state,
+    calendar: {
+      ...adv.state.calendar,
+      attendedEventIds: [...adv.state.calendar.attendedEventIds, ev.id],
+      settledEventIds: adv.state.calendar.settledEventIds.includes(ev.id)
+        ? adv.state.calendar.settledEventIds
+        : [...adv.state.calendar.settledEventIds, ev.id]
+    }
+  };
+
+  const started = startScene(nextState, targetSceneId, {
+    externalTransaction: true,
+    sourceTrigger: SCENES_BY_ID[targetSceneId]?.trigger ?? 'special_calendar'
+  });
+  if (started.started) {
+    nextState = started.state;
+  }
+
+  return finalizeResult(
+    state,
+    nextState,
+    meta,
+    `參與特別活動：${SCENES_BY_ID[targetSceneId]?.title ?? ev.title}`,
+    adv.notifications,
+    targetSceneId
   );
 }

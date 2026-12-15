@@ -17,6 +17,7 @@ import {
 import {
   computeNextAutopilotStep,
   formatTimeHHMM,
+  getAvailableCoPresentCampusScenes,
   getDayIndex,
   getDisplayClock,
   getNextCalendarChip
@@ -36,6 +37,7 @@ export function GameHud() {
   const toggleAutopilot = useGameStore((s) => s.toggleAutopilot);
   const stepAutopilot = useGameStore((s) => s.stepAutopilot);
   const scratchHead = useGameStore((s) => s.scratchHead);
+  const startMixedCampusScene = useGameStore((s) => s.startMixedCampusScene);
   const mobileStep = useGameStore((s) => s.mobileStep);
 
   useEffect(() => {
@@ -56,6 +58,7 @@ export function GameHud() {
   const nextEv = getNextCalendarChip(gameState);
   const mapInfo = ENRICHED_MAPS[gameState.currentMapId];
   const autoPlan = computeNextAutopilotStep(gameState);
+  const availableMixedScenes = getAvailableCoPresentCampusScenes(gameState);
 
   const handleTriggerNearby = () => {
     if (!nearby) return;
@@ -218,8 +221,18 @@ export function GameHud() {
         </div>
       </div>
 
-      {/* Bottom Right: Contextual Interaction Prompt + Clean Location Pill */}
+      {/* Bottom Right: Contextual Interaction Prompt + Co-Present Mixed Event + Clean Location Pill */}
       <div className="hud-bottom-right">
+        {availableMixedScenes.length > 0 && activeModal === 'none' && (
+          <button
+            type="button"
+            className="btn btn-sky btn-sm"
+            data-testid="hud-mixed-event-btn"
+            onClick={() => startMixedCampusScene(availableMixedScenes[0].id)}
+          >
+            群體事件：{availableMixedScenes[0].title} (10m)
+          </button>
+        )}
         {nearby && (
           <button
             type="button"

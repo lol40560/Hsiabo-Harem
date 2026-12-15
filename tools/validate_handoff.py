@@ -19,7 +19,7 @@ for item in mem:
 for x in q:
  if x['wordId'] not in {w['id'] for w in words if w['gradedEligible']}:errors.append('question ineligible '+x['id'])
  if 'options' in x and not 0<=x['correctIndex']<len(x['options']):errors.append('question index '+x['id'])
-for name,n,expected in [('scenes',len(s),307),('calendar events',len(ev),221),('calendar days',len(cal['days']),30),('words',len(words),196),('questions',len(q),567),('memories',len(mem),70),('outings',len(out),35)]:
+for name,n,expected in [('scenes',len(s),1000),('calendar events',len(ev),221),('calendar days',len(cal['days']),30),('words',len(words),196),('questions',len(q),567),('memories',len(mem),70),('outings',len(out),35)]:
  if n!=expected:errors.append(f'{name}: {n} != {expected}')
 if {x['id'] for x in s} != {i for v in coverage['triggerSceneIds'].values() for i in v}:errors.append('trigger coverage inventory mismatch')
 report={'status':'FAIL' if errors else 'PASS','scenes':len(s),'placeholderKeys':len(a),'svgFiles':len(list((R/'assets/greybox').glob('*.svg'))),'calendarEvents':len(ev),'words':len(words),'questions':len(q),'memories':len(mem),'mapTemplates':len(j(R/'config/world-layouts.json')['scenes']),'errors':errors,'limitations':['static only; no actual game implementation or runtime tests','map templates and balance are proposed','vocabulary semantic review pending','no Muse final art, real account credentials, live backend, installers or deployment']}

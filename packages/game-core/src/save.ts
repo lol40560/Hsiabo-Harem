@@ -1,8 +1,10 @@
 import { z } from 'zod';
 import { createDefaultAccountMeta, createNewGameState } from './activities';
+import { getDayIndex } from './clock';
 import type { AccountMeta, GameState } from './types';
 
 export const CURRENT_SAVE_SCHEMA_VERSION = 1;
+export const CURRENT_CONTENT_VERSION = '3.0.0';
 
 export interface SaveEnvelope {
   format: 'hsiabo_save_v1';
@@ -86,12 +88,48 @@ export function migrateGameState(raw: unknown): {
       };
     }
 
-    // Build baseline template for missing fields in v0 legacy fixtures
+    // Build baseline template for missing fields in v0/v3.0/v3.1 saves
     const template = createNewGameState({ startWithIntroScene: false });
+    const prevContentVersion =
+      typeof obj.contentVersion === 'string' && obj.contentVersion.length > 0
+        ? obj.contentVersion
+        : '2.0.0';
+    const vMin =
+      typeof obj.virtualMinute === 'number' ? obj.virtualMinute : template.virtualMinute;
+    const migrationDay = getDayIndex(vMin);
+    const hadExpansionDispatch = Boolean(obj.expansionDispatch && typeof obj.expansionDispatch === 'object');
+    const prevDispatch = hadExpansionDispatch
+      ? (obj.expansionDispatch as Record<string, unknown>)
+      : {};
+
+    const rawCompleted =
+      typeof obj.completedScenes === 'object' && obj.completedScenes
+        ? (obj.completedScenes as Record<string, { count?: number; firstDay?: number; lastDay?: number }>)
+        : {};
+    const normalizedCompleted: Record<string, { count: number; firstDay: number; lastDay: number }> = {};
+    for (const [sid, rec] of Object.entries(rawCompleted)) {
+      normalizedCompleted[sid] = {
+        count: typeof rec?.count === 'number' ? rec.count : 1,
+        firstDay: typeof rec?.firstDay === 'number' ? rec.firstDay : migrationDay,
+        lastDay: typeof rec?.lastDay === 'number' ? rec.lastDay : migrationDay
+      };
+    }
+
+    const prevMessages =
+      typeof obj.messages === 'object' && obj.messages
+        ? (obj.messages as Record<string, unknown>)
+        : {};
+    const prevThreads =
+      typeof prevMessages.threads === 'object' && prevMessages.threads
+        ? (prevMessages.threads as Record<string, unknown>)
+        : {};
+
     const merged: Record<string, unknown> = {
       ...template,
       ...obj,
       schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
+      contentVersion: CURRENT_CONTENT_VERSION,
+      completedScenes: normalizedCompleted,
       player: {
         ...template.player,
         ...(typeof obj.player === 'object' && obj.player ? (obj.player as Record<string, unknown>) : {})
@@ -104,9 +142,35 @@ export function migrateGameState(raw: unknown): {
         ...template.hsiabopedia,
         ...(typeof obj.hsiabopedia === 'object' && obj.hsiabopedia ? (obj.hsiabopedia as Record<string, unknown>) : {})
       },
+      messages: {
+        ...template.messages,
+        ...prevMessages,
+        threads: {
+          ...template.messages.threads,
+          ...prevThreads
+        }
+      },
       qaConfig: {
         ...template.qaConfig,
         ...(typeof obj.qaConfig === 'object' && obj.qaConfig ? (obj.qaConfig as Record<string, unknown>) : {})
+      },
+      expansionDispatch: {
+        dailyPoolCounts:
+          typeof prevDispatch.dailyPoolCounts === 'object' && prevDispatch.dailyPoolCounts
+            ? prevDispatch.dailyPoolCounts
+            : {},
+        migratedFromContentVersion:
+          typeof prevDispatch.migratedFromContentVersion === 'string'
+            ? prevDispatch.migratedFromContentVersion
+            : prevContentVersion !== CURRENT_CONTENT_VERSION || !hadExpansionDispatch
+            ? prevContentVersion
+            : null,
+        migrationDay:
+          typeof prevDispatch.migrationDay === 'number'
+            ? prevDispatch.migrationDay
+            : prevContentVersion !== CURRENT_CONTENT_VERSION || !hadExpansionDispatch
+            ? migrationDay
+            : null
       }
     };
 

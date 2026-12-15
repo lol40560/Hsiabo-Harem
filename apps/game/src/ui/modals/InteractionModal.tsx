@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { CHARACTER_BY_ID, CORE_ROMANCE_CANDIDATES, GAMEPLAY_CONFIG, type CharacterId } from '@hsiabo/content';
 import {
   computeNormalizedStage,
+  getAvailableCoPresentCampusScenes,
+  getAvailableOptionalArcChapters,
   getDayIndex,
   getEventsForDay,
   getNextWakeMinute,
   getNpcSchedules,
-  previewAction
+  previewAction,
+  selectNgPlusScene
 } from '@hsiabo/game-core';
 import { useGameStore } from '../../store/useGameStore';
 import { ActionPreviewCard } from '../components/ActionPreviewCard';
@@ -18,6 +21,9 @@ export function InteractionModal() {
   const closeModal = useGameStore((s) => s.closeModal);
   const openModal = useGameStore((s) => s.openModal);
   const talkToNpc = useGameStore((s) => s.talkToNpc);
+  const startOptionalArcChapter = useGameStore((s) => s.startOptionalArcChapter);
+  const startMixedCampusScene = useGameStore((s) => s.startMixedCampusScene);
+  const startNgPlusScene = useGameStore((s) => s.startNgPlusScene);
   const secretStudy = useGameStore((s) => s.secretStudy);
   const sleepMorning = useGameStore((s) => s.sleepMorning);
   const eatMeal = useGameStore((s) => s.eatMeal);
@@ -41,6 +47,15 @@ export function InteractionModal() {
     const todayBooking = gameState.bookings.find(
       (b) => b.confirmed && b.character === charId && b.scheduledDay === day
     );
+    const availableArcs = isCore
+      ? getAvailableOptionalArcChapters(gameState, charId, 'in_person')
+      : [];
+    const availableMixed = getAvailableCoPresentCampusScenes(gameState).filter((sc) =>
+      sc.nodes.some((n) => n.type === 'line' && n.speaker === target.id)
+    );
+    const ngPlusScene = isCore
+      ? selectNgPlusScene(gameState, { characterId: charId, contextMode: 'in_person' })
+      : null;
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="interaction-npc-modal">
@@ -97,6 +112,43 @@ export function InteractionModal() {
             <button type="button" className="btn btn-sm" onClick={() => openModal('phone', { phoneApp: 'contacts' })}>
               約定改天出遊
             </button>
+            {availableArcs.map((arcInfo) => (
+              <button
+                key={arcInfo.nextScene.id}
+                type="button"
+                className="btn btn-sm badge-sakura"
+                onClick={() => {
+                  closeModal();
+                  startOptionalArcChapter(arcInfo.nextScene.id, { contextMode: 'in_person' });
+                }}
+              >
+                支線：{arcInfo.arc.title} ({arcInfo.chapterNumber}/{arcInfo.totalChapters})
+              </button>
+            ))}
+            {availableMixed.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-sky btn-sm"
+                onClick={() => {
+                  closeModal();
+                  startMixedCampusScene(availableMixed[0].id);
+                }}
+              >
+                同場多人事件：{availableMixed[0].title}
+              </button>
+            )}
+            {ngPlusScene && (
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => {
+                  closeModal();
+                  startNgPlusScene({ characterId: charId, contextMode: 'in_person' });
+                }}
+              >
+                ✨ NG+ 對話：{ngPlusScene.title}
+              </button>
+            )}
           </div>
         ) : (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -106,6 +158,18 @@ export function InteractionModal() {
             <button type="button" className="btn btn-sm" onClick={() => talkToNpc(target.id, 'qvb_meme')}>
               突兀地對他喊 QVB 🤔 (5m)
             </button>
+            {availableMixed.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-sky btn-sm"
+                onClick={() => {
+                  closeModal();
+                  startMixedCampusScene(availableMixed[0].id);
+                }}
+              >
+                多人校園互動：{availableMixed[0].title}
+              </button>
+            )}
           </div>
         )}
       </div>

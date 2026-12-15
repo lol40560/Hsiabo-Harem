@@ -282,3 +282,52 @@ export interface AnnotationPracticeItem {
   correctIndex: number;
   explanation: string;
 }
+
+export type ExpansionPool = 'arcs' | 'daily' | 'outings' | 'campus' | 'special' | 'ngplus';
+
+export interface ExpansionArcDefinition {
+  id: string;
+  title: string;
+  character: CharacterId;
+  prerequisite: string;
+  scenes: string[];
+  pace: 'multi_day' | 'single_visit';
+}
+
+export interface ExpansionSceneMeta {
+  pool: ExpansionPool;
+  participants: string[];
+  location: string | null;
+  availability: 'co_present' | 'phone_contacts' | 'dream';
+  timePolicy: string;
+  optional: boolean;
+  arcId?: string;
+  arcTitle?: string;
+  chapter?: number;
+  previousSceneId?: string;
+  minDaysAfterPrevious?: number;
+  pace?: 'multi_day' | 'single_visit';
+  minutes: number;
+  maxArcEpisodesPerDay?: number;
+  selection: string;
+  stage?: NormalizedStage;
+  relationshipRewardCap?: string;
+  romanceGate?: boolean;
+  variantOf?: string;
+  onePerBooking?: boolean;
+  existingMemoryRules?: boolean;
+  region?: 'taiwan' | 'japan';
+  groupThread?: 'the_boys' | 'opt_in_group' | null;
+  allParticipantsRequired?: boolean;
+  maxPoolPerDay?: number;
+  onePerOccasion?: boolean;
+  maxDreamsPerNight?: number | null;
+  ngPlusOnly?: boolean;
+}
+
+export interface DialogueExpansionMetadata {
+  version: number;
+  note: string;
+  arcs: ExpansionArcDefinition[];
+  scenes: Record<string, ExpansionSceneMeta>;
+}

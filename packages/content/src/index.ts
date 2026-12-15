@@ -32,11 +32,18 @@ import routesMelody from '../../../src/content/routes/melody.json';
 import routesQvb from '../../../src/content/routes/qvb.json';
 
 import storyIndex from '../../../src/content/story/index.json';
+import expansionRoutesV3 from '../../../src/content/routes/expansion_v3.json';
+import expansionDialogueV3 from '../../../src/content/dialogue/expansion_v3.json';
+import exp3Outings from '../../../src/content/events/exp3_outings.json';
+import exp3Campus from '../../../src/content/events/exp3_campus.json';
+import exp3Special from '../../../src/content/events/exp3_special.json';
+import exp3NgPlus from '../../../src/content/events/exp3_ngplus.json';
 
 import gameplayConfigJson from '../../../config/gameplay.json';
 import achievementsConfigJson from '../../../config/achievements.json';
 import annotationPracticeJson from '../../../config/annotation-practice.json';
 import contentCoverageJson from '../../../config/content-coverage.json';
+import dialogueExpansionV3Json from '../../../config/dialogue-expansion-v3.json';
 import worldLayoutsJson from '../../../config/world-layouts.json';
 import assetRegistryJson from '../../../assets/asset-registry.json';
 
@@ -46,6 +53,9 @@ import type {
   AssetRegistryData,
   AuthoredScene,
   CharacterDefinition,
+  DialogueExpansionMetadata,
+  ExpansionArcDefinition,
+  ExpansionSceneMeta,
   First30Calendar,
   MemoryItem,
   OutingCatalogItem,
@@ -85,7 +95,13 @@ export const ALL_SCENES: AuthoredScene[] = [
   ...(dialogueStagePools as AuthoredScene[]),
   ...(eventsOutings as AuthoredScene[]),
   ...(eventsBoysExpansion as AuthoredScene[]),
-  ...(eventsSpecial as AuthoredScene[])
+  ...(eventsSpecial as AuthoredScene[]),
+  ...(expansionRoutesV3 as AuthoredScene[]),
+  ...(expansionDialogueV3 as AuthoredScene[]),
+  ...(exp3Outings as AuthoredScene[]),
+  ...(exp3Campus as AuthoredScene[]),
+  ...(exp3Special as AuthoredScene[]),
+  ...(exp3NgPlus as AuthoredScene[])
 ];
 
 export const SCENES_BY_ID: Record<string, AuthoredScene> = Object.fromEntries(
@@ -123,6 +139,12 @@ export const ANNOTATION_PRACTICE_ITEMS = (
   annotationPracticeJson as { items: AnnotationPracticeItem[] }
 ).items;
 export const CONTENT_COVERAGE = contentCoverageJson;
+export const EXPANSION_V3_METADATA = dialogueExpansionV3Json as unknown as DialogueExpansionMetadata;
+export const EXPANSION_ARCS: ExpansionArcDefinition[] = EXPANSION_V3_METADATA.arcs;
+export const EXPANSION_ARCS_BY_ID: Record<string, ExpansionArcDefinition> = Object.fromEntries(
+  EXPANSION_ARCS.map((a) => [a.id, a])
+);
+export const EXPANSION_SCENE_META: Record<string, ExpansionSceneMeta> = EXPANSION_V3_METADATA.scenes;
 export const WORLD_LAYOUTS = worldLayoutsJson as unknown as {
   note: string;
   tile: [number, number];

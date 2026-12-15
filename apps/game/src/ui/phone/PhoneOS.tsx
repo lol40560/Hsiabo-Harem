@@ -10,12 +10,14 @@ import {
 import {
   computeNormalizedStage,
   formatTimeHHMM,
+  getAvailableOptionalArcChapters,
   getAvailableOutingsForCharacter,
   getDayIndex,
   getDisplayClock,
   getMinuteOfDay,
   getNpcSchedules,
-  resolveFlag
+  resolveFlag,
+  selectNgPlusScene
 } from '@hsiabo/game-core';
 import {
   Award,
@@ -83,6 +85,10 @@ export function PhoneOS() {
   const talkToNpc = useGameStore((s) => s.talkToNpc);
   const bookOuting = useGameStore((s) => s.bookOuting);
   const startGroupScene = useGameStore((s) => s.startGroupScene);
+  const startDynamicBoysGroupChat = useGameStore((s) => s.startDynamicBoysGroupChat);
+  const startOptInRemoteGroupChat = useGameStore((s) => s.startOptInRemoteGroupChat);
+  const startOptionalArcChapter = useGameStore((s) => s.startOptionalArcChapter);
+  const startNgPlusScene = useGameStore((s) => s.startNgPlusScene);
   const performMun = useGameStore((s) => s.performMun);
   const startVocabQuiz = useGameStore((s) => s.startVocabQuiz);
   const replaySceneReadOnly = useGameStore((s) => s.replaySceneReadOnly);
@@ -242,12 +248,26 @@ export function PhoneOS() {
 
                 {th.id === 'boys_group' && (
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', borderTop: '1px solid rgba(255,247,236,0.1)', paddingTop: 8 }}>
-                    <button type="button" className="btn btn-sm btn-primary" onClick={() => startGroupScene('boys.normal.01')}>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
+                      data-testid="phone-boys-dynamic-btn"
+                      onClick={() => startDynamicBoysGroupChat()}
+                    >
                       群聊日常 (15m)
                     </button>
                     <button type="button" className="btn btn-sm" onClick={() => startGroupScene('boys.qvb.02')}>
                       提及 QVB
                     </button>
+                    {selectNgPlusScene(gameState, { contextMode: 'boys_group' }) && (
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() => startNgPlusScene({ contextMode: 'boys_group' })}
+                      >
+                        NG+ 群聊
+                      </button>
+                    )}
                     {resolveFlag(gameState, 'war1_ready') === true && (
                       <button type="button" className="btn btn-sm badge-warn" onClick={() => startGroupScene('boys.war.01')}>
                         群組衝突事件 1
@@ -261,24 +281,61 @@ export function PhoneOS() {
                   </div>
                 )}
 
-                {th.id.startsWith('dm_') && (
+                {th.id === 'opt_in_group' && (
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', borderTop: '1px solid rgba(255,247,236,0.1)', paddingTop: 8 }}>
                     <button
                       type="button"
                       className="btn btn-sm btn-primary"
-                      onClick={() => talkToNpc(th.id.replace('dm_', ''), 'stage_chat')}
+                      data-testid="phone-optin-group-btn"
+                      onClick={() => startOptInRemoteGroupChat()}
                     >
-                      傳訊聊天 (5m)
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-sky"
-                      onClick={() => talkToNpc(th.id.replace('dm_', ''), 'route_next')}
-                    >
-                      推進專屬對話
+                      開啟跨海三人視訊／群聊 (10m)
                     </button>
                   </div>
                 )}
+
+                {th.id.startsWith('dm_') && (() => {
+                  const dmChar = th.id.replace('dm_', '') as CharacterId;
+                  const phoneArcs = getAvailableOptionalArcChapters(gameState, dmChar, 'phone');
+                  const phoneNgPlus = selectNgPlusScene(gameState, { characterId: dmChar, contextMode: 'phone' });
+                  return (
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', borderTop: '1px solid rgba(255,247,236,0.1)', paddingTop: 8 }}>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-primary"
+                        onClick={() => talkToNpc(dmChar, 'stage_chat', 'phone')}
+                      >
+                        傳訊聊天 (5m)
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-sky"
+                        onClick={() => talkToNpc(dmChar, 'route_next')}
+                      >
+                        推進專屬對話
+                      </button>
+                      {phoneArcs.map((arcInfo) => (
+                        <button
+                          key={arcInfo.nextScene.id}
+                          type="button"
+                          className="btn btn-sm badge-sakura"
+                          onClick={() => startOptionalArcChapter(arcInfo.nextScene.id, { contextMode: 'phone' })}
+                        >
+                          手機支線：{arcInfo.arc.title} ({arcInfo.chapterNumber}/{arcInfo.totalChapters})
+                        </button>
+                      ))}
+                      {phoneNgPlus && (
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          onClick={() => startNgPlusScene({ characterId: dmChar, contextMode: 'phone' })}
+                        >
+                          ✨ NG+ 傳訊
+                        </button>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             );
           })()}

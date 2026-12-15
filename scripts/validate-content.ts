@@ -8,6 +8,8 @@ import {
   AssetResolver,
   CHARACTER_BY_ID,
   CONTENT_COVERAGE,
+  EXPANSION_ARCS,
+  EXPANSION_SCENE_META,
   FIRST30_CALENDAR,
   MEMORIES_CATALOG,
   NARRATIVE_MANIFEST,
@@ -97,10 +99,10 @@ for (const scene of ALL_SCENES) {
 }
 
 const checks: Array<[string, number, number]> = [
-  ['scenes', ALL_SCENES.length, 307],
-  ['lines', lineCount, 2684],
-  ['choices', choiceCount, 92],
-  ['choiceOptions', optionCount, 191],
+  ['scenes', ALL_SCENES.length, 1000],
+  ['lines', lineCount, 6859],
+  ['choices', choiceCount, 162],
+  ['choiceOptions', optionCount, 331],
   ['endings', endingCount, 32],
   ['calendarDays', FIRST30_CALENDAR.days.length, 30],
   [
@@ -115,6 +117,38 @@ const checks: Array<[string, number, number]> = [
   ['outings', OUTING_CATALOG.length, 35],
   ['mapTemplates', Object.keys(WORLD_LAYOUTS.scenes).length, 24]
 ];
+
+// Verify expansion v3 metadata cross-references
+const exp3Scenes = ALL_SCENES.filter((s) => s.id.startsWith('exp3.'));
+if (exp3Scenes.length !== 693) {
+  errors.push(`Expected 693 exp3 scenes, got ${exp3Scenes.length}`);
+}
+for (const s of exp3Scenes) {
+  const meta = EXPANSION_SCENE_META[s.id];
+  if (!meta) {
+    errors.push(`Missing expansion dispatch metadata for ${s.id}`);
+    continue;
+  }
+  if (meta.previousSceneId && !SCENES_BY_ID[meta.previousSceneId]) {
+    errors.push(`Expansion scene ${s.id} references unknown previousSceneId ${meta.previousSceneId}`);
+  }
+  if (meta.variantOf && !SCENES_BY_ID[meta.variantOf]) {
+    errors.push(`Expansion scene ${s.id} references unknown variantOf ${meta.variantOf}`);
+  }
+}
+if (EXPANSION_ARCS.length !== 35) {
+  errors.push(`Expected 35 expansion arcs, got ${EXPANSION_ARCS.length}`);
+}
+for (const arc of EXPANSION_ARCS) {
+  if (!SCENES_BY_ID[arc.prerequisite]) {
+    errors.push(`Arc ${arc.id} references unknown prerequisite ${arc.prerequisite}`);
+  }
+  for (const sid of arc.scenes) {
+    if (!SCENES_BY_ID[sid]) {
+      errors.push(`Arc ${arc.id} references unknown scene ${sid}`);
+    }
+  }
+}
 
 for (const [label, got, exp] of checks) {
   if (got !== exp) {

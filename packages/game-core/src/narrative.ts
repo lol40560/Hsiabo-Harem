@@ -2,10 +2,12 @@ import {
   ALL_SCENES,
   CHARACTER_BY_ID,
   CORE_ROMANCE_CANDIDATES,
+  EXPANSION_SCENE_META,
   GAMEPLAY_CONFIG,
   SCENES_BY_ID,
   type AuthoredScene,
   type CharacterId,
+  type ExpansionSceneMeta,
   type SceneCondition,
   type SceneEffect,
   type SceneNode
@@ -407,7 +409,11 @@ function commitActiveSceneEnd(
     completedActionIds: [...state.completedActionIds, active.actionId]
   };
 
-  const allEffects = [...active.pendingEffects, ...endEffects];
+  const expMeta = EXPANSION_SCENE_META[scene.id];
+  const prevComp = nextState.completedScenes[scene.id];
+  const isRepeatedExpansionOuting = Boolean(prevComp && expMeta?.pool === 'outings');
+
+  const allEffects = isRepeatedExpansionOuting ? [] : [...active.pendingEffects, ...endEffects];
   const unlockedEndings: string[] = [];
 
   for (const eff of allEffects) {
@@ -419,7 +425,6 @@ function commitActiveSceneEnd(
   }
 
   // Update completion records
-  const prevComp = nextState.completedScenes[scene.id];
   nextState = {
     ...nextState,
     completedScenes: {
@@ -432,13 +437,36 @@ function commitActiveSceneEnd(
     }
   };
 
-  // Cooldown tracking
-  if (scene.cooldownDays > 0) {
+  // Cooldown tracking (canonical + expansion sidecar rules)
+  const sidecarCooldownDays = computeSidecarCooldownDays(expMeta);
+  const effectiveCooldownDays = Math.max(scene.cooldownDays, sidecarCooldownDays);
+  if (effectiveCooldownDays > 0) {
     nextState = {
       ...nextState,
       sceneCooldownUntilDay: {
         ...nextState.sceneCooldownUntilDay,
-        [scene.id]: day + scene.cooldownDays
+        [scene.id]: day + effectiveCooldownDays
+      }
+    };
+  }
+
+  // Track expansion daily pool counters
+  if (expMeta) {
+    const bucketKey = getBucketKeyForCommit(expMeta, scene.id);
+    const prevPool = nextState.expansionDispatch?.dailyPoolCounts?.[bucketKey];
+    const nextCount = prevPool && prevPool.day === day ? prevPool.count + 1 : 1;
+    nextState = {
+      ...nextState,
+      expansionDispatch: {
+        ...(nextState.expansionDispatch ?? {
+          dailyPoolCounts: {},
+          migratedFromContentVersion: null,
+          migrationDay: null
+        }),
+        dailyPoolCounts: {
+          ...(nextState.expansionDispatch?.dailyPoolCounts ?? {}),
+          [bucketKey]: { day, count: nextCount }
+        }
       }
     };
   }
@@ -455,7 +483,11 @@ function commitActiveSceneEnd(
       updatedRel.dailyStageChatCount = sameDay ? rel.dailyStageChatCount + 1 : 1;
     }
 
-    if (scene.category === 'routes' && !scene.id.endsWith('.mutual_interest')) {
+    if (
+      !scene.id.startsWith('exp3.') &&
+      scene.category === 'routes' &&
+      !scene.id.endsWith('.mutual_interest')
+    ) {
       updatedRel.lastMajorRouteDay = day;
     }
 
@@ -486,13 +518,16 @@ function commitActiveSceneEnd(
     scene.trigger === 'call_confirmed' ||
     scene.trigger === 'meetup_confirmed'
   ) {
-    const attended = nextState.attendedOutings.includes(scene.id)
-      ? nextState.attendedOutings
-      : [...nextState.attendedOutings, scene.id];
-    const remainingBookings = nextState.bookings.filter((b) => b.sceneId !== scene.id);
+    const baseOrSelfId = expMeta?.variantOf ?? scene.id;
+    const attendedSet = new Set(nextState.attendedOutings);
+    attendedSet.add(scene.id);
+    if (expMeta?.variantOf) attendedSet.add(expMeta.variantOf);
+    const remainingBookings = nextState.bookings.filter(
+      (b) => b.sceneId !== scene.id && b.sceneId !== baseOrSelfId
+    );
     nextState = {
       ...nextState,
-      attendedOutings: attended,
+      attendedOutings: [...attendedSet],
       bookings: remainingBookings
     };
   }
@@ -510,7 +545,12 @@ function commitActiveSceneEnd(
 
   // Phone-mode scenes also append digest lines into the phone messages thread
   if (scene.mode === 'phone') {
-    const threadId = scene.character ? `dm_${scene.character}` : 'boys_group';
+    const threadId =
+      expMeta?.groupThread === 'opt_in_group'
+        ? 'opt_in_group'
+        : scene.character
+        ? `dm_${scene.character}`
+        : 'boys_group';
     const existingThread = nextState.messages.threads[threadId];
     if (existingThread) {
       const digestLines = active.history.slice(-4).map((h, idx) => ({
@@ -599,4 +639,27 @@ function commitActiveSceneEnd(
     unlockedEndings,
     chainedSceneId
   };
+}
+
+function computeSidecarCooldownDays(meta: ExpansionSceneMeta | undefined): number {
+  if (!meta) return 0;
+  if (meta.pool === 'daily') return 7;
+  if (meta.pool === 'campus') return 14;
+  if (meta.pool === 'special') {
+    if (meta.availability === 'dream') return 7;
+    if (meta.variantOf === 'special.new_semester' || meta.variantOf === 'special.midterm_week') {
+      return 30;
+    }
+    return 365;
+  }
+  return 0;
+}
+
+function getBucketKeyForCommit(meta: ExpansionSceneMeta, sceneId: string): string {
+  if (meta.pool === 'arcs' && meta.arcId) return `arc:${meta.arcId}`;
+  if (meta.pool === 'campus') {
+    return meta.groupThread === 'the_boys' ? 'campus:boys_group' : 'campus:mixed';
+  }
+  if (meta.pool === 'ngplus') return 'ngplus';
+  return `${meta.pool}:${sceneId}`;
 }

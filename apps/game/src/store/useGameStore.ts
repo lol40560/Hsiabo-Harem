@@ -165,6 +165,7 @@ export interface GameStoreState {
   // Developer Mode & World Debug (hidden in standard play)
   developerMode: boolean;
   showWorldDebug: boolean;
+  vnProtoMode: VnProtoMode;
 
   // Asset swap & telemetry
   assetOverrides: Record<string, string>;
@@ -296,7 +297,18 @@ export interface GameStoreState {
   loadQaScenario: (scenarioId: string) => Promise<void>;
   setDeveloperMode: (enabled: boolean) => void;
   setShowWorldDebug: (enabled: boolean) => void;
+  setVnProtoMode: (mode: VnProtoMode) => void;
   mobileStep: (dc: number, dr: number) => void;
+}
+
+export type VnProtoMode = 'classic' | 'aokana' | 'senren';
+
+function resolveInitialVnProtoMode(): VnProtoMode {
+  if (typeof window === 'undefined') return 'classic';
+  const raw = new URLSearchParams(window.location.search).get('vnProto')?.toLowerCase();
+  if (raw === 'aokana' || raw === '1' || raw === 'true') return 'aokana';
+  if (raw === 'senren' || raw === '2') return 'senren';
+  return 'classic';
 }
 
 function syncSound(meta: AccountMeta) {
@@ -427,6 +439,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     developerMode:
       typeof window !== 'undefined' && window.localStorage.getItem('hsiabo_dev_mode') === 'true',
     showWorldDebug: false,
+    vnProtoMode: resolveInitialVnProtoMode(),
 
     assetOverrides: {},
     assetTick: 0,
@@ -1169,6 +1182,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     setShowWorldDebug: (enabled) => set({ showWorldDebug: enabled }),
 
+    setVnProtoMode: (mode) => set({ vnProtoMode: mode }),
+
     mobileStep: (dc, dr) => {
       if (typeof window !== 'undefined') {
         const fn = (window as unknown as { __HSIABO_MOVE_STEP__?: (c: number, r: number) => void })
@@ -1194,6 +1209,9 @@ if (typeof window !== 'undefined') {
       developerMode: enabled,
       showWorldDebug: enabled ? useGameStore.getState().showWorldDebug : false
     });
+  };
+  win.__HSIABO_SET_VN_PROTO__ = (mode: VnProtoMode) => {
+    useGameStore.getState().setVnProtoMode(mode);
   };
   win.__HSIABO_AUDIO_TELEMETRY__ = () => soundEngine.getTelemetry();
   win.__HSIABO_ASSET_TELEMETRY__ = () => ({

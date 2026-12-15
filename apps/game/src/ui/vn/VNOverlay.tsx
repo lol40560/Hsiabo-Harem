@@ -12,6 +12,7 @@ import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
 import { useViewportProfile } from '../hooks/useViewportProfile';
 import { resolvePresentationTheme } from '../theme/themeResolver';
+import { SakuraIIVNPrototype } from './SakuraIIVNPrototype';
 
 const CHAR_ACCENT_VAR: Record<string, string> = {
   hsiabo: 'var(--char-hsiabo)',
@@ -36,6 +37,8 @@ export function VNOverlay() {
   const gameState = useGameStore((s) => s.gameState);
   const accountMeta = useGameStore((s) => s.accountMeta);
   const developerMode = useGameStore((s) => s.developerMode);
+  const vnProtoMode = useGameStore((s) => s.vnProtoMode);
+  const setVnProtoMode = useGameStore((s) => s.setVnProtoMode);
   const advanceSceneNode = useGameStore((s) => s.advanceSceneNode);
   const chooseSceneOption = useGameStore((s) => s.chooseSceneOption);
   const cancelCurrentScene = useGameStore((s) => s.cancelCurrentScene);
@@ -177,6 +180,11 @@ export function VNOverlay() {
         return;
       }
       if (showLog) return;
+      if (e.altKey && (e.key === 'v' || e.key === 'V') && vnProtoMode !== 'classic') {
+        e.preventDefault();
+        setVnProtoMode(vnProtoMode === 'aokana' ? 'senren' : 'aokana');
+        return;
+      }
       if (node?.type === 'choice' && ['1', '2', '3', '4'].includes(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
         const visible = getVisibleChoices(useGameStore.getState().gameState!, active);
@@ -196,7 +204,7 @@ export function VNOverlay() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, node, hideUi, showLog, handleAdvanceOrFinishType, cancelCurrentScene, openModal, chooseSceneOption]);
+  }, [active, node, hideUi, showLog, vnProtoMode, setVnProtoMode, handleAdvanceOrFinishType, cancelCurrentScene, openModal, chooseSceneOption]);
 
   const stageCastAll = useMemo(() => {
     if (!scene) return [];
@@ -405,7 +413,87 @@ export function VNOverlay() {
     );
   }
 
-  // ==================== FULL-SCREEN GALGAME VN PRESENTATION ====================
+  // ==================== PROJECT SAKURA II PROTOTYPE PRESENTATION ====================
+  const activeSpeakerPortraitKey =
+    node.type === 'line' && !isNarration && CHARACTER_BY_ID[lineSpeakerId]?.hasPortrait
+      ? (node.portrait ?? `characters/${lineSpeakerId}/vn/${node.expression || 'neutral'}.png`)
+      : null;
+
+  if (vnProtoMode !== 'classic') {
+    return (
+      <>
+        <SakuraIIVNPrototype
+          treatment={vnProtoMode}
+          vnTone={vnTone}
+          timeTheme={theme.timeTheme}
+          scene={scene}
+          active={active}
+          node={node}
+          fullText={fullText}
+          typedLen={typedLen}
+          isTypingDone={isTypingDone}
+          isNarration={isNarration}
+          lineSpeakerId={lineSpeakerId}
+          lineSpeakerName={lineSpeakerDef?.displayName ?? lineSpeakerId}
+          lineSpeakerPortraitKey={activeSpeakerPortraitKey}
+          stagePortraits={stagePortraits}
+          visibleChoices={visibleChoices}
+          hasSeenBefore={hasSeenBefore}
+          showCg={showCg}
+          cgKey={cgKey}
+          hideUi={hideUi}
+          autoPlay={autoPlay}
+          skipSeen={skipSeen}
+          onToggleHideUi={setHideUi}
+          onToggleShowLog={() => setShowLog((v) => !v)}
+          onToggleAutoPlay={() => setAutoPlay((v) => !v)}
+          onToggleSkipSeen={() => setSkipSeen((v) => !v)}
+          onAdvanceOrFinishType={handleAdvanceOrFinishType}
+          onAdvanceSceneNode={advanceSceneNode}
+          onChooseOption={chooseSceneOption}
+          onSaveCheckpoint={() => void createManualCheckpoint(`劇情中斷 · ${scene.title}`)}
+          onExitReplay={cancelCurrentScene}
+          onOpenMenu={() => openModal('menu')}
+        />
+        {showLog && (
+          <div
+            className="modal-backdrop"
+            style={{ right: 0, zIndex: 75 }}
+            data-testid="vn-history-modal"
+            onClick={() => setShowLog(false)}
+          >
+            <div
+              className="modal-panel"
+              data-theme-family="memories"
+              style={{ maxWidth: 660 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="modal-header">
+                <strong>對話紀錄 Backlog ({active.history.length})</strong>
+                <button type="button" className="btn btn-sm" onClick={() => setShowLog(false)}>
+                  關閉 (Esc)
+                </button>
+              </div>
+              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {active.history.length === 0 ? (
+                  <div style={{ textAlign: 'center', padding: 24, opacity: 0.7 }}>尚未有已閱讀的對話紀錄</div>
+                ) : (
+                  active.history.map((item, i) => (
+                    <div key={i} className="vn-history-entry">
+                      <div className="vn-history-speaker">{item.speaker}</div>
+                      <div className="vn-history-line">{item.text}</div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  // ==================== FULL-SCREEN GALGAME VN PRESENTATION (CLASSIC v3.6B) ====================
   return (
     <div
       className={`vn-overlay vn-tone-${vnTone}`}

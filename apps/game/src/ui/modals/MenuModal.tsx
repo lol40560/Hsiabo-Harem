@@ -10,7 +10,7 @@ import {
 } from '@hsiabo/game-core';
 import { SLOT_IDS } from '@hsiabo/cloud-client';
 import { Bookmark, Clock, Download, FolderOpen, Image, MapPin, Save, Settings, Sparkles, Terminal, Trash2, Upload } from 'lucide-react';
-import { useGameStore } from '../../store/useGameStore';
+import { useGameStore, type VnProtoMode } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
 import { localizeMapName } from '../hudLocalization';
 
@@ -23,6 +23,7 @@ export function MenuModal() {
   const corruptBackups = useGameStore((s) => s.corruptBackups);
   const developerMode = useGameStore((s) => s.developerMode);
   const showWorldDebug = useGameStore((s) => s.showWorldDebug);
+  const vnProtoMode = useGameStore((s) => s.vnProtoMode);
 
   const saveToSlot = useGameStore((s) => s.saveToSlot);
   const loadFromSlot = useGameStore((s) => s.loadFromSlot);
@@ -40,6 +41,7 @@ export function MenuModal() {
   const startNgPlus = useGameStore((s) => s.startNgPlus);
   const setDeveloperMode = useGameStore((s) => s.setDeveloperMode);
   const setShowWorldDebug = useGameStore((s) => s.setShowWorldDebug);
+  const setVnProtoMode = useGameStore((s) => s.setVnProtoMode);
   const openModal = useGameStore((s) => s.openModal);
   const openConfirmDialog = useGameStore((s) => s.openConfirmDialog);
   const setPlayScreen = useGameStore((s) => s.setPlayScreen);
@@ -516,6 +518,20 @@ export function MenuModal() {
                     })
                   }
                   />
+                </label>
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13, gap: 10 }}>
+                  <span>Sakura II VN 原型視窗模式（僅原型比較）</span>
+                  <select
+                    className="select"
+                    data-testid="select-vn-proto-mode"
+                    value={vnProtoMode}
+                    onChange={(e) => setVnProtoMode(e.target.value as VnProtoMode)}
+                    style={{ width: 'auto', minWidth: 210 }}
+                  >
+                    <option value="classic">Classic v3.6B（現有預設）</option>
+                    <option value="aokana">Sakura II 原型 A — Aokana 教室玻璃</option>
+                    <option value="senren">Sakura II 原型 B — Senren 絲絨水彩</option>
+                  </select>
                 </label>
               </>
             )}

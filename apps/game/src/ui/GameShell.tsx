@@ -1,3 +1,4 @@
+import { SCENES_BY_ID } from '@hsiabo/content';
 import { useGameStore } from '../store/useGameStore';
 import { WorldCanvasHost } from '../world/WorldCanvasHost';
 import { GameHud } from './GameHud';
@@ -10,7 +11,13 @@ export function GameShell() {
   const gameState = useGameStore((s) => s.gameState);
   const openModal = useGameStore((s) => s.openModal);
   const collapsed = useGameStore((s) => s.rightRailCollapsed);
+  const vnProtoMode = useGameStore((s) => s.vnProtoMode);
   const viewport = useViewportProfile();
+
+  const activeSceneObj = gameState?.activeScene ? SCENES_BY_ID[gameState.activeScene.sceneId] : null;
+  const isImmersiveVnProto = Boolean(
+    vnProtoMode !== 'classic' && gameState?.activeScene && activeSceneObj?.mode !== 'phone'
+  );
 
   const shellModeClass = viewport.isMobilePortrait
     ? 'shell-mobile-portrait'
@@ -22,6 +29,7 @@ export function GameShell() {
     <div
       className={`game-viewport-root ${shellModeClass} ${collapsed ? 'rail-is-collapsed' : ''}`}
       data-testid="game-shell"
+      data-vn-proto-active={isImmersiveVnProto ? 'true' : undefined}
       data-viewport-mode={
         viewport.isMobilePortrait
           ? 'mobile-portrait'
@@ -56,8 +64,8 @@ export function GameShell() {
         </div>
       )}
 
-      <GameHud />
-      <RightToolbar />
+      {!isImmersiveVnProto && <GameHud />}
+      {!isImmersiveVnProto && <RightToolbar />}
       <ModalHost />
       <VNOverlay />
     </div>

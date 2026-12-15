@@ -3,13 +3,18 @@ import { useGameStore } from './store/useGameStore';
 import { GameShell } from './ui/GameShell';
 import { InviteAndMenu } from './ui/InviteAndMenu';
 import { LandingPage } from './ui/LandingPage';
+import { resolvePresentationTheme } from './ui/theme/themeResolver';
 
 export function App() {
   const initialized = useGameStore((s) => s.initialized);
   const initApp = useGameStore((s) => s.initApp);
   const route = useGameStore((s) => s.route);
   const playScreen = useGameStore((s) => s.playScreen);
+  const gameState = useGameStore((s) => s.gameState);
+  const activeModal = useGameStore((s) => s.activeModal);
   const reducedMotion = useGameStore((s) => s.accountMeta.settings.reducedMotion);
+  const presentationThemeMode =
+    useGameStore((s) => s.accountMeta.settings.presentationThemeMode) ?? 'follow_time';
   const toasts = useGameStore((s) => s.toasts);
   const dismissToast = useGameStore((s) => s.dismissToast);
   const navigateTo = useGameStore((s) => s.navigateTo);
@@ -26,12 +31,34 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, [navigateTo]);
 
+  const theme = resolvePresentationTheme(
+    gameState?.virtualMinute ?? 420,
+    gameState?.inJapan ?? false,
+    presentationThemeMode
+  );
+
+  const hasActiveOverlay = activeModal !== 'none' || Boolean(gameState?.activeScene);
+
   return (
-    <div className={reducedMotion ? 'reduced-motion' : ''}>
-      {/* Global Toasts */}
-      <div className="toast-stack" aria-live="polite">
+    <div
+      className={`sakura-app-root ${reducedMotion ? 'reduced-motion' : ''}`}
+      data-time-theme={theme.timeTheme}
+      data-color-mode={theme.colorMode}
+      data-theme-family="school-life"
+    >
+      {/* Global Toasts — safe non-occluding lane */}
+      <div
+        className={`toast-stack ${hasActiveOverlay ? 'toast-lane-overlay' : 'toast-lane-world'}`}
+        data-testid="toast-stack"
+        aria-live="polite"
+      >
         {toasts.slice(-2).map((t) => (
-          <div key={t.id} className="toast-item" onClick={() => dismissToast(t.id)}>
+          <div
+            key={t.id}
+            className={`toast-item toast-tone-${t.tone}`}
+            data-testid="toast-item"
+            onClick={() => dismissToast(t.id)}
+          >
             {t.text}
           </div>
         ))}

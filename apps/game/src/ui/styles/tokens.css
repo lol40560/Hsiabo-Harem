@@ -1,20 +1,64 @@
 :root {
-  /* Core Brand Palette */
-  --bg-midnight: #292638;
-  --bg-midnight-deep: #1b1828;
-  --bg-midnight-glass: rgba(34, 30, 48, 0.88);
-  --surface-ivory: #fff7ec;
-  --surface-ivory-warm: #f6ebd9;
-  --surface-ivory-deep: #eadac4;
-  --accent-sakura: #e5a9bd;
-  --accent-sakura-soft: rgba(229, 169, 189, 0.18);
-  --accent-sakura-deep: #c47490;
-  --accent-sky: #9dbcd8;
-  --accent-sky-soft: rgba(157, 188, 216, 0.2);
-  --accent-lavender: #b5a3d1;
-  --accent-lavender-soft: rgba(181, 163, 209, 0.2);
-  --accent-coral: #e58b88;
-  --accent-mint: #89cfa3;
+  /* ======================== OFFICIAL PROJECT SAKURA PALETTE ======================== */
+  --brand-sakura: #e5a9bd;
+  --brand-sakura-light: #f4cad8;
+  --brand-sakura-deep: #b86784;
+  --brand-sakura-ink: #7d3652;
+  --brand-sakura-soft: rgba(229, 169, 189, 0.18);
+
+  --brand-midnight: #292638;
+  --brand-midnight-deep: #1b1828;
+  --brand-midnight-elevated: #343047;
+  --brand-midnight-glass: rgba(34, 30, 48, 0.9);
+
+  --brand-ivory: #fff7ec;
+  --brand-ivory-warm: #f6ebd9;
+  --brand-ivory-paper: #faf2e6;
+  --brand-ivory-deep: #eadac4;
+
+  --brand-sky: #9dbcd8;
+  --brand-sky-deep: #4e769b;
+  --brand-sky-soft: rgba(157, 188, 216, 0.22);
+
+  --brand-lavender: #b5a3d1;
+  --brand-lavender-deep: #6b5692;
+  --brand-lavender-soft: rgba(181, 163, 209, 0.22);
+
+  --brand-hsiabo-yellow: #e8c65b;
+  --brand-hsiabo-yellow-deep: #9b7718;
+  --brand-hsiabo-yellow-soft: rgba(232, 198, 91, 0.22);
+
+  --brand-coral: #e58b88;
+  --brand-mint: #89cfa3;
+  --brand-mint-deep: #246841;
+
+  /* ======================== CHARACTER ACCENT TOKENS ======================== */
+  --char-hsiabo: #e8c65b;
+  --char-qvb: #e5a9bd;
+  --char-big_c: #9dbcd8;
+  --char-big_a: #89cfa3;
+  --char-gia: #f0b07a;
+  --char-jj: #b5a3d1;
+  --char-big_j: #e58b88;
+  --char-melody: #c9a6e8;
+
+  /* ======================== LEGACY ALIASES (v3.0-v3.3 COMPAT) ======================== */
+  --bg-midnight: var(--brand-midnight);
+  --bg-midnight-deep: var(--brand-midnight-deep);
+  --bg-midnight-glass: var(--brand-midnight-glass);
+  --surface-ivory: var(--brand-ivory);
+  --surface-ivory-warm: var(--brand-ivory-warm);
+  --surface-ivory-deep: var(--brand-ivory-deep);
+  --accent-sakura: var(--brand-sakura);
+  --accent-sakura-soft: var(--brand-sakura-soft);
+  --accent-sakura-deep: var(--brand-sakura-deep);
+  --accent-sky: var(--brand-sky);
+  --accent-sky-soft: var(--brand-sky-soft);
+  --accent-lavender: var(--brand-lavender);
+  --accent-lavender-soft: var(--brand-lavender-soft);
+  --accent-gold: var(--brand-hsiabo-yellow);
+  --accent-coral: var(--brand-coral);
+  --accent-mint: var(--brand-mint);
 
   --text-dark: #292638;
   --text-dark-muted: #5d5575;
@@ -25,8 +69,56 @@
   --border-sakura: rgba(229, 169, 189, 0.45);
   --border-ivory: rgba(41, 38, 56, 0.14);
 
-  --shadow-soft: 0 10px 28px rgba(15, 12, 24, 0.34);
-  --shadow-modal: 0 28px 72px rgba(13, 10, 22, 0.62);
+  /* ======================== SEMANTIC SAKURA TOKENS ======================== */
+  --sakura-surface-canvas: var(--brand-midnight-deep);
+  --sakura-surface-primary: var(--brand-midnight);
+  --sakura-surface-elevated: var(--brand-midnight-elevated);
+  --sakura-surface-paper: var(--brand-ivory);
+  --sakura-surface-hud: rgba(34, 30, 48, 0.9);
+  --sakura-surface-hud-sub: rgba(44, 39, 62, 0.88);
+  --sakura-surface-dock: rgba(27, 24, 40, 0.94);
+  --sakura-surface-scrim: rgba(16, 13, 25, 0.68);
+
+  --sakura-text-primary: var(--brand-ivory);
+  --sakura-text-secondary: #ded7eb;
+  --sakura-text-muted: #bdb4cf;
+  --sakura-text-on-accent: #292638;
+
+  --sakura-hud-text: #fff7ec;
+  --sakura-hud-text-muted: #cfc7df;
+  --sakura-hud-border: rgba(255, 247, 236, 0.16);
+  --sakura-hud-accent: var(--brand-sakura);
+  --sakura-hud-accent-soft: rgba(229, 169, 189, 0.2);
+  --sakura-hud-chip-bg: rgba(157, 188, 216, 0.2);
+  --sakura-hud-chip-text: #e6f4ff;
+  --sakura-hud-shadow: 0 10px 28px rgba(10, 8, 18, 0.42);
+
+  --sakura-accent-primary: var(--brand-sakura);
+  --sakura-accent-secondary: var(--brand-sky);
+  --sakura-accent-warm: var(--brand-hsiabo-yellow);
+  --sakura-accent-dream: var(--brand-lavender);
+
+  --sakura-border-subtle: rgba(255, 247, 236, 0.14);
+  --sakura-border-strong: rgba(229, 169, 189, 0.52);
+  --sakura-focus-ring: #e8c65b;
+  --sakura-disabled-opacity: 0.44;
+
+  --sakura-status-success: #55b47c;
+  --sakura-status-warning: #e8a748;
+  --sakura-status-danger: #e58b88;
+  --sakura-status-info: #9dbcd8;
+
+  /* ======================== TYPOGRAPHY (OFFLINE-SAFE) ======================== */
+  --font-sans: 'PingFang TC', 'Hiragino Sans', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Hiragino Mincho ProN', 'Songti TC', 'Noto Serif TC', 'Yu Mincho', Georgia, serif;
+  --font-serif: 'Songti TC', 'Hiragino Mincho ProN', 'Noto Serif TC', Georgia, serif;
+  --font-num: ui-rounded, 'SF Pro Rounded', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ======================== GEOMETRY, MOTION & SAFE AREAS ======================== */
+  --shadow-soft: 0 10px 28px rgba(15, 12, 24, 0.28);
+  --shadow-card: 0 6px 18px rgba(15, 12, 24, 0.16);
+  --shadow-modal: 0 28px 72px rgba(13, 10, 22, 0.58);
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   --radius-xs: 6px;
@@ -34,12 +126,15 @@
   --radius-md: 16px;
   --radius-lg: 22px;
 
-  --font-sans: 'Noto Sans TC', 'Hiragino Sans', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Noto Serif TC', 'Songti TC', Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --rail-width: 86px;
+  --touch-min: 44px;
+  --rail-width: 82px;
   --rail-collapsed-width: 56px;
+  --mobile-dock-height: 62px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 * {
@@ -53,19 +148,35 @@ body,
   padding: 0;
   width: 100%;
   height: 100%;
-  background: var(--bg-midnight);
-  color: var(--text-light);
+  background: var(--sakura-surface-canvas);
+  color: var(--sakura-text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--accent-sakura);
+  outline: 2.5px solid var(--sakura-focus-ring);
   outline-offset: 2px;
 }
 
-.reduced-motion * {
+.num-tabular {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
   transition-duration: 0.01ms !important;
   animation-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

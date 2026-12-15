@@ -1,40 +1,52 @@
-# Hsiabo's Harem — Greybox Build Status
+# Hsiabo's Harem — Project Sakura Build Status
 
 ## Source Precedence
-1. `START_HERE_ANTIGRAVITY.md` defines the greybox web preview scope and non-negotiables.
+1. `START_HERE_ANTIGRAVITY.md` defines the web preview scope and non-negotiables.
 2. `docs/01-MASTER-GDD.md` through `docs/07-ROADMAP-ACCEPTANCE.md` define engine, UI, asset-swap, and QA specifications.
 3. Canonical immutable content in `src/content/` (verified by `config/content-sha256.json`) overrides general defaults on scene text, IDs, choices, and conditions.
 4. `config/dialogue-expansion-v3.json` supplies scheduling/pacing sidecar metadata for the 693 `exp3.*` expansion scenes and 35 optional story arcs.
-5. `config/` provides baseline balancing, 24 provisional world templates, 21 starter achievements, and 6 original annotation practice passages.
+5. `PROJECT_SAKURA_PLAN.md`, `UI_AUDIT.md`, `DESIGN_SYSTEM.md`, `RESPONSIVE_LAYOUT.md`, and `UI_ASSET_GAP_MANIFEST.json` govern the Project Sakura UI/UX overhaul starting with v3.4 Foundation.
 6. `reference/` and `scripts_readable/` are historical/reading references only and are never bundled into `apps/game/public/` or `dist/`.
 
 ## Architecture & Packages
 - `packages/content`: Merged 1,000-scene loaders (`ALL_SCENES` = 307 base + 693 `exp3.*` across 27 scene files), `EXPANSION_V3_METADATA` / `EXPANSION_ARCS` / `EXPANSION_SCENE_META`, and `AssetResolver` (`approvedPath` -> `placeholderPath` -> runtime SVG fallback).
-- `packages/game-core`: Pure deterministic TypeScript engine including action clock, calendar scheduler (with vacation-safe pre-break Annotation issuance and strict midnight crossing guard), 111 external flags, `expansionDispatcher.ts`, `coverage.ts`, `longSession.ts` (session-based Energy with scheduled recovery breaks for 180m/540m events), `autopilot.ts` (Autopilot 2.0 72-hour rolling planner with deadline prep, busy-weekend pre-staging, configurable priorities & 120m free-time reserve, explicit warnings, and strict non-auto-decision guardrails), `progression.ts` (smooth skill/Rizz diminishing returns and Rizz-optional ordinary friendship outings), Zod save validation & lossless migration (`contentVersion: 2.0.0 -> 3.0.0`).
+- `packages/game-core`: Pure deterministic TypeScript engine including action clock, calendar scheduler, 111 external flags, `expansionDispatcher.ts`, `coverage.ts`, `longSession.ts`, `autopilot.ts` (Autopilot 2.0), `progression.ts`, Zod save validation & lossless migration (`contentVersion: 2.0.0 -> 3.0.0`), plus backward-compatible `AccountMeta.settings.presentationThemeMode` (`'follow_time' | 'light' | 'dark'`).
 - `packages/cloud-client`: Provider interfaces + Dexie/IndexedDB local persistence + explicit `LOCAL PREVIEW` account/invite/sync conflict/social adapters + future Supabase SQL schema (`supabase/migrations/0001_initial_schema.sql`).
-- `apps/game`: React 19 + TypeScript + Vite + Zustand + Phaser 3 isometric world, landing shell (`/`), `/play` title screen, right vertical toolbar, centered modals, realistic Phone OS, >3-speaker dynamic VN overlay, all minigames, and Developer Mode 1,000-scene browser + Coverage Dashboard.
+- `apps/game`:
+  - **Sakura Design System (`src/ui/styles/tokens.css`, `themes.css`, `themeResolver.ts`, `components/sakura/*`)**: Official brand tokens (`#E5A9BD`, `#292638`, `#FFF7EC`, `#9DBCD8`, `#B5A3D1`, `#E8C65B`), 8 character accents, 4 visual theme families (`school-life`, `visual-novel`, `student-notebook`, `memories`), and visual-only time-of-day themes (`morning`, `afternoon`, `dusk`, `night`) with `follow_time` / `light` / `dark` selector in Settings.
+  - **Overlay & Modal Architecture (`App.tsx`, `ModalHost.tsx`)**: Single persistent Phaser canvas, layout categories (`gameplay_panel`, `system_dialog`, `phone_overlay`), keyboard focus trap/restoration, `Escape` precedence for nested `SakuraConfirmDialog`, scroll containment, and non-occluding toast lanes.
+  - **Desktop HUD, Right Dock & Dedicated Mobile Shell (`GameShell.tsx`, `GameHud.tsx`, `RightToolbar.tsx`, `hudLocalization.ts`, `useViewportProfile.ts`)**: Primary/secondary HUD hierarchy with localized labels, real remaining virtual time, and spoiler-guarded Next Event strip; Desktop right vertical dock; Mobile portrait bottom 7-item dock, compact floating HUD + expandable drawer, `44×44px` touch D-pad (hold-to-walk, zero time advance), and full-screen Phone OS; Mobile landscape single-row HUD + slim scrollable right icon dock.
+  - **Phaser World Camera & Lighting (`WorldScene.ts`)**: `auto` / `follow` / `overview` modes with map bounds, dock-aware framing, wheel & HUD zoom controls, mobile portrait default follow framing, foreground prop occlusion fade, proximity interaction highlight ring, redundant `Hsiabo` label cleanup, and time-of-day background/sunbeam/ambient lighting.
 
-## Verified Commands & Results
+## Verified Commands & Results (v3.4 Foundation)
 - `python3 tools/validate_handoff.py`: PASS (1000 scenes, 1150 registry keys, 1150 SVGs, 221 calendar events, 196 words, 567 questions, 70 memories, 24 map templates)
 - `pnpm run validate:content`: PASS (all SHA-256 hashes matched, 1000 scenes, 6859 lines, 162 choices, 331 choiceOptions, 32 endings, 1150 registry keys, 110 external flags covered, 693 expansion metadata & 35 arc links verified, 0 errors)
 - `pnpm run typecheck`: PASS (4/4 TypeScript projects exit 0)
 - `pnpm run build`: PASS (`apps/game/dist` clean, no reference/ or scripts_readable/)
-- `pnpm run test`: PASS (Vitest 5 files / 31 tests passed, including `tests/balance-v33.test.ts`: 540m/180m session Energy on Hard with break recovery, duplicate charge prevention, Autopilot 2.0 72h planner & Day 19–22 busy-weekend pre-staging, impossible-schedule warnings, strict pause guardrails, 0-Rizz ordinary friendship outings, pre-vacation Annotation skipping Day 124/292, midnight boundary safety, Day 365+/NG+ rollover, Japan self-fund vs family-sponsored affordability, v3.2 save migration, deterministic 30d engine simulation)
-- `npx tsx scripts/run-balance-sim.ts`: PASS (45 real-engine simulation runs across 30d/100d/365d × 5 policies × 3 difficulties, 0 invariant errors, 0 impossible long-event blocks; Autopilot 365d `annOK` 0 -> 34/34, `<120mDays` 365 -> 8, `firstSkillCap100Day` delayed from Day 3–4 to Day 14–43)
-- `pnpm run test:e2e`: PASS (Chrome headless E2E across `/`, `/play`, 3-step New Game wizard, VN typewriter, Phaser movement + mobile D-pad check at 390×844, 7-button modal persistence without Phaser remount, responsive 1440×900 / 1280×720 / 1024×768 / 390×844 screenshots, Classroom travel, Phone dynamic group chat, Calendar/Vocab, reload persistence, Device A/B sync conflict, Developer Mode QA Asset Swap, 1,000-scene Coverage Dashboard, 4-speaker dynamic VN, Boys Group phone expansion, 0 console errors, 0 page errors, 0 404s, 0 external requests)
+- `pnpm run test`: PASS (Vitest 6 files / 34 tests passed, including `tests/sakura-foundation-v34.test.ts` and legacy `AccountMeta` migration check in `tests/cloud-and-saves.test.ts`)
+- `npx tsx scripts/run-balance-sim.ts`: PASS (45 real-engine simulation runs across 30d/100d/365d × 5 policies × 3 difficulties, 0 invariant errors, 0 impossible long-event blocks)
+- `pnpm run test:e2e`: PASS (Chrome headless E2E across all v3.3 flows + 7 viewports `360×740`, `390×844`, `844×390`, `1024×768`, `1280×720`, `1440×900`, `1920×1080`, zero horizontal overflow, mobile bottom dock, `>=44px` touch D-pad, full-screen Phone OS, auto-follow mobile framing, desktop camera controls without Phaser remount, time-of-day theme mode switching, toast non-occlusion bounding-box check, nested confirmation Escape check, 0 console errors, 0 page errors, 0 404s, 0 external requests)
+
+## Before vs. After Performance Comparison (Headless Chrome SwiftShader)
+Baseline (`tests/e2e/screenshots-v33-baseline/perf-baseline.json`) vs. v3.4 (`tests/e2e/screenshots/perf-after.json`):
+
+| Sample | v3.3 Avg / P95 Frame (ms) | v3.4 Avg / P95 Frame (ms) | v3.3 Heap | v3.4 Heap | Phaser Asset Textures |
+|---|---:|---:|---:|---:|---:|
+| `bedroom_390x844` | 16.67 / 16.80 (60.0 FPS) | 16.67 / 16.80 (60.0 FPS) | 28.11 MB | 25.93 MB | 4 → 4 |
+| `bedroom_1280x720` | 18.33 / 33.40 (54.5 FPS) | 21.66 / 33.40 (46.2 FPS) | 29.15 MB | 27.80 MB | 4 → 4 |
+| `classroom_1280x720` | 20.83 / 33.40 (48.0 FPS) | 24.44 / 33.40 (40.9 FPS) | 30.43 MB | 34.74 MB | 4 → 4 |
+
+- `loadEventEndMs`: 4,519 ms (v3.3) → 1,034 ms (v3.4)
+- `consoleErrors` / `pageErrors` / `failedResponses` / `externalRequests`: all `0` before & after.
 
 ## Live Local Preview URL
 - `http://127.0.0.1:5173/` (Landing shell)
 - `http://127.0.0.1:5173/play` (Game entry / Invite & Main Menu / World)
 
 ## Known Limitations & Remaining Release Gates
-- `config/gameplay.json` initial starting values (`stem: 65`, `gaming: 70`) remain untouched for backward test compatibility; long-term skill pacing relies on engine diminishing-return curves in `packages/game-core/src/progression.ts` (academic paths still reach STEM 100 around Day 14–20 while avoiding Day 3 instant saturation).
-- Self-funded Japan travel (NT$20,000 cash threshold via allowances) becomes affordable around Day 163–318 across Year-1 runs depending on spending, whereas Year-1 family-sponsored approval remains available anytime via `approve_plan`.
-- Vocabulary semantic review is pending (`189` provisionally eligible words; `7` flagged words excluded from graded pool).
-- Visual assets are programmatic greybox SVGs (`1,150` keys in `assets/asset-registry.json`); Muse final art is deferred.
-- Online auth, invite codes (`HSIABO-DEMO`), friends, feed, casual leaderboard, and Device A/B sync conflicts run through explicitly labeled local preview providers.
-- While all 1,000 scene graphs have valid entries/ends and all expansion pools are wired into normal gameplay and tested in Vitest + 365-day simulation, long-term seasonal dates require clock advancement past Day 30 (`first30.json` Days 1–30 stay immutable).
-- Rejected procedural audio and unapproved Muse audio remain excluded; future release gates remain Muse final art/audio approval, live Supabase/OAuth/RLS setup, and Tauri v2 desktop installers.
+- **v3.5 Game Experience Overhaul (Deferred to next milestone)**: Detailed screen-by-screen redesigns for VN stage/portrait scaling, Student Planner timeline/stamps, Illustrated Region Maps, Character Bond Journal, 70-item Collection Journal, Phone OS apps/typing indicators, Minigame theme visuals, and Title/Splash branding slots remain for v3.5 after v3.4 is committed.
+- **Asset & Audio Gates**: Visual assets remain programmatic greybox SVGs (`1,150` keys in `assets/asset-registry.json`); `UI_ASSET_GAP_MANIFEST.json` defines the 21 gap-only UI/branding asset requests for Muse. Unapproved audio remains excluded.
+- **Balance & Content Notes**: `config/gameplay.json` initial starting values remain unchanged; vocabulary semantic review pending (`189` eligible words; `7` excluded); local preview providers remain used for auth/invite/sync/social until live Supabase/OAuth/RLS & Tauri packaging.
 
 ## Milestone Tracker
 - [x] Milestone 0: Workspace, `sync:assets`, `validate:content`
@@ -45,4 +57,7 @@
 - [x] Milestone 5–7: Vitest, Playwright E2E, Visual Screenshot Audit, Live Preview Launch
 - [x] Milestone v3.1 UI & Experience Overhaul (Git checkpoint `47ad2cd`)
 - [x] Milestone v3.2 Full Narrative Expansion: 1,000 scenes integrated (Git checkpoint `8c2ba03`)
-- [x] Milestone v3.3 Gameplay Balance & Quality Update: Session-based long-activity Energy, Autopilot 2.0 72h rolling planner, diminished skill/Rizz curves, Rizz-optional friendship outings, calendar/economy hardening, real-engine 30d/100d/365d simulation harness & regression suite.
+- [x] Milestone v3.3 Gameplay Balance & Quality Update (Git checkpoint `7e75ab3`)
+- [x] Milestone v3.4 Project Sakura Foundation: Design System, 4 Theme Families, Time-of-Day Themes, Overlay/Focus/Toast Architecture, Desktop HUD & Dock, Camera Controls/Occlusion/Lighting, Mobile Game Shell, Gap-Only UI Asset Manifest.
+- [ ] Milestone v3.5 Project Sakura Game Experience Overhaul (Next)
+- [ ] Milestone v3.6 Final Muse Asset Integration & Release Gate

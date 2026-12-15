@@ -10,15 +10,16 @@ import {
   Wallet
 } from 'lucide-react';
 import { useGameStore, type ModalId } from '../store/useGameStore';
+import { useViewportProfile } from './hooks/useViewportProfile';
 
-const RAIL_ITEMS: Array<{ id: ModalId; label: string; icon: typeof MapIcon }> = [
-  { id: 'map', label: '地圖', icon: MapIcon },
-  { id: 'phone', label: '手機', icon: Smartphone },
-  { id: 'social', label: '社交', icon: Users },
-  { id: 'items', label: '物品', icon: Backpack },
-  { id: 'calendar', label: '行事曆', icon: Calendar },
-  { id: 'wallet', label: '錢包', icon: Wallet },
-  { id: 'menu', label: '選單', icon: Menu }
+const RAIL_ITEMS: Array<{ id: ModalId; label: string; shortLabel: string; icon: typeof MapIcon }> = [
+  { id: 'map', label: '地圖', shortLabel: '地圖', icon: MapIcon },
+  { id: 'phone', label: '手機', shortLabel: '手機', icon: Smartphone },
+  { id: 'social', label: '社交', shortLabel: '社交', icon: Users },
+  { id: 'items', label: '物品', shortLabel: '物品', icon: Backpack },
+  { id: 'calendar', label: '行事曆', shortLabel: '行程', icon: Calendar },
+  { id: 'wallet', label: '錢包', shortLabel: '錢包', icon: Wallet },
+  { id: 'menu', label: '選單', shortLabel: '選單', icon: Menu }
 ];
 
 export function RightToolbar() {
@@ -27,6 +28,7 @@ export function RightToolbar() {
   const collapsed = useGameStore((s) => s.rightRailCollapsed);
   const toggleRightRail = useGameStore((s) => s.toggleRightRail);
   const gameState = useGameStore((s) => s.gameState);
+  const viewport = useViewportProfile();
 
   if (gameState?.activeScene) return null;
 
@@ -34,13 +36,26 @@ export function RightToolbar() {
     ? Object.values(gameState.messages.threads).reduce((acc, t) => acc + t.unreadCount, 0)
     : 0;
 
+  const isBottomDock = viewport.isMobilePortrait;
+  const isSlimLandscape = viewport.isMobileLandscape;
+  const iconOnly = isSlimLandscape || (!isBottomDock && collapsed);
+
+  const dockClass = [
+    'right-toolbar',
+    isBottomDock ? 'dock-mobile-bottom' : isSlimLandscape ? 'dock-mobile-landscape' : 'dock-desktop-right',
+    !isBottomDock && !isSlimLandscape && collapsed ? 'collapsed' : ''
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <aside
-      className={`right-toolbar ${collapsed ? 'collapsed' : ''}`}
+      className={dockClass}
       data-testid="right-toolbar"
-      aria-label="遊戲右側功能列"
+      data-dock-orientation={isBottomDock ? 'bottom' : 'right'}
+      aria-label="遊戲功能導覽列"
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div className="dock-items-group">
         {RAIL_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeModal === item.id;
@@ -52,27 +67,33 @@ export function RightToolbar() {
               data-testid={`rail-btn-${item.id}`}
               aria-label={item.label}
               aria-pressed={isActive}
+              title={item.label}
               onClick={() => toggleModal(item.id)}
             >
-              <Icon size={20} strokeWidth={2} />
-              {!collapsed && <span>{item.label}</span>}
+              <Icon size={isBottomDock ? 19 : 20} strokeWidth={2} />
+              {!iconOnly && <span>{isBottomDock ? item.shortLabel : item.label}</span>}
               {item.id === 'phone' && unreadCount > 0 && (
-                <span className="rail-badge">{unreadCount}</span>
+                <span className="rail-badge num-tabular" aria-label={`${unreadCount} 則未讀訊息`}>
+                  {unreadCount}
+                </span>
               )}
             </button>
           );
         })}
       </div>
 
-      <button
-        type="button"
-        className="rail-btn"
-        onClick={toggleRightRail}
-        aria-label={collapsed ? '展開右側工具列' : '收合右側工具列'}
-      >
-        {collapsed ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
-        {!collapsed && <span>收合</span>}
-      </button>
+      {!isBottomDock && !isSlimLandscape && (
+        <button
+          type="button"
+          className="rail-btn rail-collapse-btn"
+          onClick={toggleRightRail}
+          aria-label={collapsed ? '展開右側功能列' : '收合右側功能列'}
+          title={collapsed ? '展開' : '收合'}
+        >
+          {collapsed ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
+          {!collapsed && <span>收合</span>}
+        </button>
+      )}
     </aside>
   );
 }

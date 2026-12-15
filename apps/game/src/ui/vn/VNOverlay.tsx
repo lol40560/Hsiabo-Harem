@@ -222,6 +222,7 @@ export function VNOverlay() {
       <div
         className="vn-overlay"
         data-testid="vn-phone-overlay"
+        data-theme-family="visual-novel"
         style={{ background: 'rgba(16, 13, 26, 0.9)', justifyContent: 'center', alignItems: 'center', padding: 16 }}
       >
         <div className="modal-panel phone-frame" style={{ maxHeight: '90vh' }}>
@@ -369,7 +370,7 @@ export function VNOverlay() {
 
   // ==================== FULL-SCREEN GALGAME VN PRESENTATION ====================
   return (
-    <div className="vn-overlay" data-testid="vn-overlay">
+    <div className="vn-overlay" data-testid="vn-overlay" data-theme-family="visual-novel">
       <div
         className="vn-stage"
         onClick={() => {

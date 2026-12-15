@@ -3,7 +3,8 @@ import { ALL_SCENES, MEMORIES_CATALOG } from '@hsiabo/content';
 import {
   type AutopilotFreeTimeMode,
   type AutopilotPriority,
-  type Difficulty
+  type Difficulty,
+  type PresentationThemeMode
 } from '@hsiabo/game-core';
 import { SLOT_IDS } from '@hsiabo/cloud-client';
 import { Bookmark, Download, FolderOpen, Image, Save, Settings, Sparkles, Terminal, Trash2, Upload } from 'lucide-react';
@@ -37,6 +38,7 @@ export function MenuModal() {
   const setDeveloperMode = useGameStore((s) => s.setDeveloperMode);
   const setShowWorldDebug = useGameStore((s) => s.setShowWorldDebug);
   const openModal = useGameStore((s) => s.openModal);
+  const openConfirmDialog = useGameStore((s) => s.openConfirmDialog);
   const setPlayScreen = useGameStore((s) => s.setPlayScreen);
   const navigateTo = useGameStore((s) => s.navigateTo);
   const closeModal = useGameStore((s) => s.closeModal);
@@ -46,7 +48,6 @@ export function MenuModal() {
   const [importSlot, setImportSlot] = useState('slot_2');
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [exportedText, setExportedText] = useState<string | null>(null);
-  const [confirmDeleteSlot, setConfirmDeleteSlot] = useState<string | null>(null);
 
   const endingDefs = ALL_SCENES.filter((s) => s.category === 'endings');
 
@@ -157,15 +158,26 @@ export function MenuModal() {
                         >
                           改名
                         </button>
-                        {confirmDeleteSlot === slotId ? (
-                          <button type="button" className="btn btn-danger btn-sm" onClick={() => { void deleteSaveSlot(slotId); setConfirmDeleteSlot(null); }}>
-                            確認刪除
-                          </button>
-                        ) : (
-                          <button type="button" className="btn btn-danger btn-sm" onClick={() => setConfirmDeleteSlot(slotId)}>
-                            <Trash2 size={12} />
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          data-testid={`menu-delete-slot-${slotId}`}
+                          aria-label={`刪除槽位 ${slotId}`}
+                          onClick={() =>
+                            openConfirmDialog({
+                              title: '確認刪除時間線存檔',
+                              message: `確定要刪除「${rec.name}」（Day ${rec.dayIndex}）嗎？刪除後無法復原，但不影響其他槽位與成就圖鑑。`,
+                              confirmLabel: '確認刪除',
+                              cancelLabel: '保留存檔',
+                              tone: 'danger',
+                              onConfirm: () => {
+                                void deleteSaveSlot(slotId);
+                              }
+                            })
+                          }
+                        >
+                          <Trash2 size={12} />
+                        </button>
                       </div>
                     </>
                   ) : (
@@ -355,6 +367,24 @@ export function MenuModal() {
                 </label>
               </>
             )}
+            <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+              <span>畫面時段光影主題</span>
+              <select
+                className="input"
+                data-testid="theme-mode-select"
+                style={{ maxWidth: 185 }}
+                value={accountMeta.settings.presentationThemeMode ?? 'follow_time'}
+                onChange={(e) =>
+                  void updateSettings({
+                    presentationThemeMode: e.target.value as PresentationThemeMode
+                  })
+                }
+              >
+                <option value="follow_time">跟隨遊戲時間（預設）</option>
+                <option value="light">固定淺色（校園日光）</option>
+                <option value="dark">固定深色（夜色靜謐）</option>
+              </select>
+            </label>
             <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
               <span>介面點擊音效音量 ({Math.round(accountMeta.settings.audioVolume * 100)}%)</span>
               <input

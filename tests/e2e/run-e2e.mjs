@@ -117,20 +117,64 @@ async function run() {
   }
   await page.keyboard.press('Escape');
 
-  console.log('[E2E] 6. Capturing Bedroom Responsive Screenshots + Mobile D-pad check...');
+  console.log('[E2E] 5b. Checking Desktop Camera Controls & Theme Mode Switch (no Phaser remount)...');
+  await page.getByTestId('camera-mode-toggle').click();
+  await page.waitForTimeout(120);
+  const camFollowDbg = await page.evaluate(() => window.__HSIABO_WORLD_DEBUG__);
+  assert.equal(camFollowDbg.instanceId, initialDebug.instanceId);
+  assert.equal(camFollowDbg.effectiveCameraMode, 'follow');
+  await page.getByTestId('camera-zoom-in').click();
+  await page.waitForTimeout(100);
+  const camZoomInDbg = await page.evaluate(() => window.__HSIABO_WORLD_DEBUG__);
+  assert.ok(camZoomInDbg.zoom > camFollowDbg.zoom, 'Zoom in should increase camera zoom');
+  await page.getByTestId('camera-reset').click();
+  await page.waitForTimeout(100);
+  const camResetDbg = await page.evaluate(() => window.__HSIABO_WORLD_DEBUG__);
+  assert.equal(camResetDbg.effectiveCameraMode, 'overview');
+
+  console.log('[E2E] 6. Capturing Bedroom Responsive Screenshots across 7 viewports + Mobile Shell checks...');
   for (const vp of [
+    { width: 1920, height: 1080 },
     { width: 1440, height: 900 },
     { width: 1280, height: 720 },
     { width: 1024, height: 768 },
-    { width: 390, height: 844 }
+    { width: 844, height: 390 },
+    { width: 390, height: 844 },
+    { width: 360, height: 740 }
   ]) {
     await page.setViewportSize(vp);
     await page.waitForTimeout(240);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert.equal(overflow, false, `Horizontal overflow at ${vp.width}x${vp.height}`);
+
     if (vp.width === 390) {
       await page.getByTestId('mobile-dpad').waitFor({ state: 'visible' });
+      const dockOrient = await page.getByTestId('right-toolbar').getAttribute('data-dock-orientation');
+      assert.equal(dockOrient, 'bottom', 'Mobile portrait should use bottom navigation dock');
+
+      const dpadBox = await page.getByTestId('mobile-dpad').locator('button').first().boundingBox();
+      assert.ok(dpadBox && dpadBox.width >= 44 && dpadBox.height >= 44, 'Mobile D-pad buttons must be >= 44px');
+
+      const mobDbgBefore = await page.evaluate(() => window.__HSIABO_WORLD_DEBUG__);
+      assert.equal(mobDbgBefore.effectiveCameraMode, 'follow', 'Mobile portrait should default to follow camera');
+
+      // Tap D-pad right and verify player moves without advancing virtual time
+      const timeBefore = await page.locator('.hud-mobile-time-loc .hud-time-strong').textContent();
+      await page.getByRole('button', { name: '向右走' }).click();
+      await page.waitForTimeout(140);
+      const timeAfter = await page.locator('.hud-mobile-time-loc .hud-time-strong').textContent();
+      assert.equal(timeAfter, timeBefore, 'Mobile D-pad movement must not advance virtual time');
+
+      // Phone OS should open full-screen on mobile portrait
+      await page.getByTestId('rail-btn-phone').click();
+      await page.getByTestId('modal-panel-phone').waitFor({ state: 'visible' });
+      await page.waitForTimeout(220);
+      const phoneBox = await page.getByTestId('modal-panel-phone').boundingBox();
+      assert.ok(phoneBox && phoneBox.width >= 385 && phoneBox.height >= 800, `Phone OS should be full-screen on mobile (got ${JSON.stringify(phoneBox)})`);
+      await page.screenshot({ path: path.join(SHOT_DIR, 'phone_390x844.png') });
+      await page.keyboard.press('Escape');
     }
+
     await page.screenshot({ path: path.join(SHOT_DIR, `bedroom_${vp.width}x${vp.height}.png`) });
   }
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -178,11 +222,49 @@ async function run() {
   const reloadedLoc = await page.getByTestId('hud-location-pill').textContent();
   assert.match(reloadedLoc || '', /教室/);
 
-  console.log('[E2E] 9. Enabling Developer Mode & Testing Device A/B Sync Conflict...');
+  console.log('[E2E] 9. Enabling Developer Mode, Theme Switching, Nested Confirm & Testing Device A/B Sync Conflict...');
   await page.getByTestId('rail-btn-menu').click();
+  // Verify nested confirmation dialog Escape closes only confirm dialog, not parent Menu modal
+  await page.getByTestId('menu-delete-slot-slot_1').click();
+  await page.getByTestId('sakura-confirm-dialog').waitFor({ state: 'visible' });
+  await page.keyboard.press('Escape');
+  await page.getByTestId('sakura-confirm-dialog').waitFor({ state: 'hidden' });
+  await page.getByTestId('modal-panel-menu').waitFor({ state: 'visible' });
+
   await page.getByRole('button', { name: '遊戲設定' }).click();
+  // Test presentation theme switching (light -> dark -> follow_time)
+  await page.getByTestId('theme-mode-select').selectOption('dark');
+  await page.waitForTimeout(100);
+  const darkAttr = await page.locator('.sakura-app-root').getAttribute('data-color-mode');
+  assert.equal(darkAttr, 'dark', 'Theme select dark should set data-color-mode=dark');
+  await page.getByTestId('theme-mode-select').selectOption('light');
+  await page.waitForTimeout(100);
+  const lightAttr = await page.locator('.sakura-app-root').getAttribute('data-color-mode');
+  assert.equal(lightAttr, 'light', 'Theme select light should set data-color-mode=light');
+  await page.getByTestId('theme-mode-select').selectOption('follow_time');
+
   await page.getByTestId('toggle-developer-mode').check();
   await page.getByTestId('open-dev-qa-btn').waitFor({ state: 'visible' });
+
+  // Verify toast never overlaps modal close button
+  const closeBox = await page.getByTestId('modal-close-btn').boundingBox();
+  const toastBoxes = await page.getByTestId('toast-item').evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+    })
+  );
+  if (closeBox) {
+    for (const tb of toastBoxes) {
+      const overlaps = !(
+        tb.right < closeBox.x ||
+        tb.left > closeBox.x + closeBox.width ||
+        tb.bottom < closeBox.y ||
+        tb.top > closeBox.y + closeBox.height
+      );
+      assert.equal(overlaps, false, 'Toast must never occlude modal close button');
+    }
+  }
 
   await page.getByTestId('rail-btn-social').click();
   await page.getByTestId('social-tab-platform').click();

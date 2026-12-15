@@ -1,7 +1,10 @@
-import { useEffect } from 'react';
-import { useGameStore } from '../store/useGameStore';
+import { useEffect, useRef } from 'react';
+import { X } from 'lucide-react';
+import { useGameStore, type ModalId } from '../store/useGameStore';
 import { CalendarView } from './calendar/CalendarView';
+import { SakuraConfirmDialog } from './components/sakura';
 import { DevQaDrawer } from './dev/DevQaDrawer';
+import { useViewportProfile } from './hooks/useViewportProfile';
 import { AnnotationModal } from './minigames/AnnotationModal';
 import { HsrPcModal } from './minigames/HsrPcModal';
 import { RizzMinigame } from './minigames/RizzMinigame';
@@ -15,75 +18,256 @@ import { MenuModal } from './modals/MenuModal';
 import { SocialModal } from './modals/SocialModal';
 import { WalletModal } from './modals/WalletModal';
 import { PhoneOS } from './phone/PhoneOS';
+import type { ThemeFamily } from './theme/themeResolver';
 
-const MODAL_TITLES: Record<string, string> = {
-  map: '地圖與區域移動 Map',
-  phone: 'Hsiabo Phone OS',
-  social: '關係與社交預覽 Social',
-  items: '記憶架與圖鑑統計 Items',
-  calendar: '行事曆與排程 Calendar',
-  wallet: '錢包與收支明細 Wallet',
-  menu: '系統選單與存檔 Menu',
-  interaction: '場景互動 Interaction',
-  vocab: '英文單字隨堂考 / 練習',
-  rizz: 'Rizz 課堂觀察挑戰',
-  annotation: 'Annotation 文學標註',
-  vex: 'VEX 機器人戰隊競技場',
-  hsr: '星旅 Astral Journey (PC)',
-  conflict: '同步分歧衝突處理',
-  sleep_report: '每日就寢結算報告',
-  dev_qa: 'QA 工具與 1,000 場景瀏覽器'
+type ModalLayoutCategory = 'gameplay_panel' | 'system_dialog' | 'phone_overlay';
+
+interface ModalDescriptor {
+  title: string;
+  familyLabel: string;
+  themeFamily: ThemeFamily;
+  layout: ModalLayoutCategory;
+}
+
+const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
+  map: {
+    title: '區域與校園地圖',
+    familyLabel: '校園生活',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  phone: {
+    title: 'Hsiabo Phone OS',
+    familyLabel: '隨身手機',
+    themeFamily: 'school-life',
+    layout: 'phone_overlay'
+  },
+  social: {
+    title: '人物羈絆檔案',
+    familyLabel: '回憶手札',
+    themeFamily: 'memories',
+    layout: 'gameplay_panel'
+  },
+  items: {
+    title: '紀念收藏與記憶架',
+    familyLabel: '回憶手札',
+    themeFamily: 'memories',
+    layout: 'gameplay_panel'
+  },
+  calendar: {
+    title: '學生行事曆與排程',
+    familyLabel: '學生筆記本',
+    themeFamily: 'student-notebook',
+    layout: 'gameplay_panel'
+  },
+  wallet: {
+    title: '零用金錢包與明細',
+    familyLabel: '校園生活',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  menu: {
+    title: '系統選單與時間線存檔',
+    familyLabel: '系統設定',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  interaction: {
+    title: '場景互動',
+    familyLabel: '校園生活',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  vocab: {
+    title: '英文單字隨堂考 / 練習',
+    familyLabel: '學生筆記本',
+    themeFamily: 'student-notebook',
+    layout: 'gameplay_panel'
+  },
+  rizz: {
+    title: 'Rizz 課堂觀察挑戰',
+    familyLabel: '校園生活',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  annotation: {
+    title: 'Annotation 文學標註',
+    familyLabel: '學生筆記本',
+    themeFamily: 'student-notebook',
+    layout: 'gameplay_panel'
+  },
+  vex: {
+    title: 'VEX 機器人戰隊競技場',
+    familyLabel: '校園生活',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  hsr: {
+    title: '星旅 Astral Journey (PC)',
+    familyLabel: '校園生活',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  conflict: {
+    title: '同步分歧衝突處理',
+    familyLabel: '系統確認',
+    themeFamily: 'school-life',
+    layout: 'system_dialog'
+  },
+  sleep_report: {
+    title: '每日就寢結算報告',
+    familyLabel: '回憶手札',
+    themeFamily: 'memories',
+    layout: 'system_dialog'
+  },
+  dev_qa: {
+    title: 'QA 工具與 1,000 場景瀏覽器',
+    familyLabel: '開發診斷',
+    themeFamily: 'school-life',
+    layout: 'system_dialog'
+  }
 };
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  const nodes = container.querySelectorAll<HTMLElement>(
+    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  );
+  return Array.from(nodes).filter((el) => el.offsetParent !== null);
+}
 
 export function ModalHost() {
   const activeModal = useGameStore((s) => s.activeModal);
   const closeModal = useGameStore((s) => s.closeModal);
   const collapsed = useGameStore((s) => s.rightRailCollapsed);
   const gameState = useGameStore((s) => s.gameState);
+  const confirmDialog = useGameStore((s) => s.confirmDialog);
+  const closeConfirmDialog = useGameStore((s) => s.closeConfirmDialog);
 
-  // Escape key closes active modal (when VN isn't capturing it)
+  const viewport = useViewportProfile();
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const isVisible = activeModal !== 'none' && !gameState?.activeScene;
+
   useEffect(() => {
-    if (activeModal === 'none' || gameState?.activeScene) return;
+    if (!isVisible) return;
+    const prevEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previousFocusRef.current = prevEl;
+    requestAnimationFrame(() => {
+      panelRef.current?.focus({ preventScroll: true });
+    });
+
+    return () => {
+      const target = previousFocusRef.current;
+      if (target && !target.classList.contains('rail-btn') && target.isConnected) {
+        target.focus({ preventScroll: true });
+      }
+      previousFocusRef.current = null;
+    };
+  }, [isVisible, activeModal]);
+
+  useEffect(() => {
+    if (!isVisible) return;
     const onKey = (e: KeyboardEvent) => {
+      if (confirmDialog) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         closeModal();
+        return;
+      }
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusables = getFocusableElements(panelRef.current);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          panelRef.current.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activeModal, gameState?.activeScene, closeModal]);
+  }, [isVisible, confirmDialog, closeModal]);
 
-  if (activeModal === 'none' || gameState?.activeScene) return null;
+  if (!isVisible) return null;
 
-  const isPhone = activeModal === 'phone';
+  const cfg = MODAL_CONFIG[activeModal];
+  const isPhone = cfg.layout === 'phone_overlay';
+  const isSystemDialog = cfg.layout === 'system_dialog';
+  const isMobileFullPhone = isPhone && viewport.isMobile;
+  const isMobileSheet = viewport.isMobile && !isMobileFullPhone;
+
+  const backdropClasses = [
+    'modal-backdrop',
+    `modal-layout-${cfg.layout}`,
+    !isSystemDialog && collapsed ? 'rail-collapsed' : '',
+    viewport.isMobilePortrait ? 'is-mobile-portrait' : '',
+    viewport.isMobileLandscape ? 'is-mobile-landscape' : ''
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const panelClasses = [
+    'modal-panel',
+    isPhone ? 'phone-frame' : '',
+    isMobileFullPhone ? 'mobile-phone-fullscreen' : '',
+    isMobileSheet ? 'mobile-sheet-panel' : ''
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div
-      className={`modal-backdrop ${collapsed ? 'rail-collapsed' : ''}`}
+      className={backdropClasses}
       data-testid="centered-modal-backdrop"
-      onClick={closeModal}
+      data-modal-layout={cfg.layout}
+      onClick={() => {
+        if (!confirmDialog) closeModal();
+      }}
       role="dialog"
       aria-modal="true"
-      aria-label={MODAL_TITLES[activeModal] ?? '彈窗'}
+      aria-label={cfg.title}
     >
       <div
-        className={`modal-panel ${isPhone ? 'phone-frame' : ''}`}
+        ref={panelRef}
+        tabIndex={-1}
+        className={panelClasses}
         data-testid={`modal-panel-${activeModal}`}
+        data-theme-family={cfg.themeFamily}
+        data-modal-layout={cfg.layout}
         onClick={(e) => e.stopPropagation()}
       >
+        {isMobileSheet && (
+          <div className="mobile-sheet-grabber" aria-hidden="true">
+            <span />
+          </div>
+        )}
+
         <div className="modal-header">
-          <strong>{MODAL_TITLES[activeModal] ?? activeModal}</strong>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <span className="modal-family-chip">{cfg.familyLabel}</span>
+            <strong className="modal-title-text">{cfg.title}</strong>
+          </div>
           <button
             type="button"
-            className="btn btn-sm"
+            className="btn btn-sm modal-close-action"
             data-testid="modal-close-btn"
             onClick={closeModal}
             aria-label="關閉視窗"
           >
-            ✕ 關閉 (Esc)
+            <X size={15} />
+            <span>{viewport.isMobile ? '關閉' : '關閉 (Esc)'}</span>
           </button>
         </div>
+
         <div className="modal-body">
           {activeModal === 'map' && <MapModal />}
           {activeModal === 'phone' && <PhoneOS />}
@@ -103,6 +287,21 @@ export function ModalHost() {
           {activeModal === 'dev_qa' && <DevQaDrawer />}
         </div>
       </div>
+
+      <SakuraConfirmDialog
+        open={Boolean(confirmDialog)}
+        title={confirmDialog?.title ?? ''}
+        message={confirmDialog?.message ?? ''}
+        confirmLabel={confirmDialog?.confirmLabel}
+        cancelLabel={confirmDialog?.cancelLabel}
+        tone={confirmDialog?.tone}
+        onCancel={closeConfirmDialog}
+        onConfirm={() => {
+          const fn = confirmDialog?.onConfirm;
+          closeConfirmDialog();
+          fn?.();
+        }}
+      />
     </div>
   );
 }

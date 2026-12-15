@@ -12,6 +12,7 @@ export type AutopilotPriority = 'balanced' | 'academic' | 'social' | 'gaming' | 
 export type AutopilotFreeTimeMode = 'continuous' | 'total';
 export type Facing = 'ne' | 'nw' | 'se' | 'sw';
 export type QuizLastOutcome = 'reported' | 'refused' | 'helped' | 'high_score' | null;
+export type PresentationThemeMode = 'follow_time' | 'light' | 'dark';
 
 export interface RelationshipState {
   familiarity: number;
@@ -346,6 +347,7 @@ export interface AccountMeta {
     untimedVocab: boolean;
     preferGreybox: boolean;
     autoSaveEnabled: boolean;
+    presentationThemeMode?: PresentationThemeMode;
   };
 }
 

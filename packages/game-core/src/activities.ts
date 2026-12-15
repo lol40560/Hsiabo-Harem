@@ -117,7 +117,8 @@ export function createDefaultAccountMeta(accountId = 'local_guest'): AccountMeta
       accessibleRizz: false,
       untimedVocab: false,
       preferGreybox: true,
-      autoSaveEnabled: true
+      autoSaveEnabled: true,
+      presentationThemeMode: 'follow_time'
     }
   };
 }

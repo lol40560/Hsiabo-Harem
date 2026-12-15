@@ -1,0 +1,209 @@
+/* ======================== TIME-OF-DAY PRESENTATION THEMES ======================== */
+/* Visual-only presentation shifts tied to virtual clock & user theme mode */
+
+[data-color-mode='light'][data-time-theme='morning'],
+[data-color-mode='light'] {
+  --sakura-surface-canvas: #ede2d4;
+  --sakura-surface-hud: rgba(255, 247, 236, 0.94);
+  --sakura-surface-hud-sub: rgba(246, 235, 217, 0.92);
+  --sakura-surface-dock: rgba(255, 247, 236, 0.96);
+  --sakura-surface-scrim: rgba(41, 38, 56, 0.46);
+  --sakura-hud-text: #292638;
+  --sakura-hud-text-muted: #5d5575;
+  --sakura-hud-border: rgba(41, 38, 56, 0.16);
+  --sakura-hud-accent: #b86784;
+  --sakura-hud-accent-soft: rgba(229, 169, 189, 0.28);
+  --sakura-hud-chip-bg: rgba(157, 188, 216, 0.24);
+  --sakura-hud-chip-text: #243b52;
+  --sakura-hud-shadow: 0 8px 24px rgba(41, 38, 56, 0.14);
+  --sakura-focus-ring: #9b7718;
+}
+
+[data-color-mode='light'][data-time-theme='afternoon'] {
+  --sakura-surface-canvas: #e5ebf2;
+  --sakura-surface-hud: rgba(253, 249, 243, 0.94);
+  --sakura-surface-hud-sub: rgba(241, 245, 250, 0.94);
+  --sakura-surface-dock: rgba(252, 248, 242, 0.96);
+  --sakura-hud-accent: #4e769b;
+  --sakura-hud-accent-soft: rgba(157, 188, 216, 0.28);
+}
+
+[data-color-mode='dark'][data-time-theme='dusk'] {
+  --sakura-surface-canvas: #2d2236;
+  --sakura-surface-hud: rgba(49, 36, 58, 0.93);
+  --sakura-surface-hud-sub: rgba(62, 46, 72, 0.9);
+  --sakura-surface-dock: rgba(39, 28, 48, 0.96);
+  --sakura-surface-scrim: rgba(20, 14, 28, 0.64);
+  --sakura-hud-text: #fff7ec;
+  --sakura-hud-text-muted: #e2ceda;
+  --sakura-hud-border: rgba(242, 184, 162, 0.28);
+  --sakura-hud-accent: #e5a9bd;
+  --sakura-hud-accent-soft: rgba(229, 169, 189, 0.22);
+  --sakura-hud-chip-bg: rgba(232, 198, 91, 0.2);
+  --sakura-hud-chip-text: #ffefc2;
+  --sakura-hud-shadow: 0 10px 28px rgba(15, 10, 24, 0.38);
+  --sakura-focus-ring: #e8c65b;
+}
+
+[data-color-mode='dark'][data-time-theme='night'],
+[data-color-mode='dark'] {
+  --sakura-surface-canvas: #1b1828;
+  --sakura-surface-hud: rgba(31, 27, 46, 0.93);
+  --sakura-surface-hud-sub: rgba(41, 36, 60, 0.9);
+  --sakura-surface-dock: rgba(25, 22, 38, 0.96);
+  --sakura-surface-scrim: rgba(12, 10, 20, 0.72);
+  --sakura-hud-text: #fff7ec;
+  --sakura-hud-text-muted: #cfc7df;
+  --sakura-hud-border: rgba(181, 163, 209, 0.26);
+  --sakura-hud-accent: #e5a9bd;
+  --sakura-hud-accent-soft: rgba(229, 169, 189, 0.2);
+  --sakura-hud-chip-bg: rgba(157, 188, 216, 0.2);
+  --sakura-hud-chip-text: #e6f4ff;
+  --sakura-hud-shadow: 0 10px 28px rgba(10, 8, 18, 0.48);
+  --sakura-focus-ring: #e8c65b;
+}
+
+/* ======================== FOUR VISUAL THEME FAMILIES ======================== */
+
+/* 1. SCHOOL LIFE: HUD, Dock, Map, Wallet, Menu, Interaction */
+[data-theme-family='school-life'] {
+  --family-accent: var(--brand-sakura);
+  --family-secondary: var(--brand-sky);
+}
+
+.modal-panel[data-theme-family='school-life'] {
+  background: linear-gradient(180deg, #2d293e 0%, #231f33 100%);
+  border: 1.5px solid rgba(229, 169, 189, 0.48);
+  color: var(--brand-ivory);
+}
+
+.modal-panel[data-theme-family='school-life'] .modal-header {
+  background: linear-gradient(90deg, rgba(229, 169, 189, 0.14), rgba(157, 188, 216, 0.1));
+  border-bottom: 1px solid rgba(255, 247, 236, 0.14);
+}
+
+/* 2. VISUAL NOVEL: Dramatic Galgame dialogue stage & choices */
+[data-theme-family='visual-novel'] {
+  --family-accent: var(--brand-sakura);
+  --family-secondary: var(--brand-hsiabo-yellow);
+  --sakura-text-primary: var(--brand-ivory);
+}
+
+/* 3. STUDENT NOTEBOOK: Calendar, Vocab, Annotation — warm ruled paper & plum ink */
+[data-theme-family='student-notebook'] {
+  --family-accent: var(--brand-hsiabo-yellow);
+  --family-secondary: var(--brand-sky);
+  --text-light: #292638;
+  --text-light-muted: #5d5575;
+}
+
+.modal-panel[data-theme-family='student-notebook'] {
+  background:
+    linear-gradient(90deg, rgba(229, 169, 189, 0.22) 0, rgba(229, 169, 189, 0.22) 4px, transparent 4px),
+    repeating-linear-gradient(
+      to bottom,
+      #fff7ec 0px,
+      #fff7ec 31px,
+      rgba(157, 188, 216, 0.22) 32px
+    );
+  color: #292638;
+  border: 2px solid #d6c5ae;
+  box-shadow: 0 24px 64px rgba(18, 14, 28, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.modal-panel[data-theme-family='student-notebook'] .modal-header {
+  background: linear-gradient(90deg, #f6ead8 0%, #fff7ec 100%);
+  border-bottom: 2px solid #e5a9bd;
+  color: #292638;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .modal-header strong {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .surface-glass,
+.modal-panel[data-theme-family='student-notebook'] .card {
+  background: rgba(246, 235, 217, 0.85);
+  border-color: rgba(41, 38, 56, 0.14);
+  color: #292638;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .seg-tabs {
+  background: #eadac4;
+  border-color: rgba(41, 38, 56, 0.14);
+}
+
+.modal-panel[data-theme-family='student-notebook'] .seg-tab {
+  color: #4f4763;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .seg-tab.active {
+  background: #292638;
+  color: #fff7ec;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .btn:not(.btn-primary):not(.btn-sky):not(.btn-danger):not(.btn-ivory) {
+  background: #f3e6d3;
+  color: #292638;
+  border-color: rgba(41, 38, 56, 0.2);
+}
+
+.modal-panel[data-theme-family='student-notebook'] .btn:not(.btn-primary):not(.btn-sky):not(.btn-danger):not(.btn-ivory):hover:not(:disabled) {
+  background: #ebd8be;
+  border-color: #b86784;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .badge {
+  background: rgba(157, 188, 216, 0.3);
+  border-color: rgba(78, 118, 155, 0.35);
+  color: #292638;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .badge-sakura {
+  background: rgba(229, 169, 189, 0.34);
+  border-color: rgba(184, 103, 132, 0.45);
+  color: #4b1f31;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .badge-preview {
+  background: rgba(157, 188, 216, 0.35);
+  border-color: rgba(78, 118, 155, 0.42);
+  color: #1f3952;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .badge-warn {
+  background: rgba(232, 198, 91, 0.36);
+  border-color: #b38416;
+  color: #543b04;
+}
+
+.modal-panel[data-theme-family='student-notebook'] .input {
+  background: #fffdf8;
+  color: #292638;
+  border-color: rgba(41, 38, 56, 0.24);
+}
+
+/* 4. MEMORIES: Social, Items, Sleep Report — warm twilight keepsake album */
+[data-theme-family='memories'] {
+  --family-accent: var(--brand-lavender);
+  --family-secondary: var(--brand-sakura);
+}
+
+.modal-panel[data-theme-family='memories'] {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(181, 163, 209, 0.16), transparent 45%),
+    radial-gradient(circle at 88% 88%, rgba(229, 169, 189, 0.14), transparent 45%),
+    linear-gradient(180deg, #2d263e 0%, #221c31 100%);
+  border: 2px solid rgba(181, 163, 209, 0.56);
+  color: var(--brand-ivory);
+}
+
+.modal-panel[data-theme-family='memories'] .modal-header {
+  background: linear-gradient(90deg, rgba(181, 163, 209, 0.2), rgba(229, 169, 189, 0.14));
+  border-bottom: 1px dashed rgba(255, 247, 236, 0.22);
+}
+
+.modal-panel[data-theme-family='memories'] .modal-header strong {
+  font-family: var(--font-display);
+}

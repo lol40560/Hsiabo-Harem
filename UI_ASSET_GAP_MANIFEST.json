@@ -1,0 +1,282 @@
+{
+  "$schema": "https://hsiabo.local/schemas/ui-asset-gap-manifest-v1.json",
+  "version": "1.0.0",
+  "milestone": "v3.4 — Project Sakura Foundation",
+  "auditSummary": {
+    "existingRegistryTotalKeys": 1150,
+    "existingRegistryBreakdown": {
+      "characters": 654,
+      "cg": 307,
+      "world": 96,
+      "memory": 70,
+      "backgrounds": 22,
+      "ui": 1
+    },
+    "existingUiKeysInRegistry": [
+      "ui/title.webp"
+    ],
+    "coveredElsewhereDoNotDuplicate": [
+      "All 8 main character VN masters, expressions, chibi idle/walk/scratch frames, and Rizz 6-frame turn cues (654 keys in asset-registry.json)",
+      "All 307 scene/ending CG slots (cg/* in asset-registry.json)",
+      "All 70 collectible memory icons (memory.* in asset-registry.json)",
+      "All 24 world room concept guides and 72 isometric prop keys (world/* in asset-registry.json)",
+      "All 22 VN & POV backgrounds (backgrounds/* in asset-registry.json)",
+      "Ordinary UI controls: buttons, segmented tabs, energy meters, paper borders, notebooks, modal close buttons, D-pad arrows, and badges (implemented in CSS + SVG via Sakura Design System)"
+    ],
+    "note": "All requests below represent true illustration, branding, icon pack, wallpaper, or decorative frame gaps not present in the existing 1,150-key registry or 06-ASSET-MANIFEST.md."
+  },
+  "requestedAssets": [
+    {
+      "logicalId": "ui/brand/logo_primary.png",
+      "intendedComponent": "LandingPage hero & InviteAndMenu title lockup",
+      "priority": "P0",
+      "dimensions": { "width": 1200, "height": 420 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 24, "right": 32, "bottom": 24, "left": 32 },
+      "gameReadyFormat": "png",
+      "fallback": "Styled bilingual serif/sans typographic wordmark ('Hsiabo's Harem') in Warm Ivory & Sakura Pink",
+      "referenceAndProvenance": "Original fictional school-life brand mark per Production Branding Pack spec; zero copied IP, zero personal photos, zero watermarks; store Muse provenance hash on import."
+    },
+    {
+      "logicalId": "ui/brand/icon_h.png",
+      "intendedComponent": "App favicon, Phone OS home emblem, compact brand badge",
+      "priority": "P0",
+      "dimensions": { "width": 512, "height": 512 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 48, "right": 48, "bottom": 48, "left": 48 },
+      "gameReadyFormat": "png",
+      "fallback": "Inline SVG emblem ('✦' / H monogram on Midnight Plum & Sakura Pink)",
+      "referenceAndProvenance": "Original fictional emblem; crisp silhouette readable down to 24x24px; zero external references."
+    },
+    {
+      "logicalId": "ui/brand/splash_school_bg.webp",
+      "intendedComponent": "LandingPage hero & pre-menu school splash backdrop",
+      "priority": "P0",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 80, "right": 120, "bottom": 100, "left": 120 },
+      "gameReadyFormat": "webp",
+      "fallback": "CSS layered sakura/sky gradient over Midnight Plum + ui/title.webp placeholder",
+      "referenceAndProvenance": "Original fictional Taipei high-school spring campus illustration; no identifiable real-world people or school logos."
+    },
+    {
+      "logicalId": "ui/brand/title_desk_bg.webp",
+      "intendedComponent": "InviteAndMenu title screen main backdrop (student desk by sunlit window)",
+      "priority": "P0",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 72, "right": 460, "bottom": 72, "left": 72 },
+      "gameReadyFormat": "webp",
+      "fallback": "Existing ui/title.webp placeholder + atmospheric plum/sakura scrim",
+      "referenceAndProvenance": "Original fictional anime-style student desk background; right-third clear of high-contrast detail for title menu legibility."
+    },
+    {
+      "logicalId": "ui/brand/title_desk_fg.png",
+      "intendedComponent": "InviteAndMenu parallax foreground desk props (notebook, pen, sakura petal)",
+      "priority": "P1",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 640, "right": 60, "bottom": 0, "left": 60 },
+      "gameReadyFormat": "png",
+      "fallback": "Omitted cleanly without layout shift when absent",
+      "referenceAndProvenance": "Original fictional foreground overlay with true alpha transparency (no painted checkerboard)."
+    },
+    {
+      "logicalId": "ui/brand/falling_petals_sheet.png",
+      "intendedComponent": "Title screen & spring transition decorative sakura petals (respects reducedMotion)",
+      "priority": "P2",
+      "dimensions": { "width": 512, "height": 256 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+      "gameReadyFormat": "png",
+      "fallback": "Lightweight CSS/SVG sakura petal shapes disabled under reduced-motion",
+      "referenceAndProvenance": "Original sprite sheet (4x2 128x128 petal frames) with real alpha channel."
+    },
+    {
+      "logicalId": "ui/brand/loading_illustration.webp",
+      "intendedComponent": "App initial hydration & scene transition loading card",
+      "priority": "P1",
+      "dimensions": { "width": 1280, "height": 720 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 64, "right": 96, "bottom": 120, "left": 96 },
+      "gameReadyFormat": "webp",
+      "fallback": "Sakura Warm Ivory / Midnight Plum stationery card with inline SVG crest",
+      "referenceAndProvenance": "Original fictional chibi/notebook vignette; zero text baked into image."
+    },
+    {
+      "logicalId": "ui/brand/loading_spinner_sheet.png",
+      "intendedComponent": "Loading state indicator alongside loading_illustration",
+      "priority": "P2",
+      "dimensions": { "width": 512, "height": 128 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+      "gameReadyFormat": "png",
+      "fallback": "CSS animated SVG sakura blossom ring (static under reduced-motion)",
+      "referenceAndProvenance": "Original 4-frame 128x128 sprite strip with consistent center anchor."
+    },
+    {
+      "logicalId": "ui/icons/dock_pack.png",
+      "intendedComponent": "RightToolbar / Mobile Bottom Dock (Map, Phone, Social, Items, Calendar, Wallet, Menu)",
+      "priority": "P1",
+      "dimensions": { "width": 896, "height": 128 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 12, "right": 12, "bottom": 12, "left": 12 },
+      "gameReadyFormat": "png",
+      "fallback": "Lucide vector icons (Map, Smartphone, Users, Backpack, Calendar, Wallet, Menu)",
+      "referenceAndProvenance": "Original 7-icon horizontal sprite sheet (128x128 per slot) matching School Life stationery aesthetic."
+    },
+    {
+      "logicalId": "ui/icons/phone_pack.png",
+      "intendedComponent": "PhoneOS 12-app grid icons",
+      "priority": "P1",
+      "dimensions": { "width": 1536, "height": 128 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 10, "right": 10, "bottom": 10, "left": 10 },
+      "gameReadyFormat": "png",
+      "fallback": "Rounded pastel tile boxes with Lucide SVG icons in PhoneOS.tsx",
+      "referenceAndProvenance": "Original 12-icon horizontal sheet (128x128 per app) in cohesive pastel rounded-square style."
+    },
+    {
+      "logicalId": "ui/maps/region_home.webp",
+      "intendedComponent": "MapModal Home Region illustrated base map (v3.5)",
+      "priority": "P1",
+      "dimensions": { "width": 1200, "height": 720 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 48, "right": 48, "bottom": 48, "left": 48 },
+      "gameReadyFormat": "webp",
+      "fallback": "Styled runtime SVG region card with interactive hotspot pins",
+      "referenceAndProvenance": "Original fictional illustrated top-down cozy neighborhood map; zero baked text labels."
+    },
+    {
+      "logicalId": "ui/maps/region_campus.webp",
+      "intendedComponent": "MapModal School Campus illustrated base map (v3.5)",
+      "priority": "P1",
+      "dimensions": { "width": 1200, "height": 720 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 48, "right": 48, "bottom": 48, "left": 48 },
+      "gameReadyFormat": "webp",
+      "fallback": "Styled runtime SVG campus node graph with interactive building pins",
+      "referenceAndProvenance": "Original fictional Taipei high school campus aerial illustration; zero baked labels."
+    },
+    {
+      "logicalId": "ui/maps/region_taipei.webp",
+      "intendedComponent": "MapModal Taipei City illustrated base map (v3.5)",
+      "priority": "P1",
+      "dimensions": { "width": 1200, "height": 720 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 48, "right": 48, "bottom": 48, "left": 48 },
+      "gameReadyFormat": "webp",
+      "fallback": "Styled runtime SVG city hub map with interactive transit pins",
+      "referenceAndProvenance": "Original fictional cozy city district illustration; zero real trademarks or baked labels."
+    },
+    {
+      "logicalId": "ui/maps/region_japan.webp",
+      "intendedComponent": "MapModal Japan Trip illustrated base map (v3.5)",
+      "priority": "P1",
+      "dimensions": { "width": 1200, "height": 720 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 48, "right": 48, "bottom": 48, "left": 48 },
+      "gameReadyFormat": "webp",
+      "fallback": "Styled runtime SVG Japan route map (station, street, riverside)",
+      "referenceAndProvenance": "Original fictional spring riverside & shopping street illustration; zero baked labels."
+    },
+    {
+      "logicalId": "ui/vn/dialogue_frame_ornament.png",
+      "intendedComponent": "VNOverlay dialogue box decorative corner frame (v3.5)",
+      "priority": "P1",
+      "dimensions": { "width": 1280, "height": 320 },
+      "alphaRequired": true,
+      "nineSliceInsets": { "top": 44, "right": 56, "bottom": 44, "left": 56 },
+      "safeArea": { "top": 36, "right": 48, "bottom": 32, "left": 48 },
+      "gameReadyFormat": "png",
+      "fallback": "CSS border + subtle sakura corner hairline in visual-novel theme family",
+      "referenceAndProvenance": "Original nine-slice compatible Galgame dialogue frame ornament with transparent center."
+    },
+    {
+      "logicalId": "ui/vn/nameplate_ribbon.png",
+      "intendedComponent": "VNOverlay speaker nameplate ribbon (v3.5)",
+      "priority": "P2",
+      "dimensions": { "width": 420, "height": 96 },
+      "alphaRequired": true,
+      "nineSliceInsets": { "top": 14, "right": 36, "bottom": 14, "left": 36 },
+      "safeArea": { "top": 12, "right": 28, "bottom": 12, "left": 28 },
+      "gameReadyFormat": "png",
+      "fallback": "CSS gradient pill/ribbon tinted dynamically by speaker character accent token",
+      "referenceAndProvenance": "Original neutral tintable ribbon texture with true alpha."
+    },
+    {
+      "logicalId": "ui/phone/wallpaper_morning.webp",
+      "intendedComponent": "PhoneOS home wallpaper (Morning/Afternoon)",
+      "priority": "P2",
+      "dimensions": { "width": 750, "height": 1334 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 90, "right": 32, "bottom": 110, "left": 32 },
+      "gameReadyFormat": "webp",
+      "fallback": "CSS soft pastel sky & sakura radial gradient inside PhoneOS",
+      "referenceAndProvenance": "Original fictional phone lock/home wallpaper; subtle low-contrast center for icon legibility."
+    },
+    {
+      "logicalId": "ui/phone/wallpaper_dusk.webp",
+      "intendedComponent": "PhoneOS home wallpaper (Dusk)",
+      "priority": "P2",
+      "dimensions": { "width": 750, "height": 1334 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 90, "right": 32, "bottom": 110, "left": 32 },
+      "gameReadyFormat": "webp",
+      "fallback": "CSS warm sunset coral/plum radial gradient inside PhoneOS",
+      "referenceAndProvenance": "Original fictional twilight wallpaper; low-contrast middle area for icon legibility."
+    },
+    {
+      "logicalId": "ui/phone/wallpaper_night.webp",
+      "intendedComponent": "PhoneOS home wallpaper (Night)",
+      "priority": "P2",
+      "dimensions": { "width": 750, "height": 1334 },
+      "alphaRequired": false,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 90, "right": 32, "bottom": 110, "left": 32 },
+      "gameReadyFormat": "webp",
+      "fallback": "CSS Midnight Plum & Dream Lavender night sky gradient inside PhoneOS",
+      "referenceAndProvenance": "Original fictional night sky wallpaper; low-contrast center for icon legibility."
+    },
+    {
+      "logicalId": "ui/memories/album_frame_corner.png",
+      "intendedComponent": "Memories theme family photo mount & collectible journal cards (v3.5)",
+      "priority": "P2",
+      "dimensions": { "width": 256, "height": 256 },
+      "alphaRequired": true,
+      "nineSliceInsets": { "top": 48, "right": 48, "bottom": 48, "left": 48 },
+      "safeArea": { "top": 40, "right": 40, "bottom": 40, "left": 40 },
+      "gameReadyFormat": "png",
+      "fallback": "CSS stationery photo-corner brackets & paper shadow",
+      "referenceAndProvenance": "Original decorative scrapbook tape/photo-corner ornament with alpha transparency."
+    },
+    {
+      "logicalId": "ui/notebook/stamp_completed.png",
+      "intendedComponent": "Student Notebook planner completed-task / exam seal stamp (v3.5)",
+      "priority": "P2",
+      "dimensions": { "width": 256, "height": 256 },
+      "alphaRequired": true,
+      "nineSliceInsets": null,
+      "safeArea": { "top": 24, "right": 24, "bottom": 24, "left": 24 },
+      "gameReadyFormat": "png",
+      "fallback": "Inline SVG circular stationery stamp ('完了' / '✓')",
+      "referenceAndProvenance": "Original hand-inked school stationery stamp graphic with alpha transparency."
+    }
+  ]
+}

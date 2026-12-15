@@ -1,10 +1,12 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import {
+  createDefaultAccountMeta,
   createNewGameState,
   exportSaveJson,
   importSaveJson,
-  migrateGameState
+  migrateGameState,
+  validateAccountMeta
 } from '@hsiabo/game-core';
 import {
   createLocalPreviewClient,
@@ -139,5 +141,27 @@ describe('Local Saves, Migration, Device Conflict & Social Preview (Acceptance #
     await client.social.blockUser(uid, 'demo_friend_1');
     const lbAfterBlock = await client.social.listLeaderboard(uid, 'rizz', 'friends');
     expect(lbAfterBlock.some((e) => e.userId === 'demo_friend_1')).toBe(false);
+  });
+
+  it('migrates legacy AccountMeta without presentationThemeMode losslessly', () => {
+    const base = createDefaultAccountMeta('legacy_acc');
+    const legacyRaw = {
+      ...base,
+      unlockedEndings: ['end.test'],
+      settings: {
+        audioVolume: 0.5,
+        muted: true,
+        reducedMotion: true,
+        textSpeed: 'fast' as const,
+        accessibleRizz: true,
+        untimedVocab: false,
+        preferGreybox: false,
+        autoSaveEnabled: true
+      }
+    };
+    const validated = validateAccountMeta(legacyRaw);
+    expect(validated.unlockedEndings).toEqual(['end.test']);
+    expect(validated.settings.muted).toBe(true);
+    expect(validated.settings.presentationThemeMode).toBe('follow_time');
   });
 });

@@ -50,7 +50,8 @@ const AccountMetaSchema = z.object({
     accessibleRizz: z.boolean(),
     untimedVocab: z.boolean(),
     preferGreybox: z.boolean(),
-    autoSaveEnabled: z.boolean()
+    autoSaveEnabled: z.boolean(),
+    presentationThemeMode: z.enum(['follow_time', 'light', 'dark']).default('follow_time')
   })
 });
 

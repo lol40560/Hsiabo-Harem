@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { Facing } from '@hsiabo/game-core';
 import { getNpcSchedules, useGameStore } from '../store/useGameStore';
+import { resolvePresentationTheme, type ResolvedPresentationTheme } from '../ui/theme/themeResolver';
 import { ensureSchematicPropTexture, inferPropKind } from './isoFurniture';
 import {
   ENRICHED_MAPS,
@@ -55,11 +56,17 @@ export class WorldScene extends Phaser.Scene {
   private currentMemoryKey = '';
   private currentMinute = -1;
   private currentDevDebugKey = '';
+  private currentThemeKey = '';
+  private currentCameraKey = '';
+  private effectiveCameraMode: 'follow' | 'overview' = 'overview';
 
   private floorGraphics!: Phaser.GameObjects.Graphics;
   private wallGraphics!: Phaser.GameObjects.Graphics;
+  private windowBeamGraphics!: Phaser.GameObjects.Graphics;
   private debugGraphics!: Phaser.GameObjects.Graphics;
   private pathGraphics!: Phaser.GameObjects.Graphics;
+  private ambientTintOverlay!: Phaser.GameObjects.Rectangle;
+  private proximityRing!: Phaser.GameObjects.Ellipse;
   private heldKeys = new Set<string>();
   private cleanupWindowListeners: (() => void) | null = null;
 
@@ -82,6 +89,14 @@ export class WorldScene extends Phaser.Scene {
   private npcContainers = new Map<string, Phaser.GameObjects.Container>();
   private sceneObjects: Phaser.GameObjects.GameObject[] = [];
   private propHoverTags = new Map<string, Phaser.GameObjects.Text>();
+  private occludableProps: Array<{
+    img: Phaser.GameObjects.Image;
+    minCol: number;
+    maxCol: number;
+    minRow: number;
+    maxRow: number;
+    baseDepth: number;
+  }> = [];
   private loadingKeys = new Set<string>();
   private failedKeys = new Set<string>();
 
@@ -99,10 +114,20 @@ export class WorldScene extends Phaser.Scene {
   }
 
   public create(): void {
-    this.cameras.main.setBackgroundColor('#1b1828');
+    this.cameras.main.setBackgroundColor('#ebe0d2');
     this.floorGraphics = this.add.graphics().setDepth(-1000);
     this.wallGraphics = this.add.graphics().setDepth(-900);
+    this.windowBeamGraphics = this.add.graphics().setDepth(-840);
     this.pathGraphics = this.add.graphics().setDepth(-500);
+    this.proximityRing = this.add
+      .ellipse(0, 0, 52, 26, 0xe8c65b, 0.24)
+      .setStrokeStyle(2, 0xe8c65b, 0.95)
+      .setVisible(false);
+    this.ambientTintOverlay = this.add
+      .rectangle(-400, -400, 6000, 6000, 0x1b1828, 0)
+      .setOrigin(0, 0)
+      .setScrollFactor(0)
+      .setDepth(4400);
     this.debugGraphics = this.add.graphics().setDepth(4900);
 
     // Player visual container (anchor at feet 0.5, 0.875)
@@ -152,12 +177,9 @@ export class WorldScene extends Phaser.Scene {
       'wheel',
       (_pointer: Phaser.Input.Pointer, _gos: unknown, _dx: number, dy: number) => {
         const store = useGameStore.getState();
-        if (store.activeModal !== 'none') return;
-        const map = ENRICHED_MAPS[this.currentMapId];
-        if (map?.camera === 'follow') {
-          const nextZoom = Phaser.Math.Clamp(this.cameras.main.zoom - dy * 0.001, 0.65, 1.55);
-          this.cameras.main.setZoom(nextZoom);
-        }
+        if (store.activeModal !== 'none' || store.gameState?.activeScene) return;
+        const step = dy > 0 ? -0.08 : 0.08;
+        store.nudgeCameraZoom(step);
       }
     );
 
@@ -415,6 +437,13 @@ export class WorldScene extends Phaser.Scene {
     const gs = store.gameState;
     if (!gs) return;
 
+    const theme = resolvePresentationTheme(
+      gs.virtualMinute,
+      gs.inJapan,
+      store.accountMeta.settings.presentationThemeMode ?? 'follow_time'
+    );
+    const themeKey = `${theme.timeTheme}:${theme.colorMode}`;
+    const cameraKey = `${store.cameraMode}:${store.cameraZoomOffset}:${store.cameraControlTick}:${store.rightRailCollapsed}`;
     const memKey = JSON.stringify(gs.inventory.shelfPlacements);
     const devDebugKey = `${store.developerMode}:${store.showWorldDebug}`;
     const mapChanged = gs.currentMapId !== this.currentMapId;
@@ -422,6 +451,8 @@ export class WorldScene extends Phaser.Scene {
     const memChanged = memKey !== this.currentMemoryKey;
     const timeChanged = gs.virtualMinute !== this.currentMinute;
     const devChanged = devDebugKey !== this.currentDevDebugKey;
+    const themeChanged = themeKey !== this.currentThemeKey;
+    const cameraChanged = cameraKey !== this.currentCameraKey;
 
     if (mapChanged) {
       this.playerCell = [...gs.playerCell] as [number, number];
@@ -430,42 +461,93 @@ export class WorldScene extends Phaser.Scene {
       this.pendingAction = null;
     }
 
+    const activeMap = ENRICHED_MAPS[gs.currentMapId] ?? ENRICHED_MAPS.bedroom;
+    const showDebug = store.developerMode && store.showWorldDebug;
+    this.playerLabel.setVisible(showDebug);
+
     if (forceRebuild || mapChanged || assetChanged || memChanged || devChanged) {
       this.currentMapId = gs.currentMapId;
       this.currentAssetTick = store.assetTick;
       this.currentMemoryKey = memKey;
       this.currentDevDebugKey = devDebugKey;
-      this.rebuildMapVisuals(ENRICHED_MAPS[gs.currentMapId] ?? ENRICHED_MAPS.bedroom);
+      this.currentThemeKey = themeKey;
+      this.currentCameraKey = cameraKey;
+      this.rebuildMapVisuals(activeMap, theme);
       this.syncNpcs();
-    } else if (timeChanged) {
-      this.syncNpcs();
+    } else {
+      if (timeChanged) {
+        this.syncNpcs();
+      }
+      if (themeChanged) {
+        this.currentThemeKey = themeKey;
+        this.applyWorldThemeLighting(activeMap, theme);
+      }
+      if (cameraChanged) {
+        this.currentCameraKey = cameraKey;
+        this.applyCameraMode();
+      }
     }
 
     this.currentMinute = gs.virtualMinute;
     this.updatePlayerVisualPosition();
     this.updateNearbyPrompt();
-    this.syncDebugSnapshot();
+    this.syncDebugSnapshot(theme);
   }
 
-  private syncDebugSnapshot(): void {
+  private syncDebugSnapshot(theme?: ResolvedPresentationTheme): void {
     const store = useGameStore.getState();
+    const gs = store.gameState;
+    const resolvedTheme =
+      theme ??
+      resolvePresentationTheme(
+        gs?.virtualMinute ?? 420,
+        gs?.inJapan ?? false,
+        store.accountMeta.settings.presentationThemeMode ?? 'follow_time'
+      );
     if (typeof window !== 'undefined') {
       (window as unknown as Record<string, unknown>).__HSIABO_WORLD_DEBUG__ = {
         instanceId: this.instanceId,
         mapId: this.currentMapId,
         playerCell: [...this.playerCell],
         facing: this.playerFacing,
-        textureCount: store.phaserTextureStats.count
+        textureCount: store.phaserTextureStats.count,
+        cameraMode: store.cameraMode,
+        effectiveCameraMode: this.effectiveCameraMode,
+        zoom: Number(this.cameras.main.zoom.toFixed(2)),
+        timePhase: resolvedTheme.timeTheme,
+        colorMode: resolvedTheme.colorMode
       };
     }
   }
 
-  private rebuildMapVisuals(map: EnrichedMapData): void {
+  private applyWorldThemeLighting(map: EnrichedMapData, theme: ResolvedPresentationTheme): void {
+    this.cameras.main.setBackgroundColor(theme.world.canvasBg);
+    this.ambientTintOverlay.setFillStyle(
+      theme.world.ambientTintColor,
+      theme.world.ambientTintAlpha
+    );
+    this.windowBeamGraphics.clear();
+    if (!INDOOR_MAPS.has(map.id)) return;
+    const [cols] = map.size;
+    const winCenter = isoToScreen(Math.min(cols - 3, 6), 1);
+    this.windowBeamGraphics.fillStyle(theme.world.windowBeamColor, theme.world.windowBeamAlpha);
+    this.windowBeamGraphics.beginPath();
+    this.windowBeamGraphics.moveTo(winCenter.x - 28, winCenter.y - 14);
+    this.windowBeamGraphics.lineTo(winCenter.x + 28, winCenter.y - 14);
+    this.windowBeamGraphics.lineTo(winCenter.x - 10, winCenter.y + 62);
+    this.windowBeamGraphics.lineTo(winCenter.x - 74, winCenter.y + 42);
+    this.windowBeamGraphics.closePath();
+    this.windowBeamGraphics.fillPath();
+  }
+
+  private rebuildMapVisuals(map: EnrichedMapData, theme: ResolvedPresentationTheme): void {
     for (const obj of this.sceneObjects) obj.destroy();
     this.sceneObjects = [];
     this.propHoverTags.clear();
+    this.occludableProps = [];
     this.floorGraphics.clear();
     this.wallGraphics.clear();
+    this.windowBeamGraphics.clear();
     this.debugGraphics.clear();
     this.pathGraphics.clear();
 
@@ -577,17 +659,9 @@ export class WorldScene extends Phaser.Scene {
       this.wallGraphics.closePath();
       this.wallGraphics.fillPath();
 
-      // Sunlit window glow beam on floor
-      const winCenter = isoToScreen(Math.min(cols - 3, 6), 1);
-      this.wallGraphics.fillStyle(0xfff7ec, 0.14);
-      this.wallGraphics.beginPath();
-      this.wallGraphics.moveTo(winCenter.x - 28, winCenter.y - 14);
-      this.wallGraphics.lineTo(winCenter.x + 28, winCenter.y - 14);
-      this.wallGraphics.lineTo(winCenter.x - 10, winCenter.y + 62);
-      this.wallGraphics.lineTo(winCenter.x - 74, winCenter.y + 42);
-      this.wallGraphics.closePath();
-      this.wallGraphics.fillPath();
+      // Window glow beam rendered in dedicated time-of-day graphics layer
     }
+    this.applyWorldThemeLighting(map, theme);
 
     // 3. Portals
     map.portals.forEach((p) => {
@@ -622,10 +696,25 @@ export class WorldScene extends Phaser.Scene {
       const procTexKey = ensureSchematicPropTexture(this, kind);
       const isTabletop = kind === 'pc' || kind === 'books';
       const isWallMount = kind === 'blackboard' || kind === 'window';
+      const depth = isWallMount ? -850 : isTabletop ? footY + 42 : footY + 6;
       const img = this.add
         .image(x, isTabletop ? footY + 2 : footY + 14, procTexKey)
         .setOrigin(0.5, 0.88)
-        .setDepth(isWallMount ? -850 : isTabletop ? footY + 42 : footY + 6);
+        .setDepth(depth);
+
+      if (
+        !isWallMount &&
+        ['bookshelf', 'cabinet', 'desk', 'bed', 'robot', 'counter', 'workbench', 'teacher_desk'].includes(kind)
+      ) {
+        this.occludableProps.push({
+          img,
+          minCol: prop.cell[0],
+          maxCol: prop.cell[0] + prop.footprint[0] - 1,
+          minRow: prop.cell[1],
+          maxRow: prop.cell[1] + prop.footprint[1] - 1,
+          baseDepth: depth
+        });
+      }
 
       if (resolved.isApproved) {
         this.ensureAssetTexture(prop.assetKey, 110, 110, (texKey) => {
@@ -763,9 +852,24 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private updatePlayerVisualPosition(): void {
-    const { x, y } = isoToScreen(this.playerCell[0], this.playerCell[1]);
+    const [pc, pr] = this.playerCell;
+    const { x, y } = isoToScreen(pc, pr);
     this.playerContainer.setPosition(x, y);
-    this.playerContainer.setDepth(y + 14);
+    const playerDepth = y + 14;
+    this.playerContainer.setDepth(playerDepth);
+
+    // Foreground occlusion fade when Hsiabo stands directly behind tall furniture
+    for (const p of this.occludableProps) {
+      if (!p.img.scene) continue;
+      const behindProp =
+        p.baseDepth > playerDepth &&
+        pc >= p.minCol - 1 &&
+        pc <= p.maxCol + 1 &&
+        pr >= p.minRow - 2 &&
+        pr <= p.maxRow + 1;
+      p.img.setAlpha(behindProp ? 0.46 : 1);
+    }
+
     this.updatePlayerTexture();
   }
 
@@ -783,6 +887,7 @@ export class WorldScene extends Phaser.Scene {
     const map = ENRICHED_MAPS[this.currentMapId];
     if (!map) return;
     const cam = this.cameras.main;
+    const store = useGameStore.getState();
     const [cols, rows] = map.size;
     const isIndoor = INDOOR_MAPS.has(map.id);
     const wallPad = isIndoor ? 102 : 40;
@@ -796,22 +901,46 @@ export class WorldScene extends Phaser.Scene {
 
     const w = this.scale.width;
     const h = this.scale.height;
-    const railReserve = w <= 640 ? 64 : 92;
-    const usableW = Math.max(240, w - railReserve - 24);
-    const usableH = Math.max(240, h - 140);
+    const isMobilePortrait = w <= 767 && h >= w;
+    const isMobileLandscape = h <= 500 && w > h;
 
-    if (map.camera === 'fixed') {
+    const rightReserve = isMobilePortrait ? 0 : isMobileLandscape ? 58 : store.rightRailCollapsed ? 60 : 88;
+    const topReserve = isMobilePortrait ? 86 : isMobileLandscape ? 48 : 88;
+    const bottomReserve = isMobilePortrait ? 72 : isMobileLandscape ? 16 : 64;
+    const usableW = Math.max(220, w - rightReserve - 24);
+    const usableH = Math.max(180, h - topReserve - bottomReserve);
+
+    const effectiveMode: 'follow' | 'overview' =
+      store.cameraMode === 'follow'
+        ? 'follow'
+        : store.cameraMode === 'overview'
+        ? 'overview'
+        : isMobilePortrait || map.camera === 'follow'
+        ? 'follow'
+        : 'overview';
+    this.effectiveCameraMode = effectiveMode;
+
+    // Map-specific camera bounds with generous margin for centered framing
+    cam.setBounds(left - 220, top - 160, mapW + 440, mapH + 320);
+
+    if (effectiveMode === 'overview') {
       cam.stopFollow();
+      cam.setFollowOffset(0, 0);
       const zoomX = usableW / mapW;
       const zoomY = usableH / mapH;
-      const fitZoom = Phaser.Math.Clamp(Math.min(zoomX, zoomY), 0.36, 1.32);
-      cam.setZoom(fitZoom);
-      // Offset center slightly right so world centers inside usable viewport left of right-rail
-      const worldOffsetX = (railReserve / 2) / fitZoom;
-      cam.centerOn((left + right) / 2 + worldOffsetX, (top + bottom) / 2);
+      const baseFit = Phaser.Math.Clamp(Math.min(zoomX, zoomY), 0.38, 1.32);
+      const targetZoom = Phaser.Math.Clamp(baseFit + store.cameraZoomOffset, 0.36, 1.85);
+      cam.setZoom(targetZoom);
+      const worldOffsetX = (rightReserve / 2) / targetZoom;
+      const worldOffsetY = ((bottomReserve - topReserve) / 2) / targetZoom;
+      cam.centerOn((left + right) / 2 + worldOffsetX, (top + bottom) / 2 + worldOffsetY);
     } else {
-      const followZoom = w <= 640 ? 0.78 : 1.05;
-      cam.setZoom(followZoom);
+      const baseFollowZoom = isMobilePortrait ? 1.12 : isMobileLandscape ? 0.92 : 1.05;
+      const targetZoom = Phaser.Math.Clamp(baseFollowZoom + store.cameraZoomOffset, 0.55, 1.85);
+      cam.setZoom(targetZoom);
+      const offsetX = -(rightReserve / 2) / targetZoom;
+      const offsetY = ((topReserve - bottomReserve) / 2) / targetZoom;
+      cam.setFollowOffset(offsetX, offsetY);
       cam.startFollow(this.playerContainer, true, 0.14, 0.14);
     }
   }
@@ -836,6 +965,7 @@ export class WorldScene extends Phaser.Scene {
       interactionType?: string;
     };
     let next: NearbyTarget | null = null;
+    let ringCell: [number, number] | null = null;
 
     const nearNpc = getNpcSchedules(gs).find(
       (n) =>
@@ -845,6 +975,7 @@ export class WorldScene extends Phaser.Scene {
     );
     if (nearNpc) {
       next = { kind: 'npc', id: nearNpc.characterId, label: `與 ${nearNpc.displayName} 對話` };
+      ringCell = nearNpc.cell;
     } else {
       const nearPortal = map.portals.find(
         (p) => Math.abs(p.cell[0] - pc) + Math.abs(p.cell[1] - pr) <= 2
@@ -855,6 +986,7 @@ export class WorldScene extends Phaser.Scene {
           id: nearPortal.to,
           label: `前往 ${ENRICHED_MAPS[nearPortal.to]?.labelZh ?? nearPortal.to}`
         };
+        ringCell = nearPortal.cell;
       } else {
         const nearProp = map.props.find((p) => {
           if (!p.interaction) return false;
@@ -867,8 +999,16 @@ export class WorldScene extends Phaser.Scene {
             label: map.interactionLabels[nearProp.interaction] ?? nearProp.id,
             interactionType: nearProp.interaction
           };
+          ringCell = nearProp.cell;
         }
       }
+    }
+
+    if (ringCell) {
+      const pt = isoToScreen(ringCell[0], ringCell[1]);
+      this.proximityRing.setPosition(pt.x, pt.y).setDepth(pt.y + 3).setVisible(true);
+    } else {
+      this.proximityRing.setVisible(false);
     }
 
     const prev = store.nearbyInteraction;

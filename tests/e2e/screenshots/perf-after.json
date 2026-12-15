@@ -1,0 +1,127 @@
+{
+  "capturedAtIso": "2026-12-15T07:18:09.273Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "overflowReport": [
+    {
+      "viewport": "360x740",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "390x844",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "844x390",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1280x720",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "1920x1080",
+      "horizontalOverflow": false
+    }
+  ],
+  "perfSamples": [
+    {
+      "tag": "bedroom_390x844",
+      "domContentLoadedMs": 1023,
+      "loadEventEndMs": 1034,
+      "frameCount": 60,
+      "avgFrameMs": 16.67,
+      "p95FrameMs": 16.8,
+      "fpsEstimate": 60,
+      "memory": {
+        "usedJSHeapSizeMB": 25.93,
+        "totalJSHeapSizeMB": 34.95
+      },
+      "textureCount": 4,
+      "worldDebug": {
+        "instanceId": "phaser_1797319072151_m0v9",
+        "mapId": "bedroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "textureCount": 4,
+        "cameraMode": "auto",
+        "effectiveCameraMode": "follow",
+        "zoom": 1.12,
+        "timePhase": "morning",
+        "colorMode": "light"
+      }
+    },
+    {
+      "tag": "bedroom_1280x720",
+      "domContentLoadedMs": 1023,
+      "loadEventEndMs": 1034,
+      "frameCount": 60,
+      "avgFrameMs": 21.66,
+      "p95FrameMs": 33.4,
+      "fpsEstimate": 46.2,
+      "memory": {
+        "usedJSHeapSizeMB": 27.8,
+        "totalJSHeapSizeMB": 40.95
+      },
+      "textureCount": 4,
+      "worldDebug": {
+        "instanceId": "phaser_1797319072151_m0v9",
+        "mapId": "bedroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "textureCount": 4,
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.08,
+        "timePhase": "morning",
+        "colorMode": "light"
+      }
+    },
+    {
+      "tag": "classroom_1280x720",
+      "domContentLoadedMs": 1023,
+      "loadEventEndMs": 1034,
+      "frameCount": 60,
+      "avgFrameMs": 24.44,
+      "p95FrameMs": 33.4,
+      "fpsEstimate": 40.9,
+      "memory": {
+        "usedJSHeapSizeMB": 34.74,
+        "totalJSHeapSizeMB": 44.52
+      },
+      "textureCount": 4,
+      "worldDebug": {
+        "instanceId": "phaser_1797319072151_m0v9",
+        "mapId": "classroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "textureCount": 4,
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.08,
+        "timePhase": "morning",
+        "colorMode": "light"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "externalRequests": []
+}

@@ -78,6 +78,7 @@ import {
 } from '@hsiabo/cloud-client';
 import { create } from 'zustand';
 import { soundEngine } from '../audio/soundEngine';
+import { localizeAutopilotSuggestion } from '../ui/hudLocalization';
 
 export type ModalId =
   | 'none'
@@ -103,6 +104,17 @@ export interface InteractionTarget {
   id: string;
   label: string;
   interactionType?: string;
+}
+
+export type CameraMode = 'auto' | 'follow' | 'overview';
+
+export interface ConfirmDialogRequest {
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  tone?: 'default' | 'danger';
+  onConfirm: () => void;
 }
 
 export interface ToastItem {
@@ -139,6 +151,10 @@ export interface GameStoreState {
   interactionTarget: InteractionTarget | null;
   nearbyInteraction: InteractionTarget | null;
   rightRailCollapsed: boolean;
+  cameraMode: CameraMode;
+  cameraZoomOffset: number;
+  cameraControlTick: number;
+  confirmDialog: ConfirmDialogRequest | null;
   toasts: ToastItem[];
 
   // Developer Mode & World Debug (hidden in standard play)
@@ -199,6 +215,11 @@ export interface GameStoreState {
   toggleModal: (modal: ModalId) => void;
   closeModal: () => void;
   toggleRightRail: () => void;
+  setCameraMode: (mode: CameraMode) => void;
+  nudgeCameraZoom: (delta: number) => void;
+  resetCameraView: () => void;
+  openConfirmDialog: (req: ConfirmDialogRequest) => void;
+  closeConfirmDialog: () => void;
   setInteractionTarget: (target: InteractionTarget | null) => void;
   setNearbyInteraction: (target: InteractionTarget | null) => void;
 
@@ -316,13 +337,13 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     if (result.ok) {
       soundEngine.playSuccess();
-      get().pushToast(result.message, 'success');
+      get().pushToast(localizeAutopilotSuggestion(result.message), 'success');
     } else {
       soundEngine.playError();
-      get().pushToast(result.message, 'warning');
+      get().pushToast(localizeAutopilotSuggestion(result.message), 'warning');
     }
     for (const n of result.notifications.slice(0, 3)) {
-      get().pushToast(n, 'info');
+      get().pushToast(localizeAutopilotSuggestion(n), 'info');
     }
     for (const achId of result.unlockedAchievements ?? []) {
       get().pushToast(`🏆 解鎖成就：${achId}`, 'success');
@@ -364,6 +385,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     interactionTarget: null,
     nearbyInteraction: null,
     rightRailCollapsed: false,
+    cameraMode: 'auto',
+    cameraZoomOffset: 0,
+    cameraControlTick: 0,
+    confirmDialog: null,
     toasts: [],
 
     developerMode:
@@ -749,6 +774,21 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
 
     toggleRightRail: () => set((s) => ({ rightRailCollapsed: !s.rightRailCollapsed })),
+    setCameraMode: (cameraMode) =>
+      set((s) => ({ cameraMode, cameraControlTick: s.cameraControlTick + 1 })),
+    nudgeCameraZoom: (delta) =>
+      set((s) => ({
+        cameraZoomOffset: Math.max(-0.45, Math.min(0.8, Number((s.cameraZoomOffset + delta).toFixed(2)))),
+        cameraControlTick: s.cameraControlTick + 1
+      })),
+    resetCameraView: () =>
+      set((s) => ({
+        cameraMode: 'auto',
+        cameraZoomOffset: 0,
+        cameraControlTick: s.cameraControlTick + 1
+      })),
+    openConfirmDialog: (confirmDialog) => set({ confirmDialog }),
+    closeConfirmDialog: () => set({ confirmDialog: null }),
     setInteractionTarget: (interactionTarget) => set({ interactionTarget }),
     setNearbyInteraction: (nearbyInteraction) => set({ nearbyInteraction }),
 

@@ -163,5 +163,39 @@ describe('Local Saves, Migration, Device Conflict & Social Preview (Acceptance #
     expect(validated.unlockedEndings).toEqual(['end.test']);
     expect(validated.settings.muted).toBe(true);
     expect(validated.settings.presentationThemeMode).toBe('follow_time');
+    expect(validated.settings.preferGreybox).toBe(false);
+    expect(validated.settings.preferGreyboxExplicit).toBe(false);
+  });
+
+  it('defaults preferGreybox to false, migrates untouched legacy true to false, and preserves explicit user greybox choice', () => {
+    const fresh = createDefaultAccountMeta('fresh_acc');
+    expect(fresh.settings.preferGreybox).toBe(false);
+    expect(fresh.settings.preferGreyboxExplicit).toBe(false);
+
+    // Untouched legacy v3.6A profile with preferGreybox: true (no preferGreyboxExplicit) -> migrates to production-first
+    const legacyUntouched = {
+      ...fresh,
+      settings: {
+        ...fresh.settings,
+        preferGreybox: true,
+        preferGreyboxExplicit: undefined
+      }
+    };
+    const migrated = validateAccountMeta(legacyUntouched);
+    expect(migrated.settings.preferGreybox).toBe(false);
+    expect(migrated.settings.preferGreyboxExplicit).toBe(false);
+
+    // Explicit user greybox preference (preferGreyboxExplicit: true, preferGreybox: true) -> preserved
+    const explicitGreybox = {
+      ...fresh,
+      settings: {
+        ...fresh.settings,
+        preferGreybox: true,
+        preferGreyboxExplicit: true
+      }
+    };
+    const preserved = validateAccountMeta(explicitGreybox);
+    expect(preserved.settings.preferGreybox).toBe(true);
+    expect(preserved.settings.preferGreyboxExplicit).toBe(true);
   });
 });

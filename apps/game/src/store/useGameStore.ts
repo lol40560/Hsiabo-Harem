@@ -1186,6 +1186,15 @@ if (typeof window !== 'undefined') {
   win.__HSIABO_APPLY_ASSET_PACK__ = (pack: AssetPackManifest | null) => {
     useGameStore.getState().applyProductionPack(pack);
   };
+  win.__HSIABO_SET_DEV_MODE__ = (enabled: boolean) => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('hsiabo_dev_mode', enabled ? 'true' : 'false');
+    }
+    useGameStore.setState({
+      developerMode: enabled,
+      showWorldDebug: enabled ? useGameStore.getState().showWorldDebug : false
+    });
+  };
   win.__HSIABO_AUDIO_TELEMETRY__ = () => soundEngine.getTelemetry();
   win.__HSIABO_ASSET_TELEMETRY__ = () => ({
     productionPackEntries: Object.keys(useGameStore.getState().productionPack?.entries ?? {}).length,

@@ -509,7 +509,12 @@ export function MenuModal() {
                     type="checkbox"
                     data-testid="toggle-prefer-greybox"
                     checked={accountMeta.settings.preferGreybox}
-                    onChange={(e) => void updateSettings({ preferGreybox: e.target.checked })}
+                    onChange={(e) =>
+                    void updateSettings({
+                      preferGreybox: e.target.checked,
+                      preferGreyboxExplicit: true
+                    })
+                  }
                   />
                 </label>
               </>

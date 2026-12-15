@@ -64,12 +64,33 @@ Baseline v3.5 ([`perf-v35.json`](tests/e2e/screenshots-v35/perf-v35.json)) vs. v
   - `node tests/e2e/capture-v36b-real-pilot.mjs`: PASS (all `8` real-art screenshot categories in [`tests/e2e/screenshots-v36b-pilot/`](tests/e2e/screenshots-v36b-pilot/), `0px` VN drift, `preferGreybox` revert verified, `0` errors)
 - **Pilot & Contract Reports**: [`REAL_ASSET_PILOT_REPORT.md`](REAL_ASSET_PILOT_REPORT.md) & [`SPECIAL_ANIMATION_CONTRACT.md`](SPECIAL_ANIMATION_CONTRACT.md) (52-frame canonical `se` contract pending owner approval before Muse generation).
 
+## v3.6B Visible Production Art Integration (`412` Verified Entries, Production-First Default)
+- **Production-First Rendering**: `preferGreybox` defaults to `false` for all new profiles ([`createDefaultAccountMeta`](packages/game-core/src/activities.ts)), untouched legacy profiles migrate to `preferGreybox: false` while explicit user greybox choices (`preferGreyboxExplicit: true`) are preserved ([`validateAccountMeta`](packages/game-core/src/save.ts)), and [`WorldScene.ts`](apps/game/src/world/WorldScene.ts) rebuilds `npcContainers` cleanly when toggling `preferGreybox`.
+- **Full Available Overlay (`assets/production-pack.json`, `packVersion: 3.6b-visible-art`)**: Imported **412** verified `Muse_Baseline_174` entries (`388` newly encoded + `24` pilot idempotent; Pass 3 idempotency `0` encoded / `412` skipped; `0` rejected / `0` incomplete sequences; `15` unmatched extras preserved untouched; `738` unproduced registry keys on fallback; `508` runtime WebPs in gitignored `assets/runtime/`, `0` empty files).
+  - **VN Portraits (`76`)**: All 8 principals (`hsiabo` `13`, `qvb` `9`, `big_c` `9`, `big_a` `9`, `gia` `9`, `jj` `9`, `big_j` `9`, `melody` `9`).
+  - **Backgrounds & POV (`20`)**: `4` direct VN (`bedroom_morning`, `bedroom_night`, `classroom_morning`, `classroom_sunset`), `14` semantic aliases via [`config/muse-asset-aliases.json`](config/muse-asset-aliases.json), and `2` POV (`classroom_forward`, `classroom_target`).
+  - **Rizz Minigame (`18`)**: Complete 6-frame turning sets for `qvb`, `big_c`, and `big_a`.
+  - **Standard Chibi Sequences (`298` frames / `60` complete sequences)**: Full 4-dir sets for `hsiabo`, `qvb`, `big_c`, `big_a`, `gia`, `jj`; partial complete sets for `big_j` (`34`: `se`/`sw`/`ne` + `nw` idle), `melody` (`20`: `se`/`sw`), and `npc_male_gray` (`4`: `se` idle).
+- **Real Optimization Totals**: `539,838,266 B` source → `21,207,364 B` desktop WebP (`96.07%` reduction) & `13,667,116 B` mobile WebP.
+- **Visual Quality Fixes**: Eliminated dimmed non-speaker ghosting (`opacity: 1; filter: brightness(0.66) saturate(0.82)`) and fixed `844×390` landscape VN portrait head clipping in [`global.css`](apps/game/src/ui/styles/global.css); improved circular avatar head framing (`objectPosition: '50% 14%'`) in [`VNOverlay.tsx`](apps/game/src/ui/vn/VNOverlay.tsx) and [`PhoneOS.tsx`](apps/game/src/ui/phone/PhoneOS.tsx).
+- **Verified Commands & Results (Post-Final Edit)**:
+  - `Muse_Baseline_174` SHA-256 verification: PASS (`427/427` OK, `0` failed)
+  - `python3 tools/validate_handoff.py`: PASS (`0` errors)
+  - `pnpm run validate:content`: PASS (`1,000` scenes, `1,150` keys, `0` errors)
+  - `pnpm run typecheck`: PASS (`4/4` projects)
+  - `pnpm run build`: PASS (`508` runtime WebPs in `apps/game/dist/assets/runtime`; `0` private/raw source directories)
+  - `pnpm run test`: PASS (`8/8` files, `47/47` tests)
+  - `npx tsx scripts/run-balance-sim.ts`: PASS (`45` runs, `0` `invErr`, `0` `impBlk`)
+  - `pnpm run test:e2e`: PASS (`7` viewports, `0` errors on `http://127.0.0.1:4173`)
+  - `node scripts/capture-ui-ux-art-review.mjs`: PASS (`24` desktop, `11` mobile, `11` character, `12` before/after PNGs + `4` contact sheets, `0` console/page/HTTP errors)
+- **Full Integration & Screenshot Review Package**: [`V36B_VISIBLE_ART_INTEGRATION_REPORT.md`](V36B_VISIBLE_ART_INTEGRATION_REPORT.md), `/Users/quentinchih/Documents/HSIABO_PRODUCTION/09_DEVELOPMENT_REPORTS/v3.6B/UI_UX_ART_REVIEW/`, and `/Users/quentinchih/Documents/HSIABO_PRODUCTION/09_DEVELOPMENT_REPORTS/v3.6B/HSIABO_UI_UX_ART_REVIEW.zip`.
+
 ## Live Local Preview URL
 - `http://127.0.0.1:4173/` (Landing shell)
 - `http://127.0.0.1:4173/play` (Game entry / Invite & Main Menu / World)
 
 ## Known Limitations & Remaining Release Gates
-- **Asset & Audio Gates**: `24` representative Muse entries are active in the pilot overlay (`preferGreybox` defaults to `true` for standard players until toggled off); remaining `150` approved `Muse_Baseline_174` entries, `75` unproduced manifest entries, `UI_ASSET_GAP_MANIFEST.json` (v1.2.0) items, `SPECIAL_ANIMATION_CONTRACT.md` (52 frames pending owner approval), and unapproved audio (`58` SFX conflicts / `BGM`) remain deferred pending separate authorization.
+- **Unproduced Visual Scope (Not Full `v3.6C`)**: `738` of `1,150` registry keys remain on greybox/placeholder fallback until future Muse deliveries: `ui/title.webp` (`title_key_art`), `amusement_park_day.webp`, `mun_committee_day.webp`, `102` standard chibi frames (`big_j/nw/walk`, `melody/ne+nw`, `npc_male_gray` remaining, `npc_female_gray`), `9` Hsiabo special animations (`SPECIAL_ANIMATION_CONTRACT.md` pending approval), `24` isometric props, `12` isometric scene concepts / `24` world maps, `307` milestone CGs, and `118` memory items. Audio (`58` SFX conflicts / `BGM`) also remains excluded.
 - **Balance & Content Notes**: `config/gameplay.json` initial starting values remain unchanged; vocabulary semantic review pending (`189` eligible words; `7` excluded); local preview providers remain used for auth/invite/sync/social until live Supabase/OAuth/RLS & Tauri packaging.
 
 ## Milestone Tracker
@@ -86,4 +107,5 @@ Baseline v3.5 ([`perf-v35.json`](tests/e2e/screenshots-v35/perf-v35.json)) vs. v
 - [x] Milestone v3.5 Project Sakura Game Experience Overhaul: VN, World HUD, Student Planner, Character Bond Journal, Collection Journal & 20-Cubby Shelf, Illustrated Region Maps, Hsiabo Phone OS, 5 Minigames, Save/Load, Wallet Passbook & Production Branding Slots.
 - [x] Milestone v3.6A Production Asset Integration Readiness: Import pipeline, optimization spec & benchmarks, map topology & audio contracts, texture cache LRU, responsive `AssetResolver`, and isolated synthetic browser pilot.
 - [x] Milestone v3.6B-pilot Limited Real Production Art Pilot (24 Files): Real-art pilot overlay, importer validation hardening, QVB Rizz `turn_04` visual interpolation, special-animation contract, and full regression verification.
-- [ ] Milestone v3.6B Final Muse Asset Integration & Release Gate (Requires separate authorization and owner-approved Muse assets/audio)
+- [x] Milestone v3.6B Visible Production Art Integration (`412` Entries): Production-first defaults, full VN & Rizz sets, 14 BG aliases, 60 complete chibi sequences, CSS visual fixes, and standalone UI/UX & Art Review pack.
+- [ ] Milestone v3.6C Full Asset Completion & Release Gate (Special animations, iso props/environments, CGs, memories, title key art, remaining NPC chibis, and audio pending future authorization)

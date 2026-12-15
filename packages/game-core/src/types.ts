@@ -346,6 +346,7 @@ export interface AccountMeta {
     accessibleRizz: boolean;
     untimedVocab: boolean;
     preferGreybox: boolean;
+    preferGreyboxExplicit?: boolean;
     autoSaveEnabled: boolean;
     presentationThemeMode?: PresentationThemeMode;
   };

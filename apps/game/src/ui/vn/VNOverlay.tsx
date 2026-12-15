@@ -293,7 +293,7 @@ export function VNOverlay() {
                 <AssetImage
                   logicalKey={`characters/${scene.character}/vn/neutral.png`}
                   alt={scene.title}
-                  style={{ width: 32, height: 32, borderRadius: 99, objectFit: 'cover', background: 'rgba(255,247,236,0.1)' }}
+                  style={{ width: 32, height: 32, borderRadius: 99, objectFit: 'cover', objectPosition: '50% 14%', background: 'rgba(255,247,236,0.1)' }}
                 />
               )}
               <div>
@@ -350,6 +350,7 @@ export function VNOverlay() {
                           height: 28,
                           borderRadius: 99,
                           objectFit: 'cover',
+                          objectPosition: '50% 14%',
                           background: 'rgba(255,247,236,0.14)',
                           flexShrink: 0
                         }}

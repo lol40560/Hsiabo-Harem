@@ -230,7 +230,7 @@ export function PhoneOS() {
                     <AssetImage
                       logicalKey={`characters/${charId}/vn/neutral.png`}
                       alt={th.title}
-                      style={{ width: 18, height: 18, borderRadius: 99, objectFit: 'cover' }}
+                      style={{ width: 18, height: 18, borderRadius: 99, objectFit: 'cover', objectPosition: '50% 14%' }}
                     />
                   )}
                   <span>
@@ -299,6 +299,7 @@ export function PhoneOS() {
                                   height: 24,
                                   borderRadius: 99,
                                   objectFit: 'cover',
+                                  objectPosition: '50% 14%',
                                   background: 'rgba(255,247,236,0.14)',
                                   flexShrink: 0
                                 }}

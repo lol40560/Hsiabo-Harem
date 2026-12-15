@@ -1551,6 +1551,7 @@
 .vn-stage {
   position: relative;
   flex: 1;
+  min-height: 0;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -1777,9 +1778,9 @@
 }
 
 .vn-portrait-card.dimmed {
-  opacity: 0.72;
+  opacity: 1;
   transform: translateX(-50%) scale(0.96);
-  filter: brightness(0.84) saturate(0.88);
+  filter: brightness(0.66) saturate(0.82);
   z-index: 2;
 }
 
@@ -3442,5 +3443,36 @@
   }
   .phone-app-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-height: 540px) {
+  .vn-top-controls {
+    top: calc(8px + var(--safe-top));
+  }
+  .vn-ctrl-btn span {
+    display: none;
+  }
+  .vn-portraits {
+    height: clamp(160px, 56dvh, 240px);
+  }
+  .vn-portrait-img {
+    height: clamp(150px, 53dvh, 230px);
+    max-width: 34vw;
+  }
+  .vn-portrait-card.active-speaker {
+    transform: translateX(-50%) translateY(-2px) scale(1.01);
+  }
+  .vn-textbox-wrap {
+    padding: 4px calc(16px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left));
+  }
+  .vn-textbox {
+    min-height: 84px;
+    max-height: 36dvh;
+    padding: 14px 14px 10px;
+  }
+  .vn-dialogue-text {
+    font-size: 14.5px;
+    line-height: 1.5;
   }
 }

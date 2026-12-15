@@ -49,12 +49,12 @@ describe('v3.6A Asset Integration Readiness', () => {
     expect(basePortrait.mimeType).toBe('image/svg+xml');
     expect(basePortrait.variantTier).toBe('placeholder');
 
-    // Unimported keys in partial pilot DEFAULT_PRODUCTION_PACK also fall back cleanly to greybox SVGs
+    // Unimported keys (e.g. unproduced world/props/bed.png) in DEFAULT_PRODUCTION_PACK fall back cleanly to greybox SVGs
     const resolver = new AssetResolver(ASSET_REGISTRY, './', DEFAULT_PRODUCTION_PACK);
-    const unimportedPortrait = resolver.resolve('characters/qvb/vn/neutral.png');
-    expect(unimportedPortrait.isApproved).toBe(false);
-    expect(unimportedPortrait.mimeType).toBe('image/svg+xml');
-    expect(unimportedPortrait.variantTier).toBe('placeholder');
+    const unimportedProp = resolver.resolve('world/props/bed.png');
+    expect(unimportedProp.isApproved).toBe(false);
+    expect(unimportedProp.mimeType).toBe('image/svg+xml');
+    expect(unimportedProp.variantTier).toBe('placeholder');
 
     // UI slots return null without adding missing diagnostics when deferred
     expect(resolver.resolveUiSlot('ui/brand/logo_primary.png')).toBeNull();
@@ -349,6 +349,7 @@ describe('v3.6A Asset Integration Readiness', () => {
     expect(reasonsText).toContain('painted_checkerboard_detected_no_real_alpha');
     expect(reasonsText).toContain('chibi_foot_anchor_out_of_tolerance');
     expect(reasonsText).toContain('duplicate_source_files_for_logical_key');
+    expect(reasonsText).toContain('incomplete_animation_sequence');
     expect(negReport.summary.duplicateConflictsCount).toBe(1);
     expect(negReport.summary.incompleteSequenceCount).toBe(1); // walk_00..01 incomplete (missing 02..05); idle_00 was rejected on foot anchor
     expect(ASSET_PIPELINE_SPEC.kinds.portrait.maxExpressionDriftPx).toBe(4);

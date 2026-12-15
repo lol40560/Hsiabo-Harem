@@ -533,7 +533,7 @@ export class WorldScene extends Phaser.Scene {
       this.currentCameraKey = cameraKey;
       this.activeSceneTextureKeys.clear();
       this.rebuildMapVisuals(activeMap, theme);
-      this.syncNpcs();
+      this.syncNpcs(forceRebuild || assetChanged);
       this.preloadPlayerFacingSequence();
       const isMobile = this.getViewportTier() === 'mobile';
       const keepKeys = new Set(this.activeSceneTextureKeys);
@@ -883,9 +883,15 @@ export class WorldScene extends Phaser.Scene {
     this.applyCameraMode();
   }
 
-  private syncNpcs(): void {
+  private syncNpcs(forceRefresh = false): void {
     const gs = useGameStore.getState().gameState;
     if (!gs) return;
+    if (forceRefresh) {
+      for (const cont of this.npcContainers.values()) {
+        cont.destroy();
+      }
+      this.npcContainers.clear();
+    }
     const npcs = getNpcSchedules(gs).filter((n) => n.mapId === this.currentMapId && n.cell);
     const activeIds = new Set(npcs.map((n) => n.characterId));
 

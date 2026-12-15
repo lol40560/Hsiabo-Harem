@@ -116,7 +116,8 @@ export function createDefaultAccountMeta(accountId = 'local_guest'): AccountMeta
       textSpeed: 'normal',
       accessibleRizz: false,
       untimedVocab: false,
-      preferGreybox: true,
+      preferGreybox: false,
+      preferGreyboxExplicit: false,
       autoSaveEnabled: true,
       presentationThemeMode: 'follow_time'
     }

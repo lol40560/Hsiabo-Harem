@@ -1,0 +1,16 @@
+{
+  "backgrounds/vn/arcade.webp": "backgrounds/vn/arcade_day.webp",
+  "backgrounds/vn/cafe.webp": "backgrounds/vn/cafe_day.webp",
+  "backgrounds/vn/cafeteria.webp": "backgrounds/vn/school_cafeteria_day.webp",
+  "backgrounds/vn/cinema_lobby.webp": "backgrounds/vn/cinema_lobby_day.webp",
+  "backgrounds/vn/corridor.webp": "backgrounds/vn/school_corridor_day.webp",
+  "backgrounds/vn/dream.webp": "backgrounds/vn/dream_environment_night.webp",
+  "backgrounds/vn/japanese_riverside.webp": "backgrounds/vn/japan_riverside_sunset.webp",
+  "backgrounds/vn/japanese_train_station.webp": "backgrounds/vn/japan_station_day.webp",
+  "backgrounds/vn/library.webp": "backgrounds/vn/school_library_day.webp",
+  "backgrounds/vn/park.webp": "backgrounds/vn/park_day.webp",
+  "backgrounds/vn/restaurant.webp": "backgrounds/vn/restaurant_day.webp",
+  "backgrounds/vn/school_entrance.webp": "backgrounds/vn/school_entrance_day.webp",
+  "backgrounds/vn/vex_lab.webp": "backgrounds/vn/vex_lab_day.webp",
+  "backgrounds/vn/vex_venue.webp": "backgrounds/vn/vex_venue_day.webp"
+}

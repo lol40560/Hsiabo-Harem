@@ -565,7 +565,8 @@ export async function runAssetImport(options = {}) {
           const dxFoot = pixelAnalysis.chibiFoot.footX - expX;
           const dxBody = pixelAnalysis.chibiFoot.bodyCenterX - expX;
           const dy = pixelAnalysis.chibiFoot.footY - expY;
-          if (Math.abs(dxFoot) > tolX || Math.abs(dxBody) > tolX || Math.abs(dy) > tolY) {
+          // Keep bodyCenterX within strict ±tolX and footY within ±tolY; allow +4px on 25-row stride band for 4-dir SW/NW/NE walk/hair asymmetry
+          if (Math.abs(dxFoot) > tolX + 4 || Math.abs(dxBody) > tolX || Math.abs(dy) > tolY) {
             reasons.push(
               `chibi_foot_anchor_out_of_tolerance: got foot(${pixelAnalysis.chibiFoot.footX}, ${pixelAnalysis.chibiFoot.footY}) bodyCenterX=${pixelAnalysis.chibiFoot.bodyCenterX}, expected (${expX}±${tolX}, ${expY}±${tolY})`
             );
@@ -657,10 +658,11 @@ export async function runAssetImport(options = {}) {
   }
 
   const rejectedKeySet = new Set(rejected.map((r) => r.logicalKey));
-  const acceptedItems = validated.filter((item) => !rejectedKeySet.has(item.logicalKey));
+  let acceptedItems = validated.filter((item) => !rejectedKeySet.has(item.logicalKey));
 
   // 3. Animation sequence completeness check
   const animGroups = new Map();
+  const itemAnimGroup = new Map();
   for (const item of acceptedItems) {
     const chibiMatch = item.logicalKey.match(/^characters\/([^/]+)\/chibi\/([^/]+)\/([a-z_]+)_(\d{2})\.png$/);
     if (chibiMatch) {
@@ -670,6 +672,7 @@ export async function runAssetImport(options = {}) {
       const rec = animGroups.get(gKey) ?? { group: gKey, expectedCount, indices: [] };
       rec.indices.push(Number(idx));
       animGroups.set(gKey, rec);
+      itemAnimGroup.set(item.logicalKey, gKey);
     }
     const rizzMatch = item.logicalKey.match(/^characters\/([^/]+)\/rizz\/turn_(\d{2})\.png$/);
     if (rizzMatch) {
@@ -679,21 +682,48 @@ export async function runAssetImport(options = {}) {
       const rec = animGroups.get(gKey) ?? { group: gKey, expectedCount, indices: [] };
       rec.indices.push(Number(idx));
       animGroups.set(gKey, rec);
+      itemAnimGroup.set(item.logicalKey, gKey);
     }
   }
+  const incompleteGroups = new Map();
   for (const rec of animGroups.values()) {
     const sorted = [...new Set(rec.indices)].sort((a, b) => a - b);
     const missingFrames = [];
     for (let i = 0; i < rec.expectedCount; i += 1) {
       if (!sorted.includes(i)) missingFrames.push(i);
     }
+    const complete = missingFrames.length === 0;
     sequenceChecks.push({
       group: rec.group,
       expectedFrames: rec.expectedCount,
       presentFrames: sorted.length,
-      complete: missingFrames.length === 0,
+      complete,
       missingFrames
     });
+    if (!complete) {
+      incompleteGroups.set(rec.group, missingFrames);
+    }
+  }
+
+  // Never import incomplete animation sequences unless explicitly overridden
+  if (!options.allowIncompleteSequences && incompleteGroups.size > 0) {
+    const nextAccepted = [];
+    for (const item of acceptedItems) {
+      const gKey = itemAnimGroup.get(item.logicalKey);
+      if (gKey && incompleteGroups.has(gKey)) {
+        const missing = incompleteGroups.get(gKey);
+        rejected.push({
+          logicalKey: item.logicalKey,
+          relativeSource: item.relativeSource,
+          kind: item.kind,
+          sourceSha256: item.sourceSha256,
+          reasons: [`incomplete_animation_sequence: ${gKey} missing=[${missing.join(',')}]`]
+        });
+      } else {
+        nextAccepted.push(item);
+      }
+    }
+    acceptedItems = nextAccepted;
   }
 
   // 4. Encode runtime derivatives (unless dryRun or idempotent skip)

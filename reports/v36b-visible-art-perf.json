@@ -1,0 +1,235 @@
+{
+  "milestone": "v3.6B — Visible Production Art Integration",
+  "timestamp": "2026-12-15T15:26:43.381Z",
+  "landingApproved": {
+    "total": 9,
+    "approved": 8,
+    "hsiaboSrc": "./assets/runtime/characters/hsiabo/vn/smile.desktop.webp"
+  },
+  "perfSamples": [
+    {
+      "label": "bedroom_1440x900",
+      "avgFrameMs": 87.1,
+      "p95FrameMs": 83.3,
+      "estimatedFps": 11.5,
+      "loadEventEndMs": 1152,
+      "jsHeapUsedMb": 29.28,
+      "totalTransferBytes": 6889277,
+      "totalEncodedBytes": 6881477,
+      "worldDebug": {
+        "instanceId": "phaser_1797348137865_e3t1",
+        "mapId": "bedroom",
+        "playerCell": [
+          1,
+          10
+        ],
+        "facing": "se",
+        "playerAnchor": [
+          0.5,
+          0.875
+        ],
+        "playerAnimState": "idle_03",
+        "isMoving": false,
+        "textureCount": 10,
+        "estimatedDecodedTextureBytes": 2621440,
+        "estimatedDecodedTextureMb": 2.5,
+        "cacheHits": 181,
+        "cacheMisses": 10,
+        "evictions": 0,
+        "lastSceneTransitionMs": 31.3,
+        "viewportTier": "desktop",
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.32,
+        "timePhase": "morning",
+        "colorMode": "light"
+      },
+      "assetTelemetry": {
+        "productionPackEntries": 412,
+        "phaserTextureStats": {
+          "count": 10,
+          "loadedKeys": [
+            "asset::characters/hsiabo/chibi/se/idle_00.png::./assets/runtime/characters/hsiabo/chibi/se/idle_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_01.png::./assets/runtime/characters/hsiabo/chibi/se/idle_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_02.png::./assets/runtime/characters/hsiabo/chibi/se/idle_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_03.png::./assets/runtime/characters/hsiabo/chibi/se/idle_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_00.png::./assets/runtime/characters/hsiabo/chibi/se/walk_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_02.png::./assets/runtime/characters/hsiabo/chibi/se/walk_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_03.png::./assets/runtime/characters/hsiabo/chibi/se/walk_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_01.png::./assets/runtime/characters/hsiabo/chibi/se/walk_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_04.png::./assets/runtime/characters/hsiabo/chibi/se/walk_04.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_05.png::./assets/runtime/characters/hsiabo/chibi/se/walk_05.desktop.webp"
+          ],
+          "estimatedDecodedBytes": 2621440,
+          "estimatedDecodedMb": 2.5,
+          "cacheHits": 181,
+          "cacheMisses": 10,
+          "evictions": 0,
+          "failedLoads": 0
+        },
+        "missingDiagnostics": []
+      }
+    },
+    {
+      "label": "classroom_1440x900",
+      "avgFrameMs": 80.87,
+      "p95FrameMs": 116.7,
+      "estimatedFps": 12.4,
+      "loadEventEndMs": 1152,
+      "jsHeapUsedMb": 35.41,
+      "totalTransferBytes": 7819337,
+      "totalEncodedBytes": 7799537,
+      "worldDebug": {
+        "instanceId": "phaser_1797348137865_e3t1",
+        "mapId": "classroom",
+        "playerCell": [
+          1,
+          3
+        ],
+        "facing": "ne",
+        "playerAnchor": [
+          0.5,
+          0.875
+        ],
+        "playerAnimState": "idle_02",
+        "isMoving": false,
+        "textureCount": 24,
+        "estimatedDecodedTextureBytes": 6291456,
+        "estimatedDecodedTextureMb": 6,
+        "cacheHits": 609,
+        "cacheMisses": 44,
+        "evictions": 20,
+        "lastSceneTransitionMs": 4.9,
+        "viewportTier": "desktop",
+        "cameraMode": "auto",
+        "effectiveCameraMode": "overview",
+        "zoom": 1.32,
+        "timePhase": "morning",
+        "colorMode": "light"
+      },
+      "assetTelemetry": {
+        "productionPackEntries": 412,
+        "phaserTextureStats": {
+          "count": 24,
+          "loadedKeys": [
+            "asset::characters/hsiabo/chibi/se/idle_00.png::./assets/runtime/characters/hsiabo/chibi/se/idle_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_01.png::./assets/runtime/characters/hsiabo/chibi/se/idle_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_02.png::./assets/runtime/characters/hsiabo/chibi/se/idle_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_03.png::./assets/runtime/characters/hsiabo/chibi/se/idle_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_00.png::./assets/runtime/characters/hsiabo/chibi/se/walk_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_02.png::./assets/runtime/characters/hsiabo/chibi/se/walk_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_03.png::./assets/runtime/characters/hsiabo/chibi/se/walk_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_01.png::./assets/runtime/characters/hsiabo/chibi/se/walk_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_04.png::./assets/runtime/characters/hsiabo/chibi/se/walk_04.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_05.png::./assets/runtime/characters/hsiabo/chibi/se/walk_05.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_00.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_01.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_02.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_03.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_00.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_01.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_02.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_03.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_04.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_04.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_05.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_05.desktop.webp",
+            "asset::characters/qvb/chibi/se/idle_00.png::./assets/runtime/characters/qvb/chibi/se/idle_00.desktop.webp",
+            "asset::characters/big_a/chibi/se/idle_00.png::./assets/runtime/characters/big_a/chibi/se/idle_00.desktop.webp",
+            "asset::characters/big_c/chibi/se/idle_00.png::./assets/runtime/characters/big_c/chibi/se/idle_00.desktop.webp",
+            "asset::characters/npc_male_gray/chibi/se/idle_00.png::./assets/runtime/characters/npc_male_gray/chibi/se/idle_00.desktop.webp"
+          ],
+          "estimatedDecodedBytes": 6291456,
+          "estimatedDecodedMb": 6,
+          "cacheHits": 609,
+          "cacheMisses": 44,
+          "evictions": 20,
+          "failedLoads": 0
+        },
+        "missingDiagnostics": []
+      }
+    },
+    {
+      "label": "classroom_390x844",
+      "avgFrameMs": 91.42,
+      "p95FrameMs": 133.3,
+      "estimatedFps": 10.9,
+      "loadEventEndMs": 1152,
+      "jsHeapUsedMb": 34.44,
+      "totalTransferBytes": 15059249,
+      "totalEncodedBytes": 15004949,
+      "worldDebug": {
+        "instanceId": "phaser_1797348137865_e3t1",
+        "mapId": "classroom",
+        "playerCell": [
+          1,
+          3
+        ],
+        "facing": "ne",
+        "playerAnchor": [
+          0.5,
+          0.875
+        ],
+        "playerAnimState": "idle_01",
+        "isMoving": false,
+        "textureCount": 24,
+        "estimatedDecodedTextureBytes": 6291456,
+        "estimatedDecodedTextureMb": 6,
+        "cacheHits": 2292,
+        "cacheMisses": 100,
+        "evictions": 76,
+        "lastSceneTransitionMs": 5.6,
+        "viewportTier": "mobile",
+        "cameraMode": "auto",
+        "effectiveCameraMode": "follow",
+        "zoom": 1.12,
+        "timePhase": "morning",
+        "colorMode": "light"
+      },
+      "assetTelemetry": {
+        "productionPackEntries": 412,
+        "phaserTextureStats": {
+          "count": 24,
+          "loadedKeys": [
+            "asset::characters/hsiabo/chibi/se/idle_00.png::./assets/runtime/characters/hsiabo/chibi/se/idle_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_01.png::./assets/runtime/characters/hsiabo/chibi/se/idle_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_02.png::./assets/runtime/characters/hsiabo/chibi/se/idle_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/idle_03.png::./assets/runtime/characters/hsiabo/chibi/se/idle_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_00.png::./assets/runtime/characters/hsiabo/chibi/se/walk_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_02.png::./assets/runtime/characters/hsiabo/chibi/se/walk_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_03.png::./assets/runtime/characters/hsiabo/chibi/se/walk_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_01.png::./assets/runtime/characters/hsiabo/chibi/se/walk_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_04.png::./assets/runtime/characters/hsiabo/chibi/se/walk_04.desktop.webp",
+            "asset::characters/hsiabo/chibi/se/walk_05.png::./assets/runtime/characters/hsiabo/chibi/se/walk_05.desktop.webp",
+            "asset::characters/qvb/chibi/se/idle_00.png::./assets/runtime/characters/qvb/chibi/se/idle_00.desktop.webp",
+            "asset::characters/big_c/chibi/se/idle_00.png::./assets/runtime/characters/big_c/chibi/se/idle_00.desktop.webp",
+            "asset::characters/big_a/chibi/se/idle_00.png::./assets/runtime/characters/big_a/chibi/se/idle_00.desktop.webp",
+            "asset::characters/npc_male_gray/chibi/se/idle_00.png::./assets/runtime/characters/npc_male_gray/chibi/se/idle_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_00.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_01.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_02.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/idle_03.png::./assets/runtime/characters/hsiabo/chibi/ne/idle_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_00.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_00.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_01.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_01.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_03.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_03.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_02.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_02.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_05.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_05.desktop.webp",
+            "asset::characters/hsiabo/chibi/ne/walk_04.png::./assets/runtime/characters/hsiabo/chibi/ne/walk_04.desktop.webp"
+          ],
+          "estimatedDecodedBytes": 6291456,
+          "estimatedDecodedMb": 6,
+          "cacheHits": 2292,
+          "cacheMisses": 100,
+          "evictions": 76,
+          "failedLoads": 0
+        },
+        "missingDiagnostics": [
+          "cg/exp3.mixed.001.webp"
+        ]
+      }
+    }
+  ],
+  "runtimeHealth": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedResponses": []
+  }
+}

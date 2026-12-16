@@ -242,6 +242,17 @@ export function VNOverlay() {
     return [...seen.values()];
   }, [scene, active?.nodeId]);
 
+  // B12: Ensure opening line 0 is never missing from backlog even on legacy saves (kept above early return)
+  const backlogHistory = useMemo(() => {
+    if (!active) return [];
+    if (active.history.length > 0) return active.history;
+    if (scene && node?.type === 'line') {
+      const sp = CHARACTER_BY_ID[node.speaker]?.displayName ?? node.speaker;
+      return [{ speaker: sp, text: fullText }];
+    }
+    return [];
+  }, [active, scene, node, fullText]);
+
   if (!gameState || !active || !scene || !node) return null;
 
   const presentationThemeMode = accountMeta.settings.presentationThemeMode ?? 'follow_time';
@@ -291,16 +302,6 @@ export function VNOverlay() {
   const cgKey = `cg/${scene.id}.webp`;
   const cgAsset = useGameStore.getState().resolveAsset(cgKey);
   const showCg = scene.category === 'endings' && Boolean(cgAsset.isApproved || (developerMode && ASSET_REGISTRY.entries[cgKey]));
-
-  // B12: Ensure opening line 0 is never missing from backlog even on legacy saves
-  const backlogHistory = useMemo(() => {
-    if (active.history.length > 0) return active.history;
-    if (scene && node?.type === 'line') {
-      const sp = CHARACTER_BY_ID[node.speaker]?.displayName ?? node.speaker;
-      return [{ speaker: sp, text: fullText }];
-    }
-    return [];
-  }, [active.history, scene, node, fullText]);
 
   // ==================== PHONE-MODE CONVERSATION OVERLAY ====================
   if (isPhoneMode) {

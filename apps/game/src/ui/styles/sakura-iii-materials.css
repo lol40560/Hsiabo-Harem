@@ -1,0 +1,116 @@
+/* ======================== PROJECT SAKURA III — MATERIAL & SURFACE SYSTEM ======================== */
+/* Distinct materials for Phone OS, Personal Diary, Fictional Computer OS, and Galgame Stage */
+
+/* Shared subtle inline SVG paper grain (zero network fetch) */
+:root {
+  --s3-paper-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.15  0 0 0 0 0.22  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
+  --s3-sakura-petal-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23E5A9BD' fill-opacity='0.16'%3E%3Cpath d='M36 28c7-6 18-3 20 5-7 6-16 6-20-5z'/%3E%3Cpath d='M168 54c8-4 17 2 16 10-8 4-16 0-16-10z'/%3E%3Cpath d='M92 156c6-7 17-5 19 3-6 7-15 7-19-3z'/%3E%3Cpath d='M188 182c7-5 16 0 15 8-7 5-15 1-15-8z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 1. PHONE OS MATERIAL: anodized plum bezel, soft glass cards, sakura bokeh */
+[data-material='phone-os'] {
+  font-family: var(--font-sans);
+  color: var(--brand-ivory);
+}
+
+.s3-phone-wall-morning {
+  background:
+    var(--s3-sakura-petal-svg),
+    radial-gradient(circle at 82% 14%, rgba(232, 198, 91, 0.28), transparent 44%),
+    radial-gradient(circle at 18% 72%, rgba(229, 169, 189, 0.34), transparent 54%),
+    linear-gradient(170deg, #3c3658 0%, #584c77 45%, #372f4c 100%);
+}
+
+.s3-phone-wall-afternoon {
+  background:
+    var(--s3-sakura-petal-svg),
+    radial-gradient(circle at 22% 16%, rgba(157, 188, 216, 0.38), transparent 50%),
+    radial-gradient(circle at 85% 78%, rgba(229, 169, 189, 0.26), transparent 52%),
+    linear-gradient(170deg, #313b5a 0%, #44587b 48%, #2b314a 100%);
+}
+
+.s3-phone-wall-dusk {
+  background:
+    var(--s3-sakura-petal-svg),
+    radial-gradient(circle at 74% 18%, rgba(229, 169, 189, 0.36), transparent 48%),
+    radial-gradient(circle at 24% 82%, rgba(232, 198, 91, 0.22), transparent 52%),
+    linear-gradient(170deg, #3a2741 0%, #56364f 48%, #261d34 100%);
+}
+
+.s3-phone-wall-night {
+  background:
+    var(--s3-sakura-petal-svg),
+    radial-gradient(circle at 78% 15%, rgba(181, 163, 209, 0.24), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(157, 188, 216, 0.16), transparent 50%),
+    linear-gradient(175deg, #1b1828 0%, #26213b 52%, #171423 100%);
+}
+
+/* 2. PERSONAL DIARY PAPER MATERIAL: tactile ivory techo spread & ruled ink */
+[data-material='diary-paper'] {
+  background-color: var(--s3-diary-paper-bg);
+  background-image:
+    var(--s3-paper-grain-svg),
+    linear-gradient(180deg, #fffaf2 0%, #fbf1e2 100%);
+  color: var(--brand-midnight);
+}
+
+/* 3. FICTIONAL COMPUTER OS MATERIAL: SakuraDesk (Home) & CampusBook (School) */
+[data-material='computer-os'] {
+  font-family: var(--font-sans);
+}
+
+.s3-desktop-wall-home {
+  background:
+    var(--s3-sakura-petal-svg),
+    radial-gradient(circle at 18% 18%, rgba(229, 169, 189, 0.28), transparent 46%),
+    radial-gradient(circle at 84% 24%, rgba(181, 163, 209, 0.26), transparent 44%),
+    radial-gradient(circle at 60% 88%, rgba(232, 198, 91, 0.16), transparent 48%),
+    linear-gradient(145deg, #241f35 0%, #342b4b 52%, #1e1a2d 100%);
+}
+
+.s3-desktop-wall-laptop {
+  background:
+    var(--s3-sakura-petal-svg),
+    radial-gradient(circle at 20% 20%, rgba(157, 188, 216, 0.34), transparent 48%),
+    radial-gradient(circle at 82% 76%, rgba(229, 169, 189, 0.2), transparent 46%),
+    linear-gradient(145deg, #212c42 0%, #2f4362 52%, #22293e 100%);
+}
+
+/* 4. GALGAME STAGE MATERIAL: full-height portrait showcase & atmospheric vignette */
+[data-material='galgame-stage'] {
+  background:
+    radial-gradient(circle at 50% 26%, rgba(229, 169, 189, 0.2), transparent 58%),
+    radial-gradient(circle at 20% 80%, rgba(157, 188, 216, 0.14), transparent 52%),
+    linear-gradient(180deg, rgba(24, 20, 36, 0.86) 0%, rgba(36, 30, 52, 0.94) 100%);
+  color: var(--brand-ivory);
+}
+
+/* Reusable keyboard-accessible subtle scrollbars inside devices */
+.s3-scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(229, 169, 189, 0.45) transparent;
+}
+
+.s3-scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.s3-scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(229, 169, 189, 0.42);
+  border-radius: 999px;
+}
+
+.s3-scroll-paper {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(41, 38, 56, 0.26) transparent;
+}
+
+.s3-scroll-paper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.s3-scroll-paper::-webkit-scrollbar-thumb {
+  background: rgba(41, 38, 56, 0.26);
+  border-radius: 999px;
+}

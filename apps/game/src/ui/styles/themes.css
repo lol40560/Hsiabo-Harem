@@ -158,16 +158,22 @@
   color: #292638;
 }
 
-.modal-panel[data-theme-family='student-notebook'] .seg-tabs {
+.modal-panel[data-theme-family='student-notebook'] .seg-tabs,
+.modal-panel[data-theme-family='student-notebook'] .sakura-tabs,
+[data-theme-family='student-notebook'] .sakura-tabs {
   background: #eadac4;
-  border-color: rgba(41, 38, 56, 0.14);
+  border-color: rgba(41, 38, 56, 0.16);
 }
 
-.modal-panel[data-theme-family='student-notebook'] .seg-tab {
+.modal-panel[data-theme-family='student-notebook'] .seg-tab,
+.modal-panel[data-theme-family='student-notebook'] .sakura-tab,
+[data-theme-family='student-notebook'] .sakura-tab {
   color: #4f4763;
 }
 
-.modal-panel[data-theme-family='student-notebook'] .seg-tab.active {
+.modal-panel[data-theme-family='student-notebook'] .seg-tab.active,
+.modal-panel[data-theme-family='student-notebook'] .sakura-tab.active,
+[data-theme-family='student-notebook'] .sakura-tab.active {
   background: #292638;
   color: #fff7ec;
 }

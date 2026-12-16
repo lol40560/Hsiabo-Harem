@@ -1,0 +1,114 @@
+{
+  "$schema": "https://hsiabo.local/schemas/sakura-iii-ui-asset-slot-manifest-v1.json",
+  "version": "3.0.0-phase-a",
+  "generatedAtIso": "2026-12-16T07:00:00Z",
+  "paletteContract": {
+    "sakura": "#E5A9BD",
+    "plum": "#292638",
+    "ivory": "#FFF7EC",
+    "campusBlue": "#9DBCD8",
+    "lavender": "#B5A3D1",
+    "hsiaboYellow": "#E8C65B"
+  },
+  "slots": [
+    {
+      "logicalId": "ui/phone/wallpaper_morning.webp",
+      "component": "PhoneOS",
+      "purpose": "Morning smartphone home wallpaper",
+      "dimensions": { "width": 1080, "height": 2340 },
+      "alphaRequired": false,
+      "fallback": "CSS/SVG sakura petal gradient (.s3-phone-wall-morning)",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/phone/wallpaper_afternoon.webp",
+      "component": "PhoneOS",
+      "purpose": "Afternoon smartphone home wallpaper",
+      "dimensions": { "width": 1080, "height": 2340 },
+      "alphaRequired": false,
+      "fallback": "CSS/SVG campus sky sakura gradient (.s3-phone-wall-afternoon)",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/phone/wallpaper_dusk.webp",
+      "component": "PhoneOS",
+      "purpose": "Dusk smartphone home wallpaper",
+      "dimensions": { "width": 1080, "height": 2340 },
+      "alphaRequired": false,
+      "fallback": "CSS/SVG twilight rose gradient (.s3-phone-wall-dusk)",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/phone/wallpaper_night.webp",
+      "component": "PhoneOS",
+      "purpose": "Night smartphone home wallpaper",
+      "dimensions": { "width": 1080, "height": 2340 },
+      "alphaRequired": false,
+      "fallback": "CSS/SVG midnight plum lavender gradient (.s3-phone-wall-night)",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/computer/desktop_wallpaper_morning.webp",
+      "component": "ComputerOS (home_desktop)",
+      "purpose": "SakuraDesk Home Desktop daytime wallpaper",
+      "dimensions": { "width": 2560, "height": 1440 },
+      "alphaRequired": false,
+      "fallback": "CSS/SVG sakura plum desktop wallpaper (.s3-desktop-wall-home)",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/computer/desktop_wallpaper_night.webp",
+      "component": "ComputerOS (home_desktop)",
+      "purpose": "SakuraDesk Home Desktop dusk/night wallpaper",
+      "dimensions": { "width": 2560, "height": 1440 },
+      "alphaRequired": false,
+      "fallback": "CSS/SVG sakura plum desktop wallpaper (.s3-desktop-wall-home)",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/computer/laptop_wallpaper_day.webp",
+      "component": "ComputerOS (school_laptop)",
+      "purpose": "CampusBook School Laptop wallpaper",
+      "dimensions": { "width": 2560, "height": 1440 },
+      "alphaRequired": false,
+      "fallback": "CSS/SVG campus blue desktop wallpaper (.s3-desktop-wall-laptop)",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/diary/paper_cover_ornament.png",
+      "component": "CalendarView",
+      "purpose": "Personal school diary spine / corner emblem ornament",
+      "dimensions": { "width": 512, "height": 512 },
+      "alphaRequired": true,
+      "fallback": "Inline SVG stitched spine & sakura seal stamp",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/characters/select_stage_overlay.png",
+      "component": "CharacterSelectOverlay",
+      "purpose": "Atmospheric foreground lighting frame for portrait selection",
+      "dimensions": { "width": 2560, "height": 1440 },
+      "alphaRequired": true,
+      "fallback": "Approved map VN background + CSS sakura stage scrim",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/brand/logo_primary.png",
+      "component": "LandingPage, InviteAndMenu",
+      "purpose": "Approved primary brand wordmark lockup",
+      "dimensions": { "width": 1200, "height": 420 },
+      "alphaRequired": true,
+      "fallback": "Display serif typographic lockup",
+      "status": "slot_ready_css_fallback"
+    },
+    {
+      "logicalId": "ui/brand/icon_h.png",
+      "component": "LandingPage, PhoneOS",
+      "purpose": "Square monogram emblem",
+      "dimensions": { "width": 512, "height": 512 },
+      "alphaRequired": true,
+      "fallback": "Sakura/Lavender gradient monogram badge",
+      "status": "slot_ready_css_fallback"
+    }
+  ]
+}

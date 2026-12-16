@@ -28,7 +28,18 @@ import {
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
 import { localizeMapName, localizeSceneTitle } from '../hudLocalization';
+import { HeartGauge } from '../kawaii/Kawaii';
 import './contacts-profile.css';
+
+const HEARTS_BY_STAGE: Record<string, number> = {
+  acquaintances: 1,
+  friends: 2,
+  close_friends: 3,
+  mutual_interest: 3.5,
+  dating: 4,
+  relationship: 5,
+  route_closed: 0.5
+};
 
 const STAGE_LABEL_ZH: Record<string, string> = {
   acquaintances: '點頭之交',
@@ -197,7 +208,7 @@ export function ContactsProfileHub({
             type="button"
             className="btn btn-sm"
             data-testid="contacts-back-list-btn"
-            style={{ position: 'absolute', top: 10, right: 10, zIndex: 2, background: 'rgba(29,25,42,0.82)' }}
+            style={{ position: 'absolute', top: 10, right: 10, zIndex: 2 }}
             onClick={() => setPhoneStep('list')}
           >
             <ChevronLeft size={13} /> 名單
@@ -220,6 +231,11 @@ export function ContactsProfileHub({
           <div className="s3-profile-role">
             {CHAR_ROLE_SUBTITLE[activeRel.characterId] ?? '同學與夥伴'}
           </div>
+        </div>
+
+        <div className="k-bond-row" data-testid="profile-heart-gauge">
+          <HeartGauge value={HEARTS_BY_STAGE[activeRel.stage] ?? 1} label={`關係：${STAGE_LABEL_ZH[activeRel.stage] ?? activeRel.stage}`} />
+          <span className="k-sticker is-pink">{STAGE_LABEL_ZH[activeRel.stage] ?? activeRel.stage}</span>
         </div>
 
         <div className="s3-profile-bond-desc">

@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { CalendarView } from '../calendar/CalendarView';
+import { AssetImage } from '../components/AssetImage';
+import { PetalLayer } from '../kawaii/Kawaii';
 import { MessagesClient } from '../messaging/MessagesClient';
 import { AnnotationModal } from '../minigames/AnnotationModal';
 import { HsrPcModal } from '../minigames/HsrPcModal';
@@ -425,8 +427,19 @@ export function ComputerOS() {
         </nav>
 
         <div className="s3-os-workspace" ref={workspaceRef} data-testid="computer-workspace">
+          <PetalLayer />
           <div className="s3-os-desktop-watermark" aria-hidden="true">
-            {isSchoolLaptop ? 'CAMPUSBOOK OS // ACADEMY NETWORK' : 'SAKURADESK OS // PRIVATE STUDY'}
+            <span>{isSchoolLaptop ? 'CAMPUSBOOK OS // ACADEMY DESK' : 'SAKURADESK OS // SAKURA ROOM'}</span>
+          </div>
+          <div className="k-os-mascot" aria-hidden="true">
+            <span className="k-speech">
+              {isSchoolLaptop ? '上課筆記要整理好喔✎' : '今天想開哪個視窗♪'}
+            </span>
+            <AssetImage
+              logicalKey="characters/hsiabo/chibi/se/idle_00.png"
+              alt=""
+              className="k-mascot-img"
+            />
           </div>
 
           {windows.map((win) => (

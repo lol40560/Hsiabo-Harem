@@ -34,6 +34,8 @@ import { useBrandSlotSrc } from '../components/BrandSlot';
 import { ContactsProfileHub } from '../contacts/ContactsProfileHub';
 import { getPlayerFacingNextEvent, localizeEventTitle, localizeMapName, localizeSceneTitle } from '../hudLocalization';
 import { MessagesClient } from '../messaging/MessagesClient';
+import { PetalLayer } from '../kawaii/Kawaii';
+import { AssetImage } from '../components/AssetImage';
 import { resolvePresentationTheme } from '../theme/themeResolver';
 import './phone-os.css';
 
@@ -241,12 +243,13 @@ export function PhoneOS() {
                   width: '100%',
                   padding: '10px 12px',
                   borderRadius: 14,
-                  background: 'rgba(27, 24, 40, 0.56)',
-                  border: '1px solid rgba(255, 247, 236, 0.16)',
+                  background: '#fff',
+                  border: '2px dashed var(--k-line)',
+                  color: 'var(--k-ink)',
                   fontSize: 12
                 }}
               >
-                <div style={{ fontSize: 10.5, color: 'var(--brand-sky)', marginBottom: 2 }}>
+                <div style={{ fontSize: 11, color: 'var(--k-sky-deep)', marginBottom: 2, fontFamily: 'var(--font-hand)' }}>
                   下一節課表提醒
                 </div>
                 {nextEv.title} · {nextEv.startTimeText}（{nextEv.remainingText}）
@@ -284,6 +287,7 @@ export function PhoneOS() {
                       : undefined
                   }
                 >
+                  <PetalLayer />
                   <div className="s3-phone-clock-hero">
                     <div className="s3-phone-clock-digits num-tabular">{clock.timeText}</div>
                     <div className="s3-phone-clock-date">{clock.dateText}</div>
@@ -334,6 +338,15 @@ export function PhoneOS() {
                   <div className="s3-phone-section-label">校園與生活</div>
                   <div className="s3-phone-app-grid is-utilities">
                     {UTILITY_APPS.map((app) => renderAppTile(app, true))}
+                  </div>
+
+                  <div className="k-mascot-row" aria-hidden="true">
+                    <span className="k-speech">{totalUnread > 0 ? '有新訊息喔♪' : '今天也要加油喔♪'}</span>
+                    <AssetImage
+                      logicalKey="characters/hsiabo/chibi/se/idle_00.png"
+                      alt=""
+                      className="k-mascot-img"
+                    />
                   </div>
                 </div>
 

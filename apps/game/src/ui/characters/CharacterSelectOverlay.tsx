@@ -13,8 +13,19 @@ import { HeartHandshake, MapPin, MessageSquareHeart, Sparkles, UserRound, Users,
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
 import { localizeMapName } from '../hudLocalization';
+import { HeartGauge } from '../kawaii/Kawaii';
 import { resolveMapBackgroundKey } from '../modals/saveThumbnail';
 import './character-select.css';
+
+const HEARTS_BY_STAGE: Record<string, number> = {
+  acquaintances: 1,
+  friends: 2,
+  close_friends: 3,
+  mutual_interest: 3.5,
+  dating: 4,
+  relationship: 5,
+  route_closed: 0.5
+};
 
 const STAGE_LABEL_ZH: Record<string, string> = {
   acquaintances: '日常點頭之交',
@@ -158,6 +169,15 @@ export function CharacterSelectOverlay() {
                   </span>
                 )}
               </div>
+
+              {summary && (
+                <div className="k-char-hearts-row">
+                  <HeartGauge
+                    value={HEARTS_BY_STAGE[summary.stage] ?? 1}
+                    label={`羈絆：${STAGE_LABEL_ZH[summary.stage] ?? '日常相處'}`}
+                  />
+                </div>
+              )}
 
               <div className="s3-char-activity">
                 <Sparkles size={14} color="#E8C65B" />

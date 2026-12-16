@@ -229,6 +229,9 @@
 
 /* Dock = white candy pill */
 .s3-phone-dock {
+  position: relative;
+  z-index: 4;
+  overflow: visible;
   background: var(--k-card);
   border: 2.5px solid var(--k-line);
   border-radius: 999px;
@@ -240,26 +243,33 @@
 .s3-phone-dock-btn:hover { transform: translateY(-2px) scale(1.08); }
 .s3-phone-dock-btn.is-active { background: var(--k-blush-2); color: var(--k-berry-deep); }
 
-/* Mascot corner */
-.k-mascot-row {
+/* Perched mascot resting flush on top border of the Dock pill */
+.k-phone-mascot {
+  position: absolute;
+  bottom: calc(100% - 3px);
+  right: 16px;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
-  justify-content: flex-end;
   gap: 8px;
-  margin-top: auto;
-  padding-top: 2px;
+  pointer-events: none;
 }
 .k-mascot-img {
-  height: 44px;
+  height: 50px;
   width: auto;
+  display: block;
   object-fit: contain;
-  filter: drop-shadow(0 4px 0 rgba(74, 58, 92, 0.18));
-  animation: k-bob 2.8s ease-in-out infinite;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 2px 0 rgba(74, 58, 92, 0.2));
 }
-.k-mascot-row .k-speech {
-  margin-bottom: 12px;
+.k-phone-mascot .k-speech {
+  margin-bottom: 14px;
   font-size: 12px;
   padding: 4px 10px;
+  white-space: nowrap;
+}
+@media (max-height: 520px) {
+  .k-phone-mascot { display: none; }
 }
 
 /* ---------- Active app chrome ---------- */

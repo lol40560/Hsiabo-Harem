@@ -416,13 +416,20 @@
 
 .k-os-mascot {
   position: absolute;
-  right: 22px;
-  bottom: 14px;
+  right: 20px;
+  bottom: -2px;
   z-index: 1;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: 10px;
   pointer-events: none;
+}
+.k-os-mascot .k-mascot-img {
+  height: 58px;
+}
+.k-os-mascot .k-speech {
+  margin-bottom: 18px;
+  white-space: nowrap;
 }
 
 /* Pastel OS Windows */

@@ -327,19 +327,20 @@ export function PhoneOS() {
                   <div className="s3-phone-app-grid" data-testid="phone-home-apps">
                     {[...PRIMARY_APPS, ...UTILITY_APPS].map((app) => renderAppTile(app))}
                   </div>
+                </div>
 
-                  <div className="k-mascot-row" aria-hidden="true">
-                    <span className="k-speech">{totalUnread > 0 ? '有新訊息喔♪' : '今天也要加油喔♪'}</span>
+                {/* Restrained 4-Icon Dock */}
+                <div className="s3-phone-dock" role="navigation" aria-label="手機快捷列">
+                  <div className="k-phone-mascot" aria-hidden="true">
+                    <span className="k-speech is-right">
+                      {totalUnread > 0 ? '有新訊息喔♪' : '今天也加油吧！'}
+                    </span>
                     <AssetImage
                       logicalKey="characters/hsiabo/chibi/se/idle_00.png"
                       alt=""
                       className="k-mascot-img"
                     />
                   </div>
-                </div>
-
-                {/* Restrained 4-Icon Dock */}
-                <div className="s3-phone-dock" role="navigation" aria-label="手機快捷列">
                   {([
                     { id: 'messages', label: '訊息', icon: MessageCircle },
                     { id: 'contacts', label: '聯絡人', icon: Users },

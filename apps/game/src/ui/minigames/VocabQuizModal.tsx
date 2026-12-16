@@ -106,9 +106,9 @@ export function VocabQuizModal() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <FileText size={24} color="#292638" />
           <div>
-            <strong style={{ fontSize: 16 }}>高二上英文單字測驗卷 (V1100)</strong>
+            <strong style={{ fontSize: 16 }}>English · 高二英文單字測驗卷 (V1100)</strong>
             <div style={{ fontSize: 12, color: 'var(--text-dark-muted)' }}>
-              10 題不重複試題（5 英翻中 · 3 中翻英 · 2 單字拼寫），已自動排除待覆核字詞
+              10 題不重複試題（5 英翻中 · 3 中翻英 · 2 單字拼寫），與 English Literature 文學標註為獨立科目
             </div>
           </div>
         </div>

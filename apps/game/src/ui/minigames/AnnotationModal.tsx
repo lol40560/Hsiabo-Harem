@@ -28,7 +28,7 @@ export function AnnotationModal() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="annotation-modal">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
         <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          <BookOpenCheck size={16} color="#E5A9BD" /> G11 文學閱讀標註作業 ({pct}%)
+          <BookOpenCheck size={16} color="#E5A9BD" /> English Literature · G11 文學標註作業 ({pct}%)
         </strong>
         <div style={{ display: 'flex', gap: 6 }}>
           <span className="badge badge-sakura">分析 {ann.qualityScore}</span>

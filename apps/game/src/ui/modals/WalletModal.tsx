@@ -66,7 +66,15 @@ export function WalletModal() {
         <button type="button" className="btn btn-sm" onClick={restNap}>
           <Moon size={13} /> 免費小憩 30 分 (+15 ⚡)
         </button>
-        <button type="button" className="btn btn-sky btn-sm" onClick={() => openModal('hsr')}>
+        <button
+          type="button"
+          className="btn btn-sky btn-sm"
+          onClick={() =>
+            gameState.currentMapId === 'bedroom'
+              ? openModal('computer', { computerApp: 'hsr' })
+              : openModal('hsr')
+          }
+        >
           <Monitor size={13} /> 星旅桌面遊戲（星瓊 {gameState.player.stellarJade}）
         </button>
       </div>

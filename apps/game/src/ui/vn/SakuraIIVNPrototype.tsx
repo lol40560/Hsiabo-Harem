@@ -8,10 +8,12 @@ import {
   ChevronRight,
   EyeOff,
   FastForward,
+  FolderOpen,
   Play,
   Save,
   Settings,
-  X
+  X,
+  Zap
 } from 'lucide-react';
 import { AssetImage } from '../components/AssetImage';
 import './sakura-ii-vn.css';
@@ -57,6 +59,8 @@ export interface SakuraIIVNPrototypeProps {
   onAdvanceSceneNode: () => void;
   onChooseOption: (originalIndex: number) => void;
   onSaveCheckpoint: () => void;
+  onQuickSave?: () => void;
+  onQuickLoad?: () => void;
   onExitReplay: () => void;
   onOpenMenu: () => void;
 }
@@ -111,6 +115,8 @@ export function SakuraIIVNPrototype({
   onAdvanceSceneNode,
   onChooseOption,
   onSaveCheckpoint,
+  onQuickSave,
+  onQuickLoad,
   onExitReplay,
   onOpenMenu
 }: SakuraIIVNPrototypeProps) {
@@ -277,17 +283,45 @@ export function SakuraIIVNPrototype({
                   <span>快轉</span>
                 </button>
                 {!active.replayMode ? (
-                  <button
-                    type="button"
-                    className="s2-rail-btn"
-                    data-testid="vn-save-btn"
-                    title="建立存檔點"
-                    aria-label="建立存檔點"
-                    onClick={onSaveCheckpoint}
-                  >
-                    <Save size={12} />
-                    <span>存檔</span>
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="s2-rail-btn"
+                      data-testid="vn-save-btn"
+                      title="建立存檔點"
+                      aria-label="建立存檔點"
+                      onClick={onSaveCheckpoint}
+                    >
+                      <Save size={12} />
+                      <span>存檔</span>
+                    </button>
+                    {onQuickSave && (
+                      <button
+                        type="button"
+                        className="s2-rail-btn"
+                        data-testid="vn-qsave-btn"
+                        title="快速儲存 (Q.Save)"
+                        aria-label="快速儲存"
+                        onClick={onQuickSave}
+                      >
+                        <Zap size={12} />
+                        <span>快存</span>
+                      </button>
+                    )}
+                    {onQuickLoad && (
+                      <button
+                        type="button"
+                        className="s2-rail-btn"
+                        data-testid="vn-qload-btn"
+                        title="快速讀取 (Q.Load)"
+                        aria-label="快速讀取"
+                        onClick={onQuickLoad}
+                      >
+                        <FolderOpen size={12} />
+                        <span>快讀</span>
+                      </button>
+                    )}
+                  </>
                 ) : (
                   <button
                     type="button"

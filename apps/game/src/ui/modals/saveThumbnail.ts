@@ -44,7 +44,7 @@ const MAP_BACKGROUND_FALLBACK: Record<string, { day: string; dusk?: string; nigh
   japan_riverside: { day: 'backgrounds/vn/japan_riverside_sunset.webp' }
 };
 
-function resolveMapBackgroundKey(mapId: string | undefined, minuteOfDay: number): string {
+export function resolveMapBackgroundKey(mapId: string | undefined, minuteOfDay: number): string {
   const entry = (mapId && MAP_BACKGROUND_FALLBACK[mapId]) || MAP_BACKGROUND_FALLBACK.bedroom;
   const hour = Math.floor(minuteOfDay / 60);
   if ((hour >= 19 || hour < 6) && entry.night) return entry.night;

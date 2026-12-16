@@ -420,65 +420,7 @@ export function MenuModal() {
       {tab === 'settings' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <strong style={{ fontSize: 13.5 }}>一般遊戲體驗與無障礙設定</strong>
-            {gameState && (
-              <>
-                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                  <span>遊戲難度</span>
-                  <select
-                    className="input"
-                    style={{ maxWidth: 165 }}
-                    value={gameState.difficulty}
-                    onChange={(e) => changeDifficulty(e.target.value as Difficulty)}
-                  >
-                    <option value="easy">Easy（輕鬆體驗）</option>
-                    <option value="normal">Normal（標準）</option>
-                    <option value="hard">Hard（挑戰）</option>
-                  </select>
-                </label>
-                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                  <span>自動託管優先重心</span>
-                  <select
-                    className="input"
-                    style={{ maxWidth: 165 }}
-                    value={gameState.autopilot.priority ?? 'balanced'}
-                    onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
-                  >
-                    <option value="balanced">均衡（預設）</option>
-                    <option value="academic">學業專注</option>
-                    <option value="social">自由社交</option>
-                    <option value="gaming">星旅每日優先</option>
-                    <option value="vex_mun">VEX / MUN 備賽</option>
-                  </select>
-                </label>
-                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                  <span>每日保留自由時間</span>
-                  <select
-                    className="input"
-                    style={{ maxWidth: 165 }}
-                    value={gameState.autopilot.reserveFreeMinutes ?? 120}
-                    onChange={(e) => configureAutopilot({ reserveFreeMinutes: parseInt(e.target.value, 10) })}
-                  >
-                    <option value={60}>60 分鐘</option>
-                    <option value={120}>120 分鐘（建議）</option>
-                    <option value={180}>180 分鐘</option>
-                    <option value={0}>不保留 (0 分鐘)</option>
-                  </select>
-                </label>
-                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
-                  <span>自由時間計算方式</span>
-                  <select
-                    className="input"
-                    style={{ maxWidth: 165 }}
-                    value={gameState.autopilot.freeTimeMode ?? 'continuous'}
-                    onChange={(e) => configureAutopilot({ freeTimeMode: e.target.value as AutopilotFreeTimeMode })}
-                  >
-                    <option value="continuous">連續完整空檔（建議）</option>
-                    <option value="total">當日累計總和</option>
-                  </select>
-                </label>
-              </>
-            )}
+            <strong style={{ fontSize: 13.5, color: 'var(--accent-sakura)' }}>演出與閱讀體驗</strong>
             <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
               <span>畫面時段光影主題</span>
               <select
@@ -511,6 +453,23 @@ export function MenuModal() {
                 <option value="classic">Classic 傳統版面</option>
               </select>
             </label>
+            <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+              <span>對話打字機速度</span>
+              <select
+                className="input"
+                style={{ maxWidth: 165 }}
+                value={accountMeta.settings.textSpeed}
+                onChange={(e) => void updateSettings({ textSpeed: e.target.value as 'slow' | 'normal' | 'fast' })}
+              >
+                <option value="slow">慢速</option>
+                <option value="normal">標準</option>
+                <option value="fast">快速</option>
+              </select>
+            </label>
+          </div>
+
+          <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <strong style={{ fontSize: 13.5, color: 'var(--accent-sky)' }}>音效與語音</strong>
             <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
               <span>介面點擊音效音量 ({Math.round(accountMeta.settings.audioVolume * 100)}%)</span>
               <input
@@ -526,6 +485,87 @@ export function MenuModal() {
               <span>靜音</span>
               <input type="checkbox" checked={accountMeta.settings.muted} onChange={(e) => void updateSettings({ muted: e.target.checked })} />
             </label>
+            <div
+              data-testid="settings-voice-unavailable"
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 8,
+                padding: '7px 10px',
+                borderRadius: 10,
+                background: 'rgba(157, 188, 216, 0.12)',
+                border: '1px solid rgba(157, 188, 216, 0.28)',
+                fontSize: 12.5
+              }}
+            >
+              <span>語音系統：將於配音資源完成後開放</span>
+              <span className="badge">尚未實裝</span>
+            </div>
+          </div>
+
+          {gameState && (
+            <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <strong style={{ fontSize: 13.5, color: 'var(--accent-gold, #E8C65B)' }}>難度與自動託管</strong>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                <span>遊戲難度</span>
+                <select
+                  className="input"
+                  style={{ maxWidth: 165 }}
+                  value={gameState.difficulty}
+                  onChange={(e) => changeDifficulty(e.target.value as Difficulty)}
+                >
+                  <option value="easy">Easy（輕鬆體驗）</option>
+                  <option value="normal">Normal（標準）</option>
+                  <option value="hard">Hard（挑戰）</option>
+                </select>
+              </label>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                <span>自動託管優先重心</span>
+                <select
+                  className="input"
+                  style={{ maxWidth: 165 }}
+                  value={gameState.autopilot.priority ?? 'balanced'}
+                  onChange={(e) => configureAutopilot({ priority: e.target.value as AutopilotPriority })}
+                >
+                  <option value="balanced">均衡（預設）</option>
+                  <option value="academic">學業專注</option>
+                  <option value="social">自由社交</option>
+                  <option value="gaming">星旅每日優先</option>
+                  <option value="vex_mun">VEX / MUN 備賽</option>
+                </select>
+              </label>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                <span>每日保留自由時間</span>
+                <select
+                  className="input"
+                  style={{ maxWidth: 165 }}
+                  value={gameState.autopilot.reserveFreeMinutes ?? 120}
+                  onChange={(e) => configureAutopilot({ reserveFreeMinutes: parseInt(e.target.value, 10) })}
+                >
+                  <option value={60}>60 分鐘</option>
+                  <option value={120}>120 分鐘（建議）</option>
+                  <option value={180}>180 分鐘</option>
+                  <option value={0}>不保留 (0 分鐘)</option>
+                </select>
+              </label>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                <span>自由時間計算方式</span>
+                <select
+                  className="input"
+                  style={{ maxWidth: 165 }}
+                  value={gameState.autopilot.freeTimeMode ?? 'continuous'}
+                  onChange={(e) => configureAutopilot({ freeTimeMode: e.target.value as AutopilotFreeTimeMode })}
+                >
+                  <option value="continuous">連續完整空檔（建議）</option>
+                  <option value="total">當日累計總和</option>
+                </select>
+              </label>
+            </div>
+          )}
+
+          <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <strong style={{ fontSize: 13.5 }}>無障礙設定</strong>
             <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
               <span>減少動態效果</span>
               <input type="checkbox" checked={accountMeta.settings.reducedMotion} onChange={(e) => void updateSettings({ reducedMotion: e.target.checked })} />
@@ -537,19 +577,6 @@ export function MenuModal() {
             <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
               <span>無障礙：Rizz 寬鬆反應時間</span>
               <input type="checkbox" checked={accountMeta.settings.accessibleRizz} onChange={(e) => void updateSettings({ accessibleRizz: e.target.checked })} />
-            </label>
-            <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-              <span>對話打字機速度</span>
-              <select
-                className="input"
-                style={{ maxWidth: 165 }}
-                value={accountMeta.settings.textSpeed}
-                onChange={(e) => void updateSettings({ textSpeed: e.target.value as 'slow' | 'normal' | 'fast' })}
-              >
-                <option value="slow">慢速</option>
-                <option value="normal">標準</option>
-                <option value="fast">快速</option>
-              </select>
             </label>
           </div>
 

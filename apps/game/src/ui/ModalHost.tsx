@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { useGameStore, type ModalId } from '../store/useGameStore';
 import { CalendarView } from './calendar/CalendarView';
+import { CharacterSelectOverlay } from './characters/CharacterSelectOverlay';
 import { SakuraConfirmDialog } from './components/sakura';
 import { ComputerOS } from './computer/ComputerOS';
 import { DevQaDrawer } from './dev/DevQaDrawer';
@@ -53,7 +54,7 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
     title: '場內人物交流',
     familyLabel: '人物選擇',
     themeFamily: 'visual-novel',
-    layout: 'gameplay_panel'
+    layout: 'stage_fullscreen'
   },
   social: {
     title: '人物羈絆檔案',
@@ -292,6 +293,7 @@ export function ModalHost() {
           {activeModal === 'map' && <MapModal />}
           {activeModal === 'phone' && <PhoneOS />}
           {activeModal === 'computer' && <ComputerOS />}
+          {activeModal === 'character_select' && <CharacterSelectOverlay />}
           {activeModal === 'social' && <SocialModal />}
           {activeModal === 'items' && <ItemsModal />}
           {activeModal === 'calendar' && <CalendarView />}

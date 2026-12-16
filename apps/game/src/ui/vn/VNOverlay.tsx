@@ -43,6 +43,8 @@ export function VNOverlay() {
   const chooseSceneOption = useGameStore((s) => s.chooseSceneOption);
   const cancelCurrentScene = useGameStore((s) => s.cancelCurrentScene);
   const createManualCheckpoint = useGameStore((s) => s.createManualCheckpoint);
+  const quickSaveCurrent = useGameStore((s) => s.quickSaveCurrent);
+  const quickLoadCurrent = useGameStore((s) => s.quickLoadCurrent);
   const openModal = useGameStore((s) => s.openModal);
 
   const viewport = useViewportProfile();
@@ -471,6 +473,8 @@ export function VNOverlay() {
           onAdvanceSceneNode={advanceSceneNode}
           onChooseOption={chooseSceneOption}
           onSaveCheckpoint={() => void createManualCheckpoint(`劇情中斷 · ${scene.title}`)}
+          onQuickSave={() => void quickSaveCurrent()}
+          onQuickLoad={() => void quickLoadCurrent()}
           onExitReplay={cancelCurrentScene}
           onOpenMenu={() => openModal('menu')}
         />

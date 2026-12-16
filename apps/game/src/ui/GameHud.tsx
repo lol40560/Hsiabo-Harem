@@ -20,6 +20,7 @@ import {
   Sun,
   Sunset,
   UserCheck,
+  Users,
   Zap,
   ZoomIn,
   ZoomOut
@@ -29,6 +30,7 @@ import {
   getAvailableCoPresentCampusScenes,
   getDayIndex,
   getDisplayClock,
+  getNpcSchedules,
   type AutopilotPriority
 } from '@hsiabo/game-core';
 import { useGameStore } from '../store/useGameStore';
@@ -93,6 +95,7 @@ export function GameHud() {
   if (!gameState || gameState.activeScene) return null;
 
   const clock = getDisplayClock(gameState.virtualMinute, gameState.inJapan);
+  const npcsHereCount = getNpcSchedules(gameState).filter((n) => n.mapId === gameState.currentMapId).length;
   const day = getDayIndex(gameState.virtualMinute);
   const nextEv = getPlayerFacingNextEvent(gameState);
   const mapInfo = ENRICHED_MAPS[gameState.currentMapId];
@@ -430,6 +433,16 @@ export function GameHud() {
         <div className="hud-mobile-bottom-left">{renderTouchDpad()}</div>
 
         <div className="hud-mobile-bottom-right">
+          {npcsHereCount > 0 && activeModal === 'none' && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm hud-touch-cta"
+              data-testid="hud-character-select-btn"
+              onClick={() => openModal('character_select')}
+            >
+              <Users size={14} /> 場內人物 ({npcsHereCount})
+            </button>
+          )}
           {availableMixedScenes.length > 0 && activeModal === 'none' && (
             <button
               type="button"
@@ -534,6 +547,19 @@ export function GameHud() {
 
       {/* Bottom Right: Co-Present Mixed Event + Context Interaction + Camera Controls */}
       <div className="hud-bottom-right">
+        {npcsHereCount > 0 && activeModal === 'none' && (
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            data-testid="hud-character-select-btn"
+            onClick={() => openModal('character_select')}
+            title="同場人物選擇 (T)"
+          >
+            <Users size={14} />
+            <span>場內人物 ({npcsHereCount})</span>
+            <span className="hud-keycap" style={{ marginLeft: 2 }}>T</span>
+          </button>
+        )}
         {availableMixedScenes.length > 0 && activeModal === 'none' && (
           <button
             type="button"

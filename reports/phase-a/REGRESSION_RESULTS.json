@@ -1,0 +1,74 @@
+{
+  "phase": "Sakura III Phase A",
+  "branch": "feat/sakura-iii-phase-a",
+  "recordedAtIso": "2026-12-16T11:03:07.000Z",
+  "canonicalExport": {
+    "zipPath": "/Users/quentinchih/Documents/HSIABO_PRODUCTION/09_DEVELOPMENT_REPORTS/SAKURA_III_CANON_EXPORT/SAKURA_III_CANON_EXPORT_20261216_b1d3095.zip",
+    "sha256": "85d7a0746a26fbb7a9583e0344ac5f1a82d2ef7ae2bb434bae67cb6807f4ccbb",
+    "fileCount": 91,
+    "unzipTestPass": true
+  },
+  "checks": {
+    "validateContent": {
+      "command": "pnpm run validate:content",
+      "status": "PASS",
+      "scenes": 1000,
+      "lines": 6859,
+      "choices": 162,
+      "choiceOptions": 331,
+      "endings": 32,
+      "errors": 0
+    },
+    "typecheck": {
+      "command": "pnpm run typecheck",
+      "status": "PASS"
+    },
+    "build": {
+      "command": "pnpm run build",
+      "status": "PASS"
+    },
+    "unitTests": {
+      "command": "pnpm run test",
+      "status": "PASS",
+      "filesPassed": 10,
+      "filesTotal": 10,
+      "testsPassed": 60,
+      "testsTotal": 60
+    },
+    "e2eSuite": {
+      "command": "PREVIEW_URL=http://127.0.0.1:4175 node tests/e2e/run-e2e.mjs",
+      "status": "PASS",
+      "stepsCompleted": [
+        "1. Loading Landing Page",
+        "2. Navigating to /play Title Screen",
+        "3. Progressive 3-step New Game -> common.01 VN",
+        "4. Verifying Phaser 2.5D Schematic World & WASD Movement",
+        "5. Standard play hides Dev QA + 7 Toolbar Modals without Phaser remount",
+        "5b. Desktop Camera Controls & Theme Mode Switch",
+        "6. Bedroom Responsive Screenshots across 7 viewports + Mobile Shell",
+        "7. Home Phone OS -> Classroom School Restriction -> CampusBook Laptop OS & Minigames",
+        "8. Save & Page Reload persistence",
+        "9. Developer Mode, Theme Switching, Nested Confirm & Device A/B Sync Conflict",
+        "10. QA Asset Swap, 1000-scene Coverage Dashboard & Multi-character Expansion VN"
+      ]
+    },
+    "phaseAMultiViewport": {
+      "command": "node scripts/verify-sakura-iii-phase-a.mjs",
+      "status": "PASS",
+      "consoleErrorsCount": 0,
+      "pageErrorsCount": 0,
+      "externalRequestsCount": 0,
+      "viewports": [
+        "desktop-1440x900",
+        "desktop-1280x720",
+        "mobile-portrait-390x844",
+        "mobile-small-360x740",
+        "mobile-landscape-844x390"
+      ],
+      "horizontalOverflowCount": 0,
+      "recordedVideo": "reports/phase-a/recordings/sakura-iii-phase-a-walkthrough.webm",
+      "contactSheet": "reports/phase-a/contact-sheet.png"
+    }
+  },
+  "livePreview4173PreservedHttp": 200
+}

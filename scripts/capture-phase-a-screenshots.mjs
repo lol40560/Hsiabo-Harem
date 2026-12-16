@@ -90,9 +90,18 @@ async function main() {
   await page.getByTestId('phone-app-messages').click();
   await shot(page, 'phone_messages_1440x900.png');
 
-  await page.getByRole('button', { name: /主畫面|返回桌面/ }).first().click();
+  const backHomeBtn = page.getByTestId('phone-back-home-btn');
+  if (await backHomeBtn.isVisible().catch(() => false)) {
+    await backHomeBtn.click();
+  } else {
+    await page.getByRole('button', { name: /主畫面|返回桌面|桌面/ }).first().click();
+  }
   await page.getByTestId('phone-app-contacts').click();
   await shot(page, 'phone_contacts_1440x900.png');
+  const backHomeBtn2 = page.getByTestId('phone-back-home-btn');
+  if (await backHomeBtn2.isVisible().catch(() => false)) {
+    await backHomeBtn2.click();
+  }
   await page.keyboard.press('Escape');
 
   await page.getByTestId('rail-btn-social').click();
@@ -103,11 +112,11 @@ async function main() {
   await page.getByTestId('rail-btn-calendar').click();
   await page.getByTestId('calendar-view').waitFor({ state: 'visible' });
   await shot(page, 'calendar_day_1440x900.png');
-  await page.getByRole('tab', { name: /週/ }).click();
+  await page.getByRole('tab', { name: /週行程|週/ }).click();
   await shot(page, 'calendar_week_1440x900.png');
-  await page.getByRole('tab', { name: /月/ }).click();
+  await page.getByRole('tab', { name: /月曆|月/ }).click();
   await shot(page, 'calendar_month_1440x900.png');
-  await page.getByRole('tab', { name: /日/ }).click();
+  await page.getByRole('tab', { name: /今日手帳|日/ }).click();
 
   // 4. Mobile Portrait 390x844: Calendar & Phone
   await page.setViewportSize({ width: 390, height: 844 });
@@ -152,6 +161,12 @@ async function main() {
     await page.getByTestId('computer-os').waitFor({ state: 'visible' });
     await shot(page, 'computer_school_laptop_1440x900.png');
     await page.keyboard.press('Escape');
+
+    // Travel to school_gate where QVB, Big C, and Big A greet at 07:15–07:34 to capture Character Selection
+    await page.getByTestId('rail-btn-map').click();
+    await page.getByTestId('map-travel-school_gate-quick').click();
+    await advanceVnToEnd(page);
+    await page.waitForTimeout(250);
 
     const charSelBtn = page.getByTestId('hud-character-select-btn');
     if (await charSelBtn.isVisible().catch(() => false)) {

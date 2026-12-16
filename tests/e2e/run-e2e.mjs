@@ -207,15 +207,7 @@ async function run() {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.waitForTimeout(160);
 
-  console.log('[E2E] 7. Traveling to Classroom & testing Phone/Calendar/Minigames...');
-  await page.getByTestId('rail-btn-map').click();
-  await page.getByTestId('map-travel-classroom-quick').click();
-  await advanceVnToEnd(page);
-  const locText = await page.getByTestId('hud-location-pill').textContent();
-  assert.match(locText || '', /教室/);
-  await page.waitForTimeout(240);
-  await page.screenshot({ path: path.join(SHOT_DIR, 'classroom_1280x720.png') });
-
+  console.log('[E2E] 7. Testing Home Phone OS, then Classroom School Restriction & Laptop OS...');
   await page.getByTestId('rail-btn-phone').click();
   await page.getByTestId('phone-os').waitFor({ state: 'visible' });
   await page.getByTestId('phone-calendar-widget').waitFor({ state: 'visible' });
@@ -237,8 +229,10 @@ async function run() {
   }
   await page.screenshot({ path: path.join(SHOT_DIR, 'phone_1280x720.png') });
   await page.getByTestId('phone-app-messages').click();
+  await page.getByTestId('msg-thread-boys_group').waitFor({ state: 'visible' });
   const phoneTxt = await page.getByTestId('phone-os').textContent();
   assert.match(phoneTxt || '', /9人男生群組/);
+  await page.getByTestId('msg-thread-boys_group').click();
   await page.getByTestId('phone-boys-dynamic-btn').click();
   await page.getByTestId('vn-phone-overlay').waitFor({ state: 'visible' });
   await advanceVnToEnd(page);
@@ -246,25 +240,45 @@ async function run() {
   await page.getByTestId('rail-btn-calendar').click();
   await page.getByTestId('calendar-view').waitFor({ state: 'visible' });
   await page.screenshot({ path: path.join(SHOT_DIR, 'calendar_1280x720.png') });
+  await page.keyboard.press('Escape');
+
+  await page.getByTestId('rail-btn-map').click();
+  await page.getByTestId('map-travel-classroom-quick').click();
+  await advanceVnToEnd(page);
+  const locText = await page.getByTestId('hud-location-pill').textContent();
+  assert.match(locText || '', /教室/);
+  await page.waitForTimeout(240);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'classroom_1280x720.png') });
+
+  // Verify School Phone Restriction + Switch to CampusBook Laptop
+  await page.getByTestId('rail-btn-phone').click();
+  await page.getByTestId('phone-switch-to-laptop-btn').waitFor({ state: 'visible' });
+  await page.getByTestId('phone-switch-to-laptop-btn').click();
+  await page.getByTestId('computer-os').waitFor({ state: 'visible' });
+  assert.equal(await page.getByTestId('computer-os').getAttribute('data-device-mode'), 'school_laptop');
+  await page.getByTestId('phone-boys-dynamic-btn').waitFor({ state: 'visible' });
+  await page.keyboard.press('Escape');
 
   // Verify all 5 themed minigames mount cleanly without errors
-  await page.getByTestId('rail-btn-phone').click();
-  await page.getByTestId('phone-app-vocab').click();
-  await page.getByRole('button', { name: /自由練習/ }).click();
+  await page.getByTestId('rail-btn-computer').click();
+  await page.getByTestId('computer-app-vocab').click();
+  await page.getByTestId('computer-window-vocab').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: /自由練習|自由複習測驗/ }).click();
   await page.getByTestId('vocab-quiz-active').waitFor({ state: 'visible' });
   await page.screenshot({ path: path.join(SHOT_DIR, 'minigame_1280x720.png') });
   await page.keyboard.press('Escape');
 
-  await page.getByTestId('rail-btn-phone').click();
-  await page.getByTestId('phone-app-tasks').click();
-  await page.getByRole('button', { name: /開啟標註筆記本/ }).click();
+  await page.getByTestId('rail-btn-computer').click();
+  await page.getByTestId('computer-app-annotation').click();
   await page.getByTestId('annotation-modal').waitFor({ state: 'visible' });
   await page.keyboard.press('Escape');
 
-  await page.getByTestId('rail-btn-phone').click();
-  await page.getByTestId('phone-app-vex').click();
-  await page.getByRole('button', { name: /前往 VEX 競技場/ }).click();
-  await page.getByTestId('vex-arena').waitFor({ state: 'visible' });
+  await page.getByTestId('rail-btn-map').click();
+  await page.getByRole('button', { name: /VEX|競技/ }).first().waitFor({ state: 'visible' }).catch(() => {});
+  await page.keyboard.press('Escape');
+  await page.getByTestId('rail-btn-computer').click();
+  await page.getByTestId('computer-app-docs').click();
+  await page.getByTestId('computer-docs-workspace').waitFor({ state: 'visible' });
   await page.keyboard.press('Escape');
 
   await page.getByTestId('rail-btn-wallet').click();

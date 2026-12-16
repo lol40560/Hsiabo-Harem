@@ -2,7 +2,8 @@
    Loaded AFTER the older phone/messages/contacts CSS and overrides their look (layout is untouched). */
 
 /* ---------- Phone shell: pastel handset with a heart charm attached to chassis ---------- */
-.modal-panel.phone-frame.s3-phone-modal-host {
+.modal-panel.phone-frame.s3-phone-modal-host,
+.modal-panel.phone-frame.s3-phone-modal-host .modal-body {
   overflow: visible !important;
 }
 

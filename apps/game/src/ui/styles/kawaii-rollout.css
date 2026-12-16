@@ -405,6 +405,7 @@
 }
 
 .s3-os-desktop-watermark {
+  align-items: flex-start;
   color: rgba(74, 58, 92, 0.38);
   font-family: var(--font-hand);
   letter-spacing: 0.08em;
@@ -668,6 +669,10 @@
   background: var(--k-butter);
   color: var(--k-ink);
   border: 1.5px solid var(--k-line);
+}
+.modal-panel[data-testid='modal-panel-menu'] .surface-glass > strong:first-child {
+  color: var(--k-berry-deep) !important;
+  font-family: var(--font-display);
 }
 
 /* ---------- 5. Compact VN Dialogue Box & Rail (Geometry Preserved 100%) ---------- */

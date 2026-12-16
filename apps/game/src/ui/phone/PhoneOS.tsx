@@ -160,10 +160,7 @@ export function PhoneOS() {
     navigateApp('messages');
   };
 
-  const renderAppTile = (
-    app: (typeof PRIMARY_APPS)[number],
-    isUtility = false
-  ) => {
+  const renderAppTile = (app: (typeof PRIMARY_APPS)[number]) => {
     const Icon = app.icon;
     return (
       <button
@@ -176,11 +173,8 @@ export function PhoneOS() {
           navigateApp(app.id);
         }}
       >
-        <div
-          className={`s3-phone-app-icon ${isUtility ? 'is-utility' : ''}`}
-          style={{ background: app.gradient }}
-        >
-          <Icon size={isUtility ? 19 : 22} strokeWidth={2.1} />
+        <div className="s3-phone-app-icon" style={{ background: app.gradient }}>
+          <Icon size={24} strokeWidth={2.1} />
         </div>
         <span className="s3-phone-app-label">{app.label}</span>
         {app.id === 'messages' && totalUnread > 0 && (
@@ -330,14 +324,8 @@ export function PhoneOS() {
                     </button>
                   )}
 
-                  <div className="s3-phone-section-label">常用工具</div>
-                  <div className="s3-phone-app-grid">
-                    {PRIMARY_APPS.map((app) => renderAppTile(app, false))}
-                  </div>
-
-                  <div className="s3-phone-section-label">校園與生活</div>
-                  <div className="s3-phone-app-grid is-utilities">
-                    {UTILITY_APPS.map((app) => renderAppTile(app, true))}
+                  <div className="s3-phone-app-grid" data-testid="phone-home-apps">
+                    {[...PRIMARY_APPS, ...UTILITY_APPS].map((app) => renderAppTile(app))}
                   </div>
 
                   <div className="k-mascot-row" aria-hidden="true">

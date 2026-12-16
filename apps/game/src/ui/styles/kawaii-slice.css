@@ -118,53 +118,44 @@
   position: relative;
   isolation: isolate;
   color: var(--k-ink);
-  gap: 4px;
-  padding: 6px 12px 4px;
+  gap: 10px;
+  padding: 10px 14px 6px;
 }
 .s3-phone-home > * { position: relative; z-index: 1; }
 
-.s3-phone-clock-hero { padding: 0; }
+.s3-phone-clock-hero { padding: 2px 0; }
 .s3-phone-clock-digits {
   color: #fff;
   font-family: var(--font-display);
-  font-size: 27px;
+  font-size: 34px;
   font-weight: 900;
+  line-height: 1.04;
   -webkit-text-stroke: 3px var(--k-line);
   paint-order: stroke fill;
-  text-shadow: 0 4px 0 rgba(74, 58, 92, 0.3);
+  text-shadow: 0 3px 0 rgba(74, 58, 92, 0.28);
   letter-spacing: 0.01em;
 }
 .s3-phone-clock-date {
   color: var(--k-ink);
   font-family: var(--font-hand);
   font-size: 13px;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
-/* Glance widget = washi-taped sticky note */
+/* Glance widget = clean straight pastel note card */
 .s3-phone-glance-widget {
   position: relative;
-  padding: 7px 11px;
+  padding: 8px 12px;
   background: var(--k-butter);
   color: var(--k-ink);
-  border: 2px dashed var(--k-line);
-  border-radius: var(--k-radius-md);
-  box-shadow: 0 4px 0 rgba(74, 58, 92, 0.16);
-  transform: rotate(-0.8deg);
+  border: 2px solid var(--k-line);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.22);
+  transform: none;
   backdrop-filter: none;
 }
-.s3-phone-glance-widget::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 18px;
-  width: 58px;
-  height: 17px;
-  background: repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 5px, transparent 5px 10px), rgba(244, 169, 194, 0.85);
-  transform: rotate(-3deg);
-  box-shadow: 0 1px 3px rgba(74, 58, 92, .2);
-}
-.s3-phone-glance-widget:hover { border-color: var(--k-berry); transform: rotate(0deg) translateY(-2px) scale(1.01); }
+.s3-phone-glance-widget::before { display: none; }
+.s3-phone-glance-widget:hover { border-color: var(--k-berry-btn); transform: translateY(-1px); }
 .s3-phone-glance-widget > div:first-child { color: var(--k-berry-deep) !important; font-family: var(--font-hand); }
 
 .s3-phone-notif-pill {
@@ -173,8 +164,9 @@
   border: 2px solid var(--k-line);
   border-radius: 999px;
   padding: 6px 12px;
-  box-shadow: var(--k-shadow-pop);
-  animation: k-bob 3s ease-in-out infinite;
+  font-size: 11.5px;
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.35);
+  animation: none;
 }
 .s3-phone-notif-pill span:last-child { color: #fff !important; font-weight: 900; }
 
@@ -191,27 +183,32 @@
   letter-spacing: 0.04em;
 }
 
-/* App icons = glossy stickers */
-.s3-phone-app-grid,
-.s3-phone-app-grid.is-utilities {
-  gap: 5px 6px;
+/* App icons = big 4x3 glossy stickers */
+.s3-phone-app-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 11px 6px;
+  margin-top: 2px;
 }
-.s3-phone-app-btn { color: var(--k-ink); gap: 2px; padding: 2px 2px; }
+.s3-phone-app-btn { color: var(--k-ink); gap: 4px; padding: 2px; }
 .s3-phone-app-btn:hover { transform: translateY(-3px) rotate(-2deg) scale(1.05); }
 .s3-phone-app-btn:active .s3-phone-app-icon { animation: k-squish 280ms var(--k-spring); }
 .s3-phone-app-icon {
-  width: 40px;
-  height: 40px;
+  width: 54px;
+  height: 54px;
   border: 2.5px solid var(--k-line);
-  border-radius: 15px;
+  border-radius: 18px;
   color: var(--k-ink);
   position: relative;
-  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.65), inset 0 -4px 0 rgba(74, 58, 92, 0.08);
+  box-shadow: 0 4px 0 rgba(74, 58, 92, 0.5), inset 0 3px 0 rgba(255, 255, 255, 0.65), inset 0 -4px 0 rgba(74, 58, 92, 0.08);
 }
-.s3-phone-app-icon.is-utility {
-  width: 36px;
-  height: 36px;
-  border-radius: 13px;
+.s3-phone-badge {
+  top: -3px;
+  right: 10%;
+  background: var(--k-berry-btn);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--k-line);
+  animation: k-pop-in 400ms var(--k-spring);
 }
 .s3-phone-app-icon::after {
   content: '';
@@ -228,13 +225,6 @@
   text-shadow: none;
   -webkit-text-stroke: 3px rgba(255, 255, 255, 0.95);
   paint-order: stroke fill;
-}
-.s3-phone-badge {
-  background: var(--k-berry);
-  color: #fff;
-  border: 2px solid #fff;
-  box-shadow: 0 0 0 2px var(--k-line);
-  animation: k-pop-in 400ms var(--k-spring);
 }
 
 /* Dock = white candy pill */

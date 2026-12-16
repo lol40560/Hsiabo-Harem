@@ -1,10 +1,13 @@
+import { evaluateDeviceAccess } from '@hsiabo/game-core';
 import {
   Backpack,
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Laptop,
   Map as MapIcon,
   Menu,
+  Monitor,
   Smartphone,
   Users,
   Wallet
@@ -22,6 +25,7 @@ const RAIL_ITEMS: Array<{
 }> = [
   { id: 'map', label: '地圖', shortLabel: '地圖', hotkey: 'M', group: 'explore', icon: MapIcon },
   { id: 'phone', label: '手機', shortLabel: '手機', hotkey: 'P', group: 'explore', icon: Smartphone },
+  { id: 'computer', label: '電腦', shortLabel: '電腦', hotkey: 'L', group: 'explore', icon: Laptop },
   { id: 'social', label: '社交', shortLabel: '社交', hotkey: 'J', group: 'hub', icon: Users },
   { id: 'items', label: '物品', shortLabel: '物品', hotkey: 'I', group: 'hub', icon: Backpack },
   { id: 'calendar', label: '行事曆', shortLabel: '行程', hotkey: 'C', group: 'hub', icon: Calendar },
@@ -42,6 +46,9 @@ export function RightToolbar() {
   const unreadCount = gameState
     ? Object.values(gameState.messages.threads).reduce((acc, t) => acc + t.unreadCount, 0)
     : 0;
+  const deviceAccess = gameState ? evaluateDeviceAccess(gameState) : null;
+  const isSchoolLaptop = deviceAccess?.computer.mode === 'school_laptop';
+  const showComputerBadge = unreadCount > 0 && deviceAccess?.computer.allowed && !deviceAccess.phone.allowed;
 
   const isBottomDock = viewport.isMobilePortrait;
   const isSlimLandscape = viewport.isMobileLandscape;
@@ -64,10 +71,19 @@ export function RightToolbar() {
     >
       <div className="dock-items-group">
         {RAIL_ITEMS.map((item, idx) => {
-          const Icon = item.icon;
+          const isComputerItem = item.id === 'computer';
+          const Icon = isComputerItem ? (isSchoolLaptop ? Laptop : Monitor) : item.icon;
+          const displayLabel = isComputerItem ? (isSchoolLaptop ? '筆電' : '桌機') : item.label;
+          const displayShort = isComputerItem ? (isSchoolLaptop ? '筆電' : '桌機') : item.shortLabel;
           const isActive = activeModal === item.id;
           const prevGroup = idx > 0 ? RAIL_ITEMS[idx - 1].group : item.group;
           const showDivider = !isBottomDock && idx > 0 && item.group !== prevGroup;
+          const badgeCount =
+            item.id === 'phone' && deviceAccess?.phone.allowed !== false
+              ? unreadCount
+              : isComputerItem && showComputerBadge
+              ? unreadCount
+              : 0;
           return (
             <div key={item.id} className="dock-item-slot">
               {showDivider && <div className="dock-group-divider" aria-hidden="true" />}
@@ -75,16 +91,16 @@ export function RightToolbar() {
                 type="button"
                 className={`rail-btn ${isActive ? 'active' : ''}`}
                 data-testid={`rail-btn-${item.id}`}
-                aria-label={`${item.label} (${item.hotkey})`}
+                aria-label={`${displayLabel} (${item.hotkey})`}
                 aria-pressed={isActive}
-                title={`${item.label} (${item.hotkey})`}
+                title={`${displayLabel} (${item.hotkey})`}
                 onClick={() => toggleModal(item.id)}
               >
                 <Icon size={isBottomDock ? 18 : 19} strokeWidth={1.9} />
-                {!iconOnly && <span>{isBottomDock ? item.shortLabel : item.label}</span>}
-                {item.id === 'phone' && unreadCount > 0 && (
-                  <span className="rail-badge num-tabular" aria-label={`${unreadCount} 則未讀訊息`}>
-                    {unreadCount}
+                {!iconOnly && <span>{isBottomDock ? displayShort : displayLabel}</span>}
+                {badgeCount > 0 && (
+                  <span className="rail-badge num-tabular" aria-label={`${badgeCount} 則未讀訊息`}>
+                    {badgeCount}
                   </span>
                 )}
               </button>

@@ -247,9 +247,14 @@ export function InteractionModal() {
       )}
 
       {iType === 'hsr' && (
-        <button type="button" className="btn btn-primary" onClick={() => openModal('hsr')}>
-          打開電腦遊玩《星旅 Astral Journey》
-        </button>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-primary" onClick={() => openModal('computer', { computerApp: 'hsr' })}>
+            開啟房間桌機 (SakuraDesk OS)
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => openModal('hsr')}>
+            直接啟動《星旅》
+          </button>
+        </div>
       )}
 
       {iType === 'memories' && (
@@ -289,6 +294,9 @@ export function InteractionModal() {
           <div style={{ display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-sm" onClick={() => openModal('rizz')}>Rizz 課堂觀察練習</button>
             <button type="button" className="btn btn-sm" onClick={() => openModal('vocab')}>單字隨堂測驗 / 練習</button>
+            <button type="button" className="btn btn-sm btn-secondary" onClick={() => openModal('computer', { computerApp: 'messages' })}>
+              打開校用筆電 (CampusBook)
+            </button>
           </div>
         </div>
       )}
@@ -306,9 +314,14 @@ export function InteractionModal() {
       )}
 
       {iType === 'annotation' && (
-        <button type="button" className="btn btn-primary" onClick={() => openModal('annotation')}>
-          開啟 Annotation 文學標註工作區
-        </button>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-primary" onClick={() => openModal('annotation')}>
+            開啟 Annotation 文學標註工作區
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => openModal('computer', { computerApp: 'annotation' })}>
+            於個人電腦編輯
+          </button>
+        </div>
       )}
 
       {(iType === 'vex_prep' || iType === 'vex_match') && (
@@ -319,8 +332,11 @@ export function InteractionModal() {
 
       {(iType === 'mun_prep' || iType === 'mun_session') && (
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-primary btn-sm" onClick={() => openModal('phone', { phoneApp: 'mun' })}>
-            開啟 MUN 手機控制台
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => openModal('computer', { computerApp: 'docs' })}>
+            開啟 MUN 文件與備賽工作區
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => openModal('phone', { phoneApp: 'mun' })}>
+            手機端 MUN 議程
           </button>
           {gameState.munState.registered && day >= 20 && (
             <button type="button" className="btn btn-sky btn-sm" onClick={() => performMun(day === 20 ? 'attend_day1' : 'attend_day2')}>

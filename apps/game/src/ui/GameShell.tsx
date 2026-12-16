@@ -39,9 +39,10 @@ export function GameShell() {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (document.activeElement as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      const map: Record<string, 'map' | 'phone' | 'social' | 'items' | 'calendar' | 'wallet' | 'menu'> = {
+      const map: Record<string, 'map' | 'phone' | 'computer' | 'social' | 'items' | 'calendar' | 'wallet' | 'menu'> = {
         KeyM: 'map',
         KeyP: 'phone',
+        KeyL: 'computer',
         KeyJ: 'social',
         KeyI: 'items',
         KeyC: 'calendar',

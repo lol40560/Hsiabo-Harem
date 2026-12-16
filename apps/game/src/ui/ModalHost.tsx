@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useGameStore, type ModalId } from '../store/useGameStore';
 import { CalendarView } from './calendar/CalendarView';
 import { SakuraConfirmDialog } from './components/sakura';
+import { ComputerOS } from './computer/ComputerOS';
 import { DevQaDrawer } from './dev/DevQaDrawer';
 import { useViewportProfile } from './hooks/useViewportProfile';
 import { AnnotationModal } from './minigames/AnnotationModal';
@@ -20,7 +21,7 @@ import { WalletModal } from './modals/WalletModal';
 import { PhoneOS } from './phone/PhoneOS';
 import type { ThemeFamily } from './theme/themeResolver';
 
-type ModalLayoutCategory = 'gameplay_panel' | 'system_dialog' | 'phone_overlay';
+type ModalLayoutCategory = 'gameplay_panel' | 'system_dialog' | 'phone_overlay' | 'device_computer' | 'stage_fullscreen';
 
 interface ModalDescriptor {
   title: string;
@@ -46,7 +47,7 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
     title: 'SakuraDesk / CampusBook',
     familyLabel: '個人電腦',
     themeFamily: 'school-life',
-    layout: 'gameplay_panel'
+    layout: 'device_computer'
   },
   character_select: {
     title: '場內人物交流',
@@ -213,8 +214,11 @@ export function ModalHost() {
 
   const cfg = MODAL_CONFIG[activeModal];
   const isPhone = cfg.layout === 'phone_overlay';
+  const isComputer = cfg.layout === 'device_computer';
+  const isStageFullscreen = cfg.layout === 'stage_fullscreen';
+  const isFrameless = isPhone || isComputer || isStageFullscreen;
   const isSystemDialog = cfg.layout === 'system_dialog';
-  const isMobileFullPhone = isPhone && viewport.isMobile;
+  const isMobileFullPhone = (isPhone || isComputer || isStageFullscreen) && viewport.isMobile;
   const isMobileSheet = viewport.isMobile && !isMobileFullPhone;
 
   const backdropClasses = [
@@ -229,7 +233,9 @@ export function ModalHost() {
 
   const panelClasses = [
     'modal-panel',
-    isPhone ? 'phone-frame' : '',
+    isPhone ? 'phone-frame s3-phone-modal-host' : '',
+    isComputer ? 's3-computer-modal-host' : '',
+    isStageFullscreen ? 's3-stage-modal-host' : '',
     isMobileFullPhone ? 'mobile-phone-fullscreen' : '',
     isMobileSheet ? 'mobile-sheet-panel' : ''
   ]
@@ -263,26 +269,29 @@ export function ModalHost() {
           </div>
         )}
 
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-            <span className="modal-family-chip">{cfg.familyLabel}</span>
-            <strong className="modal-title-text">{cfg.title}</strong>
+        {!isFrameless && (
+          <div className="modal-header">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+              <span className="modal-family-chip">{cfg.familyLabel}</span>
+              <strong className="modal-title-text">{cfg.title}</strong>
+            </div>
+            <button
+              type="button"
+              className="btn btn-sm modal-close-action"
+              data-testid="modal-close-btn"
+              onClick={closeModal}
+              aria-label="關閉視窗"
+            >
+              <X size={15} />
+              <span>{viewport.isMobile ? '關閉' : '關閉 (Esc)'}</span>
+            </button>
           </div>
-          <button
-            type="button"
-            className="btn btn-sm modal-close-action"
-            data-testid="modal-close-btn"
-            onClick={closeModal}
-            aria-label="關閉視窗"
-          >
-            <X size={15} />
-            <span>{viewport.isMobile ? '關閉' : '關閉 (Esc)'}</span>
-          </button>
-        </div>
+        )}
 
-        <div className="modal-body">
+        <div className="modal-body" style={isFrameless ? { padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' } : undefined}>
           {activeModal === 'map' && <MapModal />}
           {activeModal === 'phone' && <PhoneOS />}
+          {activeModal === 'computer' && <ComputerOS />}
           {activeModal === 'social' && <SocialModal />}
           {activeModal === 'items' && <ItemsModal />}
           {activeModal === 'calendar' && <CalendarView />}

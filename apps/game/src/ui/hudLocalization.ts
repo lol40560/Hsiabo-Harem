@@ -68,8 +68,15 @@ const KNOWN_EVENT_LABELS_ZH: Record<string, string> = {
   'Free Sunday / optional outings': '週日自由外出時間',
   'Monthly VEX Check-in': '每月 VEX 戰隊檢查',
   'Review upcoming deadlines': '近期作業截稿檢視',
-  'The Boys group outing offer': '男生群組假日出遊邀約'
+  'The Boys group outing offer': '男生群組假日出遊邀約',
+  'Literature feedback': '文學課堂回饋',
+  'Classroom reaction tutorial': '課堂眼神察看練習',
+  'Black pen': '黑筆小插曲'
 };
+
+export function localizeSceneTitle(title: string): string {
+  return KNOWN_EVENT_LABELS_ZH[title] ?? title;
+}
 
 export function localizeMapName(mapId: string): string {
   return ENRICHED_MAPS[mapId]?.labelZh ?? mapId;

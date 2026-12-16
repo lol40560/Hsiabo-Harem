@@ -59,6 +59,14 @@ export function VNOverlay() {
   const hasSeenBefore = Boolean(active && gameState?.completedScenes[active.sceneId]);
   const resolveAsset = useGameStore((s) => s.resolveAsset);
 
+  // B12: Always close backlog & transient UI state when entering a new scene (e.g. dreams)
+  useEffect(() => {
+    setShowLog(false);
+    setHideUi(false);
+    setAutoPlay(false);
+    setSkipSeen(false);
+  }, [active?.sceneId]);
+
   useEffect(() => {
     if (!scene || !active || typeof Image === 'undefined') return;
     const tier = viewport.isMobile ? 'mobile' : 'desktop';
@@ -280,7 +288,17 @@ export function VNOverlay() {
 
   const cgKey = `cg/${scene.id}.webp`;
   const cgAsset = useGameStore.getState().resolveAsset(cgKey);
-  const showCg = scene.category === 'endings' && Boolean(ASSET_REGISTRY.entries[cgKey] || !cgAsset.isFallback);
+  const showCg = scene.category === 'endings' && Boolean(cgAsset.isApproved || (developerMode && ASSET_REGISTRY.entries[cgKey]));
+
+  // B12: Ensure opening line 0 is never missing from backlog even on legacy saves
+  const backlogHistory = useMemo(() => {
+    if (active.history.length > 0) return active.history;
+    if (scene && node?.type === 'line') {
+      const sp = CHARACTER_BY_ID[node.speaker]?.displayName ?? node.speaker;
+      return [{ speaker: sp, text: fullText }];
+    }
+    return [];
+  }, [active.history, scene, node, fullText]);
 
   // ==================== PHONE-MODE CONVERSATION OVERLAY ====================
   if (isPhoneMode) {
@@ -478,17 +496,17 @@ export function VNOverlay() {
                     <span />
                   </span>
                   <strong>對話紀錄 · {scene.title}</strong>
-                  <span className="s2-history-count num-tabular">{active.history.length} 句</span>
+                  <span className="s2-history-count num-tabular">{backlogHistory.length} 句</span>
                 </div>
                 <button type="button" className="s2-history-close" onClick={() => setShowLog(false)}>
                   關閉 (Esc)
                 </button>
               </div>
               <div className="s2-history-body">
-                {active.history.length === 0 ? (
+                {backlogHistory.length === 0 ? (
                   <div className="s2-history-empty">尚未有已閱讀的對話紀錄</div>
                 ) : (
-                  active.history.map((item, i) => (
+                  backlogHistory.map((item, i) => (
                     <div key={i} className="s2-history-entry">
                       <div className="s2-history-speaker">{item.speaker}</div>
                       <div className="s2-history-line">{item.text}</div>
@@ -744,16 +762,16 @@ export function VNOverlay() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-header">
-              <strong>對話紀錄 Backlog ({active.history.length})</strong>
+              <strong>對話紀錄 ({backlogHistory.length})</strong>
               <button type="button" className="btn btn-sm" onClick={() => setShowLog(false)}>
                 關閉 (Esc)
               </button>
             </div>
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {active.history.length === 0 ? (
+              {backlogHistory.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: 24, opacity: 0.7 }}>尚未有已閱讀的對話紀錄</div>
               ) : (
-                active.history.map((item, i) => (
+                backlogHistory.map((item, i) => (
                   <div key={i} className="vn-history-entry">
                     <div className="vn-history-speaker">{item.speaker}</div>
                     <div className="vn-history-line">{item.text}</div>

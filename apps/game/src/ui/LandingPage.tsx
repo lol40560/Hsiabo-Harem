@@ -234,7 +234,7 @@ export function LandingPage() {
         <section id="cast" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
             <h2 style={{ margin: 0, fontSize: 22, fontFamily: 'var(--font-display)' }}>登場虛構角色</h2>
-            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Placeholder 立繪皆可透過 Asset Registry 即時替換</span>
+            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>7 名核心路線與跨海交流角色</span>
           </div>
           <div className="cast-grid">
             {CORE_ROMANCE_CANDIDATES.map((charId) => {

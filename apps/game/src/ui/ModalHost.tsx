@@ -42,6 +42,18 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
     themeFamily: 'school-life',
     layout: 'phone_overlay'
   },
+  computer: {
+    title: 'SakuraDesk / CampusBook',
+    familyLabel: '個人電腦',
+    themeFamily: 'school-life',
+    layout: 'gameplay_panel'
+  },
+  character_select: {
+    title: '場內人物交流',
+    familyLabel: '人物選擇',
+    themeFamily: 'visual-novel',
+    layout: 'gameplay_panel'
+  },
   social: {
     title: '人物羈絆檔案',
     familyLabel: '回憶手札',

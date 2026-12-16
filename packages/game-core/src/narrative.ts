@@ -164,11 +164,30 @@ export function applySingleEffect(
       }
       if (effect.key === 'jj.mun_accepted' && effect.value === true) {
         nextFlags['jj.mun_pending'] = false;
-        nextState = { ...nextState, flags: nextFlags };
+        nextState = {
+          ...nextState,
+          flags: nextFlags,
+          munState: { ...nextState.munState, registered: true },
+          calendar: {
+            ...nextState.calendar,
+            attendedEventIds: Array.from(new Set([...nextState.calendar.attendedEventIds, 'd08.mun_register', 'd09.mun_close'])),
+            settledEventIds: Array.from(new Set([...nextState.calendar.settledEventIds, 'd08.mun_register', 'd09.mun_close'])),
+            missedEventIds: nextState.calendar.missedEventIds.filter((id) => id !== 'd08.mun_register' && id !== 'd09.mun_close')
+          }
+        };
       }
       if (effect.key === 'jj.mun_declined' && effect.value === true) {
         nextFlags['jj.mun_pending'] = false;
-        nextState = { ...nextState, flags: nextFlags };
+        nextState = {
+          ...nextState,
+          flags: nextFlags,
+          munState: { ...nextState.munState, registered: false },
+          calendar: {
+            ...nextState.calendar,
+            declinedEventIds: Array.from(new Set([...nextState.calendar.declinedEventIds, 'd08.mun_register'])),
+            settledEventIds: Array.from(new Set([...nextState.calendar.settledEventIds, 'd08.mun_register']))
+          }
+        };
       }
       if (effect.key === 'jj.mun_completed' && effect.value === true) {
         nextState = {

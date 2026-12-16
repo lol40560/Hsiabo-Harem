@@ -70,6 +70,7 @@ export interface ChatThread {
   type: 'private' | 'group' | 'vex';
   participantIds: string[];
   unreadCount: number;
+  lastReadMinute?: number;
   messages: ChatMessageEntry[];
 }
 

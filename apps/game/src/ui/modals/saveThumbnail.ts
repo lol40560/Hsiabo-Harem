@@ -52,6 +52,24 @@ function resolveMapBackgroundKey(mapId: string | undefined, minuteOfDay: number)
   return entry.day;
 }
 
+export function formatLocalSaveTimestamp(iso?: string | null): string {
+  if (!iso) return '已儲存';
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return iso.slice(0, 16).replace('T', ' ');
+  try {
+    return new Intl.DateTimeFormat('zh-TW', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(dt);
+  } catch {
+    return iso.slice(0, 16).replace('T', ' ');
+  }
+}
+
 export function resolveSaveSlotVisual(rec: SaveSlotRecord): SaveSlotVisualMeta {
   const gs = rec.state;
   const virtualMinute = gs?.virtualMinute ?? rec.virtualMinute ?? 420;
@@ -83,7 +101,7 @@ export function resolveSaveSlotVisual(rec: SaveSlotRecord): SaveSlotVisualMeta {
 
   const diffRaw = gs?.difficulty;
   const difficultyLabel = diffRaw === 'easy' ? 'Easy' : diffRaw === 'hard' ? 'Hard' : 'Normal';
-  const savedAtLabel = (rec.updatedAtIso || gs?.updatedAtIso || '').slice(0, 16).replace('T', ' ') || '已儲存';
+  const savedAtLabel = formatLocalSaveTimestamp(rec.updatedAtIso || gs?.updatedAtIso);
 
   return {
     bgKey,

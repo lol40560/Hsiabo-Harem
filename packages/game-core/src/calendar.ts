@@ -779,6 +779,21 @@ export function advanceClockWithBoundaries(
         continue;
       }
 
+      // Already satisfied deadlines/registrations must never be marked missed
+      const alreadySatisfied =
+        (ev.onMiss === 'grade_partial_or_late' && next.annotation.submitted) ||
+        (ev.onMiss === 'mun_readiness_minus_20' && next.munState.paperSubmitted) ||
+        (ev.onMiss === 'registration_closes_unconfirmed_only' && next.munState.registered);
+
+      if (alreadySatisfied) {
+        next.calendar = {
+          ...next.calendar,
+          settledEventIds: [...next.calendar.settledEventIds, ev.id],
+          attendedEventIds: [...next.calendar.attendedEventIds, ev.id]
+        };
+        continue;
+      }
+
       // If invitation wasn't accepted, handle expiry or ignore
       if (ev.kind === 'invitation' && !next.calendar.acceptedInvitationIds.includes(ev.id)) {
         next.calendar = {

@@ -663,7 +663,7 @@ export function InviteAndMenu() {
         }}
       >
         <span>Hsiabo&apos;s Harem · Local Web Preview Build</span>
-        <span>Placeholder art assets replaceable via Asset Registry</span>
+        <span>櫻花學園模擬企劃 · 本機預覽版</span>
       </footer>
     </div>
   );

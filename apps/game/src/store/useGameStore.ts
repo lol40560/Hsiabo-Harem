@@ -16,6 +16,7 @@ import {
   applyScratchHeadCosmetic,
   attendClassAction,
   bookOutingOrDateAction,
+  canUseMessagingOnDevice,
   cancelActiveScene,
   cancelOrRescheduleBookingAction,
   commitRizzResult,
@@ -34,6 +35,7 @@ import {
   hsrDailyAction,
   hsrSimulated648Action,
   importSaveJson,
+  markMessageThreadRead,
   movePlayerToMap,
   munAction,
   planOrDepartJapanAction,
@@ -89,6 +91,8 @@ export type ModalId =
   | 'none'
   | 'map'
   | 'phone'
+  | 'computer'
+  | 'character_select'
   | 'social'
   | 'items'
   | 'calendar'
@@ -153,6 +157,10 @@ export interface GameStoreState {
 
   activeModal: ModalId;
   phoneInitialApp: string | null;
+  computerInitialApp: string | null;
+  lastPhoneApp: string;
+  selectedThreadId: string;
+  worldRenderTick: number;
   interactionTarget: InteractionTarget | null;
   nearbyInteraction: InteractionTarget | null;
   rightRailCollapsed: boolean;
@@ -218,9 +226,14 @@ export interface GameStoreState {
   setLeaderboardFilter: (cat: LeaderboardEntry['category'], scope: 'global' | 'friends') => Promise<void>;
 
   // UI Modal Controls
-  openModal: (modal: ModalId, opts?: { phoneApp?: string }) => void;
+  openModal: (modal: ModalId, opts?: { phoneApp?: string; computerApp?: string }) => void;
   toggleModal: (modal: ModalId) => void;
   closeModal: () => void;
+  setLastPhoneApp: (app: string) => void;
+  setSelectedThreadId: (threadId: string) => void;
+  markThreadRead: (threadId: string) => void;
+  quickSaveCurrent: () => Promise<void>;
+  quickLoadCurrent: () => Promise<void>;
   toggleRightRail: () => void;
   setCameraMode: (mode: CameraMode) => void;
   nudgeCameraZoom: (delta: number) => void;
@@ -258,16 +271,24 @@ export interface GameStoreState {
   talkToNpc: (
     charId: string,
     kind: 'stage_chat' | 'route_next' | 'route_finale' | 'generic_chat' | 'claim_gift' | 'qvb_meme',
-    contextMode?: 'in_person' | 'phone'
+    contextMode?: 'in_person' | 'phone',
+    deviceOrigin?: 'phone' | 'computer' | 'world'
   ) => void;
-  startOptionalArcChapter: (sceneId: string, opts?: { contextMode?: 'in_person' | 'phone'; insideActivity?: boolean }) => void;
-  startDynamicBoysGroupChat: () => void;
-  startOptInRemoteGroupChat: () => void;
+  startOptionalArcChapter: (
+    sceneId: string,
+    opts?: { contextMode?: 'in_person' | 'phone'; insideActivity?: boolean; deviceOrigin?: 'phone' | 'computer' | 'world' }
+  ) => void;
+  startDynamicBoysGroupChat: (deviceOrigin?: 'phone' | 'computer') => void;
+  startOptInRemoteGroupChat: (deviceOrigin?: 'phone' | 'computer') => void;
   startMixedCampusScene: (preferredSceneId?: string) => void;
-  startNgPlusScene: (opts: { characterId?: CharacterId; contextMode: 'in_person' | 'phone' | 'boys_group' }) => void;
+  startNgPlusScene: (opts: {
+    characterId?: CharacterId;
+    contextMode: 'in_person' | 'phone' | 'boys_group';
+    deviceOrigin?: 'phone' | 'computer' | 'world';
+  }) => void;
   attendSpecialCalendarEvent: (eventId: string) => void;
   planOrDepartJapan: (mode: 'approve_plan' | 'self_fund' | 'depart') => void;
-  startGroupScene: (sceneId: string) => void;
+  startGroupScene: (sceneId: string, deviceOrigin?: 'phone' | 'computer') => void;
   checkAndTriggerEnding: () => void;
   startNgPlus: () => void;
   toggleAutopilot: (enabled: boolean) => void;
@@ -399,8 +420,17 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     for (const achId of result.unlockedAchievements ?? []) {
       get().pushToast(`🏆 解鎖成就：${achId}`, 'success');
     }
-    if (options?.openSleepReport && !result.state.activeScene) {
-      set({ activeModal: 'sleep_report' });
+    if (options?.openSleepReport) {
+      // Never leave sleep/interaction dialog open across sleep->dream->morning transition (B2)
+      set({
+        activeModal: result.state.activeScene ? 'none' : 'sleep_report',
+        interactionTarget: null
+      });
+    } else if (result.state.activeScene) {
+      const curModal = get().activeModal;
+      if (curModal === 'interaction' || curModal === 'character_select') {
+        set({ activeModal: 'none', interactionTarget: null });
+      }
     }
 
     // Autosave asynchronously
@@ -433,6 +463,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     activeModal: 'none',
     phoneInitialApp: null,
+    computerInitialApp: null,
+    lastPhoneApp: 'home',
+    selectedThreadId: 'boys_group',
+    worldRenderTick: 0,
     interactionTarget: null,
     nearbyInteraction: null,
     rightRailCollapsed: false,
@@ -871,23 +905,63 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     openModal: (modal, opts) => {
       soundEngine.playClick();
-      set({
+      set((s) => ({
         activeModal: modal,
-        phoneInitialApp: opts?.phoneApp ?? null
-      });
+        phoneInitialApp: opts?.phoneApp ?? null,
+        computerInitialApp: opts?.computerApp ?? null,
+        lastPhoneApp: modal === 'phone' && opts?.phoneApp ? opts.phoneApp : s.lastPhoneApp
+      }));
     },
 
     toggleModal: (modal) => {
       soundEngine.playClick();
-      set((s) => ({
-        activeModal: s.activeModal === modal ? 'none' : modal,
-        phoneInitialApp: null
-      }));
+      set((s) => {
+        const closing = s.activeModal === modal;
+        return {
+          activeModal: closing ? 'none' : modal,
+          phoneInitialApp: null,
+          computerInitialApp: null,
+          interactionTarget: closing ? null : s.interactionTarget,
+          worldRenderTick: closing ? s.worldRenderTick + 1 : s.worldRenderTick
+        };
+      });
     },
 
     closeModal: () => {
       soundEngine.playClick();
-      set({ activeModal: 'none', interactionTarget: null });
+      set((s) => ({
+        activeModal: 'none',
+        interactionTarget: null,
+        worldRenderTick: s.worldRenderTick + 1
+      }));
+    },
+
+    setLastPhoneApp: (lastPhoneApp) => set({ lastPhoneApp }),
+    setSelectedThreadId: (selectedThreadId) => set({ selectedThreadId }),
+
+    markThreadRead: (threadId) => {
+      const { gameState, accountMeta } = get();
+      if (!gameState) return;
+      const th = gameState.messages.threads[threadId];
+      if (!th || (th.unreadCount === 0 && th.lastReadMinute === gameState.virtualMinute)) return;
+      const { result, meta } = markMessageThreadRead(gameState, accountMeta, threadId);
+      if (result.ok) {
+        set({ gameState: result.state, accountMeta: meta });
+        if (meta.settings.autoSaveEnabled) {
+          void get().saveToSlot(get().activeSlotId);
+        }
+      }
+    },
+
+    quickSaveCurrent: async () => {
+      const gs = get().gameState;
+      if (!gs) return;
+      await get().saveToSlot(get().activeSlotId);
+      get().pushToast(`快速存檔完成（${get().activeSlotId} · Day ${getDayIndex(gs.virtualMinute)}）`, 'success');
+    },
+
+    quickLoadCurrent: async () => {
+      await get().loadFromSlot(get().activeSlotId);
     },
 
     toggleRightRail: () => set((s) => ({ rightRailCollapsed: !s.rightRailCollapsed })),
@@ -975,19 +1049,77 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       applyCoreCommand((s, m) => declineCalendarEventAction(s, m, eventId)),
     rescheduleCalendarEvent: (eventId, newDay, newMinute) =>
       applyCoreCommand((s, m) => rescheduleCalendarEventAction(s, m, eventId, newDay, newMinute)),
-    talkToNpc: (charId, kind, contextMode) =>
-      applyCoreCommand((s, m) => talkToNpcAction(s, m, charId, kind, contextMode)),
-    startOptionalArcChapter: (sceneId, opts) =>
-      applyCoreCommand((s, m) => startOptionalArcChapterAction(s, m, sceneId, opts)),
-    startDynamicBoysGroupChat: () => applyCoreCommand((s, m) => startDynamicBoysGroupChatAction(s, m)),
-    startOptInRemoteGroupChat: () => applyCoreCommand((s, m) => startOptInRemoteGroupChatAction(s, m)),
+    talkToNpc: (charId, kind, contextMode, deviceOrigin) => {
+      const gs = get().gameState;
+      if (gs && contextMode === 'phone' && deviceOrigin === 'phone') {
+        const chk = canUseMessagingOnDevice(gs, 'phone');
+        if (!chk.allowed) {
+          get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
+          return;
+        }
+      }
+      applyCoreCommand((s, m) => talkToNpcAction(s, m, charId, kind, contextMode));
+    },
+    startOptionalArcChapter: (sceneId, opts) => {
+      const gs = get().gameState;
+      if (gs && opts?.contextMode === 'phone' && opts?.deviceOrigin === 'phone') {
+        const chk = canUseMessagingOnDevice(gs, 'phone');
+        if (!chk.allowed) {
+          get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
+          return;
+        }
+      }
+      applyCoreCommand((s, m) => startOptionalArcChapterAction(s, m, sceneId, opts));
+    },
+    startDynamicBoysGroupChat: (deviceOrigin) => {
+      const gs = get().gameState;
+      if (gs && deviceOrigin === 'phone') {
+        const chk = canUseMessagingOnDevice(gs, 'phone');
+        if (!chk.allowed) {
+          get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
+          return;
+        }
+      }
+      applyCoreCommand((s, m) => startDynamicBoysGroupChatAction(s, m));
+    },
+    startOptInRemoteGroupChat: (deviceOrigin) => {
+      const gs = get().gameState;
+      if (gs && deviceOrigin === 'phone') {
+        const chk = canUseMessagingOnDevice(gs, 'phone');
+        if (!chk.allowed) {
+          get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
+          return;
+        }
+      }
+      applyCoreCommand((s, m) => startOptInRemoteGroupChatAction(s, m));
+    },
     startMixedCampusScene: (preferredSceneId) =>
       applyCoreCommand((s, m) => startMixedCampusSceneAction(s, m, preferredSceneId)),
-    startNgPlusScene: (opts) => applyCoreCommand((s, m) => startNgPlusSceneAction(s, m, opts)),
+    startNgPlusScene: (opts) => {
+      const gs = get().gameState;
+      if (gs && opts.deviceOrigin === 'phone') {
+        const chk = canUseMessagingOnDevice(gs, 'phone');
+        if (!chk.allowed) {
+          get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
+          return;
+        }
+      }
+      applyCoreCommand((s, m) => startNgPlusSceneAction(s, m, opts));
+    },
     attendSpecialCalendarEvent: (eventId) =>
       applyCoreCommand((s, m) => attendSpecialCalendarEventAction(s, m, eventId)),
     planOrDepartJapan: (mode: 'approve_plan' | 'self_fund' | 'depart') => applyCoreCommand((s, m) => planOrDepartJapanAction(s, m, mode)),
-    startGroupScene: (sceneId) => applyCoreCommand((s, m) => startGroupSceneAction(s, m, sceneId)),
+    startGroupScene: (sceneId, deviceOrigin) => {
+      const gs = get().gameState;
+      if (gs && deviceOrigin === 'phone') {
+        const chk = canUseMessagingOnDevice(gs, 'phone');
+        if (!chk.allowed) {
+          get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
+          return;
+        }
+      }
+      applyCoreCommand((s, m) => startGroupSceneAction(s, m, sceneId));
+    },
     checkAndTriggerEnding: () => applyCoreCommand((s, m) => triggerAnyEligibleEnding(s, m)),
     startNgPlus: () => applyCoreCommand((s, m) => createNgPlusFromState(s, m)),
     toggleAutopilot: (enabled) => {

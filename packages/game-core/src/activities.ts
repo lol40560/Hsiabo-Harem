@@ -24,6 +24,7 @@ import {
   type ResolvedCalendarEvent
 } from './calendar';
 import {
+  formatTimeHHMM,
   getDayIndex,
   getMinuteOfDay,
   getNextWakeMinute,
@@ -733,8 +734,28 @@ export function attendClassAction(
       result: { state, ok: false, message: '這堂課已經上過了，不會重複扣時或重複計分。', notifications: [] }
     };
   }
+  if (state.calendar.missedEventIds.includes(event.id) || state.virtualMinute >= event.absEndMinute) {
+    return {
+      meta,
+      result: { state, ok: false, message: '這堂課的下課時間已過，無法補點上課。', notifications: [] }
+    };
+  }
   const travelMin = estimateTravelMinutes(state.currentMapId, event.location ?? 'classroom');
-  const finishMin = state.virtualMinute + travelMin + event.durationMinutes;
+  if (state.virtualMinute + travelMin < event.absStartMinute - 15) {
+    return {
+      meta,
+      result: {
+        state,
+        ok: false,
+        message: `這堂課尚未開始（${formatTimeHHMM(event.startMinute)} 上課，請於課前 15 分鐘內前往）`,
+        notifications: []
+      }
+    };
+  }
+  const finishMin = Math.max(
+    event.absEndMinute,
+    state.virtualMinute + travelMin + event.durationMinutes
+  );
   let nextState: GameState = {
     ...state,
     currentMapId: event.location ?? 'classroom'
@@ -1274,12 +1295,30 @@ export function submitAnnotationAction(
       6
   );
 
+  const matchingDueEvents =
+    state.annotation.dueDay !== null
+      ? getEventsForDay(state, state.annotation.dueDay)
+          .filter((e) => e.onMiss === 'grade_partial_or_late')
+          .map((e) => e.id)
+      : [];
+  const nextAttended = Array.from(new Set([...state.calendar.attendedEventIds, ...matchingDueEvents]));
+  const nextSettled = Array.from(new Set([...state.calendar.settledEventIds, ...matchingDueEvents]));
+  const nextMissed = isOnTime
+    ? state.calendar.missedEventIds.filter((id) => !matchingDueEvents.includes(id))
+    : state.calendar.missedEventIds;
+
   let nextState: GameState = {
     ...state,
     annotation: {
       ...state.annotation,
       submitted: true,
       completedCount: state.annotation.completedCount + 1
+    },
+    calendar: {
+      ...state.calendar,
+      attendedEventIds: nextAttended,
+      settledEventIds: nextSettled,
+      missedEventIds: nextMissed
     },
     player: {
       ...state.player,
@@ -1412,7 +1451,18 @@ export function vexPrepAction(
     return { meta, result: { state, ok: false, message: preview.blockedReason ?? '無法執行', notifications: [] } };
   }
 
-  const adv = advanceClockWithBoundaries(state, preview.finishMinute);
+  // Identify matching VEX calendar event on this day BEFORE advancing clock so it is never falsely marked missed
+  const day = getDayIndex(state.virtualMinute);
+  const todayVexEv = getEventsForDay(state, day).find(
+    (e) =>
+      (e.id.includes('.vex') || e.id.includes('.equipment')) &&
+      e.location !== 'vex_venue' &&
+      !state.calendar.attendedEventIds.includes(e.id)
+  );
+
+  const adv = advanceClockWithBoundaries(state, preview.finishMinute, {
+    justCompletedEventId: todayVexEv?.id
+  });
   const nextPrep = { ...adv.state.vexPrep };
   if (focus === 'full_team') {
     nextPrep.mechanical = clamp0to100(nextPrep.mechanical + 6);
@@ -1426,12 +1476,6 @@ export function vexPrepAction(
 
   const readiness = Math.round(
     (nextPrep.mechanical + nextPrep.autonomous + nextPrep.driver + nextPrep.team + nextPrep.equipment) / 5
-  );
-
-  // Mark any matching VEX calendar event on this day attended
-  const day = getDayIndex(state.virtualMinute);
-  const todayVexEv = getEventsForDay(adv.state, day).find(
-    (e) => (e.id.includes('.vex') || e.id.includes('.equipment')) && !adv.state.calendar.attendedEventIds.includes(e.id)
   );
 
   const nextState: GameState = {
@@ -1461,8 +1505,9 @@ export function vexPrepAction(
     calendar: todayVexEv
       ? {
           ...adv.state.calendar,
-          attendedEventIds: [...adv.state.calendar.attendedEventIds, todayVexEv.id],
-          settledEventIds: [...adv.state.calendar.settledEventIds, todayVexEv.id]
+          attendedEventIds: Array.from(new Set([...adv.state.calendar.attendedEventIds, todayVexEv.id])),
+          settledEventIds: Array.from(new Set([...adv.state.calendar.settledEventIds, todayVexEv.id])),
+          missedEventIds: adv.state.calendar.missedEventIds.filter((id) => id !== todayVexEv.id)
         }
       : adv.state.calendar
   };
@@ -1488,7 +1533,12 @@ export function commitVexMatchAction(
     : getEventsForDay(state, day).find((e) => e.location === 'vex_venue');
   const matchingEv = payload.calendarEventId ?? matchingEventObj?.id;
 
-  if (matchingEv && state.calendar.attendedEventIds.includes(matchingEv)) {
+  const matchActionKey = matchingEv ? `vex_match:${matchingEv}` : null;
+  if (
+    matchingEv &&
+    (state.completedActionIds.includes(matchActionKey!) ||
+      (matchingEv !== 'd06.scrimmage' && state.calendar.attendedEventIds.includes(matchingEv)))
+  ) {
     return {
       meta,
       result: { state, ok: false, message: '該場 VEX 賽事已完成結算，不會重複扣時或重複計分。', notifications: [] }
@@ -1554,9 +1604,13 @@ export function commitVexMatchAction(
       ? {
           ...nextState.calendar,
           attendedEventIds: [...new Set([...nextState.calendar.attendedEventIds, matchingEv])],
-          settledEventIds: [...new Set([...nextState.calendar.settledEventIds, matchingEv])]
+          settledEventIds: [...new Set([...nextState.calendar.settledEventIds, matchingEv])],
+          missedEventIds: nextState.calendar.missedEventIds.filter((id) => id !== matchingEv)
         }
-      : nextState.calendar
+      : nextState.calendar,
+    completedActionIds: matchActionKey
+      ? Array.from(new Set([...nextState.completedActionIds, matchActionKey]))
+      : nextState.completedActionIds
   };
 
   if (matchingEventObj && sim.totalBreakRecovery > 0) {
@@ -1651,6 +1705,17 @@ export function munAction(
         triggeredSceneId = 'jj.mun.02';
       }
     }
+    const munCalIds: string[] = ['d10.mun_prep'];
+    if (nextState.munState.paperSubmitted) munCalIds.push('d15.mun_paper');
+    const onTimePaper = nextState.virtualMinute <= toAbsoluteMinute(15, 1439);
+    nextState.calendar = {
+      ...nextState.calendar,
+      attendedEventIds: Array.from(new Set([...nextState.calendar.attendedEventIds, ...munCalIds])),
+      settledEventIds: Array.from(new Set([...nextState.calendar.settledEventIds, ...munCalIds])),
+      missedEventIds: onTimePaper
+        ? nextState.calendar.missedEventIds.filter((id) => !munCalIds.includes(id))
+        : nextState.calendar.missedEventIds
+    };
     return finalizeResult(
       state,
       nextState,
@@ -1695,6 +1760,12 @@ export function munAction(
         triggeredSceneId = 'jj.mun.03';
       }
     }
+    nextState.calendar = {
+      ...nextState.calendar,
+      attendedEventIds: Array.from(new Set([...nextState.calendar.attendedEventIds, 'd17.speech'])),
+      settledEventIds: Array.from(new Set([...nextState.calendar.settledEventIds, 'd17.speech'])),
+      missedEventIds: nextState.calendar.missedEventIds.filter((id) => id !== 'd17.speech')
+    };
     return finalizeResult(state, nextState, meta, '完成 MUN 演講與雙代默契排練！', notes, triggeredSceneId);
   }
 
@@ -2000,6 +2071,13 @@ export function sleepUntilMorningAction(
   const mod = getMinuteOfDay(state.virtualMinute);
   const curDay = getDayIndex(state.virtualMinute);
   const wakeAbs = getNextWakeMinute(state.virtualMinute);
+  const sleepKey = `sleep:${curDay}:${mod}->${wakeAbs}`;
+  if (state.completedActionIds.includes(sleepKey)) {
+    return {
+      meta,
+      result: { state, ok: false, message: '已經完成昨晚睡眠結算，目前是新的一天早晨。', notifications: [] }
+    };
+  }
   const sleepMinutes = wakeAbs - state.virtualMinute;
   const sleepHours = sleepMinutes / 60;
   const recovered = Math.round(sleepHours * GAMEPLAY_CONFIG.player.sleepRecoveryPerHour);
@@ -2015,13 +2093,26 @@ export function sleepUntilMorningAction(
       : 0;
 
   const adv = advanceClockWithBoundaries(state, wakeAbs);
+  const wakeDay = getDayIndex(wakeAbs);
+  const prevDayEventIds = new Set(getEventsForDay(adv.state, curDay).map((e) => e.id));
+  const eventsAttended = adv.state.calendar.attendedEventIds.filter((id) => prevDayEventIds.has(id));
+  const eventsMissed = adv.state.calendar.missedEventIds.filter((id) => prevDayEventIds.has(id));
+
   let nextState: GameState = {
     ...adv.state,
     currentMapId: state.inJapan ? state.currentMapId : 'bedroom',
     playerCell: [1, 10],
+    completedActionIds: [...adv.state.completedActionIds, sleepKey],
     player: {
       ...adv.state.player,
       energy: Math.min(GAMEPLAY_CONFIG.player.energyMax, adv.state.player.energy + recovered)
+    },
+    daySummary: {
+      day: wakeDay,
+      eventsAttended,
+      eventsMissed,
+      notes: adv.notifications.slice(0, 8),
+      lastDreamSceneId: null
     },
     hsiabopedia: {
       ...adv.state.hsiabopedia,
@@ -2288,7 +2379,7 @@ export function talkToNpcAction(
       state,
       nextState,
       meta,
-      `對 ${characterId} 突兀地喊了一聲 QVB（累計 ${nextState.hsiabopedia.qvbMentions} 次）`,
+      `對 ${CHARACTER_BY_ID[characterId]?.displayName ?? characterId} 突兀地喊了一聲 QVB（累計 ${nextState.hsiabopedia.qvbMentions} 次）`,
       adv.notifications
     );
   }
@@ -2984,4 +3075,33 @@ export function attendSpecialCalendarEventAction(
     adv.notifications,
     targetSceneId
   );
+}
+
+export function markMessageThreadRead(
+  state: GameState,
+  meta: AccountMeta,
+  threadId: string
+): { result: CommandResult; meta: AccountMeta } {
+  const th = state.messages.threads[threadId];
+  if (!th) {
+    return { meta, result: { state, ok: false, message: '找不到訊息對話串', notifications: [] } };
+  }
+  if (th.unreadCount === 0 && th.lastReadMinute === state.virtualMinute) {
+    return { meta, result: { state, ok: true, message: '已讀', notifications: [] } };
+  }
+  const nextState: GameState = {
+    ...state,
+    messages: {
+      ...state.messages,
+      threads: {
+        ...state.messages.threads,
+        [threadId]: {
+          ...th,
+          unreadCount: 0,
+          lastReadMinute: state.virtualMinute
+        }
+      }
+    }
+  };
+  return finalizeResult(state, nextState, meta, `${th.title} 已讀`);
 }

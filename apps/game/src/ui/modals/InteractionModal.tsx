@@ -14,6 +14,7 @@ import {
 import { useGameStore } from '../../store/useGameStore';
 import { ActionPreviewCard } from '../components/ActionPreviewCard';
 import { AssetImage } from '../components/AssetImage';
+import { localizeEventTitle } from '../hudLocalization';
 
 export function InteractionModal() {
   const gameState = useGameStore((s) => s.gameState);
@@ -179,7 +180,11 @@ export function InteractionModal() {
   // Prop interaction
   const iType = target.interactionType;
   const todayClasses = getEventsForDay(gameState, day).filter(
-    (e) => e.kind === 'class' && !gameState.calendar.attendedEventIds.includes(e.id)
+    (e) =>
+      e.kind === 'class' &&
+      !gameState.calendar.attendedEventIds.includes(e.id) &&
+      !gameState.calendar.missedEventIds.includes(e.id) &&
+      gameState.virtualMinute < e.absEndMinute
   );
   const todayOutings = gameState.bookings.filter(
     (b) => b.confirmed && b.scheduledDay === day && b.location === gameState.currentMapId
@@ -201,7 +206,10 @@ export function InteractionModal() {
               ignoreEnergyBlock: true
             })}
             confirmLabel="確認就寢"
-            onConfirm={sleepMorning}
+            onConfirm={() => {
+              closeModal();
+              sleepMorning();
+            }}
             onCancel={closeModal}
           />
         </>
@@ -253,16 +261,30 @@ export function InteractionModal() {
       {iType === 'class' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {todayClasses.length === 0 ? (
-            <div style={{ fontSize: 13 }}>今日課程皆已完成或目前無未上課程。</div>
+            <div style={{ fontSize: 13 }}>目前沒有待上的課程。</div>
           ) : (
-            todayClasses.slice(0, 3).map((ev) => (
-              <div key={ev.id} className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span>{ev.title} ({ev.durationMinutes}m)</span>
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => { attendClass(ev.id); closeModal(); }}>
-                  去上這堂課
-                </button>
-              </div>
-            ))
+            todayClasses.slice(0, 3).map((ev) => {
+              const ready = gameState.virtualMinute >= ev.absStartMinute - 15;
+              return (
+                <div key={ev.id} className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <span>
+                    {localizeEventTitle(ev)} ({ev.durationMinutes}m)
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    disabled={!ready}
+                    title={ready ? '前往教室上課' : '尚未到課前 15 分鐘'}
+                    onClick={() => {
+                      attendClass(ev.id);
+                      closeModal();
+                    }}
+                  >
+                    {ready ? '去上這堂課' : '尚未開課'}
+                  </button>
+                </div>
+              );
+            })
           )}
           <div style={{ display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-sm" onClick={() => openModal('rizz')}>Rizz 課堂觀察練習</button>

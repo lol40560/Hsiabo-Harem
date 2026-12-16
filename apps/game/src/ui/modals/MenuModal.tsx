@@ -442,11 +442,11 @@ export function MenuModal() {
             <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
               <span>對話風格切換</span>
               <select
-                className="select"
+                className="input"
                 data-testid="player-select-vn-mode"
                 value={vnProtoMode}
                 onChange={(e) => setVnProtoMode(e.target.value as VnProtoMode)}
-                style={{ width: 'auto', minWidth: 185 }}
+                style={{ maxWidth: 185 }}
               >
                 <option value="aokana">Sakura II 輕透視窗（預設）</option>
                 <option value="senren">Sakura II 絲絨水彩</option>

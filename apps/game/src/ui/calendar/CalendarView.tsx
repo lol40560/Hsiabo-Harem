@@ -508,7 +508,10 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
               ))}
             </div>
             <div className="s3-diary-month-grid">
-              {Array.from({ length: 28 }, (_, i) => Math.max(1, weekStartDay - 7 + i)).map((d) => {
+              {Array.from(
+                { length: 28 },
+                (_, i) => Math.max(1, weekStartDay - ((Math.floor((weekStartDay - 1) / 7) % 4) * 7)) + i
+              ).map((d) => {
                 const p = getVirtualDateParts(toAbsoluteMinute(d, 420));
                 const evs = getEventsForDay(gameState, d).filter(
                   (e) => e.kind !== 'class' && e.kind !== 'free_window' && !isSpoilerCalendarEvent(gameState, e)

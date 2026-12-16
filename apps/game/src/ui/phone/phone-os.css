@@ -3,9 +3,9 @@
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  width: clamp(354px, 43dvh, 404px);
-  height: min(812px, 90dvh);
-  max-height: min(812px, 90dvh);
+  width: clamp(340px, 39dvh, 384px);
+  height: min(736px, 84dvh);
+  max-height: min(736px, 84dvh);
   overflow: visible;
 }
 

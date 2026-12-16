@@ -561,6 +561,13 @@
 .sakura-app-root[data-color-mode='dark'] .s3-char-card {
   background: rgba(58, 47, 82, 0.95);
 }
+.sakura-app-root[data-color-mode='dark'] .s3-char-dock {
+  background: linear-gradient(180deg, transparent 0%, rgba(26, 20, 40, 0.78) 55%, rgba(26, 20, 40, 0.94) 100%);
+}
+/* Classic VN portraits flush behind box (no floating bottom gap) */
+.vn-portraits {
+  margin-bottom: -24px;
+}
 .s3-char-card::before {
   content: '';
   position: absolute;

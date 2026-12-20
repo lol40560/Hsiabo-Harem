@@ -23,16 +23,16 @@
         "id": "n004",
         "type": "line",
         "speaker": "gia",
-        "text": "我今天等公車等超久，結果兩台一起來。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "我等公車等超久 結果兩台一起來",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "哈哈哈，常常這樣。",
+        "text": "經典",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n002"
@@ -41,9 +41,9 @@
         "id": "n002",
         "type": "line",
         "speaker": "gia",
-        "text": "對啊，而且第一台超多人，我就搭後面那台。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "我直接上第二台啊 第一台根本沙丁魚",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n001"
       },
       {
@@ -85,16 +85,16 @@
         "id": "n004",
         "type": "line",
         "speaker": "gia",
-        "text": "欸你有沒有推薦的甜點？我朋友最近一直問我。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "欸你有沒有推薦甜點 快點給我兩個選項",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我想一下，好像有一家。",
+        "text": "妳給我一分鐘",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n002"
@@ -103,9 +103,9 @@
         "id": "n002",
         "type": "line",
         "speaker": "gia",
-        "text": "好啊，你找到再傳給我。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "好 不要又傳十家給我",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n001"
       },
       {
@@ -147,27 +147,27 @@
         "id": "n004",
         "type": "line",
         "speaker": "gia",
-        "text": "我今天本來想早點回家，結果又跟朋友聊到很晚。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "我本來要早點回家 結果跟朋友講到超晚",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "妳們聊什麼啊？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "妳們到底在聊什麼",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "gia",
-        "text": "什麼都有，從學校講到放假要去哪裡。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "從學校講到放假啦 欸你不要開始笑",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n001"
       },
       {

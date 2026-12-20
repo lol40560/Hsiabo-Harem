@@ -1,44 +1,39 @@
 import { evaluateDeviceAccess } from '@hsiabo/game-core';
 import {
-  Backpack,
   Calendar,
-  ChevronLeft,
-  ChevronRight,
   Laptop,
-  Map as MapIcon,
+  Lock,
   Menu,
   Monitor,
-  Smartphone,
-  Users,
-  Wallet
+  Smartphone
 } from 'lucide-react';
 import { useGameStore, type ModalId } from '../store/useGameStore';
+import { FEATURE_GATES, isFeatureUnlocked, type FeatureId } from './featureGates';
 import { useViewportProfile } from './hooks/useViewportProfile';
 
-const RAIL_ITEMS: Array<{
+const TOP_CAPSULE_ITEMS: Array<{
   id: ModalId;
   label: string;
   shortLabel: string;
   hotkey: string;
-  group: 'explore' | 'hub' | 'system';
-  icon: typeof MapIcon;
+  icon: typeof Smartphone;
+  featureId?: FeatureId;
 }> = [
-  { id: 'map', label: '地圖', shortLabel: '地圖', hotkey: 'M', group: 'explore', icon: MapIcon },
-  { id: 'phone', label: '手機', shortLabel: '手機', hotkey: 'P', group: 'explore', icon: Smartphone },
-  { id: 'computer', label: '電腦', shortLabel: '電腦', hotkey: 'L', group: 'explore', icon: Laptop },
-  { id: 'social', label: '社交', shortLabel: '社交', hotkey: 'J', group: 'hub', icon: Users },
-  { id: 'items', label: '物品', shortLabel: '物品', hotkey: 'I', group: 'hub', icon: Backpack },
-  { id: 'calendar', label: '行事曆', shortLabel: '行程', hotkey: 'C', group: 'hub', icon: Calendar },
-  { id: 'wallet', label: '錢包', shortLabel: '錢包', hotkey: 'B', group: 'hub', icon: Wallet },
-  { id: 'menu', label: '選單', shortLabel: '選單', hotkey: 'Esc', group: 'system', icon: Menu }
+  { id: 'phone', label: '手機', shortLabel: '手機', hotkey: 'P', icon: Smartphone },
+  { id: 'computer', label: '筆電', shortLabel: '筆電', hotkey: 'L', icon: Laptop, featureId: 'computer' },
+  { id: 'calendar', label: '行事曆', shortLabel: '行程', hotkey: 'C', icon: Calendar, featureId: 'calendar' },
+  { id: 'menu', label: '選單', shortLabel: '選單', hotkey: 'Esc', icon: Menu }
 ];
 
 export function RightToolbar() {
   const activeModal = useGameStore((s) => s.activeModal);
   const toggleModal = useGameStore((s) => s.toggleModal);
-  const collapsed = useGameStore((s) => s.rightRailCollapsed);
-  const toggleRightRail = useGameStore((s) => s.toggleRightRail);
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
+  const developerMode = useGameStore((s) => s.developerMode);
+  const newUnlockedFeatures = useGameStore((s) => s.newUnlockedFeatures);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
   const viewport = useViewportProfile();
 
   if (gameState?.activeScene) return null;
@@ -52,12 +47,10 @@ export function RightToolbar() {
 
   const isBottomDock = viewport.isMobilePortrait;
   const isSlimLandscape = viewport.isMobileLandscape;
-  const iconOnly = isSlimLandscape || (!isBottomDock && collapsed);
 
   const dockClass = [
     'right-toolbar',
-    isBottomDock ? 'dock-mobile-bottom' : isSlimLandscape ? 'dock-mobile-landscape' : 'dock-desktop-right',
-    !isBottomDock && !isSlimLandscape && collapsed ? 'collapsed' : ''
+    isBottomDock ? 'dock-mobile-bottom' : isSlimLandscape ? 'dock-mobile-landscape' : 'dock-desktop-top'
   ]
     .filter(Boolean)
     .join(' ');
@@ -66,38 +59,61 @@ export function RightToolbar() {
     <aside
       className={dockClass}
       data-testid="right-toolbar"
-      data-dock-orientation={isBottomDock ? 'bottom' : 'right'}
+      data-dock-orientation={isBottomDock ? 'bottom' : 'top-right'}
       aria-label="遊戲功能導覽列"
     >
       <div className="dock-items-group">
-        {RAIL_ITEMS.map((item, idx) => {
+        {TOP_CAPSULE_ITEMS.map((item) => {
           const isComputerItem = item.id === 'computer';
           const Icon = isComputerItem ? (isSchoolLaptop ? Laptop : Monitor) : item.icon;
           const displayLabel = isComputerItem ? (isSchoolLaptop ? '筆電' : '桌機') : item.label;
           const displayShort = isComputerItem ? (isSchoolLaptop ? '筆電' : '桌機') : item.shortLabel;
-          const isActive = activeModal === item.id;
-          const prevGroup = idx > 0 ? RAIL_ITEMS[idx - 1].group : item.group;
-          const showDivider = !isBottomDock && idx > 0 && item.group !== prevGroup;
+          const isLocked = Boolean(
+            item.featureId && !isFeatureUnlocked(item.featureId, gameState, accountMeta, developerMode)
+          );
+          const isNew = Boolean(item.featureId && !isLocked && newUnlockedFeatures[item.featureId]);
+          const isActive = !isLocked && activeModal === item.id;
           const badgeCount =
-            item.id === 'phone' && deviceAccess?.phone.allowed !== false
+            isLocked
+              ? 0
+              : item.id === 'phone' && deviceAccess?.phone.allowed !== false
               ? unreadCount
               : isComputerItem && showComputerBadge
               ? unreadCount
               : 0;
+          const lockHint = item.featureId ? FEATURE_GATES[item.featureId].lockedHint : '';
+
           return (
             <div key={item.id} className="dock-item-slot">
-              {showDivider && <div className="dock-group-divider" aria-hidden="true" />}
               <button
                 type="button"
-                className={`rail-btn ${isActive ? 'active' : ''}`}
+                className={`rail-btn ${isActive ? 'active' : ''} ${isLocked ? 'is-feature-locked' : ''} ${isNew ? 'is-feature-new' : ''}`}
                 data-testid={`rail-btn-${item.id}`}
-                aria-label={`${displayLabel} (${item.hotkey})`}
+                data-feature-locked={isLocked ? 'true' : undefined}
+                aria-label={isLocked ? `${displayLabel}（尚未解鎖）` : `${displayLabel} (${item.hotkey})`}
+                aria-disabled={isLocked || undefined}
                 aria-pressed={isActive}
-                title={`${displayLabel} (${item.hotkey})`}
-                onClick={() => toggleModal(item.id)}
+                title={isLocked ? `尚未解鎖：${lockHint}` : `${displayLabel} (${item.hotkey})`}
+                onClick={() => {
+                  if (isLocked && item.featureId) {
+                    notifyLockedFeature(item.featureId);
+                    return;
+                  }
+                  const wasOpen = activeModal === item.id;
+                  toggleModal(item.id);
+                  if (!wasOpen && item.featureId) {
+                    triggerFirstUseGuideIfNeeded(item.featureId);
+                  }
+                }}
               >
-                <Icon size={isBottomDock ? 18 : 19} strokeWidth={1.9} />
-                {!iconOnly && <span>{isBottomDock ? displayShort : displayLabel}</span>}
+                <Icon size={isBottomDock ? 18 : 17} strokeWidth={2} />
+                <span>{isBottomDock ? displayShort : displayLabel}</span>
+                {isLocked && (
+                  <span className="feature-lock-pip" aria-hidden="true">
+                    <Lock size={9} strokeWidth={2.4} />
+                  </span>
+                )}
+                {isNew && <span className="feature-new-dot" aria-label="新解鎖" />}
                 {badgeCount > 0 && (
                   <span className="rail-badge num-tabular" aria-label={`${badgeCount} 則未讀訊息`}>
                     {badgeCount}
@@ -108,19 +124,6 @@ export function RightToolbar() {
           );
         })}
       </div>
-
-      {!isBottomDock && !isSlimLandscape && (
-        <button
-          type="button"
-          className="rail-btn rail-collapse-btn"
-          onClick={toggleRightRail}
-          aria-label={collapsed ? '展開右側功能列' : '收合右側功能列'}
-          title={collapsed ? '展開' : '收合'}
-        >
-          {collapsed ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
-          {!collapsed && <span>收合</span>}
-        </button>
-      )}
     </aside>
   );
 }

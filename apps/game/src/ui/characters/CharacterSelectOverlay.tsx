@@ -44,7 +44,7 @@ const CHAR_BIO_ZH: Record<string, string> = {
   gia: '跨校交流夥伴，總是帶著 VEX 機械討論的熱情與自然生活感。',
   jj: '跨校好友與模擬聯合國（MUN）雙人代表搭檔，冷靜可靠。',
   big_j: '遠在日本的舊識好友，無厘頭發言裡藏著老友的默契。',
-  melody: '日本舊識好友，擅長星旅攻略分享與生活上的溫柔體貼。'
+  melody: '日本舊識好友，擅長崩鐵攻略分享與生活上的溫柔體貼。'
 };
 
 export function CharacterSelectOverlay() {

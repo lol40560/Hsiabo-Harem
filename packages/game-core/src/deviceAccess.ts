@@ -90,14 +90,16 @@ export function evaluateDeviceAccess(state: GameState): DeviceAccessStatus {
   }
 
   if (context === 'school') {
+    const mod = state.virtualMinute % 1440;
+    const locked = mod >= 460 && mod < 950 && getEventsForDay(state, day).some(e => e.kind === 'class');
     return {
       context,
       mapId,
       phone: {
-        allowed: false,
-        reason: '校內一般上課與自習期間手機收納管理，請改用校園筆電處理訊息與課業。',
-        policyStatus: 'restricted_school',
-        suggestedDevice: 'computer'
+        allowed: !locked,
+        reason: locked ? '上課日 07:40–15:50 手機收納，請於下課時使用 CampusBook。' : null,
+        policyStatus: locked ? 'restricted_school' : 'allowed',
+        suggestedDevice: locked ? 'computer' : 'phone'
       },
       computer: {
         allowed: true,
@@ -107,7 +109,7 @@ export function evaluateDeviceAccess(state: GameState): DeviceAccessStatus {
         reason: null,
         classInSession: Boolean(activeClass),
         activeClassTitle: activeClass ? activeClass.title : null,
-        messagingAllowed: true,
+        messagingAllowed: !activeClass,
         policyStatus: 'allowed'
       }
     };
@@ -200,5 +202,5 @@ export function canUseMessagingOnDevice(
   if (!access.computer.allowed) {
     return { allowed: false, reason: access.computer.reason };
   }
-  return { allowed: access.computer.messagingAllowed, reason: null };
+  return { allowed: access.computer.messagingAllowed, reason: access.computer.messagingAllowed ? null : '上課中，請下課後再回覆。' };
 }

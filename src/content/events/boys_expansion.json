@@ -144,8 +144,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "剛打完 daily",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -207,8 +207,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "🫩",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n010"
       },
       {
@@ -253,7 +253,7 @@
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "對",
+        "text": "yes",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n003"
@@ -289,7 +289,7 @@
         "id": "n006",
         "type": "line",
         "speaker": "bro_01",
-        "text": "哪一步有 QVB",
+        "text": "bro 新的 SI 單位喔",
         "expression": null,
         "portrait": null,
         "next": "n007"
@@ -298,7 +298,7 @@
         "id": "n007",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "沒有 繼續",
+        "text": "no",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n008"
@@ -307,7 +307,7 @@
         "id": "n008",
         "type": "line",
         "speaker": "bro_08",
-        "text": "新物理單位",
+        "text": "9.8 QVB/s²",
         "expression": null,
         "portrait": null,
         "next": "n009"
@@ -316,9 +316,9 @@
         "id": "n009",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我求你了",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "shut up",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n010"
       },
       {
@@ -397,8 +397,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "book 瘋了",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n006"
       },
       {
@@ -415,8 +415,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我可能不會讀啊",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n008"
       },
       {
@@ -534,8 +534,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "叫！",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n009"
       },
       {
@@ -709,8 +709,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "蛤",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
         "next": "n005"
       },
       {
@@ -800,7 +800,7 @@
         "id": "n001",
         "type": "line",
         "speaker": "bro_01",
-        "text": "Captain checklist",
+        "text": "社長 checklist",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -810,8 +810,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "等一下先確認機器",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n003"
       },
       {
@@ -864,8 +864,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "好了啦認真",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n009"
       },
       {
@@ -938,8 +938,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "🤔",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -1295,8 +1295,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "book 瘋了",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n008"
       },
       {

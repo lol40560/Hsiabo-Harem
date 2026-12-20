@@ -22,9 +22,9 @@ import {
   startScene
 } from '@hsiabo/game-core';
 
-describe('Static Content Counts, Assets & Graph Integrity (1,000 Scenes)', () => {
+describe('Static Content Counts, Assets & Graph Integrity (1,002 Scenes)', () => {
   it('matches canonical counts for scenes, lines, choices, calendar, vocab, memories, maps, and expansion metadata', () => {
-    expect(ALL_SCENES).toHaveLength(1000);
+    expect(ALL_SCENES).toHaveLength(1002);
     let lines = 0;
     let choices = 0;
     let options = 0;
@@ -39,14 +39,14 @@ describe('Static Content Counts, Assets & Graph Integrity (1,000 Scenes)', () =>
         }
       }
     }
-    expect(lines).toBe(6859);
-    expect(choices).toBe(162);
-    expect(options).toBe(331);
+    expect(lines).toBe(6932);
+    expect(choices).toBe(168);
+    expect(options).toBe(407);
     expect(endings).toBe(32);
     expect(EXPANSION_ARCS).toHaveLength(35);
     expect(Object.keys(EXPANSION_SCENE_META)).toHaveLength(693);
     expect(FIRST30_CALENDAR.days).toHaveLength(30);
-    expect(FIRST30_CALENDAR.days.reduce((a, d) => a + d.events.length, 0)).toBe(221);
+    expect(FIRST30_CALENDAR.days.reduce((a, d) => a + d.events.length, 0)).toBe(228);
     expect(MEMORIES_CATALOG).toHaveLength(70);
     expect(OUTING_CATALOG).toHaveLength(35);
     expect(VOCAB_WORDS).toHaveLength(196);

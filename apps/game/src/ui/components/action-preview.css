@@ -1,0 +1,99 @@
+.action-preview {
+  display: grid;
+  gap: 10px;
+  color: #292638;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 252, 255, 0.78);
+  border: 1px solid rgba(153, 120, 139, 0.24);
+}
+
+.action-preview h4, .action-preview p, .action-preview dl, .action-preview dd { margin: 0; }
+
+.action-preview h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #6b2944;
+}
+
+.action-preview dl {
+  display: grid;
+  font-size: 13px;
+}
+
+.action-preview dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(225, 205, 211, 0.75);
+}
+
+.action-preview dl > div:last-child {
+  border-bottom: 0;
+}
+
+.action-preview dt { color: #67465a; }
+.action-preview dd { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+.action-preview-notes {
+  margin: 0;
+  padding-inline-start: 18px;
+  color: #67465a;
+  font-size: 13px;
+}
+
+.action-preview-blocked {
+  color: #833147;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.action-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.action-preview-actions button {
+  min-height: 42px;
+  padding: 8px 20px;
+  border: 1px solid rgba(153, 120, 139, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #53334b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--q-ease, ease), background 160ms ease, box-shadow 160ms ease;
+}
+
+.action-preview-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #f6e7ee;
+}
+
+.action-preview-actions button:first-child {
+  background: linear-gradient(135deg, #b85378 0%, #8e3857 100%);
+  border-color: transparent;
+  color: #fff7ec;
+  box-shadow: 0 6px 16px rgba(135, 53, 79, 0.28);
+}
+
+.action-preview-actions button:first-child:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 20px rgba(135, 53, 79, 0.36);
+}
+
+.action-preview-actions button:first-child:disabled {
+  background: #e4d7dc;
+  border-color: transparent;
+  color: #7c6973;
+  box-shadow: none;
+  cursor: default;
+}
+
+.action-preview-actions button:focus-visible { outline: 2px solid #87354f; outline-offset: 2px; }

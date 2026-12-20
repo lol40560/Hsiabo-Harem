@@ -1,0 +1,36 @@
+.modal-backdrop .modal-panel[data-testid="modal-panel-sleep_report"] {
+  width: min(520px, 100%);
+  background-color: #fff7ec;
+  color: #292638;
+}
+.modal-backdrop .modal-panel[data-testid="modal-panel-sleep_report"] :is(.modal-title-text, .modal-close-action) {
+  color: #74354f;
+}
+
+.morning-report { display: grid; gap: 12px; color: #292638; }
+.morning-report h2, .morning-report dl, .morning-report dd { margin: 0; }
+.morning-report h2 { font: 700 clamp(22px, 4vw, 29px)/1.25 var(--font-display); }
+
+.morning-report dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 7px;
+  border-bottom: 1px solid #e1cdd3;
+}
+.morning-report dt { color: #67465a; }
+.morning-report dd { text-align: right; font-variant-numeric: tabular-nums; }
+.morning-report summary { min-height: 44px; padding-block: 10px; cursor: pointer; color: #74354f; }
+.morning-report ul { margin: 0; padding-inline-start: 20px; font-size: 13px; }
+
+.morning-report-continue {
+  min-height: 44px;
+  justify-self: start;
+  padding: 8px 14px;
+  border: 1px solid #87354f;
+  background: #87354f;
+  color: #fff7ec;
+  font: inherit;
+  cursor: pointer;
+}
+.morning-report :is(button, summary):focus-visible { outline: 2px solid #87354f; outline-offset: 2px; }

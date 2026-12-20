@@ -91,7 +91,14 @@ export function resolveFlag(
 
   // 4. Core route confirmed flags
   if (key === 'qvb.cafe_confirmed') return isBookingConfirmed(state, 'qvb', 'cafe');
-  if (key === 'big_c.arcade_confirmed') return isBookingConfirmed(state, 'big_c', 'arcade');
+  if (key === 'big_c.arcade_confirmed' || key === 'big_c.cafe_confirmed') {
+    return state.bookings.some(
+      (b) =>
+        b.confirmed &&
+        b.character === 'big_c' &&
+        (b.sceneId === 'big_c.route.06' || (b.type === 'date' && b.location === 'cafe'))
+    );
+  }
   if (key === 'big_a.cafe_confirmed') return isBookingConfirmed(state, 'big_a', 'cafe');
   if (key === 'gia.cafe_confirmed') return isBookingConfirmed(state, 'gia', 'cafe');
   if (key === 'jj.arcade_confirmed') return isBookingConfirmed(state, 'jj', 'arcade');
@@ -149,6 +156,9 @@ export function resolveFlag(
     return state.isNgPlus && !state.completedScenes['special.ngplus'];
   }
   if (key === 'special.dream_annotation.eligible') {
+    const issued =
+      Boolean(state.annotation.activeTaskId) || Boolean(state.completedScenes['common.08']);
+    if (!issued) return false;
     const remaining = Math.max(0, state.annotation.baseWorkMinutes - state.annotation.workMinutesDone);
     return !state.annotation.submitted && remaining >= 240;
   }
@@ -171,13 +181,11 @@ export function resolveFlag(
   // 8. MUN / Quiz / Japan / Group war / Ending readiness derived flags
   if (key === 'mun_registration_confirmed') return state.munState.registered;
   if (key === 'quiz_last_outcome') return state.vocab.lastOutcome;
+  if (key === 'mun_invite_expired') return state.virtualMinute >= 8 * 1440 + 1260;
+  if (key === 'japan_trip_completed') return !state.inJapan && (state.hsiabopedia.japanTripsCompleted > 0 || state.flags.japan_trip_completed === true);
   if (key === 'japan_arrived') return state.inJapan;
   if (key === 'japan_planning_ready') {
-    return (
-      day >= 26 ||
-      Boolean(state.completedScenes['big_j.route.05']) ||
-      Boolean(state.completedScenes['melody.route.05'])
-    );
+    return day >= 23 && day <= 37 && !state.inJapan && !state.flags.japan_trip_completed;
   }
   if (key === 'war1_ready') {
     return (

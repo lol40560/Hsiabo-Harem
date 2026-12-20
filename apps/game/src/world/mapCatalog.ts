@@ -134,7 +134,7 @@ const EXTRA_PROPS_BY_MAP: Record<string, WorldPropDef[]> = {
 const INTERACTION_LABELS: Record<string, string> = {
   sleep: '睡覺到明日 07:00',
   book: '書桌（偷偷讀書 / 自習）',
-  hsr: '電腦（星旅 Astral Journey）',
+  hsr: '電腦（崩鐵）',
   memories: '記憶展示架（20 個固定收藏位）',
   class: '上課 / 課程檢視',
   rizz: '講台（Rizz 課堂觀察練習）',

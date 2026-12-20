@@ -44,6 +44,7 @@ const AccountMetaSchema = z.object({
   ngPlusUnlocked: z.boolean(),
   settings: z.object({
     audioVolume: z.number().min(0).max(1),
+    bgmVolume: z.number().min(0).max(1).optional(),
     muted: z.boolean(),
     reducedMotion: z.boolean(),
     textSpeed: z.enum(['slow', 'normal', 'fast']),
@@ -123,14 +124,99 @@ export function migrateGameState(raw: unknown): {
       typeof obj.messages === 'object' && obj.messages
         ? (obj.messages as Record<string, unknown>)
         : {};
-    const prevThreads =
+    const prevThreadsRaw =
       typeof prevMessages.threads === 'object' && prevMessages.threads
         ? (prevMessages.threads as Record<string, unknown>)
         : {};
+    const prevThreads: Record<string, unknown> = { ...prevThreadsRaw };
+
+    // Safely migrate metCharacterIds for legacy saves (only Melody is known at Day 1; Gia unlocks after first VEX)
+    const giaUnlockedByProgress =
+      Boolean(normalizedCompleted['common.11']) ||
+      Object.keys(normalizedCompleted).some((sid) => sid.startsWith('gia.')) ||
+      (prevThreads.dm_gia &&
+        typeof prevThreads.dm_gia === 'object' &&
+        Array.isArray((prevThreads.dm_gia as { messages?: unknown[] }).messages) &&
+        (prevThreads.dm_gia as { messages: unknown[] }).messages.length > 0);
+
+    let migratedMet: string[] = ['melody'];
+    if (Array.isArray(obj.metCharacterIds)) {
+      const filtered = obj.metCharacterIds.filter(
+        (x): x is string => typeof x === 'string' && (x !== 'gia' || Boolean(giaUnlockedByProgress))
+      );
+      migratedMet = Array.from(new Set(['melody', ...filtered]));
+    } else {
+      const metSet = new Set<string>(['melody']);
+      for (const sid of Object.keys(normalizedCompleted)) {
+        const prefix = sid.split('.')[0];
+        if (['qvb', 'big_c', 'big_a', 'gia', 'jj', 'big_j', 'melody'].includes(prefix)) {
+          metSet.add(prefix);
+        }
+      }
+      if (normalizedCompleted['common.11']) {
+        metSet.add('gia');
+        metSet.add('jj');
+      }
+      for (const [tid, th] of Object.entries(prevThreads)) {
+        if (tid.startsWith('dm_') && th && typeof th === 'object' && Array.isArray((th as { messages?: unknown[] }).messages) && ((th as { messages: unknown[] }).messages.length > 0)) {
+          metSet.add(tid.replace('dm_', ''));
+        }
+      }
+      migratedMet = Array.from(metSet);
+    }
+
+    // Clean residual premature Big J Day-1 DM (m_init_big_j) on legacy saves
+    const bigJMet = migratedMet.includes('big_j');
+    const melody02Done = Boolean(normalizedCompleted['melody.route.02']);
+    if (!bigJMet && !melody02Done && prevThreads.dm_big_j && typeof prevThreads.dm_big_j === 'object') {
+      const bigJThread = prevThreads.dm_big_j as Record<string, unknown>;
+      const rawMsgs = Array.isArray(bigJThread.messages) ? bigJThread.messages : [];
+      const filteredMsgs = rawMsgs.filter(
+        (m) => !(m && typeof m === 'object' && (m as { id?: unknown }).id === 'm_init_big_j')
+      );
+      if (filteredMsgs.length !== rawMsgs.length) {
+        prevThreads.dm_big_j = {
+          ...bigJThread,
+          messages: filteredMsgs,
+          unreadCount: filteredMsgs.length === 0 ? 0 : bigJThread.unreadCount
+        };
+      }
+    }
+
+    // Migrate legacy big_c.route.06 bookings (location 'arcade' -> 'cafe') without touching generic outings
+    const migratedBookings = Array.isArray(obj.bookings)
+      ? obj.bookings.map((b) => {
+          if (
+            b &&
+            typeof b === 'object' &&
+            (b as { character?: unknown }).character === 'big_c' &&
+            (b as { sceneId?: unknown }).sceneId === 'big_c.route.06' &&
+            (b as { location?: unknown }).location === 'arcade'
+          ) {
+            return { ...(b as Record<string, unknown>), location: 'cafe' };
+          }
+          return b;
+        })
+      : template.bookings;
+
+    // Migrate legacy flags: if big_c.route.06 was already completed, mark cup_sleeve_obtained
+    const rawFlags =
+      typeof obj.flags === 'object' && obj.flags
+        ? ({ ...(obj.flags as Record<string, boolean | string | number | null>) })
+        : { ...template.flags };
+    if (
+      normalizedCompleted['big_c.route.06'] &&
+      rawFlags['big_c.cup_sleeve_obtained'] === undefined
+    ) {
+      rawFlags['big_c.cup_sleeve_obtained'] = true;
+    }
 
     const merged: Record<string, unknown> = {
       ...template,
       ...obj,
+      bookings: migratedBookings,
+      flags: rawFlags,
+      metCharacterIds: migratedMet,
       schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
       contentVersion: CURRENT_CONTENT_VERSION,
       completedScenes: normalizedCompleted,

@@ -13,6 +13,7 @@ import '@fontsource/yomogi/400.css';
 import './ui/styles/kawaii-kit.css';
 import './ui/styles/kawaii-slice.css';
 import './ui/styles/kawaii-rollout.css';
+import './ui/styles/quiet-sakura.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

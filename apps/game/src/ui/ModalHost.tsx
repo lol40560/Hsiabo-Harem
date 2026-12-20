@@ -3,7 +3,6 @@ import { X } from 'lucide-react';
 import { useGameStore, type ModalId } from '../store/useGameStore';
 import { CalendarView } from './calendar/CalendarView';
 import { CharacterSelectOverlay } from './characters/CharacterSelectOverlay';
-import { SakuraConfirmDialog } from './components/sakura';
 import { ComputerOS } from './computer/ComputerOS';
 import { DevQaDrawer } from './dev/DevQaDrawer';
 import { useViewportProfile } from './hooks/useViewportProfile';
@@ -13,6 +12,7 @@ import { RizzMinigame } from './minigames/RizzMinigame';
 import { VexArenaMinigame } from './minigames/VexArenaMinigame';
 import { VocabQuizModal } from './minigames/VocabQuizModal';
 import { ConflictModal, SleepReportModal } from './modals/ConflictAndSleepModals';
+import { EndingSummaryModal } from './modals/EndingSummaryModal';
 import { InteractionModal } from './modals/InteractionModal';
 import { ItemsModal } from './modals/ItemsModal';
 import { MapModal } from './modals/MapModal';
@@ -117,7 +117,7 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
     layout: 'gameplay_panel'
   },
   hsr: {
-    title: '星旅 Astral Journey (PC)',
+    title: '崩鐵 (PC)',
     familyLabel: '校園生活',
     themeFamily: 'school-life',
     layout: 'gameplay_panel'
@@ -131,6 +131,12 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
   sleep_report: {
     title: '每日就寢結算報告',
     familyLabel: '回憶手札',
+    themeFamily: 'memories',
+    layout: 'system_dialog'
+  },
+  ending_summary: {
+    title: '通關紀錄',
+    familyLabel: '回憶圖鑑',
     themeFamily: 'memories',
     layout: 'system_dialog'
   },
@@ -155,13 +161,14 @@ export function ModalHost() {
   const collapsed = useGameStore((s) => s.rightRailCollapsed);
   const gameState = useGameStore((s) => s.gameState);
   const confirmDialog = useGameStore((s) => s.confirmDialog);
-  const closeConfirmDialog = useGameStore((s) => s.closeConfirmDialog);
+  const activeFeatureGuide = useGameStore((s) => s.activeFeatureGuide);
+  const interactionTarget = useGameStore((s) => s.interactionTarget);
 
   const viewport = useViewportProfile();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  const isVisible = activeModal !== 'none' && !gameState?.activeScene;
+  const isVisible = activeModal !== 'none' && (!gameState?.activeScene || activeModal === 'menu');
 
   useEffect(() => {
     if (!isVisible) return;
@@ -183,9 +190,11 @@ export function ModalHost() {
   useEffect(() => {
     if (!isVisible) return;
     const onKey = (e: KeyboardEvent) => {
-      if (confirmDialog) return;
+      if (confirmDialog || activeFeatureGuide) return;
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         closeModal();
         return;
       }
@@ -209,7 +218,7 @@ export function ModalHost() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isVisible, confirmDialog, closeModal]);
+  }, [isVisible, confirmDialog, activeFeatureGuide, closeModal]);
 
   if (!isVisible) return null;
 
@@ -224,6 +233,8 @@ export function ModalHost() {
 
   const backdropClasses = [
     'modal-backdrop',
+    activeModal === 'interaction' && interactionTarget?.kind === 'npc' ? 'character-focus-backdrop' : '',
+    gameState?.activeScene ? 'modal-over-vn' : '',
     `modal-layout-${cfg.layout}`,
     !isSystemDialog && collapsed ? 'rail-collapsed' : '',
     viewport.isMobilePortrait ? 'is-mobile-portrait' : '',
@@ -254,6 +265,7 @@ export function ModalHost() {
       role="dialog"
       aria-modal="true"
       aria-label={cfg.title}
+      inert={Boolean(confirmDialog || activeFeatureGuide)}
     >
       <div
         ref={panelRef}
@@ -307,24 +319,11 @@ export function ModalHost() {
           {activeModal === 'hsr' && <HsrPcModal />}
           {activeModal === 'conflict' && <ConflictModal />}
           {activeModal === 'sleep_report' && <SleepReportModal />}
+          {activeModal === 'ending_summary' && <EndingSummaryModal />}
           {activeModal === 'dev_qa' && <DevQaDrawer />}
         </div>
       </div>
 
-      <SakuraConfirmDialog
-        open={Boolean(confirmDialog)}
-        title={confirmDialog?.title ?? ''}
-        message={confirmDialog?.message ?? ''}
-        confirmLabel={confirmDialog?.confirmLabel}
-        cancelLabel={confirmDialog?.cancelLabel}
-        tone={confirmDialog?.tone}
-        onCancel={closeConfirmDialog}
-        onConfirm={() => {
-          const fn = confirmDialog?.onConfirm;
-          closeConfirmDialog();
-          fn?.();
-        }}
-      />
     </div>
   );
 }

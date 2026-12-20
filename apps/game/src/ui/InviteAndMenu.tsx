@@ -1,3 +1,4 @@
+import { canStartNgPlus } from '@hsiabo/game-core';
 import { useEffect, useState } from 'react';
 import { type Difficulty } from '@hsiabo/game-core';
 import {
@@ -14,12 +15,13 @@ import {
   Play,
   RotateCcw,
   Settings,
-  Sparkles,
+  Trash2,
   UserCheck
 } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { AssetImage } from './components/AssetImage';
 import { BrandSlot } from './components/BrandSlot';
+import { SakuraConfirmDialog } from './components/sakura';
 
 const DIFFICULTY_CARDS: Array<{ id: Difficulty; title: string; badge: string; desc: string }> = [
   { id: 'easy', title: '悠閒日常 Easy', badge: '體力 ×0.75', desc: '較充裕的體力與餘裕，輕鬆探索校園與所有支線。' },
@@ -27,7 +29,7 @@ const DIFFICULTY_CARDS: Array<{ id: Difficulty; title: string; badge: string; de
   { id: 'hard', title: '高張力挑戰 Hard', badge: '高壓排程', desc: '更嚴格的體力與時間管理，每一步都要精打細算。' }
 ];
 
-const PRESET_NAMES = ['春櫻第一週目', 'Rizz 制霸路線', '學霸兼修線'];
+const PRESET_NAMES = ['春櫻的故事', '校園日常', '學霸兼修'];
 
 export function InviteAndMenu() {
   const playScreen = useGameStore((s) => s.playScreen);
@@ -36,13 +38,13 @@ export function InviteAndMenu() {
   const user = useGameStore((s) => s.user);
   const slots = useGameStore((s) => s.slots);
   const accountMeta = useGameStore((s) => s.accountMeta);
-  const developerMode = useGameStore((s) => s.developerMode);
 
   const redeemInviteCode = useGameStore((s) => s.redeemInviteCode);
   const signInAsGuest = useGameStore((s) => s.signInAsGuest);
   const signInPreviewProfile = useGameStore((s) => s.signInPreviewProfile);
   const startNewGame = useGameStore((s) => s.startNewGame);
   const loadFromSlot = useGameStore((s) => s.loadFromSlot);
+  const deleteSaveSlot = useGameStore((s) => s.deleteSaveSlot);
   const openModal = useGameStore((s) => s.openModal);
 
   const [inviteInput, setInviteInput] = useState('HSIABO-DEMO');
@@ -52,9 +54,10 @@ export function InviteAndMenu() {
   // Progressive New Game flow (0 = Title Menu, 1 = Difficulty, 2 = Name & Slot, 3 = Confirm)
   const [newGameStep, setNewGameStep] = useState<0 | 1 | 2 | 3>(0);
   const [newDifficulty, setNewDifficulty] = useState<Difficulty>('normal');
-  const [newName, setNewName] = useState('春櫻第一週目');
+  const [newName, setNewName] = useState('春櫻的故事');
   const [newSlotId, setNewSlotId] = useState('slot_1');
-  const [fictionalRomanceQa, setFictionalRomanceQa] = useState(false);
+  const [fictionalRomanceQa, setFictionalRomanceQa] = useState(true);
+  const [confirmDeleteLatest, setConfirmDeleteLatest] = useState(false);
 
   // Warm-preload the opening bedroom scene background while the player walks through the New Game wizard
   useEffect(() => {
@@ -87,8 +90,7 @@ export function InviteAndMenu() {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: 0.48,
-            transform: 'scale(1.03)'
+            opacity: 0.58
           }}
           fallback={
             <AssetImage
@@ -103,18 +105,6 @@ export function InviteAndMenu() {
               }}
             />
           }
-        />
-        <BrandSlot
-          logicalId="ui/brand/title_desk_fg.png"
-          alt=""
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            pointerEvents: 'none'
-          }}
         />
         <BrandSlot
           logicalId="ui/brand/falling_petals_sheet.png"
@@ -139,19 +129,12 @@ export function InviteAndMenu() {
           zIndex: 3,
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-end',
           padding: '16px 28px',
           flexWrap: 'wrap',
           gap: 10
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span className="badge badge-sakura">Year 1 · March 1st</span>
-          <span style={{ fontSize: 12, color: 'rgba(255,247,236,0.72)' }}>
-            Taipei Campus &amp; Japan Trip Simulation
-          </span>
-        </div>
-
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
@@ -266,25 +249,8 @@ export function InviteAndMenu() {
         </main>
       ) : (
         <main className="title-foreground">
-          {/* Left Hero Brand & Key Character */}
+          {/* Left Hero Brand */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 520 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span
-                style={{
-                  padding: '4px 12px',
-                  borderRadius: 999,
-                  background: 'rgba(229, 169, 189, 0.2)',
-                  border: '1px solid rgba(229, 169, 189, 0.45)',
-                  color: '#ffdbe7',
-                  fontSize: 12,
-                  fontWeight: 700
-                }}
-              >
-                <Sparkles size={12} style={{ marginRight: 5, verticalAlign: '-1px' }} />
-                高一春季校園模擬 · 台北篇 / 日本篇
-              </span>
-            </div>
-
             <div>
               <BrandSlot
                 logicalId="ui/brand/logo_primary.png"
@@ -306,40 +272,20 @@ export function InviteAndMenu() {
                   </h1>
                 }
               />
-              <p style={{ margin: '10px 0 0', color: '#dfd8ee', fontSize: 14, letterSpacing: '0.03em' }}>
-                Born to Rizz · Forced to Annotate · Destined to Book
-              </p>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 18, marginTop: 6 }}>
-              <div
-                style={{
-                  borderRadius: 20,
-                  padding: '10px 14px 0',
-                  background: 'linear-gradient(180deg, rgba(255,247,236,0.12), rgba(229,169,189,0.14))',
-                  border: '1px solid rgba(255,247,236,0.18)',
-                  backdropFilter: 'blur(8px)'
-                }}
-              >
-                <AssetImage
-                  logicalKey="characters/hsiabo/vn/smile.png"
-                  alt="Hsiabo"
-                  style={{ width: 92, height: 136, objectFit: 'contain', display: 'block' }}
-                />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
+                <BookOpen size={15} color="var(--accent-sky)" />
+                <span>結局圖鑑：<strong>{accountMeta.unlockedEndings.length}</strong> / 32</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 4 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
-                  <BookOpen size={15} color="var(--accent-sky)" />
-                  <span>結局圖鑑：<strong>{accountMeta.unlockedEndings.length}</strong> / 32</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
-                  <Award size={15} color="var(--accent-gold)" />
-                  <span>生涯成就：<strong>{accountMeta.achievements.length}</strong> / 21</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
-                  <FolderOpen size={15} color="var(--accent-sakura)" />
-                  <span>時間線紀錄：<strong>{slots.length}</strong> / 10</span>
-                </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
+                <Award size={15} color="var(--accent-gold)" />
+                <span>生涯成就：<strong>{accountMeta.achievements.length}</strong> / 21</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--surface-ivory)' }}>
+                <FolderOpen size={15} color="var(--accent-sakura)" />
+                <span>時間線紀錄：<strong>{slots.length}</strong> / 10</span>
               </div>
             </div>
           </div>
@@ -348,24 +294,48 @@ export function InviteAndMenu() {
           <div style={{ width: '100%', maxWidth: 420 }}>
             {newGameStep === 0 ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <button
-                  type="button"
-                  className={`title-menu-btn ${latestSlot ? 'primary' : ''}`}
-                  data-testid="menu-continue-btn"
-                  disabled={!latestSlot}
-                  onClick={() => latestSlot && void loadFromSlot(latestSlot.slotId)}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <Play size={17} />
-                    <span style={{ textAlign: 'left' }}>
-                      <div>繼續遊戲 Continue</div>
-                      <div style={{ fontSize: 11, fontWeight: 500, opacity: 0.85 }}>
-                        {latestSlot ? `${latestSlot.name} · Day ${latestSlot.dayIndex}` : '尚無遊玩存檔'}
-                      </div>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'stretch' }}>
+                  <button
+                    type="button"
+                    className={`title-menu-btn ${latestSlot ? 'primary' : ''}`}
+                    style={{ flex: 1 }}
+                    data-testid="menu-continue-btn"
+                    disabled={!latestSlot}
+                    onClick={() => latestSlot && void loadFromSlot(latestSlot.slotId)}
+                  >
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <Play size={17} />
+                      <span style={{ textAlign: 'left' }}>
+                        <div>繼續遊戲 Continue</div>
+                        <div style={{ fontSize: 11, fontWeight: 500, opacity: 0.85 }}>
+                          {latestSlot ? `${latestSlot.name} · Day ${latestSlot.dayIndex}` : '尚無遊玩存檔'}
+                        </div>
+                      </span>
                     </span>
-                  </span>
-                  <ChevronRight size={18} />
-                </button>
+                    <ChevronRight size={18} />
+                  </button>
+                  {latestSlot && (
+                    <button
+                      type="button"
+                      className="btn btn-danger"
+                      data-testid="menu-delete-latest-btn"
+                      title={`刪除存檔「${latestSlot.name}」`}
+                      aria-label={`刪除存檔 ${latestSlot.name}`}
+                      style={{
+                        borderRadius: 16,
+                        padding: '0 14px',
+                        flexShrink: 0,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 5
+                      }}
+                      onClick={() => setConfirmDeleteLatest(true)}
+                    >
+                      <Trash2 size={15} />
+                      <span style={{ fontSize: 12, fontWeight: 700 }}>刪除</span>
+                    </button>
+                  )}
+                </div>
 
                 <button
                   type="button"
@@ -375,7 +345,7 @@ export function InviteAndMenu() {
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <Compass size={17} color={!latestSlot ? 'var(--bg-midnight)' : 'var(--accent-sakura)'} />
-                    <span>開啟新時間線 New Game</span>
+                    <span>開始新遊戲 New Game</span>
                   </span>
                   <ChevronRight size={18} />
                 </button>
@@ -399,21 +369,19 @@ export function InviteAndMenu() {
                 <button
                   type="button"
                   className="title-menu-btn"
-                  disabled={!accountMeta.ngPlusUnlocked && accountMeta.unlockedEndings.length === 0}
+                  disabled={!latestSlot || !canStartNgPlus(accountMeta)}
                   onClick={() => {
-                    void startNewGame({
-                      slotId: 'slot_1',
-                      name: 'NG+ 新輪迴',
-                      difficulty: newDifficulty,
-                      fictionalRomanceEnabled: fictionalRomanceQa,
-                      giaFictionalPeerApproved: fictionalRomanceQa
-                    });
+                    if (!latestSlot) return;
+                    setPlayScreen('world');
+                    openModal('menu', { ngPlusSourceSlotId: latestSlot.slotId });
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <RotateCcw size={17} color="var(--accent-lavender)" />
                     <span>
-                      New Game+（{accountMeta.ngPlusUnlocked || accountMeta.unlockedEndings.length > 0 ? '已解鎖' : '需完成任一結局'}）
+                      New Game+（{canStartNgPlus(accountMeta)
+                        ? latestSlot ? '已解鎖' : '需要時間線存檔'
+                        : '需完成任一結局'}）
                     </span>
                   </span>
                   <ChevronRight size={18} />
@@ -469,6 +437,12 @@ export function InviteAndMenu() {
 
                 {newGameStep === 1 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <p style={{ margin: 0, fontSize: 12, color: '#5c546d' }}>第一次玩可以直接開始，使用標準難度與第一個空存檔。也可在下方自訂設定。</p>
+                    <button type="button" className="btn btn-primary" data-testid="newgame-quick-start" onClick={() => {
+                      const freeSlot = Array.from({ length: 10 }, (_, i) => `slot_${i + 1}`).find((id) => !slots.some((slot) => slot.slotId === id));
+                      if (!freeSlot) { setNewGameStep(2); return; }
+                      void startNewGame({ slotId: freeSlot, name: '春櫻的故事', difficulty: 'normal', fictionalRomanceEnabled: true, giaFictionalPeerApproved: true });
+                    }}>直接開始故事</button>
                     {DIFFICULTY_CARDS.map((card) => {
                       const selected = newDifficulty === card.id;
                       return (
@@ -512,6 +486,7 @@ export function InviteAndMenu() {
 
                 {newGameStep === 2 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <p style={{ margin: 0, fontSize: 12, color: '#5c546d' }}>時間線是一份獨立存檔；書籤只決定存放位置，不會決定劇情。</p>
                     <label style={{ fontSize: 12, fontWeight: 700, color: '#4c465e' }}>
                       時間線名稱
                       <input
@@ -601,23 +576,21 @@ export function InviteAndMenu() {
                       }}
                     >
                       <div>時間線：<strong>{newName || '第一條時間線'}</strong></div>
-                      <div>書籤位置：<strong>{newSlotId}</strong></div>
+                      <div>書籤位置：<strong>{newSlotId.replace('slot_', '書籤 #')}</strong></div>
                       <div>學期難度：<strong>{DIFFICULTY_CARDS.find((c) => c.id === newDifficulty)?.title}</strong></div>
                       <div style={{ fontSize: 12, color: '#5c546d', marginTop: 2 }}>
                         故事將從 Year 1 三月一日星期一早晨 07:00 開始。
                       </div>
                     </div>
 
-                    {developerMode && (
-                      <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 11, color: '#5c546d', cursor: 'pointer' }}>
+                    <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, color: '#5c546d', cursor: 'pointer' }}>
                         <input
                           type="checkbox"
                           checked={fictionalRomanceQa}
                           onChange={(e) => setFictionalRomanceQa(e.target.checked)}
                         />
-                        <span>Developer QA: 啟用「原創虛構同儕戀愛預覽閘門」</span>
+                        <span>開啟虛構角色戀愛路線（取消勾選可只走友情線）</span>
                       </label>
-                    )}
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                       <button type="button" className="btn btn-light" onClick={() => setNewGameStep(2)}>
@@ -665,6 +638,23 @@ export function InviteAndMenu() {
         <span>Hsiabo&apos;s Harem · Local Web Preview Build</span>
         <span>櫻花學園模擬企劃 · 本機預覽版</span>
       </footer>
+
+      {confirmDeleteLatest && latestSlot && (
+        <SakuraConfirmDialog
+          open
+          title="確認刪除存檔"
+          message={`確定要刪除「${latestSlot.name}」（Day ${latestSlot.dayIndex}）嗎？刪除後無法復原，但不影響其他槽位與成就圖鑑。`}
+          confirmLabel="確認刪除"
+          cancelLabel="保留存檔"
+          tone="danger"
+          onCancel={() => setConfirmDeleteLatest(false)}
+          onConfirm={() => {
+            const targetId = latestSlot.slotId;
+            setConfirmDeleteLatest(false);
+            void deleteSaveSlot(targetId);
+          }}
+        />
+      )}
     </div>
   );
 }

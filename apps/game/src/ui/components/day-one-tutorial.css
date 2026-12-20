@@ -1,0 +1,42 @@
+.day1-tutorial-ring {
+  position: fixed;
+  z-index: 91;
+  border: 2px solid #b45178;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(89, 34, 60, .38);
+  pointer-events: none;
+}
+
+.day1-tutorial-card {
+  position: fixed;
+  z-index: 92;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid #d8b7c5;
+  border-radius: 14px;
+  background: #fff9f2;
+  color: #33283a;
+  box-shadow: 0 8px 24px rgba(41, 27, 42, .24);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.day1-tutorial-card strong { font-size: 14px; color: #8d3058; }
+.day1-tutorial-card p { margin: 0; }
+.day1-tutorial-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.day1-tutorial-actions button {
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #793555;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.day1-tutorial-actions button:focus-visible { outline: 2px solid #8d3058; outline-offset: 2px; }
+.day1-semester-goal { padding: 2px 2px 5px; color: inherit; font-size: 11px; font-weight: 700; line-height: 1.35; }
+.day1-semester-goal.is-mobile { align-self: flex-start; padding: 3px 8px; border-radius: 8px; background: #fff9f2; color: #56364c; }

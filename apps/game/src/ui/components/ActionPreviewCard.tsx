@@ -1,75 +1,45 @@
 import { formatTimeHHMM, getDayIndex, getMinuteOfDay, type ActionPreview } from '@hsiabo/game-core';
+import './action-preview.css';
 
 interface ActionPreviewCardProps {
   preview: ActionPreview;
   confirmLabel?: string;
   onConfirm: () => void;
   onCancel?: () => void;
-  onReschedule?: () => void;
 }
 
 export function ActionPreviewCard({
   preview,
   confirmLabel = '確認執行',
   onConfirm,
-  onCancel,
-  onReschedule
+  onCancel
 }: ActionPreviewCardProps) {
   const totalMin = preview.travelMinutes + preview.durationMinutes;
   const finishDay = getDayIndex(preview.finishMinute);
   const finishTime = formatTimeHHMM(getMinuteOfDay(preview.finishMinute));
 
   return (
-    <div className="card" style={{ borderColor: 'var(--border-sakura)', marginTop: 10 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-        <strong>{preview.label} · 行動預覽</strong>
-        <span className="badge">總耗時 {totalMin} 分</span>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 8, fontSize: 12 }}>
-        <div>移動耗時：{preview.travelMinutes} 分</div>
-        <div>活動耗時：{preview.durationMinutes} 分</div>
-        <div>預計完成：Day {finishDay} {finishTime}</div>
-        <div>體力變化：{preview.energyDelta >= 0 ? `+${preview.energyDelta}` : preview.energyDelta}</div>
-        <div>現金花費：NT${preview.cashCostTwd}</div>
-        <div>副卡扣款：NT${preview.cardCostTwd}</div>
-      </div>
-
+    <section className="action-preview" aria-label={`${preview.label}預覽`}>
+      <h4>{preview.label}</h4>
+      <dl>
+        <div><dt>耗時</dt><dd>{totalMin} 分鐘{preview.travelMinutes > 0 && `（含移動 ${preview.travelMinutes} 分鐘）`}</dd></div>
+        <div><dt>完成時間</dt><dd>第 {finishDay} 天 {finishTime}</dd></div>
+        {preview.energyDelta !== 0 && (
+          <div><dt>體力</dt><dd>{preview.energyDelta > 0 ? '+' : ''}{preview.energyDelta}</dd></div>
+        )}
+        {preview.cashCostTwd > 0 && <div><dt>現金</dt><dd>NT$ {preview.cashCostTwd.toLocaleString('zh-TW')}</dd></div>}
+        {preview.cardCostTwd > 0 && <div><dt>副卡</dt><dd>NT$ {preview.cardCostTwd.toLocaleString('zh-TW')}</dd></div>}
+      </dl>
       {preview.warnings.length > 0 && (
-        <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
-          {preview.warnings.map((w, i) => (
-            <div key={i} className="badge badge-warn" style={{ borderRadius: 8, padding: '4px 8px' }}>
-              ⚠ {w}
-            </div>
-          ))}
-        </div>
+        <ul className="action-preview-notes">
+          {preview.warnings.map((warning) => <li key={warning}>{warning}</li>)}
+        </ul>
       )}
-
-      {preview.blockedReason && (
-        <div style={{ marginTop: 8, color: '#ffb5b5', fontSize: 12, fontWeight: 600 }}>
-          無法執行：{preview.blockedReason}
-        </div>
-      )}
-
-      <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-        <button
-          type="button"
-          className="btn btn-primary btn-sm"
-          disabled={!preview.canExecute}
-          onClick={onConfirm}
-        >
-          {confirmLabel}
-        </button>
-        {preview.conflicts.length > 0 && onReschedule && (
-          <button type="button" className="btn btn-sky btn-sm" onClick={onReschedule}>
-            改期避開衝突
-          </button>
-        )}
-        {onCancel && (
-          <button type="button" className="btn btn-sm" onClick={onCancel}>
-            取消
-          </button>
-        )}
+      {preview.blockedReason && <p className="action-preview-blocked">{preview.blockedReason}</p>}
+      <div className="action-preview-actions">
+        <button type="button" disabled={!preview.canExecute} onClick={onConfirm}>{confirmLabel}</button>
+        {onCancel && <button type="button" onClick={onCancel}>取消</button>}
       </div>
-    </div>
+    </section>
   );
 }

@@ -14,6 +14,7 @@ import {
   Gamepad2,
   GraduationCap,
   Laptop,
+  Lock,
   MessageCircle,
   Monitor,
   PenTool,
@@ -23,8 +24,10 @@ import {
   X
 } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
+import { SakuraConfirmDialog } from '../components/sakura';
 import { CalendarView } from '../calendar/CalendarView';
 import { AssetImage } from '../components/AssetImage';
+import { isFeatureUnlocked, type FeatureId } from '../featureGates';
 import { PetalLayer } from '../kawaii/Kawaii';
 import { MessagesClient } from '../messaging/MessagesClient';
 import { AnnotationModal } from '../minigames/AnnotationModal';
@@ -89,7 +92,7 @@ const COMPUTER_APPS: ComputerAppMeta[] = [
   },
   {
     id: 'hsr',
-    label: '星旅遊戲',
+    label: '崩鐵遊戲',
     windowTitle: 'AstralJourney_Launcher.exe',
     homeOnly: true,
     defaultSize: { width: 640, height: 500 },
@@ -130,8 +133,20 @@ function createWindowState(
   };
 }
 
+const COMPUTER_APP_FEATURE: Partial<Record<ComputerAppId, FeatureId>> = {
+  annotation: 'annotation',
+  vocab: 'vocab',
+  docs: 'vex',
+  calendar: 'calendar',
+  hsr: 'evening_free_life',
+  rest: 'evening_free_life'
+};
+
 export function ComputerOS() {
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
+  const developerMode = useGameStore((s) => s.developerMode);
+  const newUnlockedFeatures = useGameStore((s) => s.newUnlockedFeatures);
   const computerInitialApp = useGameStore((s) => s.computerInitialApp);
   const openModal = useGameStore((s) => s.openModal);
   const closeModal = useGameStore((s) => s.closeModal);
@@ -139,6 +154,8 @@ export function ComputerOS() {
   const vexPrep = useGameStore((s) => s.vexPrep);
   const restNap = useGameStore((s) => s.restNap);
   const sleepMorning = useGameStore((s) => s.sleepMorning);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
   const workspaceRef = useRef<HTMLDivElement | null>(null);
   const zCounterRef = useRef(10);
@@ -152,6 +169,7 @@ export function ComputerOS() {
 
   const [windows, setWindows] = useState<OsWindowState[]>([]);
   const [focusedId, setFocusedId] = useState<string>('messages');
+  const [confirmSleep, setConfirmSleep] = useState(false);
 
   const openOrFocusApp = useCallback(
     (appId: ComputerAppId) => {
@@ -179,10 +197,13 @@ export function ComputerOS() {
   useEffect(() => {
     if (!access?.computer.allowed) return;
     const requested = (computerInitialApp as ComputerAppId | null) ?? 'messages';
-    const validTarget = availableApps.some((a) => a.id === requested) ? requested : 'messages';
+    const reqFeature = COMPUTER_APP_FEATURE[requested];
+    const reqUnlocked = !reqFeature || isFeatureUnlocked(reqFeature, gameState, accountMeta, developerMode);
+    const validTarget =
+      availableApps.some((a) => a.id === requested) && reqUnlocked ? requested : 'messages';
     setWindows((prev) => prev.filter((w) => availableApps.some((a) => a.id === w.id)));
     openOrFocusApp(validTarget);
-  }, [access?.computer.allowed, availableApps, computerInitialApp, openOrFocusApp]);
+  }, [access?.computer.allowed, availableApps, computerInitialApp, openOrFocusApp, gameState, accountMeta, developerMode]);
 
   if (!gameState || !access) return null;
 
@@ -278,32 +299,44 @@ export function ComputerOS() {
               </span>
             </div>
             <div className="s3-os-doc-grid">
-              <div className="s3-os-doc-card">
-                <h4><PenTool size={15} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />MUN 模擬聯合國文件</h4>
-                <p>
-                  報名：{mun.registered ? '已報名' : '尚未報名'} · 文件進度 {mun.paperProgress}% · 立場文件：
-                  {mun.paperSubmitted ? '已定稿繳交' : '尚未繳交'} · 演講練習：{mun.speechPracticed ? '已完成' : '待練習'}
-                  {mun.conferenceCompleted ? ' · 會議已完成' : ''}
-                </p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    data-testid="computer-mun-research-btn"
-                    onClick={() => performMun('research')}
-                  >
-                    查閱代表團資料 (+45m)
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    data-testid="computer-mun-paper-btn"
-                    onClick={() => performMun('write_paper')}
-                  >
-                    撰寫立場文件 (+60m)
-                  </button>
+              {isFeatureUnlocked('mun', gameState, accountMeta, developerMode) ? (
+                <div className="s3-os-doc-card">
+                  <h4><PenTool size={15} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />MUN 模擬聯合國文件</h4>
+                  <p>
+                    報名：{mun.registered ? '已報名' : '尚未報名'} · 文件進度 {mun.paperProgress}% · 立場文件：
+                    {mun.paperSubmitted ? '已定稿繳交' : '尚未繳交'} · 演講練習：{mun.speechPracticed ? '已完成' : '待練習'}
+                    {mun.conferenceCompleted ? ' · 會議已完成' : ''}
+                  </p>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      data-testid="computer-mun-research-btn"
+                      onClick={() => performMun('research')}
+                    >
+                      查閱代表團資料 (+45m)
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      disabled={gameState.munState.paperSubmitted} data-testid="computer-mun-paper-btn"
+                      onClick={() => performMun('write_paper')}
+                    >
+                      撰寫立場文件 (+60m)
+                    </button>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <button
+                  type="button"
+                  className="s3-os-doc-card is-feature-locked"
+                  style={{ textAlign: 'left' }}
+                  onClick={() => notifyLockedFeature('mun')}
+                >
+                  <h4><Lock size={14} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />未解鎖專案文件區</h4>
+                  <p>推進後續跨校劇情後即可解鎖此專案文件夾。</p>
+                </button>
+              )}
               <div className="s3-os-doc-card">
                 <h4><Wrench size={15} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />VEX 機器人工程紀錄</h4>
                 <p>
@@ -354,10 +387,11 @@ export function ComputerOS() {
                 type="button"
                 className="btn btn-primary"
                 data-testid="computer-sleep-btn"
-                onClick={() => sleepMorning()}
+                onClick={() => setConfirmSleep(true)}
               >
                 關閉電腦並就寢
               </button>
+              <SakuraConfirmDialog open={confirmSleep} title="結束今天？" message="將睡到明天 07:00，期間的行程與今天限定的機會可能會錯過。" confirmLabel="睡到明天" cancelLabel="繼續安排" onCancel={() => setConfirmSleep(false)} onConfirm={() => { setConfirmSleep(false); sleepMorning(); }} />
             </div>
           </div>
         );
@@ -408,17 +442,31 @@ export function ComputerOS() {
           {availableApps.map((app) => {
             const win = windows.find((w) => w.id === app.id);
             const isActive = Boolean(win && !win.minimized && focusedId === app.id);
+            const featureId = COMPUTER_APP_FEATURE[app.id];
+            const unlocked = !featureId || isFeatureUnlocked(featureId, gameState, accountMeta, developerMode);
+            const isNew = Boolean(featureId && unlocked && newUnlockedFeatures[featureId]);
             return (
               <button
                 key={app.id}
                 type="button"
-                className={`s3-os-app-btn ${isActive ? 'active' : ''}`}
+                className={`s3-os-app-btn ${isActive ? 'active' : ''} ${!unlocked ? 'is-feature-locked' : ''}`}
+                data-feature-locked={!unlocked ? 'true' : undefined}
                 data-testid={`computer-app-${app.id}`}
-                onClick={() => openOrFocusApp(app.id)}
+                onClick={() => {
+                  if (featureId && !unlocked) {
+                    notifyLockedFeature(featureId);
+                    return;
+                  }
+                  if (featureId) triggerFirstUseGuideIfNeeded(featureId);
+                  openOrFocusApp(app.id);
+                }}
               >
-                <span className="s3-os-app-icon">{app.icon(18)}</span>
+                <span className="s3-os-app-icon">
+                  {unlocked ? app.icon(18) : <Lock size={16} />}
+                </span>
                 <span>{app.label}</span>
-                {app.id === 'messages' && totalUnread > 0 && (
+                {isNew && <span className="feature-new-dot" aria-label="新解鎖" />}
+                {unlocked && app.id === 'messages' && totalUnread > 0 && (
                   <span className="s3-os-app-badge">{totalUnread}</span>
                 )}
               </button>

@@ -85,7 +85,7 @@ for (const scene of ALL_SCENES) {
   for (const node of scene.nodes) {
     if (node.type === 'line') {
       lineCount++;
-      const matches = node.text.match(/\{\{[^}]+\}\}/g) ?? [];
+      const matches = [node.text, node.textVariant?.text ?? ''].flatMap((text) => text.match(/\{\{[^}]+\}\}/g) ?? []);
       for (const tok of matches) {
         if (tok !== '{{resources.stellar_jade}}') {
           errors.push(`Unsupported interpolation token ${tok} in ${scene.id}`);
@@ -99,16 +99,16 @@ for (const scene of ALL_SCENES) {
 }
 
 const checks: Array<[string, number, number]> = [
-  ['scenes', ALL_SCENES.length, 1000],
-  ['lines', lineCount, 6859],
-  ['choices', choiceCount, 162],
-  ['choiceOptions', optionCount, 331],
+  ['scenes', ALL_SCENES.length, 1002],
+  ['lines', lineCount, 6932],
+  ['choices', choiceCount, 168],
+  ['choiceOptions', optionCount, 407],
   ['endings', endingCount, 32],
   ['calendarDays', FIRST30_CALENDAR.days.length, 30],
   [
     'calendarEvents',
     FIRST30_CALENDAR.days.reduce((acc, d) => acc + d.events.length, 0),
-    221
+    228
   ],
   ['words', VOCAB_WORDS.length, 196],
   ['gradedEligibleWords', VOCAB_WORDS.filter((w) => w.gradedEligible).length, 189],

@@ -1,4 +1,5 @@
 import {
+  ACHIEVEMENTS_CONFIG,
   ALL_SCENES,
   AssetResolver,
   ASSET_REGISTRY,
@@ -12,6 +13,7 @@ import {
 } from '@hsiabo/content';
 import {
   advanceActiveScene,
+  advanceCampusScheduleAction,
   applyMemoryGiftAcceptance,
   applyScratchHeadCosmetic,
   attendClassAction,
@@ -19,6 +21,7 @@ import {
   canUseMessagingOnDevice,
   cancelActiveScene,
   cancelOrRescheduleBookingAction,
+  chooseFirstLunchAction,
   commitRizzResult,
   commitVexMatchAction,
   configureAutopilotAction,
@@ -26,6 +29,7 @@ import {
   createNewGameState,
   createNgPlusFromState,
   declineCalendarEventAction,
+  dismissFirstDayGuideAction,
   eatMealAction,
   executeBookingAction,
   exportSaveJson,
@@ -38,6 +42,7 @@ import {
   markMessageThreadRead,
   movePlayerToMap,
   munAction,
+  passCampusScheduleStop,
   planOrDepartJapanAction,
   rescheduleCalendarEventAction,
   resolveVocabAskBehind,
@@ -72,6 +77,8 @@ import {
 } from '@hsiabo/game-core';
 import {
   createLocalPreviewClient,
+  SaveSlotChangedError,
+  SLOT_IDS,
   type CheckpointRecord,
   type CloudSyncConflict,
   type CorruptBackupRecord,
@@ -83,6 +90,7 @@ import {
 } from '@hsiabo/cloud-client';
 import { create } from 'zustand';
 import { soundEngine } from '../audio/soundEngine';
+import { FEATURE_GATES, isFeatureUnlocked, type FeatureId } from '../ui/featureGates';
 import { localizeAutopilotSuggestion } from '../ui/hudLocalization';
 import { resolvePresentationTheme } from '../ui/theme/themeResolver';
 import type { TextureCacheMetrics } from '../world/textureCacheManager';
@@ -105,6 +113,7 @@ export type ModalId =
   | 'vex'
   | 'hsr'
   | 'conflict'
+  | 'ending_summary'
   | 'sleep_report'
   | 'dev_qa';
 
@@ -130,6 +139,7 @@ export interface ToastItem {
   id: string;
   text: string;
   tone: 'info' | 'success' | 'warning' | 'error';
+  reward?: { kind: 'memory' | 'achievement'; assetKey?: string };
 }
 
 const cloud = createLocalPreviewClient();
@@ -156,6 +166,11 @@ export interface GameStoreState {
   accountMeta: AccountMeta;
 
   activeModal: ModalId;
+  menuNgPlusSourceSlotId: string | null;
+  menuInitialView: 'slots' | 'gallery' | 'ng_plus';
+  savedEnding: { sceneId: string; slotId: string; dayIndex: number } | null;
+  savingEnding: boolean;
+  startingNgPlus: boolean;
   phoneInitialApp: string | null;
   computerInitialApp: string | null;
   lastPhoneApp: string;
@@ -169,6 +184,11 @@ export interface GameStoreState {
   cameraControlTick: number;
   confirmDialog: ConfirmDialogRequest | null;
   toasts: ToastItem[];
+  pendingIntroCharacterId: string | null;
+  seenFeatureGuides: Record<string, boolean>;
+  pendingUnlockQueue: FeatureId[];
+  activeFeatureGuide: FeatureId | null;
+  newUnlockedFeatures: Record<string, boolean>;
 
   // Developer Mode & World Debug (hidden in standard play)
   developerMode: boolean;
@@ -185,7 +205,7 @@ export interface GameStoreState {
   initApp: () => Promise<void>;
   navigateTo: (route: 'landing' | 'play') => void;
   setPlayScreen: (screen: 'invite' | 'menu' | 'world') => void;
-  pushToast: (text: string, tone?: ToastItem['tone']) => void;
+  pushToast: (text: string, tone?: ToastItem['tone'], reward?: ToastItem['reward']) => void;
   dismissToast: (id: string) => void;
 
   // Auth & Invite
@@ -208,8 +228,9 @@ export interface GameStoreState {
   saveToSlot: (slotId?: string) => Promise<void>;
   renameSaveSlot: (slotId: string, name: string) => Promise<void>;
   deleteSaveSlot: (slotId: string) => Promise<void>;
+  deleteAllSaveSlots: () => Promise<void>;
   createManualCheckpoint: (label: string) => Promise<void>;
-  restoreCheckpoint: (cp: CheckpointRecord) => Promise<void>;
+  restoreCheckpoint: (cp: CheckpointRecord, expectedSlot: SaveSlotRecord | null) => Promise<void>;
   exportCurrentSave: () => string | null;
   importSaveFromText: (slotId: string, jsonText: string) => Promise<{ ok: boolean; message: string }>;
   switchPreviewDevice: (deviceId: 'device_a' | 'device_b') => Promise<void>;
@@ -226,7 +247,12 @@ export interface GameStoreState {
   setLeaderboardFilter: (cat: LeaderboardEntry['category'], scope: 'global' | 'friends') => Promise<void>;
 
   // UI Modal Controls
-  openModal: (modal: ModalId, opts?: { phoneApp?: string; computerApp?: string }) => void;
+  openModal: (modal: ModalId, opts?: {
+    phoneApp?: string;
+    computerApp?: string;
+    ngPlusSourceSlotId?: string;
+    menuView?: 'gallery' | 'ng_plus';
+  }) => void;
   toggleModal: (modal: ModalId) => void;
   closeModal: () => void;
   setLastPhoneApp: (app: string) => void;
@@ -242,12 +268,25 @@ export interface GameStoreState {
   closeConfirmDialog: () => void;
   setInteractionTarget: (target: InteractionTarget | null) => void;
   setNearbyInteraction: (target: InteractionTarget | null) => void;
+  dismissIntroCard: () => void;
+  notifyLockedFeature: (featureId: FeatureId, customHint?: string) => void;
+  queueFeatureUnlock: (featureId: FeatureId) => void;
+  dismissUnlockBanner: (featureId?: FeatureId) => void;
+  openFeatureGuide: (featureId: FeatureId) => void;
+  closeFeatureGuide: () => void;
+  triggerFirstUseGuideIfNeeded: (featureId: FeatureId) => void;
+  markFeatureNewSeen: (featureId: FeatureId) => void;
 
   // World & Gameplay Commands
   updatePlayerPosition: (cell: [number, number], facing: Facing) => void;
   moveToMap: (mapId: string, spawnCell: [number, number], isPortal?: boolean) => void;
   waitTime: (minutes: number) => void;
   attendClass: (eventId: string) => void;
+  advanceCampusSchedule: () => void;
+  passCampusStop: (eventId: string) => void;
+  chooseFirstLunch: (choice: 'pheona' | 'friends' | 'rest') => void;
+  dismissFirstDayGuide: () => void;
+  setDayOneTutorialFlag: (flag: 'skipped' | 'character_seen' | 'phone_later', value: boolean) => void;
   commitRizz: (payload: { classEventId: string; targetCharacter: CharacterId; score: number; misses: number; simulated?: boolean }) => void;
   startVocabQuiz: (opts: { classEventId?: string; isGraded: boolean }) => void;
   answerVocabAskBehind: (choice: 'refuse' | 'help' | 'report') => void;
@@ -260,7 +299,7 @@ export interface GameStoreState {
   performMun: (action: 'register' | 'research' | 'write_paper' | 'practice_speech' | 'attend_day1' | 'attend_day2' | 'aftermath') => void;
   playHsrDaily: () => void;
   playHsr648: () => void;
-  eatMeal: (cost?: number) => void;
+  eatMeal: (cost?: number, options?: { receiptInPanel?: boolean }) => void;
   restNap: () => void;
   sleepMorning: () => void;
   bookOuting: (payload: { character: CharacterId; sceneId: string; day: number; minuteOfDay: number }) => void;
@@ -290,7 +329,7 @@ export interface GameStoreState {
   planOrDepartJapan: (mode: 'approve_plan' | 'self_fund' | 'depart') => void;
   startGroupScene: (sceneId: string, deviceOrigin?: 'phone' | 'computer') => void;
   checkAndTriggerEnding: () => void;
-  startNgPlus: () => void;
+  startNgPlus: (slotId: string, expectedSlot: SaveSlotRecord | null, sourceSlotId?: string) => Promise<void>;
   toggleAutopilot: (enabled: boolean) => void;
   stepAutopilot: () => void;
   configureAutopilot: (config: Partial<{
@@ -339,7 +378,11 @@ function resolveInitialVnProtoMode(): VnProtoMode {
 }
 
 function syncSound(meta: AccountMeta) {
-  soundEngine.configure(meta.settings.muted, meta.settings.audioVolume);
+  soundEngine.configure(
+    meta.settings.muted,
+    meta.settings.audioVolume,
+    meta.settings.bgmVolume ?? 0.55
+  );
 }
 
 function syncBgmFromState(state: {
@@ -369,9 +412,18 @@ function syncBgmFromState(state: {
 }
 
 export const useGameStore = create<GameStoreState>((set, get) => {
+  const reportProtectedSaveError = (error: unknown) => {
+    if (error instanceof SaveSlotChangedError) {
+      get().pushToast('槽位已變更。請重新查看存檔再試一次。', 'warning');
+      void get().refreshSlotsAndSocial();
+    } else {
+      get().pushToast('無法寫入存檔，請再試一次。', 'error');
+    }
+  };
+
   const applyCoreCommand = (
     fn: (state: GameState, meta: AccountMeta) => { result: CommandResult; meta: AccountMeta },
-    options?: { openSleepReport?: boolean }
+    options?: { openSleepReport?: boolean; receiptInPanel?: boolean }
   ) => {
     const { gameState, accountMeta } = get();
     if (!gameState) return;
@@ -402,25 +454,42 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       };
     }
 
-    set({
+    const prevMet = new Set(gameState.metCharacterIds ?? ['melody']);
+    const newlyMet = result.state.activeScene?.replayMode
+      ? undefined
+      : (result.state.metCharacterIds ?? []).find((id) => !prevMet.has(id));
+
+    set((s) => ({
       gameState: result.state,
-      accountMeta: nextMeta
-    });
+      accountMeta: nextMeta,
+      pendingIntroCharacterId: newlyMet ?? s.pendingIntroCharacterId
+    }));
 
     if (result.ok) {
       soundEngine.playSuccess();
-      get().pushToast(localizeAutopilotSuggestion(result.message), 'success');
+      const memoryId = result.newlyAwardedMemoryId;
+      if (memoryId) {
+        get().pushToast(MEMORIES_BY_ID[memoryId]?.name ?? result.message, 'success', {
+          kind: 'memory',
+          assetKey: `memory.${memoryId}`
+        });
+      } else if (!options?.openSleepReport && !options?.receiptInPanel) {
+        get().pushToast(localizeAutopilotSuggestion(result.message), 'success');
+      }
     } else {
       soundEngine.playError();
       get().pushToast(localizeAutopilotSuggestion(result.message), 'warning');
     }
-    for (const n of result.notifications.slice(0, 3)) {
-      get().pushToast(localizeAutopilotSuggestion(n), 'info');
+    if (!options?.openSleepReport) {
+      for (const n of result.notifications.slice(0, 3)) {
+        get().pushToast(localizeAutopilotSuggestion(n), 'info');
+      }
     }
-    for (const achId of result.unlockedAchievements ?? []) {
-      get().pushToast(`🏆 解鎖成就：${achId}`, 'success');
+    const achievements = ACHIEVEMENTS_CONFIG.filter((a) => result.unlockedAchievements?.includes(a.id));
+    if (achievements.length > 0) {
+      get().pushToast(achievements.map((a) => a.name).join('、'), 'success', { kind: 'achievement' });
     }
-    if (options?.openSleepReport) {
+    if (options?.openSleepReport && result.ok) {
       // Never leave sleep/interaction dialog open across sleep->dream->morning transition (B2)
       set({
         activeModal: result.state.activeScene ? 'none' : 'sleep_report',
@@ -447,6 +516,11 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     initialized: false,
     user: null,
     activeSlotId: 'slot_1',
+    menuNgPlusSourceSlotId: null,
+    menuInitialView: 'slots',
+    savedEnding: null,
+    savingEnding: false,
+    startingNgPlus: false,
     slots: [],
     checkpoints: [],
     corruptBackups: [],
@@ -475,6 +549,11 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     cameraControlTick: 0,
     confirmDialog: null,
     toasts: [],
+    pendingIntroCharacterId: null,
+    seenFeatureGuides: {},
+    pendingUnlockQueue: [],
+    activeFeatureGuide: null,
+    newUnlockedFeatures: {},
 
     developerMode:
       typeof window !== 'undefined' && window.localStorage.getItem('hsiabo_dev_mode') === 'true',
@@ -547,14 +626,14 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     setPlayScreen: (playScreen) => set({ playScreen }),
 
-    pushToast: (text, tone = 'info') => {
+    pushToast: (text, tone = 'info', reward) => {
       const id = `toast_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       set((s) => ({
-        toasts: [...s.toasts.slice(-3), { id, text, tone }]
+        toasts: [...s.toasts.slice(-3), { id, text, tone, reward }]
       }));
       setTimeout(() => {
         get().dismissToast(id);
-      }, 4200);
+      }, reward ? 6200 : 4200);
     },
 
     dismissToast: (id) =>
@@ -647,8 +726,15 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         cloud.social.listFeed(uid, 'all'),
         cloud.social.listLeaderboard(uid, get().leaderboardCategory, get().leaderboardScope)
       ]);
-      const checkpoints = await cloud.saves.listCheckpoints(uid, get().activeSlotId);
-      set({ slots, backups, corruptBackups: backups, friends, feed, leaderboard, checkpoints } as Partial<GameStoreState>);
+      const activeSlotId = get().activeSlotId;
+      const checkpoints = await cloud.saves.listCheckpoints(uid, activeSlotId);
+      if ((get().user?.userId ?? 'local_guest') !== uid) return;
+      set((s) => ({
+        slots, corruptBackups: backups, friends, feed, leaderboard,
+        ...(s.activeSlotId === activeSlotId && {
+          checkpoints: checkpoints.filter((cp) => cp.state.timelineId === s.gameState?.timelineId)
+        })
+      }));
     },
 
     startNewGame: async (opts) => {
@@ -661,6 +747,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         giaFictionalPeerApproved: opts?.giaFictionalPeerApproved ?? false,
         startWithIntroScene: true
       });
+      fresh.flags['day1_tutorial_enabled'] = true;
       // Enter the opening VN scene immediately and clear transient menu toasts;
       // persist slot and refresh secondary lists asynchronously without blocking the first frame.
       set({
@@ -669,7 +756,11 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         route: 'play',
         playScreen: 'world',
         activeModal: 'none',
-        toasts: []
+        toasts: [],
+        seenFeatureGuides: {},
+        pendingUnlockQueue: [],
+        activeFeatureGuide: null,
+        newUnlockedFeatures: {}
       });
       syncBgmFromState({
         route: 'play',
@@ -692,13 +783,60 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         return;
       }
       const cps = await cloud.saves.listCheckpoints(uid, slotId);
+      let savedGuides: Record<string, boolean> = {};
+      if (typeof window !== 'undefined' && rec.state.timelineId) {
+        try {
+          const raw = window.localStorage.getItem(`hsiabo_guides_${rec.state.timelineId}`);
+          if (raw) savedGuides = JSON.parse(raw) as Record<string, boolean>;
+        } catch {
+          savedGuides = {};
+        }
+      }
+      // Legacy save migration: Gia unlocks after first VEX, and clear premature Big J Day-1 DM
+      const migratedState = { ...rec.state };
+      const giaUnlocked =
+        Boolean(migratedState.completedScenes?.['common.11']) ||
+        Object.keys(migratedState.completedScenes ?? {}).some((sid) => sid.startsWith('gia.')) ||
+        ((migratedState.messages?.threads?.dm_gia?.messages?.length ?? 0) > 0);
+      const rawMet = Array.isArray(migratedState.metCharacterIds)
+        ? [...migratedState.metCharacterIds]
+        : ['melody'];
+      const existingMet = rawMet.filter((id) => id !== 'gia' || giaUnlocked);
+      if (!existingMet.includes('melody')) existingMet.unshift('melody');
+      if (giaUnlocked && !existingMet.includes('gia')) existingMet.push('gia');
+      migratedState.metCharacterIds = existingMet;
+
+      const bigJMet = existingMet.includes('big_j');
+      const melody02Done = Boolean(migratedState.completedScenes?.['melody.route.02']);
+      if (!bigJMet && !melody02Done && migratedState.messages?.threads?.dm_big_j) {
+        const prevThread = migratedState.messages.threads.dm_big_j;
+        const filteredMsgs = (prevThread.messages ?? []).filter((m) => m.id !== 'm_init_big_j');
+        if (filteredMsgs.length !== (prevThread.messages ?? []).length) {
+          migratedState.messages = {
+            ...migratedState.messages,
+            threads: {
+              ...migratedState.messages.threads,
+              dm_big_j: {
+                ...prevThread,
+                messages: filteredMsgs,
+                unreadCount: filteredMsgs.length === 0 ? 0 : prevThread.unreadCount
+              }
+            }
+          };
+        }
+      }
+
       set({
         activeSlotId: slotId,
-        gameState: rec.state,
-        checkpoints: cps,
+        gameState: migratedState,
+        checkpoints: cps.filter((cp) => cp.state.timelineId === migratedState.timelineId),
         route: 'play',
         playScreen: 'world',
-        activeModal: 'none'
+        activeModal: 'none',
+        seenFeatureGuides: savedGuides,
+        pendingUnlockQueue: [],
+        activeFeatureGuide: null,
+        newUnlockedFeatures: {}
       });
       const theme = resolvePresentationTheme(
         rec.state.virtualMinute,
@@ -737,11 +875,42 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
     deleteSaveSlot: async (slotId) => {
       const uid = get().user?.userId ?? 'local_guest';
+      const target = get().slots.find((s) => s.slotId === slotId);
       await cloud.saves.deleteSlot(uid, slotId);
+      if (typeof window !== 'undefined' && target?.timelineId) {
+        try {
+          window.localStorage.removeItem(`hsiabo_guides_${target.timelineId}`);
+        } catch {
+          // ignore storage errors
+        }
+      }
       if (get().activeSlotId === slotId) {
-        set({ gameState: null });
+        set({ gameState: null, checkpoints: [] });
       }
       await get().refreshSlotsAndSocial();
+      get().pushToast(
+        target ? `已刪除存檔「${target.name}」` : `已刪除槽位 ${slotId.replace('slot_', '#')}`,
+        'info'
+      );
+    },
+
+    deleteAllSaveSlots: async () => {
+      const uid = get().user?.userId ?? 'local_guest';
+      const existing = [...get().slots];
+      if (existing.length === 0) return;
+      for (const slot of existing) {
+        await cloud.saves.deleteSlot(uid, slot.slotId);
+        if (typeof window !== 'undefined' && slot.timelineId) {
+          try {
+            window.localStorage.removeItem(`hsiabo_guides_${slot.timelineId}`);
+          } catch {
+            // ignore storage errors
+          }
+        }
+      }
+      set({ gameState: null, checkpoints: [] });
+      await get().refreshSlotsAndSocial();
+      get().pushToast(`已清除全部 ${existing.length} 筆存檔`, 'info');
     },
 
     createManualCheckpoint: async (label) => {
@@ -753,9 +922,14 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       get().pushToast(`已建立存檔檢查點：${label}`, 'success');
     },
 
-    restoreCheckpoint: async (cp) => {
+    restoreCheckpoint: async (cp, expectedSlot) => {
       const uid = get().user?.userId ?? 'local_guest';
-      await cloud.saves.saveSlot(uid, cp.slotId, cp.state);
+      try {
+        await cloud.saves.saveSlot(uid, cp.slotId, cp.state, { expectedSlot });
+      } catch (error) {
+        reportProtectedSaveError(error);
+        return;
+      }
       set({
         activeSlotId: cp.slotId,
         gameState: cp.state,
@@ -763,6 +937,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         playScreen: 'world'
       });
       get().pushToast(`已回溯至檢查點：${cp.label}`, 'success');
+      void get().refreshSlotsAndSocial();
     },
 
     exportCurrentSave: () => {
@@ -907,6 +1082,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       soundEngine.playClick();
       set((s) => ({
         activeModal: modal,
+        menuNgPlusSourceSlotId: modal === 'menu' ? opts?.ngPlusSourceSlotId ?? null : null,
+        menuInitialView: modal === 'menu' ? (opts?.ngPlusSourceSlotId ? 'ng_plus' : opts?.menuView ?? 'slots') : 'slots',
         phoneInitialApp: opts?.phoneApp ?? null,
         computerInitialApp: opts?.computerApp ?? null,
         lastPhoneApp: modal === 'phone' && opts?.phoneApp ? opts.phoneApp : s.lastPhoneApp
@@ -919,6 +1096,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         const closing = s.activeModal === modal;
         return {
           activeModal: closing ? 'none' : modal,
+          menuNgPlusSourceSlotId: null,
+          menuInitialView: 'slots',
+          playScreen: closing && !s.gameState && s.playScreen === 'world' ? 'menu' : s.playScreen,
           phoneInitialApp: null,
           computerInitialApp: null,
           interactionTarget: closing ? null : s.interactionTarget,
@@ -931,6 +1111,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       soundEngine.playClick();
       set((s) => ({
         activeModal: 'none',
+        menuNgPlusSourceSlotId: null,
+        menuInitialView: 'slots',
+        playScreen: s.menuNgPlusSourceSlotId || (!s.gameState && s.playScreen === 'world') ? 'menu' : s.playScreen,
         interactionTarget: null,
         worldRenderTick: s.worldRenderTick + 1
       }));
@@ -957,7 +1140,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       const gs = get().gameState;
       if (!gs) return;
       await get().saveToSlot(get().activeSlotId);
-      get().pushToast(`快速存檔完成（${get().activeSlotId} · Day ${getDayIndex(gs.virtualMinute)}）`, 'success');
+      const slotLabel = get().activeSlotId.replace('slot_', '槽位 #');
+      get().pushToast(`快速存檔完成（${slotLabel} · Day ${getDayIndex(gs.virtualMinute)}）`, 'success');
     },
 
     quickLoadCurrent: async () => {
@@ -982,6 +1166,85 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     closeConfirmDialog: () => set({ confirmDialog: null }),
     setInteractionTarget: (interactionTarget) => set({ interactionTarget }),
     setNearbyInteraction: (nearbyInteraction) => set({ nearbyInteraction }),
+    dismissIntroCard: () => set({ pendingIntroCharacterId: null }),
+
+    notifyLockedFeature: (featureId, customHint) => {
+      soundEngine.playError();
+      const def = FEATURE_GATES[featureId];
+      const msg = customHint ?? def?.lockedHint ?? '繼續推進劇情即可解鎖此功能。';
+      get().pushToast(`🔒 ${msg}`, 'warning');
+    },
+
+    queueFeatureUnlock: (featureId) => {
+      set((s) => {
+        if (s.seenFeatureGuides[featureId]) return s;
+        const alreadyQueued = s.pendingUnlockQueue.includes(featureId);
+        return {
+          pendingUnlockQueue: alreadyQueued ? s.pendingUnlockQueue : [...s.pendingUnlockQueue, featureId],
+          newUnlockedFeatures: { ...s.newUnlockedFeatures, [featureId]: true }
+        };
+      });
+    },
+
+    dismissUnlockBanner: (featureId) => {
+      set((s) => ({
+        pendingUnlockQueue: featureId
+          ? s.pendingUnlockQueue.filter((id) => id !== featureId)
+          : s.pendingUnlockQueue.slice(1)
+      }));
+    },
+
+    openFeatureGuide: (featureId) => {
+      const def = FEATURE_GATES[featureId];
+      if (!def || def.guideSteps.length === 0) return;
+      soundEngine.playClick();
+      const timelineId = get().gameState?.timelineId;
+      set((s) => {
+        const nextSeen = { ...s.seenFeatureGuides, [featureId]: true };
+        if (typeof window !== 'undefined' && timelineId) {
+          try {
+            window.localStorage.setItem(`hsiabo_guides_${timelineId}`, JSON.stringify(nextSeen));
+          } catch {
+            // ignore quota errors
+          }
+        }
+        const nextNew = { ...s.newUnlockedFeatures };
+        delete nextNew[featureId];
+        return {
+          activeFeatureGuide: featureId,
+          seenFeatureGuides: nextSeen,
+          newUnlockedFeatures: nextNew,
+          pendingUnlockQueue: s.pendingUnlockQueue.filter((id) => id !== featureId)
+        };
+      });
+    },
+
+    closeFeatureGuide: () => {
+      soundEngine.playClick();
+      set({ activeFeatureGuide: null });
+    },
+
+    triggerFirstUseGuideIfNeeded: (featureId) => {
+      const { gameState, accountMeta, developerMode, seenFeatureGuides, activeFeatureGuide } = get();
+      if (!gameState || developerMode || activeFeatureGuide) return;
+      if (seenFeatureGuides[featureId]) {
+        get().markFeatureNewSeen(featureId);
+        return;
+      }
+      if (!isFeatureUnlocked(featureId, gameState, accountMeta, false)) return;
+      const def = FEATURE_GATES[featureId];
+      if (!def || def.guideSteps.length === 0) return;
+      get().openFeatureGuide(featureId);
+    },
+
+    markFeatureNewSeen: (featureId) => {
+      set((s) => {
+        if (!s.newUnlockedFeatures[featureId]) return s;
+        const nextNew = { ...s.newUnlockedFeatures };
+        delete nextNew[featureId];
+        return { newUnlockedFeatures: nextNew };
+      });
+    },
 
     updatePlayerPosition: (cell, facing) => {
       const gs = get().gameState;
@@ -1014,6 +1277,21 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       applyCoreCommand((s, m) => attendClassAction(s, m, ev));
     },
 
+    advanceCampusSchedule: () => applyCoreCommand(advanceCampusScheduleAction),
+    passCampusStop: (eventId) => applyCoreCommand((s, m) => passCampusScheduleStop(s, m, eventId)),
+    chooseFirstLunch: (choice) => applyCoreCommand((s, m) => chooseFirstLunchAction(s, m, choice)),
+    dismissFirstDayGuide: () => applyCoreCommand(dismissFirstDayGuideAction),
+    setDayOneTutorialFlag: (flag, value) => {
+      const state = get().gameState;
+      if (!state || state.flags[`day1_tutorial_${flag}`] === value) return;
+      set({ gameState: { ...state, flags: {
+        ...state.flags,
+        [`day1_tutorial_${flag}`]: value,
+        ...(flag === 'skipped' && value ? { first_day_guide_dismissed: true } : {})
+      } } });
+      if (get().accountMeta.settings.autoSaveEnabled) void get().saveToSlot(get().activeSlotId);
+    },
+
     commitRizz: (payload) => applyCoreCommand((s, m) => commitRizzResult(s, m, payload)),
     startVocabQuiz: (opts) => {
       applyCoreCommand((s, m) =>
@@ -1038,7 +1316,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     performMun: (action) => applyCoreCommand((s, m) => munAction(s, m, action)),
     playHsrDaily: () => applyCoreCommand((s, m) => hsrDailyAction(s, m)),
     playHsr648: () => applyCoreCommand((s, m) => hsrSimulated648Action(s, m)),
-    eatMeal: (cost) => applyCoreCommand((s, m) => eatMealAction(s, m, cost)),
+    eatMeal: (cost, options) => applyCoreCommand((s, m) => eatMealAction(s, m, cost), options),
     restNap: () => applyCoreCommand((s, m) => restNapAction(s, m)),
     sleepMorning: () => applyCoreCommand((s, m) => sleepUntilMorningAction(s, m), { openSleepReport: true }),
     bookOuting: (payload) => applyCoreCommand((s, m) => bookOutingOrDateAction(s, m, payload)),
@@ -1051,8 +1329,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       applyCoreCommand((s, m) => rescheduleCalendarEventAction(s, m, eventId, newDay, newMinute)),
     talkToNpc: (charId, kind, contextMode, deviceOrigin) => {
       const gs = get().gameState;
-      if (gs && contextMode === 'phone' && deviceOrigin === 'phone') {
-        const chk = canUseMessagingOnDevice(gs, 'phone');
+      if (gs && contextMode === 'phone' && (deviceOrigin === 'phone' || deviceOrigin === 'computer')) {
+        const chk = canUseMessagingOnDevice(gs, deviceOrigin);
         if (!chk.allowed) {
           get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
           return;
@@ -1062,8 +1340,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
     startOptionalArcChapter: (sceneId, opts) => {
       const gs = get().gameState;
-      if (gs && opts?.contextMode === 'phone' && opts?.deviceOrigin === 'phone') {
-        const chk = canUseMessagingOnDevice(gs, 'phone');
+      if (gs && opts?.contextMode === 'phone' && (opts.deviceOrigin === 'phone' || opts.deviceOrigin === 'computer')) {
+        const chk = canUseMessagingOnDevice(gs, opts.deviceOrigin);
         if (!chk.allowed) {
           get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
           return;
@@ -1073,8 +1351,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
     startDynamicBoysGroupChat: (deviceOrigin) => {
       const gs = get().gameState;
-      if (gs && deviceOrigin === 'phone') {
-        const chk = canUseMessagingOnDevice(gs, 'phone');
+      if (gs && (deviceOrigin === 'phone' || deviceOrigin === 'computer')) {
+        const chk = canUseMessagingOnDevice(gs, deviceOrigin);
         if (!chk.allowed) {
           get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
           return;
@@ -1084,8 +1362,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
     startOptInRemoteGroupChat: (deviceOrigin) => {
       const gs = get().gameState;
-      if (gs && deviceOrigin === 'phone') {
-        const chk = canUseMessagingOnDevice(gs, 'phone');
+      if (gs && (deviceOrigin === 'phone' || deviceOrigin === 'computer')) {
+        const chk = canUseMessagingOnDevice(gs, deviceOrigin);
         if (!chk.allowed) {
           get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
           return;
@@ -1097,8 +1375,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       applyCoreCommand((s, m) => startMixedCampusSceneAction(s, m, preferredSceneId)),
     startNgPlusScene: (opts) => {
       const gs = get().gameState;
-      if (gs && opts.deviceOrigin === 'phone') {
-        const chk = canUseMessagingOnDevice(gs, 'phone');
+      if (gs && (opts.deviceOrigin === 'phone' || opts.deviceOrigin === 'computer')) {
+        const chk = canUseMessagingOnDevice(gs, opts.deviceOrigin);
         if (!chk.allowed) {
           get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
           return;
@@ -1111,8 +1389,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     planOrDepartJapan: (mode: 'approve_plan' | 'self_fund' | 'depart') => applyCoreCommand((s, m) => planOrDepartJapanAction(s, m, mode)),
     startGroupScene: (sceneId, deviceOrigin) => {
       const gs = get().gameState;
-      if (gs && deviceOrigin === 'phone') {
-        const chk = canUseMessagingOnDevice(gs, 'phone');
+      if (gs && (deviceOrigin === 'phone' || deviceOrigin === 'computer')) {
+        const chk = canUseMessagingOnDevice(gs, deviceOrigin);
         if (!chk.allowed) {
           get().pushToast(chk.reason ?? '目前無法使用手機傳訊，請改用筆電。', 'warning');
           return;
@@ -1121,7 +1399,48 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       applyCoreCommand((s, m) => startGroupSceneAction(s, m, sceneId));
     },
     checkAndTriggerEnding: () => applyCoreCommand((s, m) => triggerAnyEligibleEnding(s, m)),
-    startNgPlus: () => applyCoreCommand((s, m) => createNgPlusFromState(s, m)),
+    startNgPlus: async (slotId, expectedSlot, sourceSlotId) => {
+      const { user, gameState, accountMeta, activeSlotId, startingNgPlus } = get();
+      if (startingNgPlus) return;
+      if (slotId === (sourceSlotId ?? activeSlotId)) {
+        get().pushToast('請選擇其他槽位，保留本次輪迴的原存檔。', 'warning');
+        return;
+      }
+      const uid = user?.userId ?? 'local_guest';
+      set({ startingNgPlus: true });
+      try {
+        const source = sourceSlotId ? (await cloud.saves.loadSlot(uid, sourceSlotId))?.state : gameState;
+        if (!source || source.activeScene?.replayMode) {
+          get().pushToast('請先選擇可接續的通關存檔。', 'warning');
+          return;
+        }
+        const { result, meta } = createNgPlusFromState(source, accountMeta);
+        if (!result.ok) {
+          get().pushToast(result.message, 'warning');
+          return;
+        }
+        const saved = await cloud.saves.saveSlot(uid, slotId, result.state, { expectedSlot });
+        set({
+          gameState: saved.state,
+          accountMeta: meta,
+          activeSlotId: slotId,
+          checkpoints: [],
+          activeModal: 'none',
+          menuNgPlusSourceSlotId: null,
+          pendingIntroCharacterId: null,
+          playScreen: 'world'
+        });
+        get().pushToast(result.message, 'success');
+        void get().refreshSlotsAndSocial();
+        void cloud.saves.saveAccountMeta(uid, meta).catch(() => {
+          get().pushToast('新輪迴已儲存，圖鑑狀態暫時無法更新。', 'warning');
+        });
+      } catch (error) {
+        reportProtectedSaveError(error);
+      } finally {
+        set({ startingNgPlus: false });
+      }
+    },
     toggleAutopilot: (enabled) => {
       const gs = get().gameState;
       if (!gs) return;
@@ -1138,29 +1457,59 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     scratchHead: () => applyCoreCommand((s, m) => applyScratchHeadCosmetic(s, m)),
 
     advanceSceneNode: () => {
-      const gs = get().gameState;
-      if (!gs || !gs.activeScene) return;
+      const { gameState: gs, activeSlotId, user, savingEnding, accountMeta } = get();
+      if (!gs || !gs.activeScene || savingEnding) return;
       soundEngine.playPage();
+      const prevMet = new Set(gs.metCharacterIds ?? ['melody']);
       const res = advanceActiveScene(gs);
+      const newlyMet = gs.activeScene.replayMode
+        ? undefined
+        : (res.state.metCharacterIds ?? []).find((id) => !prevMet.has(id));
+      if (newlyMet) {
+        soundEngine.playSuccess();
+      }
       if (res.committed) {
-        let nextMeta = get().accountMeta;
         if (res.unlockedEndings.length > 0) {
-          const merged = Array.from(new Set([...nextMeta.unlockedEndings, ...res.unlockedEndings]));
-          nextMeta = {
-            ...nextMeta,
-            unlockedEndings: merged,
-            ngPlusUnlocked:
-              nextMeta.ngPlusUnlocked ||
-              merged.some((id) => SCENES_BY_ID[id]?.endingType !== 'global_bad')
-          };
-          void cloud.saves.saveAccountMeta(get().user?.userId ?? 'local_guest', nextMeta);
+          const sceneId = res.unlockedEndings[0];
+          const uid = user?.userId ?? 'local_guest';
+          const unlockNgPlus = accountMeta.ngPlusUnlocked ||
+            res.unlockedEndings.some((id) => SCENES_BY_ID[id]?.endingType !== 'global_bad');
+          set({ savingEnding: true });
+          void cloud.saves.saveEnding(uid, activeSlotId, res.state, res.unlockedEndings, unlockNgPlus)
+            .then(({ slot, meta }) => {
+              set((s) => ({
+                gameState: slot.state,
+                accountMeta: meta,
+                slots: SLOT_IDS.map((id) => id === slot.slotId ? slot : s.slots.find((item) => item.slotId === id))
+                  .filter((item): item is SaveSlotRecord => item !== undefined),
+                activeModal: 'ending_summary',
+                savedEnding: { sceneId, slotId: slot.slotId, dayIndex: slot.dayIndex },
+                pendingIntroCharacterId: null
+              }));
+              soundEngine.playSuccess();
+              void get().refreshSlotsAndSocial();
+            })
+            .catch(reportProtectedSaveError)
+            .finally(() => set({ savingEnding: false }));
+          return;
         }
-        set({ gameState: res.state, accountMeta: nextMeta });
+        set((s) => ({
+          gameState: res.state,
+          activeModal: !res.state.activeScene && !gs.activeScene?.replayMode &&
+            gs.activeScene?.sceneId === gs.daySummary.lastDreamSceneId &&
+            gs.daySummary.day === getDayIndex(gs.virtualMinute)
+            ? 'sleep_report'
+            : s.activeModal,
+          pendingIntroCharacterId: newlyMet ?? s.pendingIntroCharacterId
+        }));
         if (get().accountMeta.settings.autoSaveEnabled) {
           void get().saveToSlot(get().activeSlotId);
         }
       } else {
-        set({ gameState: res.state });
+        set((s) => ({
+          gameState: res.state,
+          pendingIntroCharacterId: newlyMet ?? s.pendingIntroCharacterId
+        }));
       }
     },
 
@@ -1168,9 +1517,19 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       const gs = get().gameState;
       if (!gs || !gs.activeScene) return;
       soundEngine.playClick();
+      const prevMet = new Set(gs.metCharacterIds ?? ['melody']);
       const res = selectActiveSceneChoice(gs, originalIndex);
       if (res.ok) {
-        set({ gameState: res.state });
+        const newlyMet = gs.activeScene.replayMode
+          ? undefined
+          : (res.state.metCharacterIds ?? []).find((id) => !prevMet.has(id));
+        if (newlyMet) {
+          soundEngine.playSuccess();
+        }
+        set((s) => ({
+          gameState: res.state,
+          pendingIntroCharacterId: newlyMet ?? s.pendingIntroCharacterId
+        }));
         if (get().accountMeta.settings.autoSaveEnabled) {
           void get().saveToSlot(get().activeSlotId);
         }

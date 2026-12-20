@@ -516,3 +516,15 @@
     display: none;
   }
 }
+
+/* Sakura V polish: soften heavy desktop OS borders for cleaner Kawaii readability */
+.s3-os-window {
+  border-width: 1.5px;
+  border-color: rgba(66, 51, 86, 0.28);
+  box-shadow: 0 18px 42px rgba(26, 20, 40, 0.22);
+}
+
+.s3-os-shell,
+.s3-os-taskbar {
+  border-color: rgba(66, 51, 86, 0.22);
+}

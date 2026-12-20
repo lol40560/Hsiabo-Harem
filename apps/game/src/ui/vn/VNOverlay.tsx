@@ -1,3 +1,4 @@
+import { GuidanceText } from './GuidanceText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ASSET_REGISTRY, CHARACTER_BY_ID, SCENES_BY_ID } from '@hsiabo/content';
 import {
@@ -5,7 +6,7 @@ import {
   getActiveNode,
   getMinuteOfDay,
   getVisibleChoices,
-  interpolateText
+  melodyReplied, getDayIndex, resolveSceneLineText
 } from '@hsiabo/game-core';
 import { BookOpen, ChevronRight, EyeOff, FastForward, Play, Save, X } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
@@ -45,21 +46,43 @@ export function VNOverlay() {
   const createManualCheckpoint = useGameStore((s) => s.createManualCheckpoint);
   const quickSaveCurrent = useGameStore((s) => s.quickSaveCurrent);
   const quickLoadCurrent = useGameStore((s) => s.quickLoadCurrent);
+  const openConfirmDialog = useGameStore((s) => s.openConfirmDialog);
   const openModal = useGameStore((s) => s.openModal);
+  const activeModal = useGameStore((s) => s.activeModal);
+  const confirmDialog = useGameStore((s) => s.confirmDialog);
 
   const viewport = useViewportProfile();
   const [showLog, setShowLog] = useState(false);
   const [hideUi, setHideUi] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
   const [skipSeen, setSkipSeen] = useState(false);
+  const [playbackPaused, setPlaybackPaused] = useState(false);
   const [typedLen, setTypedLen] = useState(0);
   const lastAdvanceTsRef = useRef(0);
+  const historyCloseRef = useRef<HTMLButtonElement>(null);
+  const phoneScrollRef = useRef<HTMLDivElement>(null);
 
   const active = gameState?.activeScene ?? null;
   const scene = active ? SCENES_BY_ID[active.sceneId] : null;
   const node = getActiveNode(active);
   const hasSeenBefore = Boolean(active && gameState?.completedScenes[active.sceneId]);
   const resolveAsset = useGameStore((s) => s.resolveAsset);
+  const systemOverlayOpen = activeModal === 'menu' || Boolean(confirmDialog);
+  const readingInterrupted = showLog || systemOverlayOpen;
+
+  // Auto-scroll phone-mode VN conversation to latest message on advance
+  useEffect(() => {
+    if (scene?.mode !== 'phone') return;
+    const el = phoneScrollRef.current;
+    if (!el) return;
+    const raf = window.requestAnimationFrame(() => {
+      el.scrollTo({
+        top: el.scrollHeight,
+        behavior: accountMeta.settings.reducedMotion ? 'auto' : 'smooth'
+      });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [scene?.mode, active?.sceneId, active?.nodeId, active?.history.length, accountMeta.settings.reducedMotion]);
 
   // B12: Always close backlog & transient UI state when entering a new scene (e.g. dreams)
   useEffect(() => {
@@ -67,7 +90,26 @@ export function VNOverlay() {
     setHideUi(false);
     setAutoPlay(false);
     setSkipSeen(false);
+    setPlaybackPaused(false);
   }, [active?.sceneId]);
+
+  useEffect(() => {
+    if (!readingInterrupted || (!autoPlay && !skipSeen)) return;
+    setAutoPlay(false);
+    setSkipSeen(false);
+    setPlaybackPaused(true);
+  }, [readingInterrupted, autoPlay, skipSeen]);
+
+  useEffect(() => {
+    if (!showLog) return;
+    const previousFocus = document.activeElement;
+    historyCloseRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    };
+  }, [showLog]);
 
   useEffect(() => {
     if (!scene || !active || typeof Image === 'undefined') return;
@@ -77,9 +119,12 @@ export function VNOverlay() {
     if (idx >= 0) {
       for (let i = idx + 1; i <= Math.min(scene.nodes.length - 1, idx + 2); i += 1) {
         const upcoming = scene.nodes[i];
-        if (upcoming?.type === 'line' && CHARACTER_BY_ID[upcoming.speaker]?.hasPortrait) {
-          const pk = upcoming.portrait ?? `characters/${upcoming.speaker}/vn/${upcoming.expression || 'neutral'}.png`;
-          keysToPreload.add(pk);
+        if (upcoming?.type === 'line') {
+          if (upcoming.portrait) {
+            keysToPreload.add(upcoming.portrait);
+          } else if (CHARACTER_BY_ID[upcoming.speaker]?.hasPortrait) {
+            keysToPreload.add(`characters/${upcoming.speaker}/vn/${upcoming.expression || 'neutral'}.png`);
+          }
         }
       }
     }
@@ -95,7 +140,7 @@ export function VNOverlay() {
 
   const fullText = useMemo(() => {
     if (!gameState || !node || node.type !== 'line') return '';
-    return interpolateText(gameState, node.text);
+    return resolveSceneLineText(gameState, node);
   }, [gameState, node]);
 
   const isTypingDone = node?.type !== 'line' || typedLen >= fullText.length;
@@ -137,7 +182,9 @@ export function VNOverlay() {
   ]);
 
   const handleAdvanceOrFinishType = useCallback(() => {
-    if (!active || !node) return;
+    if (!active || !node || readingInterrupted) return;
+    if (node.type === 'end' && scene?.category === 'endings' && !active.replayMode) return;
+    setPlaybackPaused(false);
     const now = performance.now();
     if (now - lastAdvanceTsRef.current < 110) return;
     lastAdvanceTsRef.current = now;
@@ -147,9 +194,10 @@ export function VNOverlay() {
       return;
     }
     advanceSceneNode();
-  }, [active, node, isTypingDone, fullText.length, advanceSceneNode]);
+  }, [active, node, isTypingDone, fullText.length, advanceSceneNode, readingInterrupted, scene?.category]);
 
   useEffect(() => {
+    if (readingInterrupted) return;
     if (!active || !node || node.type !== 'line') {
       if (node?.type === 'choice') {
         setAutoPlay(false);
@@ -171,11 +219,13 @@ export function VNOverlay() {
       const t = setTimeout(() => advanceSceneNode(), pauseMs);
       return () => clearTimeout(t);
     }
-  }, [active, node, autoPlay, skipSeen, hasSeenBefore, isTypingDone, accountMeta.settings.textSpeed, advanceSceneNode]);
+  }, [active, node, autoPlay, skipSeen, hasSeenBefore, isTypingDone, accountMeta.settings.textSpeed, advanceSceneNode, readingInterrupted]);
 
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
+      const current = useGameStore.getState();
+      if (current.activeModal === 'menu' || current.confirmDialog || e.defaultPrevented) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         if (hideUi) {
@@ -189,13 +239,19 @@ export function VNOverlay() {
         }
         return;
       }
-      if (showLog) return;
+      if (showLog) {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          historyCloseRef.current?.focus();
+        }
+        return;
+      }
       if (e.altKey && (e.key === 'v' || e.key === 'V') && vnProtoMode !== 'classic') {
         e.preventDefault();
         setVnProtoMode(vnProtoMode === 'aokana' ? 'senren' : 'aokana');
         return;
       }
-      if (node?.type === 'choice' && ['1', '2', '3', '4'].includes(e.key)) {
+      if (node?.type === 'choice' && ['1', '2', '3', '4', '5'].includes(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
         const visible = getVisibleChoices(useGameStore.getState().gameState!, active);
         const match = visible[idx];
@@ -205,7 +261,13 @@ export function VNOverlay() {
         }
         return;
       }
+      if (node?.type === 'choice' && e.key === ' ') {
+        // Prevent Space from accidentally clicking a focused choice button in phone/VN choices
+        e.preventDefault();
+        return;
+      }
       if (e.key === ' ' || e.key === 'Enter') {
+        if (e.target instanceof HTMLElement && e.target.closest('button, input, select, textarea, a[href]')) return;
         if (node?.type === 'line' || node?.type === 'end') {
           e.preventDefault();
           handleAdvanceOrFinishType();
@@ -282,26 +344,52 @@ export function VNOverlay() {
     return picked.sort((a, b) => a.id.localeCompare(b.id));
   })();
 
-  const stagePortraits = visibleStageCast.map((member, index) => {
-    const isActive = member.id === activeSpeakerId;
-    const expr = isActive && node.type === 'line' ? node.expression : member.lastExpr;
-    const portraitKey =
-      (isActive && node.type === 'line' ? node.portrait : member.lastPortrait) ??
-      `characters/${member.id}/vn/${expr || 'neutral'}.png`;
-    return {
-      id: member.id,
-      displayName: CHARACTER_BY_ID[member.id]?.displayName ?? member.id,
-      portraitKey,
-      isActive,
-      expression: expr,
-      anchorLeft: getVnPortraitAnchorLeft(visibleStageCast.length, index),
-      accent: CHAR_ACCENT_VAR[member.id] ?? 'var(--brand-sakura)'
-    };
-  });
+  const narratorSpotlightPortraitKey =
+    node.type === 'line' && isNarration && node.portrait ? node.portrait : null;
+
+  const stagePortraits = narratorSpotlightPortraitKey
+    ? (() => {
+        const match = /^characters\/([^/]+)\//.exec(narratorSpotlightPortraitKey);
+        const charId = match?.[1] ?? 'spotlight';
+        return [
+          {
+            id: charId,
+            displayName: CHARACTER_BY_ID[charId]?.displayName ?? charId,
+            portraitKey: narratorSpotlightPortraitKey,
+            isActive: true,
+            expression: node.type === 'line' ? node.expression : null,
+            anchorLeft: '50%',
+            accent: CHAR_ACCENT_VAR[charId] ?? 'var(--brand-sakura)'
+          }
+        ];
+      })()
+    : visibleStageCast.map((member, index) => {
+        const isActive = member.id === activeSpeakerId;
+        const expr = isActive && node.type === 'line' ? node.expression : member.lastExpr;
+        const portraitKey =
+          (isActive && node.type === 'line' ? node.portrait : member.lastPortrait) ??
+          `characters/${member.id}/vn/${expr || 'neutral'}.png`;
+        return {
+          id: member.id,
+          displayName: CHARACTER_BY_ID[member.id]?.displayName ?? member.id,
+          portraitKey,
+          isActive,
+          expression: expr,
+          anchorLeft: getVnPortraitAnchorLeft(visibleStageCast.length, index),
+          accent: CHAR_ACCENT_VAR[member.id] ?? 'var(--brand-sakura)'
+        };
+      });
 
   const cgKey = `cg/${scene.id}.webp`;
   const cgAsset = useGameStore.getState().resolveAsset(cgKey);
-  const showCg = scene.category === 'endings' && Boolean(cgAsset.isApproved || (developerMode && ASSET_REGISTRY.entries[cgKey]));
+  const suppressReminder = scene.id === 'common.09' && (
+    gameState.messages.threads.dm_melody?.lastReadMinute != null || melodyReplied(gameState) ||
+    gameState.player.hsrDailyDoneDay === getDayIndex(gameState.virtualMinute)
+  );
+  const showCg = !suppressReminder && Boolean(
+    cgAsset.isApproved ||
+      (developerMode && scene.category === 'endings' && ASSET_REGISTRY.entries[cgKey])
+  );
 
   // ==================== PHONE-MODE CONVERSATION OVERLAY ====================
   if (isPhoneMode) {
@@ -351,8 +439,85 @@ export function VNOverlay() {
             </div>
           </div>
 
-          <div className="modal-body phone-wallpaper" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div
+            ref={phoneScrollRef}
+            className="modal-body phone-wallpaper"
+            style={{ display: 'flex', flexDirection: 'column', gap: 10, scrollBehavior: 'smooth' }}
+          >
             {active.history.map((h, i) => {
+              const lowerSp = h.speaker.toLowerCase();
+              const isSystemOrNarration =
+                lowerSp === 'narrator' ||
+                lowerSp === 'system' ||
+                h.speaker === '旁白' ||
+                h.speaker === '系統';
+
+              if (isSystemOrNarration) {
+                const displayText = lowerSp === 'narrator' || h.speaker === '旁白'
+                  ? h.text.replace(/^我(?=把|將|打開|點開|放回|深吸|嘆了|看著|滑著|抬頭|低頭|愣住|想了|走到|坐回|關掉)/, '你')
+                  : h.text;
+                return (
+                  <div
+                    key={i}
+                    className={`vn-phone-caption ${lowerSp === 'system' || h.speaker === '系統' ? 'is-system' : 'is-narration'}`}
+                    style={{
+                      alignSelf: 'center',
+                      maxWidth: '90%',
+                      textAlign: 'center',
+                      padding: '6px 14px',
+                      borderRadius: 999,
+                      fontSize: 12,
+                      lineHeight: 1.5,
+                      color: lowerSp === 'system' || h.speaker === '系統'
+                        ? 'rgba(255, 224, 238, 0.94)'
+                        : 'rgba(255, 248, 252, 0.78)',
+                      background: lowerSp === 'system' || h.speaker === '系統'
+                        ? 'rgba(232, 134, 174, 0.16)'
+                        : 'rgba(255, 255, 255, 0.08)',
+                      border: lowerSp === 'system' || h.speaker === '系統'
+                        ? '1px solid rgba(255, 198, 224, 0.34)'
+                        : '1px solid rgba(255, 255, 255, 0.14)',
+                      animation: 'q-rise 260ms var(--q-ease) both'
+                    }}
+                  >
+                    {displayText}
+                  </div>
+                );
+              }
+
+              const isSeparateMomNotif =
+                (lowerSp === 'mom' || h.speaker === '媽媽') &&
+                scene.character !== 'mom' &&
+                !scene.title.toLowerCase().includes('mom');
+
+              if (isSeparateMomNotif) {
+                return (
+                  <div
+                    key={i}
+                    className="vn-phone-notif-card"
+                    style={{
+                      alignSelf: 'stretch',
+                      margin: '6px 0 2px',
+                      padding: '10px 14px',
+                      borderRadius: 18,
+                      background: 'rgba(255, 248, 242, 0.95)',
+                      color: '#2a2038',
+                      border: '1px solid rgba(240, 180, 204, 0.65)',
+                      boxShadow: '0 8px 22px rgba(10, 8, 24, 0.28)',
+                      animation: 'q-modal-in 300ms var(--q-ease) both'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+                      <span style={{ fontSize: 11, fontWeight: 800, color: '#b0486f', letterSpacing: '0.03em' }}>
+                        新訊息通知 · 媽媽
+                      </span>
+                      <span style={{ fontSize: 10, color: '#7a6882' }}>剛剛</span>
+                    </div>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.5, fontWeight: 600 }}>{h.text}</div>
+                  </div>
+                );
+              }
+
               const isSelf = h.speaker === 'Hsiabo' || h.speaker === '選擇';
               const speakerDef = Object.values(CHARACTER_BY_ID).find(
                 (c) => c.displayName === h.speaker || c.id === h.speaker
@@ -366,7 +531,8 @@ export function VNOverlay() {
                     display: 'flex',
                     alignItems: 'flex-end',
                     flexDirection: isSelf ? 'row-reverse' : 'row',
-                    gap: 8
+                    gap: 8,
+                    animation: 'q-rise 260ms var(--q-ease) both'
                   }}
                 >
                   {!isSelf && speakerDef && (
@@ -423,9 +589,11 @@ export function VNOverlay() {
                 type="button"
                 className="btn btn-primary"
                 data-testid="vn-advance-btn"
-                onClick={handleAdvanceOrFinishType}
+                onClick={node.type === 'end' && scene.category === 'endings' && !active.replayMode
+                  ? advanceSceneNode : handleAdvanceOrFinishType}
               >
-                {node.type === 'end' ? '結束對話' : '下一則訊息 (Space)'}
+                {node.type === 'end' && scene.category === 'endings' && !active.replayMode
+                  ? '保存通關紀錄' : node.type === 'end' ? '結束對話' : '下一則訊息 (Space)'}
               </button>
             )}
           </div>
@@ -468,22 +636,45 @@ export function VNOverlay() {
           skipSeen={skipSeen}
           onToggleHideUi={setHideUi}
           onToggleShowLog={() => setShowLog((v) => !v)}
-          onToggleAutoPlay={() => setAutoPlay((v) => !v)}
-          onToggleSkipSeen={() => setSkipSeen((v) => !v)}
+          onToggleAutoPlay={() => {
+            setPlaybackPaused(false);
+            setAutoPlay((v) => !v);
+          }}
+          onToggleSkipSeen={() => {
+            setPlaybackPaused(false);
+            setSkipSeen((v) => !v);
+          }}
           onAdvanceOrFinishType={handleAdvanceOrFinishType}
           onAdvanceSceneNode={advanceSceneNode}
           onChooseOption={chooseSceneOption}
           onSaveCheckpoint={() => void createManualCheckpoint(`劇情中斷 · ${scene.title}`)}
           onQuickSave={() => void quickSaveCurrent()}
-          onQuickLoad={() => void quickLoadCurrent()}
+          onQuickLoad={() => {
+            openConfirmDialog({
+              title: '讀取快速存檔 (Q.Load)',
+              message: '確定要讀取上一次的快速存檔嗎？目前尚未儲存的對話進度將會遺失。',
+              confirmLabel: '確定讀取',
+              cancelLabel: '取消',
+              tone: 'danger',
+              onConfirm: () => {
+                void quickLoadCurrent();
+              }
+            });
+          }}
           onExitReplay={cancelCurrentScene}
           onOpenMenu={() => openModal('menu')}
         />
+        {playbackPaused && !readingInterrupted && (
+          <div className="vn-playback-status" role="status">播放已暫停</div>
+        )}
         {showLog && (
           <div
             className="modal-backdrop s2-history-backdrop"
             style={{ right: 0, zIndex: 75 }}
             data-testid="vn-history-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="對話紀錄"
             onClick={() => setShowLog(false)}
           >
             <div
@@ -503,7 +694,7 @@ export function VNOverlay() {
                   <strong>對話紀錄 · {scene.title}</strong>
                   <span className="s2-history-count num-tabular">{backlogHistory.length} 句</span>
                 </div>
-                <button type="button" className="s2-history-close" onClick={() => setShowLog(false)}>
+                <button ref={historyCloseRef} type="button" className="s2-history-close" onClick={() => setShowLog(false)}>
                   關閉 (Esc)
                 </button>
               </div>
@@ -583,7 +774,10 @@ export function VNOverlay() {
                 type="button"
                 className={`vn-ctrl-btn ${autoPlay ? 'is-active' : ''}`}
                 data-testid="vn-auto-btn"
-                onClick={() => setAutoPlay((v) => !v)}
+                onClick={() => {
+                  setPlaybackPaused(false);
+                  setAutoPlay((v) => !v);
+                }}
               >
                 <Play size={14} /> <span>{autoPlay ? '自動中' : '自動'}</span>
               </button>
@@ -593,7 +787,10 @@ export function VNOverlay() {
                 data-testid="vn-skip-btn"
                 disabled={!hasSeenBefore}
                 title={hasSeenBefore ? '快轉已讀對話' : '首次閱讀場景不可快轉'}
-                onClick={() => setSkipSeen((v) => !v)}
+                onClick={() => {
+                  setPlaybackPaused(false);
+                  setSkipSeen((v) => !v);
+                }}
               >
                 <FastForward size={14} /> <span>快轉</span>
               </button>
@@ -702,7 +899,7 @@ export function VNOverlay() {
                 )}
                 <div className="vn-dialogue-scroll">
                   <p className={`vn-dialogue-text ${isNarration ? 'is-narration' : ''}`}>
-                    {fullText.slice(0, typedLen)}
+                    <GuidanceText text={fullText.slice(0, typedLen)} />
                     {!isTypingDone && <span className="vn-caret" aria-hidden="true">▌</span>}
                   </p>
                 </div>
@@ -731,10 +928,14 @@ export function VNOverlay() {
             {node.type === 'end' && (
               <div className="vn-end-card">
                 <div>
-                  <strong className="vn-end-title">段落完結 · {scene.title}</strong>
+                  <strong className="vn-end-title">
+                    {scene.category === 'endings' ? `★ 結局達成 · ${scene.title}` : `段落完結 · ${scene.title}`}
+                  </strong>
                   <div className="vn-end-sub">
                     {active.replayMode
                       ? '唯讀回憶重播完成（不會改動正式存檔）'
+                      : scene.category === 'endings'
+                      ? '確認後會將通關紀錄加入圖鑑'
                       : '點擊確認將紀錄保存至時間線'}
                   </div>
                 </div>
@@ -744,7 +945,7 @@ export function VNOverlay() {
                   data-testid="vn-advance-btn"
                   onClick={advanceSceneNode}
                 >
-                  完成並返回 <ChevronRight size={15} />
+                  {scene.category === 'endings' ? '保存通關紀錄' : '完成並返回'} <ChevronRight size={15} />
                 </button>
               </div>
             )}
@@ -753,11 +954,17 @@ export function VNOverlay() {
       )}
 
       {/* Dialogue History Modal */}
+      {playbackPaused && !readingInterrupted && (
+        <div className="vn-playback-status" role="status">播放已暫停</div>
+      )}
       {showLog && (
         <div
           className="modal-backdrop"
           style={{ right: 0, zIndex: 75 }}
           data-testid="vn-history-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="對話紀錄"
           onClick={() => setShowLog(false)}
         >
           <div
@@ -768,7 +975,7 @@ export function VNOverlay() {
           >
             <div className="modal-header">
               <strong>對話紀錄 ({backlogHistory.length})</strong>
-              <button type="button" className="btn btn-sm" onClick={() => setShowLog(false)}>
+              <button ref={historyCloseRef} type="button" className="btn btn-sm" onClick={() => setShowLog(false)}>
                 關閉 (Esc)
               </button>
             </div>

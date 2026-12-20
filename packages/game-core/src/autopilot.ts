@@ -566,7 +566,7 @@ export function computeNextAutopilotStep(state: GameState): AutopilotStepPlan {
       canRun: true,
       pauseReason: null,
       stepType: 'hsr_daily',
-      label: '執行《星旅》每日任務 (60m)',
+      label: '執行《崩鐵》每日任務 (60m)',
       warnings,
       horizonSummary,
       plannedQueue
@@ -641,7 +641,7 @@ export function computeNextAutopilotStep(state: GameState): AutopilotStepPlan {
       canRun: true,
       pauseReason: null,
       stepType: 'hsr_daily',
-      label: '完成星旅每日任務 (60m)',
+      label: '完成崩鐵每日任務 (60m)',
       warnings,
       horizonSummary,
       plannedQueue

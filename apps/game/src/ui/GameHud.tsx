@@ -1,77 +1,84 @@
-import { useEffect, useRef, useState } from 'react';
+import { melodyReplied } from '@hsiabo/game-core';
+import { useEffect, useState } from 'react';
 import {
-  ArrowDown,
-  ArrowLeft,
   ArrowRight,
-  ArrowUp,
   Bot,
   CalendarClock,
   ChevronDown,
   ChevronUp,
   Coins,
-  Compass,
   Hand,
+  Lock,
   MapPin,
-  Maximize2,
   Moon,
-  RotateCcw,
   Sparkles,
   Square,
   Sun,
   Sunset,
-  UserCheck,
-  Users,
-  Zap,
-  ZoomIn,
-  ZoomOut
+  Zap
 } from 'lucide-react';
+import { CHARACTER_BY_ID } from '@hsiabo/content';
 import {
+  bookingMap,
   computeNextAutopilotStep,
+  formatTimeHHMM,
   getAvailableCoPresentCampusScenes,
+  getCampusSchedule,
   getDayIndex,
   getDisplayClock,
-  getNpcSchedules,
+  getEventsForDay,
   type AutopilotPriority
 } from '@hsiabo/game-core';
 import { useGameStore } from '../store/useGameStore';
 import { ENRICHED_MAPS } from '../world/mapCatalog';
-import { SakuraMeter } from './components/sakura';
+import { SakuraConfirmDialog, SakuraMeter } from './components/sakura';
+import { isFeatureUnlocked } from './featureGates';
 import { useViewportProfile } from './hooks/useViewportProfile';
 import {
   getPlayerFacingNextEvent,
   localizeAutopilotSuggestion,
+  localizeEventTitle,
   localizeMapName
 } from './hudLocalization';
 import { resolvePresentationTheme } from './theme/themeResolver';
 
 export function GameHud() {
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
   const activeModal = useGameStore((s) => s.activeModal);
   const developerMode = useGameStore((s) => s.developerMode);
   const showWorldDebug = useGameStore((s) => s.showWorldDebug);
-  const nearby = useGameStore((s) => s.nearbyInteraction);
   const presentationThemeMode =
     useGameStore((s) => s.accountMeta.settings.presentationThemeMode) ?? 'follow_time';
-  const cameraMode = useGameStore((s) => s.cameraMode);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
-  const openModal = useGameStore((s) => s.openModal);
-  const setInteractionTarget = useGameStore((s) => s.setInteractionTarget);
   const moveToMap = useGameStore((s) => s.moveToMap);
+  const advanceCampusSchedule = useGameStore((s) => s.advanceCampusSchedule);
+  const passCampusStop = useGameStore((s) => s.passCampusStop);
+  const chooseFirstLunch = useGameStore((s) => s.chooseFirstLunch);
+  const attendSpecialCalendarEvent = useGameStore((s) => s.attendSpecialCalendarEvent);
+  const startVocabQuiz = useGameStore((s) => s.startVocabQuiz);
+  const openModal = useGameStore((s) => s.openModal);
+  const secretStudy = useGameStore((s) => s.secretStudy);
+  const playHsrDaily = useGameStore((s) => s.playHsrDaily);
+  const talkToNpc = useGameStore((s) => s.talkToNpc);
+  const executeBooking = useGameStore((s) => s.executeBooking);
+  const checkAndTriggerEnding = useGameStore((s) => s.checkAndTriggerEnding);
+  const sleepMorning = useGameStore((s) => s.sleepMorning);
   const toggleAutopilot = useGameStore((s) => s.toggleAutopilot);
   const stepAutopilot = useGameStore((s) => s.stepAutopilot);
   const configureAutopilot = useGameStore((s) => s.configureAutopilot);
   const scratchHead = useGameStore((s) => s.scratchHead);
   const startMixedCampusScene = useGameStore((s) => s.startMixedCampusScene);
-  const mobileStep = useGameStore((s) => s.mobileStep);
-  const setCameraMode = useGameStore((s) => s.setCameraMode);
-  const nudgeCameraZoom = useGameStore((s) => s.nudgeCameraZoom);
-  const resetCameraView = useGameStore((s) => s.resetCameraView);
 
   const viewport = useViewportProfile();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [scheduleOpen, setScheduleOpen] = useState(false);
   const [autopilotExpanded, setAutopilotExpanded] = useState(false);
-  const [dpadCollapsed, setDpadCollapsed] = useState(false);
-  const holdTimerRef = useRef<number | null>(null);
+  const [dismissedGuide, setDismissedGuide] = useState('');
+  const [confirmSleep, setConfirmSleep] = useState(false);
+  const [confirmSkipQuiz, setConfirmSkipQuiz] = useState(false);
 
   useEffect(() => {
     if (!gameState?.autopilot.enabled) return;
@@ -84,21 +91,11 @@ export function GameHud() {
     return () => clearInterval(timer);
   }, [gameState?.autopilot.enabled, activeModal, gameState?.activeScene]);
 
-  useEffect(() => {
-    return () => {
-      if (holdTimerRef.current !== null) {
-        window.clearInterval(holdTimerRef.current);
-      }
-    };
-  }, []);
-
   if (!gameState || gameState.activeScene) return null;
 
   const clock = getDisplayClock(gameState.virtualMinute, gameState.inJapan);
-  const npcsHereCount = getNpcSchedules(gameState).filter((n) => n.mapId === gameState.currentMapId).length;
   const day = getDayIndex(gameState.virtualMinute);
   const nextEv = getPlayerFacingNextEvent(gameState);
-  const mapInfo = ENRICHED_MAPS[gameState.currentMapId];
   const locationLabel = localizeMapName(gameState.currentMapId);
   const autoPlan = computeNextAutopilotStep(gameState);
   const availableMixedScenes = getAvailableCoPresentCampusScenes(gameState);
@@ -108,9 +105,228 @@ export function GameHud() {
     presentationThemeMode
   );
 
-  const isFollowActive =
-    cameraMode === 'follow' ||
-    (cameraMode === 'auto' && (viewport.isMobilePortrait || mapInfo?.camera === 'follow'));
+  // Hide Autopilot dock in standard Galgame play (keep available under Developer Mode or if manually enabled)
+  const showAutopilotDock = developerMode || gameState.autopilot.enabled;
+  const campus = getCampusSchedule(gameState);
+  const stop = campus.stop;
+  const atStop = stop && gameState.virtualMinute >= stop.absStartMinute;
+  const atFirstLunch = stop?.id === 'd01.lunch' && atStop;
+  const showFirstDayGuide = day === 1 && !gameState.flags['first_day_guide_dismissed'];
+  const guidedTutorial = gameState.flags['day1_tutorial_enabled'] === true && !gameState.flags['day1_tutorial_skipped'];
+  const showMorningGuide = showFirstDayGuide && !guidedTutorial && gameState.completedScenes['common.02'] &&
+    gameState.academicReview.attendanceTotalThisWeek === 0 && campus.canAdvance;
+  const showAfterSchoolGuide = showFirstDayGuide && !campus.canAdvance &&
+    gameState.currentMapId !== 'bedroom' && gameState.completedScenes['common.02'] &&
+    !gameState.completedScenes['common.09'];
+  const showEveningGuide = showFirstDayGuide && gameState.currentMapId === 'bedroom' &&
+    gameState.completedScenes['common.09'];
+  const teachingPhone = showEveningGuide && gameState.flags['day1_tutorial_enabled'] === true &&
+    !gameState.flags['day1_tutorial_skipped'] && !gameState.flags['day1_tutorial_phone_later'] &&
+    !gameState.completedScenes['melody.route.01'];
+  const guideKey = showMorningGuide ? 'morning' : showAfterSchoolGuide ? 'afternoon' : showEveningGuide ? 'evening' : '';
+  const stopName = stop?.id === 'd01.notes' ? 'Pheona 的初遇' :
+    stop?.id === 'd01.lunch' ? '午休' :
+    stop?.kind === 'free_window' ? '午休自由時間' : stop ? localizeEventTitle(stop) : '放學';
+  const todayBooking = gameState.bookings.filter(b => b.confirmed && b.scheduledDay === day &&
+    b.scheduledMinute + 30 >= gameState.virtualMinute % 1440).sort((a,b) => a.scheduledMinute - b.scheduledMinute)[0];
+  const canEnterSemesterClimax = !gameState.inJapan && day >= 35 && !gameState.flags['semester_climax_resolved'] && !gameState.worldlineEnded;
+
+  // Build one-click actionable objective CTA so players always know the next concrete step
+  const objectiveCta = (() => {
+    if (!gameState.completedScenes['common.02'] && gameState.currentMapId === 'bedroom') {
+      return {
+        isActionable: true,
+        label: '出門前往學校（07:40 到校集合）',
+        compactLabel: '出門前往學校',
+        onClick: () => moveToMap('school_gate', ENRICHED_MAPS.school_gate.spawn)
+      };
+    }
+
+    if (gameState.vocab.activeQuiz) {
+      return {
+        isActionable: true,
+        label: '繼續進行中的單字測驗',
+        compactLabel: '繼續單字測驗',
+        onClick: () => openModal('vocab')
+      };
+    }
+
+    if (!campus.canAdvance && todayBooking && (todayBooking.type === 'call' || bookingMap(todayBooking) === gameState.currentMapId)) {
+      const partnerName = CHARACTER_BY_ID[todayBooking.character]?.displayName ?? todayBooking.character;
+      const timeText = formatTimeHHMM((todayBooking.scheduledMinute + (gameState.inJapan ? 60 : 0)) % 1440);
+      return {
+        isActionable: true,
+        label: `💕 開始約會：與 ${partnerName}（${timeText}）`,
+        compactLabel: `開始約會 · ${partnerName}`,
+        onClick: () => executeBooking(todayBooking.id)
+      };
+    }
+
+    if (campus.canAdvance) {
+      const go = (label: string, compactLabel: string, onClick: () => void) =>
+        ({ isActionable: true, label, compactLabel, onClick });
+      if (!atStop || !stop) {
+        return go(`推進到${stopName}`, `到${stopName}`, advanceCampusSchedule);
+      }
+      if (stop.id === 'd01.lunch') return null;
+      if (stop.kind === 'class') {
+        return go('開始單字小考', '開始單字小考', () => startVocabQuiz({ classEventId: stop.id, isGraded: true }));
+      }
+      if (stop.kind === 'free_window') {
+        return go('結束自由時間並繼續上課', '繼續上課', () => passCampusStop(stop.id));
+      }
+      if (stop.sceneId && ['opportunity', 'story', 'notice', 'invitation'].includes(stop.kind)) {
+        const label = stop.id === 'd01.notes' ? '跟 Pheona 打招呼' : `參與 ${stopName}`;
+        return go(label, label, () => attendSpecialCalendarEvent(stop.id));
+      }
+      if (stop.kind === 'appointment') {
+        const booking = gameState.bookings.find((entry) => `booking.${entry.id}` === stop.id);
+        if (booking) {
+          return go('開始預約活動', '開始預約活動', () => executeBooking(booking.id));
+        }
+      }
+      return go(`查看 ${stopName}`, '查看行事曆', () => openModal('calendar'));
+    }
+
+    if (todayBooking && bookingMap(todayBooking) !== gameState.currentMapId) {
+      const partnerName = CHARACTER_BY_ID[todayBooking.character]?.displayName ?? todayBooking.character;
+      const locName = localizeMapName(bookingMap(todayBooking));
+      const timeText = formatTimeHHMM((todayBooking.scheduledMinute + (gameState.inJapan ? 60 : 0)) % 1440);
+      return {
+        isActionable: true,
+        label: `💕 前往${locName}赴約：${partnerName}（${timeText}）`,
+        compactLabel: `前往赴約 · ${partnerName}`,
+        onClick: () => moveToMap(bookingMap(todayBooking), [6, 5])
+      };
+    }
+
+    if (canEnterSemesterClimax) {
+      return {
+        isActionable: true,
+        label: '🎓 回顧本學期（進入結局篇章）',
+        compactLabel: '進入結局篇章',
+        onClick: () => checkAndTriggerEnding()
+      };
+    }
+
+    if (nextEv && nextEv.day === day && nextEv.locationMapId && nextEv.locationMapId !== gameState.currentMapId) {
+      return {
+        isActionable: true,
+        label: `前往${nextEv.locationLabel}：${nextEv.title}（${nextEv.startTimeText}）`,
+        compactLabel: `前往${nextEv.locationLabel}`,
+        onClick: () => moveToMap(nextEv.locationMapId!, [6, 5])
+      };
+    }
+
+    if (gameState.currentMapId === 'bedroom') {
+      return {
+        isActionable: true,
+        label: '結束今日 · 上床睡覺迎接明天',
+        compactLabel: '上床睡覺',
+        onClick: () => setConfirmSleep(true)
+      };
+    }
+
+    return {
+      isActionable: true,
+      label: '放學自由時間 · 回房間休息 / 睡覺',
+      compactLabel: '回房間休息',
+      onClick: () => moveToMap('bedroom', [5, 5])
+    };
+  })();
+
+  const missedIds = new Set([...gameState.calendar.missedEventIds, ...gameState.calendar.declinedEventIds]);
+  const settledIds = new Set([...gameState.calendar.attendedEventIds, ...gameState.calendar.settledEventIds]
+    .filter((id) => !missedIds.has(id)));
+  const guideEvents = getEventsForDay(gameState, day)
+    .filter((event) => settledIds.has(event.id) || event.id === nextEv?.id)
+    .filter((event) => event.kind !== 'free_window' && event.kind !== 'notice');
+  const dailySteps = guideEvents.map((event) => ({
+    id: event.id,
+    text: localizeEventTitle(event),
+    done: settledIds.has(event.id)
+  }));
+  const firstDaySteps = day === 1 ? [
+    { id: 'opening', text: '完成早晨對話', done: Boolean(gameState.completedScenes['common.01']) },
+    { id: 'arrival', text: '完成到校對話', done: Boolean(gameState.completedScenes['common.02']) }
+  ] : [];
+  const steps = [...firstDaySteps, ...dailySteps.filter((event) => event.id !== 'd01.arrival')].slice(-5);
+
+  const hasCampusGuide = activeModal === 'none' && ((Boolean(guideKey) && dismissedGuide !== guideKey) || atStop);
+  const hasCampusActions = Boolean(
+    hasCampusGuide && (
+      atFirstLunch ||
+      (atStop && stop && stop.kind !== 'free_window' && !gameState.vocab.activeQuiz) ||
+      showAfterSchoolGuide ||
+      (showEveningGuide && !gameState.completedScenes['melody.route.01']) ||
+      (showEveningGuide && gameState.player.hsrDailyDoneDay !== day) ||
+      (showEveningGuide && gameState.hsiabopedia.secretBookMinutes === 0) ||
+      showMorningGuide ||
+      showEveningGuide
+    )
+  );
+
+  const renderCampusGuideBody = (compact = false) => {
+    if (!hasCampusGuide) return null;
+    const tipText = showMorningGuide
+      ? '時間不會自行流逝；移動和活動才會讓時間前進。點上方按鈕會自動上完一般課，遇到劇情、午休或小考就會停下。'
+      : atStop && stop?.kind === 'free_window'
+      ? '午休自由時間：時間不會自行流逝，可以聊天或逛逛校園；準備好再繼續上課。'
+      : atFirstLunch
+      ? showFirstDayGuide
+        ? '午休想怎麼安排？選一項後就會結束這次午休選擇。'
+        : '午休時間，想怎麼安排？'
+      : showAfterSchoolGuide
+      ? '放學自由時間！可點畫面裡的同學聊天、去圖書館、看手機，或直接回房間。'
+      : showEveningGuide
+      ? '今晚自由安排。可以查看手機、用桌機或讀書，累了就上床睡覺。'
+      : null;
+
+    return (
+      <div className={compact ? 'hud-unified-actions-wrap' : 'hud-card hud-campus-guide'} aria-label="校園日程提示">
+        {tipText && <p className={compact ? 'hud-unified-tip' : undefined}>{tipText}</p>}
+        {hasCampusActions && (
+          <div className={compact ? 'hud-unified-actions' : 'hud-campus-actions'} data-testid={atFirstLunch ? 'day1-lunch-options' : undefined}>
+            {atFirstLunch && (
+              <>
+                <button type="button" onClick={() => chooseFirstLunch('friends')}>和朋友吃午餐 · 40 分鐘</button>
+                <button type="button" onClick={() => chooseFirstLunch('pheona')}>找 Pheona</button>
+                <button type="button" onClick={() => chooseFirstLunch('rest')}>休息 · 30 分鐘</button>
+              </>
+            )}
+            {atStop && stop && stop.kind !== 'free_window' && !gameState.vocab.activeQuiz && (
+              <button type="button" className="is-subtle" onClick={() => stop.kind === 'class' ? setConfirmSkipQuiz(true) : passCampusStop(stop.id)}>
+                {stop.kind === 'class' ? '略過小考' : atFirstLunch ? '繼續上課' : '略過這次活動'}
+              </button>
+            )}
+            {showAfterSchoolGuide && gameState.currentMapId !== 'school_library' && (
+              <button type="button" onClick={() => moveToMap('school_library', ENRICHED_MAPS.school_library.spawn)}>去圖書館逛逛</button>
+            )}
+            {showAfterSchoolGuide && (
+              <button type="button" onClick={() => openModal('phone')}>打開手機</button>
+            )}
+            {showEveningGuide && !gameState.completedScenes['melody.route.01'] && (
+              <button type="button" onClick={() => teachingPhone ? openModal('phone', { phoneApp: 'home' }) : talkToNpc('melody', 'route_next', 'phone', 'phone')}>{melodyReplied(gameState) ? '繼續和 Melody 聊天' : teachingPhone ? '打開手機回覆 Melody' : '回覆 Melody'}</button>
+            )}
+            {showEveningGuide && gameState.player.hsrDailyDoneDay !== day && (
+              <button type="button" onClick={() => playHsrDaily()}>崩鐵每日 (15m)</button>
+            )}
+            {showEveningGuide && gameState.hsiabopedia.secretBookMinutes === 0 && (
+              <button type="button" onClick={() => secretStudy(30)}>偷偷讀書 30m</button>
+            )}
+            {guideKey && dismissedGuide !== guideKey && (
+              <button type="button" className="hud-guide-dismiss" onClick={() => setDismissedGuide(guideKey)}>知道了</button>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const confirmations = <>
+    <SakuraConfirmDialog open={confirmSleep} title="結束今天？" message="將睡到明天 07:00，期間的行程與今天限定的機會可能會錯過。還想安排時間的話，可以先返回。" confirmLabel="睡到明天" cancelLabel="繼續安排" onCancel={() => setConfirmSleep(false)} onConfirm={() => { setConfirmSleep(false); sleepMorning(); }} />
+    <SakuraConfirmDialog open={confirmSkipQuiz} title="略過這次小考？" message="略過後不會作答，也不會產生這次小考成績；日程會繼續向前。" confirmLabel="略過小考" cancelLabel="返回" onCancel={() => setConfirmSkipQuiz(false)} onConfirm={() => { setConfirmSkipQuiz(false); if (stop) passCampusStop(stop.id); }} />
+  </>;
 
   const TimeIcon =
     theme.clockPhase === 'night'
@@ -119,47 +335,10 @@ export function GameHud() {
       ? Sunset
       : Sun;
 
-  const stopHoldStep = () => {
-    if (holdTimerRef.current !== null) {
-      window.clearInterval(holdTimerRef.current);
-      holdTimerRef.current = null;
-    }
-  };
-
-  const startHoldStep = (dc: number, dr: number) => {
-    stopHoldStep();
-    mobileStep(dc, dr);
-    holdTimerRef.current = window.setInterval(() => {
-      mobileStep(dc, dr);
-    }, 165);
-  };
-
-  const handleTriggerNearby = () => {
-    if (!nearby) return;
-    if (nearby.kind === 'portal' && mapInfo) {
-      const p = mapInfo.portals.find((pt) => pt.to === nearby.id);
-      if (p) {
-        moveToMap(p.to, p.spawn, true);
-        return;
-      }
-    }
-    if (nearby.kind === 'prop' && nearby.interactionType === 'travel') {
-      openModal('map');
-      return;
-    }
-    setInteractionTarget(nearby);
-    openModal('interaction');
-  };
-
-  const handleToggleCameraMode = () => {
-    setCameraMode(isFollowActive ? 'overview' : 'follow');
-  };
-
   const suggestionText = autoPlan.canRun
     ? localizeAutopilotSuggestion(autoPlan.label)
     : autoPlan.pauseReason ?? '已暫停等待玩家選擇';
 
-  // ==================== SHARED AUTOPILOT DRAWER CONTENT ====================
   const renderAutopilotDetails = () => (
     <div className="hud-autopilot-popover-body">
       <div className="hud-autopilot-meta-row">
@@ -190,7 +369,7 @@ export function GameHud() {
           <option value="balanced">均衡</option>
           <option value="academic">學業</option>
           <option value="social">社交</option>
-          <option value="gaming">星旅</option>
+          <option value="gaming">崩鐵</option>
           <option value="vex_mun">VEX·MUN</option>
         </select>
         <span className="num-tabular">保留 {gameState.autopilot.reserveFreeMinutes ?? 120}m</span>
@@ -225,14 +404,26 @@ export function GameHud() {
             >
               <Hand size={12} /> 手動
             </button>
-            <button
-              type="button"
-              className={`hud-seg-btn ${gameState.autopilot.enabled ? 'active' : ''}`}
-              data-testid="autopilot-start-btn"
-              onClick={() => toggleAutopilot(true)}
-            >
-              <Bot size={12} /> 託管
-            </button>
+            {(() => {
+              const autopilotUnlocked = isFeatureUnlocked('autopilot', gameState, accountMeta, developerMode);
+              return (
+                <button
+                  type="button"
+                  className={`hud-seg-btn ${gameState.autopilot.enabled ? 'active' : ''} ${!autopilotUnlocked ? 'is-feature-locked' : ''}`}
+                  data-testid="autopilot-start-btn"
+                  onClick={() => {
+                    if (!autopilotUnlocked) {
+                      notifyLockedFeature('autopilot');
+                      return;
+                    }
+                    triggerFirstUseGuideIfNeeded('autopilot');
+                    toggleAutopilot(true);
+                  }}
+                >
+                  {autopilotUnlocked ? <Bot size={12} /> : <Lock size={11} />} 託管
+                </button>
+              );
+            })()}
           </div>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
@@ -265,85 +456,11 @@ export function GameHud() {
     );
   };
 
-  // ==================== SHARED TOUCH D-PAD ====================
-  const renderTouchDpad = () => (
-    <div className="mobile-dpad-cluster">
-      {!dpadCollapsed && (
-        <div className="mobile-dpad" data-testid="mobile-dpad" aria-label="觸控方向鍵">
-          <div />
-          <button
-            type="button"
-            className="mobile-dpad-btn"
-            aria-label="向上走"
-            onPointerDown={() => startHoldStep(0, -1)}
-            onPointerUp={stopHoldStep}
-            onPointerLeave={stopHoldStep}
-            onPointerCancel={stopHoldStep}
-          >
-            <ArrowUp size={18} />
-          </button>
-          <div />
-          <button
-            type="button"
-            className="mobile-dpad-btn"
-            aria-label="向左走"
-            onPointerDown={() => startHoldStep(-1, 0)}
-            onPointerUp={stopHoldStep}
-            onPointerLeave={stopHoldStep}
-            onPointerCancel={stopHoldStep}
-          >
-            <ArrowLeft size={18} />
-          </button>
-          <button
-            type="button"
-            className="mobile-dpad-btn mobile-dpad-center"
-            aria-label="觸控互動"
-            onClick={handleTriggerNearby}
-          >
-            E
-          </button>
-          <button
-            type="button"
-            className="mobile-dpad-btn"
-            aria-label="向右走"
-            onPointerDown={() => startHoldStep(1, 0)}
-            onPointerUp={stopHoldStep}
-            onPointerLeave={stopHoldStep}
-            onPointerCancel={stopHoldStep}
-          >
-            <ArrowRight size={18} />
-          </button>
-          <div />
-          <button
-            type="button"
-            className="mobile-dpad-btn"
-            aria-label="向下走"
-            onPointerDown={() => startHoldStep(0, 1)}
-            onPointerUp={stopHoldStep}
-            onPointerLeave={stopHoldStep}
-            onPointerCancel={stopHoldStep}
-          >
-            <ArrowDown size={18} />
-          </button>
-          <div />
-        </div>
-      )}
-      <button
-        type="button"
-        className="hud-touch-toggle-pill"
-        onClick={() => setDpadCollapsed((v) => !v)}
-        aria-label={dpadCollapsed ? '顯示方向鍵' : '隱藏方向鍵（純點按移動）'}
-      >
-        <Compass size={14} />
-        <span>{dpadCollapsed ? '方向鍵' : '收起'}</span>
-      </button>
-    </div>
-  );
-
   // ==================== MOBILE PORTRAIT / LANDSCAPE HUD SHELL ====================
   if (viewport.isMobile) {
     return (
       <>
+        {confirmations}
         <div className={`hud-mobile-top ${viewport.isMobileLandscape ? 'is-landscape' : 'is-portrait'}`}>
           <div className="hud-mobile-primary-row">
             <div className="hud-card hud-mobile-time-loc">
@@ -361,17 +478,15 @@ export function GameHud() {
               <SakuraMeter value={gameState.player.energy} label="體力 Energy" compact />
             </div>
 
-            {viewport.isMobileLandscape && (
+            {viewport.isMobileLandscape && objectiveCta && (
               <button
                 type="button"
-                className={`hud-card hud-mobile-next-inline ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
+                className={`hud-card hud-mobile-next-inline ${objectiveCta.isActionable ? 'hud-objective-cta' : ''} ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
                 data-testid="hud-next-event"
-                onClick={() => openModal('calendar')}
+                onClick={objectiveCta.onClick}
               >
-                <CalendarClock size={13} />
-                <span className="hud-next-truncate">
-                  {nextEv ? `${nextEv.title} · ${nextEv.remainingText}` : '自由時段'}
-                </span>
+                {objectiveCta.isActionable ? <ArrowRight size={13} /> : <CalendarClock size={13} />}
+                <span className="hud-next-truncate">{objectiveCta.compactLabel}</span>
               </button>
             )}
 
@@ -388,24 +503,34 @@ export function GameHud() {
             </button>
           </div>
 
-          {!viewport.isMobileLandscape && (
+          {gameState.completedScenes['common.02'] && day <= 35 && !gameState.flags['semester_climax_resolved'] && <div className="day1-semester-goal is-mobile">本學期：認識彼此，尋找屬於你的關係</div>}
+
+          {!viewport.isMobileLandscape && objectiveCta && (
             <button
               type="button"
-              className={`hud-card hud-mobile-next-bar ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
+              className={`hud-card hud-mobile-next-bar ${objectiveCta.isActionable ? 'hud-objective-cta' : ''} ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
               data-testid="hud-next-event"
-              onClick={() => openModal('calendar')}
+              onClick={objectiveCta.onClick}
             >
-              <CalendarClock size={13} />
-              <span className="hud-next-truncate">
-                {nextEv
-                  ? `下個行程：${nextEv.title} · ${nextEv.startTimeText}（${nextEv.remainingText}）`
-                  : '今日其餘時間可自由安排'}
-              </span>
+              {objectiveCta.isActionable ? <ArrowRight size={13} /> : <CalendarClock size={13} />}
+              <span className="hud-next-truncate">{objectiveCta.label}</span>
               {gameState.academicReview.warningIssuedDay !== null && (
                 <span className="hud-urgent-tag">學業預警</span>
               )}
             </button>
           )}
+
+          {steps.length > 0 && (
+            <ol className="hud-guide-steps" aria-label="今日任務">
+              {steps.map((step, index) => (
+                <li key={step.id} className={step.done ? 'is-done' : ''} style={{ animationDelay: `${index * 100}ms` }}>
+                  <span aria-hidden="true">{step.done ? '☑' : '☐'}</span>
+                  <span className="hud-guide-step-text">{step.text}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {renderCampusGuideBody(false)}
 
           {mobileDrawerOpen && (
             <div className="hud-card hud-mobile-drawer" data-testid="mobile-hud-drawer">
@@ -425,24 +550,12 @@ export function GameHud() {
                   </button>
                 </div>
               </div>
-              {renderAutopilotContent(true)}
+              {showAutopilotDock && renderAutopilotContent(true)}
             </div>
           )}
         </div>
 
-        <div className="hud-mobile-bottom-left">{renderTouchDpad()}</div>
-
         <div className="hud-mobile-bottom-right">
-          {npcsHereCount > 0 && activeModal === 'none' && (
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm hud-touch-cta"
-              data-testid="hud-character-select-btn"
-              onClick={() => openModal('character_select')}
-            >
-              <Users size={14} /> 場內人物 ({npcsHereCount})
-            </button>
-          )}
           {availableMixedScenes.length > 0 && activeModal === 'none' && (
             <button
               type="button"
@@ -453,52 +566,29 @@ export function GameHud() {
               {availableMixedScenes[0].title}
             </button>
           )}
-
-          {nearby && (
-            <button
-              type="button"
-              className="btn btn-primary hud-touch-cta"
-              data-testid="context-interact-btn"
-              onClick={handleTriggerNearby}
-            >
-              [E] {nearby.label}
-            </button>
-          )}
-
-          <div className="hud-camera-compact" data-testid="camera-controls">
-            <button
-              type="button"
-              className="hud-card hud-camera-icon-btn"
-              data-testid="camera-mode-toggle"
-              aria-label={isFollowActive ? '切換為全景視角' : '切換為跟隨角色'}
-              title={isFollowActive ? '全景視角' : '跟隨角色'}
-              onClick={handleToggleCameraMode}
-            >
-              {isFollowActive ? <Maximize2 size={16} /> : <UserCheck size={16} />}
-            </button>
-          </div>
         </div>
       </>
     );
   }
 
-  // ==================== QUIET DESKTOP HUD SHELL (PHASE 2A) ====================
+  // ==================== UNIFIED DESKTOP HUD CARD (STEP 1) ====================
   return (
     <>
+      {confirmations}
       <div className="hud-top-bar">
-        <div className="hud-top-left-stack">
-          <div className="hud-card hud-quiet-top-pill">
+        <div className="hud-unified-card" data-testid="hud-unified-card">
+          {/* Row 1: Compact status bar */}
+          <div className="hud-unified-meta">
             <span className="hud-time-cluster">
-              <TimeIcon size={15} className="hud-time-icon" />
+              <TimeIcon size={14} className="hud-time-icon" />
               <strong className="num-tabular hud-time-strong">{clock.timeText}</strong>
             </span>
-            <span className="hud-quiet-date num-tabular">
+            <span className="hud-unified-sub num-tabular">
               Day {day} · {clock.dateText}
             </span>
-            <span className="hud-semester-tag">{clock.parts.phaseLabelZh}</span>
-            <span className="hud-divider" aria-hidden="true" />
+            <span className="hud-unified-dot" aria-hidden="true">·</span>
             <span className="hud-location-cluster" data-testid="hud-location-pill">
-              <MapPin size={13.5} className="hud-pin-icon" />
+              <MapPin size={12.5} className="hud-pin-icon" />
               <strong>{locationLabel}</strong>
               {developerMode && showWorldDebug && (
                 <span className="hud-debug-coord">
@@ -506,60 +596,89 @@ export function GameHud() {
                 </span>
               )}
             </span>
-            <span className="hud-divider" aria-hidden="true" />
-            <div className="hud-vital-energy" data-testid="hud-status-pill" title="體力 Energy">
-              <Zap size={13.5} className="hud-energy-icon" />
-              <SakuraMeter value={gameState.player.energy} label="體力 Energy" compact />
-            </div>
+            <span className="hud-unified-dot" aria-hidden="true">·</span>
+            <span className="hud-unified-energy num-tabular" data-testid="hud-status-pill" title="體力 Energy">
+              <Zap size={12.5} className="hud-energy-icon" />
+              <span>{gameState.player.energy}</span>
+            </span>
           </div>
 
-          <div className="hud-quiet-subrow">
+          {gameState.completedScenes['common.02'] && day <= 35 && !gameState.flags['semester_climax_resolved'] && <div className="day1-semester-goal">本學期：認識彼此，尋找屬於你的關係</div>}
+
+          {/* Row 2: Highlighted primary objective CTA */}
+          {objectiveCta && <div className="hud-unified-cta-row">
             <button
               type="button"
-              className={`hud-card hud-next-event-btn ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
+              className={`hud-unified-cta ${nextEv?.isUrgent ? 'is-urgent' : ''}`}
               data-testid="hud-next-event"
-              onClick={() => openModal('calendar')}
+              onClick={objectiveCta.onClick}
             >
-              <CalendarClock size={13} className="hud-next-icon" />
-              <span>
-                {nextEv
-                  ? `下個行程：${nextEv.title}（${nextEv.startTimeText} · ${nextEv.remainingText}）`
-                  : '今日其餘時間可自由安排'}
-              </span>
+              {objectiveCta.isActionable ? (
+                <ArrowRight size={14} className="hud-cta-arrow" />
+              ) : (
+                <CalendarClock size={13} className="hud-next-icon" />
+              )}
+              <span>{objectiveCta.label}</span>
             </button>
 
             {gameState.academicReview.warningIssuedDay !== null && (
-              <span className="hud-card hud-warning-chip">學業觀察預警中</span>
+              <span className="hud-unified-warning">學業預警</span>
             )}
-          </div>
+          </div>}
+
+          {/* Row 2.5: Always-visible Day 1 guidance & stop action strip */}
+          {hasCampusGuide && (
+            <div className="hud-unified-section">
+              {renderCampusGuideBody(true)}
+            </div>
+          )}
+
+          {/* Row 3: Collapsible daily schedule checklist */}
+          {steps.length > 0 && (
+            <div className="hud-unified-section">
+              <button
+                type="button"
+                className="hud-unified-toggle"
+                aria-expanded={scheduleOpen}
+                onClick={() => setScheduleOpen((v) => !v)}
+              >
+                <span>最近行程</span>
+                {scheduleOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+              </button>
+
+              {scheduleOpen && (
+                <div className="hud-unified-collapse">
+                  <ol className="hud-unified-steps" aria-label="今日任務">
+                    {steps.map((step) => (
+                      <li key={step.id} className={step.done ? 'is-done' : ''}>
+                        <span aria-hidden="true" className="hud-unified-check">
+                          {step.done ? '✓' : ''}
+                        </span>
+                        <span className="hud-unified-step-text">{step.text}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Bottom Left: Quiet Compact Assistant & Secondary Telemetry Trigger */}
-      <div className="hud-bottom-left">
-        {autopilotExpanded && (
-          <div className="hud-card hud-autopilot-popover">
-            {renderAutopilotDetails()}
-          </div>
-        )}
-        <div className="hud-card hud-autopilot-card">{renderAutopilotContent()}</div>
-      </div>
+      {/* Bottom Left: Hidden on Day 1 to keep opening screen clean */}
+      {showAutopilotDock && (
+        <div className="hud-bottom-left">
+          {autopilotExpanded && (
+            <div className="hud-card hud-autopilot-popover">
+              {renderAutopilotDetails()}
+            </div>
+          )}
+          <div className="hud-card hud-autopilot-card">{renderAutopilotContent()}</div>
+        </div>
+      )}
 
-      {/* Bottom Right: Co-Present Mixed Event + Context Interaction + Camera Controls */}
+      {/* Bottom Right: Co-Present Mixed Event only */}
       <div className="hud-bottom-right">
-        {npcsHereCount > 0 && activeModal === 'none' && (
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            data-testid="hud-character-select-btn"
-            onClick={() => openModal('character_select')}
-            title="同場人物選擇 (T)"
-          >
-            <Users size={14} />
-            <span>場內人物 ({npcsHereCount})</span>
-            <span className="hud-keycap" style={{ marginLeft: 2 }}>T</span>
-          </button>
-        )}
         {availableMixedScenes.length > 0 && activeModal === 'none' && (
           <button
             type="button"
@@ -570,61 +689,6 @@ export function GameHud() {
             群體事件：{availableMixedScenes[0].title} (10m)
           </button>
         )}
-
-        {nearby && (
-          <button
-            type="button"
-            className="btn btn-primary hud-context-cta"
-            data-testid="context-interact-btn"
-            onClick={handleTriggerNearby}
-          >
-            <span className="hud-keycap">E</span>
-            <span>{nearby.label}</span>
-          </button>
-        )}
-
-        <div className="hud-card hud-camera-bar" data-testid="camera-controls" aria-label="視角與縮放控制">
-          <button
-            type="button"
-            className={`hud-mini-btn ${isFollowActive ? 'is-active' : ''}`}
-            data-testid="camera-mode-toggle"
-            onClick={handleToggleCameraMode}
-            title={isFollowActive ? '目前為跟隨鏡頭，點擊切換全景' : '目前為房間全景，點擊切換跟隨'}
-          >
-            {isFollowActive ? <UserCheck size={13} /> : <Maximize2 size={13} />}
-            <span>{isFollowActive ? '跟隨' : '全景'}</span>
-          </button>
-          <button
-            type="button"
-            className="hud-icon-btn"
-            data-testid="camera-zoom-out"
-            aria-label="縮小鏡頭"
-            title="縮小鏡頭"
-            onClick={() => nudgeCameraZoom(-0.15)}
-          >
-            <ZoomOut size={14} />
-          </button>
-          <button
-            type="button"
-            className="hud-icon-btn"
-            data-testid="camera-zoom-in"
-            aria-label="放大鏡頭"
-            title="放大鏡頭"
-            onClick={() => nudgeCameraZoom(0.15)}
-          >
-            <ZoomIn size={14} />
-          </button>
-          <button
-            type="button"
-            className="hud-icon-btn"
-            data-testid="camera-reset"
-            aria-label="重設鏡頭"
-            title="重設預設鏡頭"
-            onClick={resetCameraView}
-          >
-            <RotateCcw size={13} />
-          </button>
-        </div>
       </div>
     </>
   );

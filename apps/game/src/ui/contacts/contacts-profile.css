@@ -18,7 +18,7 @@
 .s3-contact-roster {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   overflow-y: auto;
   padding-right: 2px;
 }
@@ -30,9 +30,9 @@
   justify-content: space-between;
   gap: 10px;
   padding: 9px 11px;
-  border-radius: 13px;
+  border-radius: 14px;
   border: 1px solid rgba(255, 247, 236, 0.1);
-  background: rgba(255, 247, 236, 0.04);
+  background: rgba(255, 247, 236, 0.05);
   color: var(--brand-ivory);
   text-align: left;
   cursor: pointer;
@@ -42,6 +42,7 @@
 
 .s3-contact-item:hover {
   background: rgba(229, 169, 189, 0.12);
+  border-color: rgba(229, 169, 189, 0.28);
   transform: translateX(2px);
 }
 
@@ -51,10 +52,11 @@
 }
 
 .s3-contact-thumb {
-  width: 36px;
+  width: 38px;
   height: 44px;
-  border-radius: 10px;
-  background: rgba(255, 247, 236, 0.08);
+  border-radius: 11px;
+  background: rgba(255, 247, 236, 0.09);
+  border: 1px solid rgba(255, 247, 236, 0.12);
   overflow: hidden;
   flex-shrink: 0;
   display: flex;
@@ -82,6 +84,7 @@
   grid-template-columns: 1fr;
   gap: 12px;
   padding: 12px;
+  border-radius: 16px;
   min-height: 0;
   flex: 1;
   overflow-y: auto;
@@ -102,8 +105,8 @@
 }
 
 .s3-contacts-root.is-phone .s3-profile-art-stage {
-  min-height: 230px;
-  max-height: 255px;
+  min-height: 224px;
+  max-height: 250px;
 }
 
 .s3-profile-art-img {
@@ -118,7 +121,7 @@
 }
 
 .s3-contacts-root.is-phone .s3-profile-art-img {
-  max-height: 245px;
+  max-height: 242px;
 }
 
 .s3-profile-stage-tag {
@@ -129,9 +132,10 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
-  background: rgba(29, 25, 42, 0.84);
+  background: rgba(29, 25, 42, 0.86);
   border: 1px solid var(--char-accent, var(--brand-sakura));
   color: var(--brand-ivory);
+  backdrop-filter: blur(8px);
 }
 
 .s3-profile-info-col {
@@ -150,7 +154,7 @@
 
 .s3-profile-name {
   margin: 0;
-  font-size: 23px;
+  font-size: 22px;
   font-family: var(--font-display);
   color: var(--brand-ivory);
   line-height: 1.15;
@@ -163,7 +167,7 @@
 
 .s3-profile-bond-desc {
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 13px;
   background: rgba(255, 247, 236, 0.07);
   border-left: 3px solid var(--char-accent, var(--brand-sakura));
   font-size: 12.5px;
@@ -181,7 +185,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 11px;
   background: rgba(255, 247, 236, 0.08);
@@ -196,9 +200,9 @@
 }
 
 .s3-profile-section {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(19, 16, 29, 0.45);
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(19, 16, 29, 0.48);
   border: 1px solid rgba(255, 247, 236, 0.1);
   display: flex;
   flex-direction: column;
@@ -219,10 +223,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
-  border-radius: 10px;
-  background: rgba(255, 247, 236, 0.04);
+  padding: 7px 9px;
+  border-radius: 11px;
+  background: rgba(255, 247, 236, 0.05);
+  border: 1px solid rgba(255, 247, 236, 0.06);
   font-size: 11.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s3-contact-item {
+    transition: none;
+  }
 }
 
 @media (max-width: 720px) {

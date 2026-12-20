@@ -7,10 +7,13 @@ import {
   type CharacterId
 } from '@hsiabo/content';
 import {
+  evaluateConditions,
   evaluateDeviceAccess,
   getAllRelationshipSummaries,
   getAvailableOutingsForCharacter,
-  getDayIndex,
+  getCharacterStoryStatus,
+  getDayIndex, getEventsForDay, formatTimeHHMM,
+  getMinuteOfDay,
   getNpcSchedules
 } from '@hsiabo/game-core';
 import {
@@ -21,12 +24,15 @@ import {
   ChevronRight,
   Clock,
   Gift,
+  Lock,
+  MapPin,
   MessageCircle,
   Play,
   Sparkles
 } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
+import { isFeatureUnlocked } from '../featureGates';
 import { localizeMapName, localizeSceneTitle } from '../hudLocalization';
 import { HeartGauge } from '../kawaii/Kawaii';
 import './contacts-profile.css';
@@ -68,7 +74,7 @@ const CHAR_ROLE_SUBTITLE: Record<string, string> = {
   gia: '跨校交流 · VEX 與日常生活感',
   jj: '跨校好友 · MUN 雙人代表搭檔',
   big_j: '日本舊識 · 無厘頭提問與跨國通話',
-  melody: '日本舊識 · 星旅攻略與省錢共鳴'
+  melody: '日本舊識 · 崩鐵攻略與省錢共鳴'
 };
 
 function describeBondQualitatively(stage: string, trust: number, familiarity: number, awkwardness: number): string {
@@ -100,12 +106,17 @@ export function ContactsProfileHub({
   onMessageCharacter
 }: ContactsProfileHubProps) {
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
   const developerMode = useGameStore((s) => s.developerMode);
   const talkToNpc = useGameStore((s) => s.talkToNpc);
   const bookOuting = useGameStore((s) => s.bookOuting);
   const replaySceneReadOnly = useGameStore((s) => s.replaySceneReadOnly);
   const openModal = useGameStore((s) => s.openModal);
+  const closeModal = useGameStore((s) => s.closeModal);
+  const moveToMap = useGameStore((s) => s.moveToMap);
   const setSelectedThreadId = useGameStore((s) => s.setSelectedThreadId);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
   const [selectedChar, setSelectedChar] = useState<CharacterId>(initialCharId);
   const [phoneStep, setPhoneStep] = useState<'list' | 'profile'>('list');
@@ -115,11 +126,33 @@ export function ContactsProfileHub({
   if (!gameState) return null;
 
   const day = getDayIndex(gameState.virtualMinute);
+  const minuteOfDay = getMinuteOfDay(gameState.virtualMinute);
+  const slot = (date:number) => {
+    const earliest = gameState.inJapan ? 600 : 990;
+    return Math.max(date === day ? minuteOfDay + 30 : 0, earliest,
+      ...getEventsForDay(gameState,date).filter(e => e.kind === 'fixed' || e.kind === 'appointment')
+        .map(e => e.startMinute + e.durationMinutes + 30));
+  };
+  const todayTime = slot(day);
+  const canBookToday = todayTime <= 1200;
+  const displayTime = (t:number) => formatTimeHHMM(t + (gameState.inJapan ? 60 : 0));
   const rels = getAllRelationshipSummaries(gameState);
-  const activeRel = rels.find((r) => r.characterId === selectedChar) ?? rels[0];
+  const metSet = new Set(gameState.metCharacterIds ?? ['melody']);
+  const isCharMet = (charId: string) => developerMode || metSet.has(charId);
+  const outingsUnlocked = isFeatureUnlocked('outings', gameState, accountMeta, developerMode);
+  const activeRel =
+    (isCharMet(selectedChar) ? rels.find((r) => r.characterId === selectedChar) : undefined) ??
+    rels.find((r) => isCharMet(r.characterId)) ??
+    rels[0];
   const charDef = CHARACTER_BY_ID[activeRel.characterId];
   const accent = CHAR_ACCENT[activeRel.characterId] ?? 'var(--brand-sakura)';
   const sched = getNpcSchedules(gameState).find((s) => s.characterId === activeRel.characterId);
+  const activeStoryStatus = getCharacterStoryStatus(
+    gameState,
+    activeRel.characterId,
+    evaluateConditions,
+    'in_person'
+  );
   const outings = getAvailableOutingsForCharacter(gameState, activeRel.characterId);
   const deviceAccess = evaluateDeviceAccess(gameState);
 
@@ -152,7 +185,8 @@ export function ContactsProfileHub({
   const renderRoster = () => (
     <div className="s3-contact-roster s3-scroll-thin" role="listbox" aria-label="人物聯絡人清單">
       {rels.map((r) => {
-        const isSel = r.characterId === activeRel.characterId;
+        const met = isCharMet(r.characterId);
+        const isSel = met && r.characterId === activeRel.characterId;
         const cAccent = CHAR_ACCENT[r.characterId] ?? 'var(--brand-sakura)';
         const thread = gameState.messages.threads[`dm_${r.characterId}`];
         return (
@@ -162,33 +196,55 @@ export function ContactsProfileHub({
             role="option"
             aria-selected={isSel}
             data-testid={`contact-item-${r.characterId}`}
-            className={`s3-contact-item ${isSel && variant === 'desktop' ? 'is-selected' : ''}`}
+            data-feature-locked={!met ? 'true' : undefined}
+            className={`s3-contact-item ${isSel && variant === 'desktop' ? 'is-selected' : ''} ${!met ? 'is-feature-locked' : ''}`}
             style={{ '--char-accent': cAccent } as React.CSSProperties}
             onClick={() => {
+              if (!met) {
+                notifyLockedFeature('social', '在劇情中正式結識後，即可解鎖這位角色的檔案。');
+                return;
+              }
               setSelectedChar(r.characterId);
               setShowInviteDrawer(false);
               if (variant === 'phone') setPhoneStep('profile');
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-              <div className="s3-contact-thumb">
-                <AssetImage
-                  logicalKey={`characters/${r.characterId}/vn/neutral.png`}
-                  alt={CHARACTER_BY_ID[r.characterId].displayName}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%' }}
-                />
+              <div className="s3-contact-thumb" style={!met ? { display: 'grid', placeItems: 'center' } : undefined}>
+                {met ? (
+                  <AssetImage
+                    logicalKey={`characters/${r.characterId}/vn/neutral.png`}
+                    alt={CHARACTER_BY_ID[r.characterId].displayName}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%' }}
+                  />
+                ) : (
+                  <Lock size={16} opacity={0.6} />
+                )}
               </div>
               <div style={{ minWidth: 0 }}>
                 <strong style={{ fontSize: 13.5, display: 'block' }}>
-                  {CHARACTER_BY_ID[r.characterId].displayName}
+                  {met ? CHARACTER_BY_ID[r.characterId].displayName : '???'}
+                  {met && getCharacterStoryStatus(gameState, r.characterId, evaluateConditions, 'in_person').hasNewStory && (
+                    <span style={{ marginLeft: 5, color: '#E5A9BD', fontSize: 11 }} title="有新劇情可推進">★</span>
+                  )}
                 </strong>
                 <div style={{ fontSize: 11, color: 'var(--text-light-muted)' }}>
-                  {STAGE_LABEL_ZH[r.stage] ?? r.stage}
-                  {thread && thread.unreadCount > 0 ? ` · ${thread.unreadCount} 則未讀` : ''}
+                  {met ? (
+                    <>
+                      {STAGE_LABEL_ZH[r.stage] ?? r.stage}
+                      {thread && thread.unreadCount > 0 ? ` · ${thread.unreadCount} 則未讀` : ''}
+                    </>
+                  ) : (
+                    '尚未結識'
+                  )}
                 </div>
               </div>
             </div>
-            <ChevronRight size={15} style={{ opacity: 0.65, flexShrink: 0 }} />
+            {met ? (
+              <ChevronRight size={15} style={{ opacity: 0.65, flexShrink: 0 }} />
+            ) : (
+              <Lock size={13} style={{ opacity: 0.55, flexShrink: 0 }} />
+            )}
           </button>
         );
       })}
@@ -247,11 +303,34 @@ export function ContactsProfileHub({
           )}
         </div>
 
+        {activeStoryStatus.hint && (
+          <div
+            style={{
+              fontSize: 12,
+              padding: '6px 10px',
+              borderRadius: 8,
+              background: activeStoryStatus.hasNewStory
+                ? 'rgba(229, 169, 189, 0.22)'
+                : 'rgba(255, 247, 236, 0.08)',
+              color: activeStoryStatus.hasNewStory ? '#F7C9D7' : 'var(--text-light-muted)',
+              fontWeight: activeStoryStatus.hasNewStory ? 600 : 400
+            }}
+          >
+            {activeStoryStatus.hasNewStory ? '★ ' : '提示：'}{activeStoryStatus.hint}
+          </div>
+        )}
+
         <div className="s3-profile-meta-chips">
           <span className="s3-profile-chip">
             <Clock size={11} color="#9DBCD8" />
             {sched?.knownAvailabilityWindow ?? '校園與手機時段'}
           </span>
+          {sched?.mapId && (
+            <span className="s3-profile-chip">
+              <MapPin size={11} color="#E5A9BD" />
+              目前：{localizeMapName(sched.mapId)}
+            </span>
+          )}
           <span className="s3-profile-chip">
             <BookHeart size={11} color="#E5A9BD" />
             互動回憶 {completedScenes.length} 段
@@ -280,21 +359,43 @@ export function ContactsProfileHub({
           </button>
           <button
             type="button"
-            className="btn btn-sky btn-sm"
+            className={`btn btn-sky btn-sm ${!outingsUnlocked ? 'is-feature-locked' : ''}`}
             data-testid="profile-invite-toggle-btn"
-            onClick={() => setShowInviteDrawer((v) => !v)}
+            onClick={() => {
+              if (!outingsUnlocked) {
+                notifyLockedFeature('outings');
+                return;
+              }
+              triggerFirstUseGuideIfNeeded('outings');
+              setShowInviteDrawer((v) => !v);
+            }}
           >
-            <CalendarPlus size={13} /> {showInviteDrawer ? '收起邀約地點' : '約定外出'}
+            {outingsUnlocked ? <CalendarPlus size={13} /> : <Lock size={12} />}{' '}
+            {showInviteDrawer ? '收起邀約地點' : '約定外出'}
           </button>
-          {sched?.availableForTalk && (
+          {sched?.availableForTalk ? (
+            <button
+              type="button"
+              className={`btn btn-sm ${activeStoryStatus.hasNewStory ? 'btn-primary' : ''}`}
+              onClick={() => {
+                closeModal();
+                talkToNpc(activeRel.characterId, activeStoryStatus.actionKind, 'in_person');
+              }}
+            >
+              {activeStoryStatus.hasNewStory ? activeStoryStatus.buttonLabel : '當面交談'}
+            </button>
+          ) : sched?.mapId ? (
             <button
               type="button"
               className="btn btn-sm"
-              onClick={() => talkToNpc(activeRel.characterId, 'stage_chat', 'in_person')}
+              onClick={() => {
+                closeModal();
+                moveToMap(sched.mapId!, [6, 6]);
+              }}
             >
-              當面交談
+              <MapPin size={12} /> 前往找她
             </button>
-          )}
+          ) : null}
           {activeRel.pendingGiftStage && (
             <button
               type="button"
@@ -309,34 +410,60 @@ export function ContactsProfileHub({
         {showInviteDrawer && (
           <div className="s3-profile-section" data-testid="profile-outing-list">
             <div className="s3-profile-section-title">
-              <span>可預約同行地點（預約明日）</span>
+              <span>可預約同行地點（{canBookToday ? '可約今日或明日' : '預約明日'}）</span>
             </div>
-            {outings.map((o) => (
+            {outings.map((o) => {
+              const minimum = o.sceneId === 'big_j.route.07' ? 900 : 0;
+              const todayTime = Math.max(slot(day), minimum), tomorrowTime = Math.max(slot(day+1), minimum);
+              const available = (date:number, t:number) => o.eligible && (o.sceneId !== 'qvb.route.06' || (date%7===6 && t<=1020)) &&
+                (o.sceneId !== 'big_j.route.07' || t<=1080);
+              return (
               <div key={o.sceneId} className="s3-outing-row">
                 <div>
-                  <strong>{localizeMapName(o.location)}</strong>
+                  <strong>{o.sceneId.includes('.route.') ? '★ 主線 · ' + o.title : localizeMapName(o.location)}</strong>
                   <div style={{ fontSize: 10.5, color: 'var(--text-light-muted)' }}>
+                    {o.sceneId === 'qvb.route.06' && '星期六下午 · '}
+                    {o.sceneId === 'big_j.route.07' && '日本傍晚 · '}
                     {o.minutes}m · {o.costTwd > 0 ? `NT$${o.costTwd}` : '免費'}
                     {!o.eligible && o.blockedReason ? ` · ${o.blockedReason}` : ''}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  disabled={!o.eligible}
-                  onClick={() =>
-                    bookOuting({
-                      character: activeRel.characterId,
-                      sceneId: o.sceneId,
-                      day: day + 1,
-                      minuteOfDay: 600
-                    })
-                  }
-                >
-                  {o.attended ? '再約' : '預約'}
-                </button>
+                <div style={{ display: 'flex', gap: 5, flexShrink: 0 }}>
+                  {canBookToday && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-primary"
+                      disabled={!available(day,todayTime)}
+                      onClick={() =>
+                        bookOuting({
+                          character: activeRel.characterId,
+                          sceneId: o.sceneId,
+                          day,
+                          minuteOfDay: todayTime
+                        })
+                      }
+                    >
+                      今日 {displayTime(todayTime)}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    disabled={!available(day+1,tomorrowTime)}
+                    onClick={() =>
+                      bookOuting({
+                        character: activeRel.characterId,
+                        sceneId: o.sceneId,
+                        day: day + 1,
+                        minuteOfDay: tomorrowTime
+                      })
+                    }
+                  >
+                    {o.attended ? '再約明日' : '預約明日'} {displayTime(tomorrowTime)}
+                  </button>
+                </div>
               </div>
-            ))}
+            ); })}
           </div>
         )}
 

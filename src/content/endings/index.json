@@ -6,7 +6,7 @@
     "character": "qvb",
     "mode": "vn",
     "background": "backgrounds/vn/classroom_sunset.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -21,31 +21,76 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "qvb",
-        "text": "明天那張講義記得帶喔。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "幾週後的晚自習結束，夕陽早已沉下，書桌上的手機輕輕震了一下。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "知道啦。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e02",
         "type": "line",
         "speaker": "qvb",
-        "text": "那明天見。",
+        "text": "明天那張數學講義記得帶喔，我剛剛把最後兩題整理好了。",
         "expression": "smile",
         "portrait": "characters/qvb/vn/smile.png",
-        "next": "ep_0"
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "收到，我剛也寫完英文了，明天早自習拿給妳對。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "好，那你也早點睡，別又熬夜。",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道啦，晚安。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "晚安 🙂",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "這一次，我沒有把訊息刪掉重打三次，也沒有對著那個微笑表情胡思亂想。",
+        "expression": null,
+        "portrait": null,
+        "next": "e08"
+      },
+      {
+        "id": "e08",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "因為有些心意，早就在每一次並肩走過夕陽走廊的日常裡，有了最踏實的答案。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -62,69 +107,6 @@
             "value": "romance"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "手機晚上收到一則普通的作業提醒。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "qvb",
-        "text": "今天回去有記得寫那題嗎？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "有啊，等一下傳給妳。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "qvb",
-        "text": "好，謝謝。你也早點睡。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "嗯，晚安。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "這次他沒有重新打三次訊息，也沒有研究那個表情的意思。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_6"
-      },
-      {
-        "id": "ep_6",
-        "type": "line",
-        "speaker": "qvb",
-        "text": "晚安 🙂",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "n001"
       }
     ],
     "endingType": "romance",
@@ -137,7 +119,7 @@
     "character": "qvb",
     "mode": "vn",
     "background": "backgrounds/vn/classroom_sunset.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -152,31 +134,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "qvb",
-        "text": "欸，我把今天的筆記傳給你了。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "幾天後的放學時分，圖書館靠窗的長桌灑著溫和的斜陽。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "欸，這邊有人坐嗎？我把今天老師補充的筆記整理好了。",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "謝謝！",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "沒有啊，剛好留給妳。謝謝妳的筆記！",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "qvb",
-        "text": "不會，晚安 🙂",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "ep_0"
+        "text": "不會，我今天要先解決英文，數學等下再問你。",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "行，那我先算數學，有卡關隨時叫我。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我們各自翻開課本，筆尖劃過紙頁的聲音安靜而融洽。",
+        "expression": null,
+        "portrait": null,
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "沒有跨過那條線，卻留住了最舒服、也最長久的默契。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -193,60 +211,6 @@
             "value": "friendship"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "幾天後，兩人在圖書館遇到。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "qvb",
-        "text": "欸，這裡有人坐嗎？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "沒有啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "qvb",
-        "text": "我這次要先讀英文。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "那我先做數學。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人坐下，各自翻開課本。友情仍在繼續。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "friendship",
@@ -259,7 +223,7 @@
     "character": "qvb",
     "mode": "vn",
     "background": "backgrounds/vn/classroom_sunset.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -284,31 +248,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "qvb",
-        "text": "我之前已經說過需要一點空間了。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "嗯，我知道了。抱歉。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "他不再發送新的邀約。",
+        "text": "放學後的走廊一如往常熱鬧，我在轉角遠遠看見 Pheona，卻沒有再像以前那樣急著湊上去。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "我之前說過，我現在需要一點自己的空間。",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，我知道了。抱歉之前給妳壓力。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我收起手機裡還沒送出的草稿，終於明白禮貌的微笑並不等於允許一再追問。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸，走啦，快打鐘了。",
+        "expression": null,
+        "portrait": null,
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔，好。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "這段緣分在這裡畫下句點，而學會尊重界線的我，把腳步重新放回了自己的生活。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -330,60 +330,6 @@
             "stage": "route_closed"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "一段時間後，Hsiabo 在走廊看見 QVB，沒有再主動打擾。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "……",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他想起之前收到的訊息，明白普通禮貌不代表允許繼續追問。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "欸走啦，要上課了。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，好。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他把注意力放回自己的課程與朋友。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "route_bad",
@@ -396,7 +342,7 @@
     "character": "big_c",
     "mode": "vn",
     "background": "backgrounds/vn/school_corridor_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -411,31 +357,76 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "big_c",
-        "text": "欸，等下那題你要不要跟我解釋一下？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "可以啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "她這次沒有轉頭笑，只是把課本打開。",
+        "text": "下課後的教室安靜了下來，Christelle 拿著課本坐到我旁邊，這一次沒有轉頭找朋友，也沒有掩嘴偷笑。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "欸，等下這題你要不要順便跟我講一下？",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "可以啊，但講完換妳請我去那間巷口咖啡廳。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "哼，你上次還沒贏過我的咖啡拉花盲測呢，哪來的勇氣要我請？",
+        "expression": "laugh",
+        "portrait": "characters/big_c/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那這週六再比一次，我一定會贏。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我們笑著把週六的咖啡廳行程寫進手機，從前那些隔著距離的試探，如今全變成了只屬於我們的默契。",
+        "expression": null,
+        "portrait": null,
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "好啊，不過你先把這週的英文作業寫完再說啦。",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
+        "next": "e08"
+      },
+      {
+        "id": "e08",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "遵命。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -452,69 +443,6 @@
             "value": "romance"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "big_c",
-        "text": "欸你上次欠我一局。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "什麼叫欠妳一局？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "big_c",
-        "text": "你說下次要贏我啊。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，對。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人把新的遊戲中心行程記下來。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "big_c",
-        "text": "不過你先把英文寫完啦。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "ep_6"
-      },
-      {
-        "id": "ep_6",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "知道啦。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n001"
       }
     ],
     "endingType": "romance",
@@ -527,7 +455,7 @@
     "character": "big_c",
     "mode": "vn",
     "background": "backgrounds/vn/school_corridor_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -542,31 +470,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "big_c",
-        "text": "你昨天是不是又讀到半夜？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "早自習前的教室依舊吵雜，Christelle 路過我座位時順手敲了敲桌面。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "你昨天是不是又讀到半夜？黑眼圈都出來了。",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "沒有那麼晚啦。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "沒有那麼晚啦，才十二點半。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "big_c",
-        "text": "好喔。",
+        "text": "好喔，那剛發回來的考卷幾分？敢不敢亮出來？",
         "expression": "laugh",
         "portrait": "characters/big_c/vn/laugh.png",
-        "next": "ep_0"
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下，讓我自己先做好心理準備再看！",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "旁邊的同學跟著笑了出來，熟悉的互嘴節奏一如往常。",
+        "expression": null,
+        "portrait": null,
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "不需要任何額外的承諾，這樣輕鬆自在的同班情誼，本身就足夠珍貴。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -583,60 +547,6 @@
             "value": "friendship"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "big_c",
-        "text": "欸，你那張考卷幾分？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "還沒看。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "旁邊的同學笑了一下，Big C 也跟著笑。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "big_c",
-        "text": "好啦，等你看完再講。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "哈哈，好。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人繼續維持熟悉的同學互動，不需要有其他承諾。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "friendship",
@@ -649,7 +559,7 @@
     "character": "big_c",
     "mode": "vn",
     "background": "backgrounds/vn/school_corridor_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -674,31 +584,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "big_c",
-        "text": "欸，我有說那個玩笑不要再提了。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "抱歉，我之後不會再講。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人的互動暫時回到一般同學的距離。",
+        "text": "下課鐘響後，Christelle 收起書包，自然地和旁邊的同學一起走出教室，沒有再回頭。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "我有說過，那個玩笑不要再提了。",
+        "expression": "thoughtful",
+        "portrait": "characters/big_c/vn/thoughtful.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "抱歉，我之後不會再講了。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "先讓她有自己的空間吧，別硬去圓場。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，我知道。",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我收起了想再用新笑話挽回的念頭，明白有些玩笑一旦過界，就該懂得適可而止。",
+        "expression": null,
+        "portrait": null,
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我們的距離退回普通同學，而我也學會了更成熟地看待每一次互動。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -720,60 +666,6 @@
             "stage": "route_closed"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "下課時，Big C 選擇與其他同學離開教室。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "……",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "bro_07",
-        "text": "先讓她有自己的空間吧。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "嗯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "Hsiabo 不再把先前的笑聲當作邀請，也不試圖用新的玩笑挽回一切。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他可以繼續其他生活路線。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "route_bad",
@@ -786,7 +678,7 @@
     "character": "big_a",
     "mode": "vn",
     "background": "backgrounds/vn/cafe_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -801,31 +693,76 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "big_a",
-        "text": "欸你，今天不要把自己排太滿喔。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "傍晚的咖啡廳外華燈初上，手機螢幕跳出 Abrielle 熟悉又直率的提醒。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，今天不要又把讀書跟機器人全部塞在一起喔，記得留時間喘氣。",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "嗯。那妳呢？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "有啦，今天乖乖照行事曆走，還留了晚上跟妳聊天的空檔。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "big_a",
-        "text": "我等一下也要去休息啦。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_0"
+        "text": "真的喔？那進步超大欸！",
+        "expression": "laugh",
+        "portrait": "characters/big_a/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳自己呢？報告弄得怎麼樣了？",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "快收尾了啦，等我交完再打給你吐槽老師。",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，隨時待命。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e08"
+      },
+      {
+        "id": "e08",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "不必每分每秒黏在一起，卻始終知道有個人懂自己的忙碌與節奏——這正是我們最舒服的樣子。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -842,69 +779,6 @@
             "value": "romance"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "big_a",
-        "text": "欸你，今天不要又把全部事情排在一起喔。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "有啦，今天有留時間。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "big_a",
-        "text": "真的喔？那不錯欸。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "妳今天呢？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "big_a",
-        "text": "我要先弄報告，晚上再聊。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_6"
-      },
-      {
-        "id": "ep_6",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人的日常不需要每一次都一起度過。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "romance",
@@ -917,7 +791,7 @@
     "character": "big_a",
     "mode": "vn",
     "background": "backgrounds/vn/cafe_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -932,31 +806,58 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "big_a",
-        "text": "欸你，英文有進步嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "下課後的咖啡廳裡，我們各自點了一杯冰飲，把改完的作業攤在桌上。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "欸你，這次英文分數衝上去了吧？",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "有一點了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "有啦，終於擺脫四十三分的陰影了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "big_a",
-        "text": "那就好啊。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_0"
+        "text": "太好了！我那份地獄報告也剛交出去，感覺整個人活過來了。",
+        "expression": "laugh",
+        "portrait": "characters/big_a/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那今天這杯我請，慶祝我們兩個都活下來。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "沒有變成戀人，卻成了這學期最能互相托底的戰友。這段友情，依然閃閃發亮。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -973,60 +874,6 @@
             "value": "friendship"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "big_a",
-        "text": "欸你，英文有進步嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "有一點，這次比較知道怎麼寫。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "big_a",
-        "text": "喔不錯欸。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "妳那個報告呢？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "big_a",
-        "text": "交了啦，終於。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "這段友情沒有因為沒有交往而變得不重要。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "friendship",
@@ -1039,7 +886,7 @@
     "character": "big_a",
     "mode": "vn",
     "background": "backgrounds/vn/cafe_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1064,31 +911,58 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "big_a",
-        "text": "欸，我今天真的沒辦法再聊這些事情了。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好，對不起，妳先休息。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "他決定讓她有自己的時間。",
+        "text": "深夜的書桌前，我盯著打了一半的長段抱怨，想起 Abrielle 之前疲憊的語氣，最終把文字全部刪掉。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "我今天真的沒辦法再一直聽這些事情了，我也需要自己的時間。",
+        "expression": "thoughtful",
+        "portrait": "characters/big_a/vn/thoughtful.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對不起，我太常只顧著倒垃圾了。妳先好好休息。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "作業卡關的話，要不要明天直接去問老師？",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，我自己來處理。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我把情緒寫進私人筆記，學會不再把所有壓力都交給同一個人承擔。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1110,60 +984,6 @@
             "stage": "route_closed"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "Hsiabo 打開訊息，想起 Big A 已經說過需要一些空間。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "那我先自己處理好了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他把原本準備傳出的長段抱怨放進私人筆記。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "bro_07",
-        "text": "你那個作業要不要直接問老師？",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "嗯，我去問看看。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他開始建立其他可以依靠的生活方式。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "route_bad",
@@ -1176,7 +996,7 @@
     "character": "gia",
     "mode": "vn",
     "background": "backgrounds/vn/cafe_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1191,31 +1011,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "gia",
-        "text": "欸，我又找到一間想去的店。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "比賽季暫時告一段落，手機跳出一連串餐廳連結，後面跟著 Gia 興奮的語音。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸社長！我今天又挖到一間隱藏版小店，菜單長到像論文，先存進我們清單了！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "傳給我看看。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "妳那份清單到底還有幾百間沒吃啊？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "gia",
-        "text": "好，我跟你講，那個菜單超長。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "ep_0"
+        "text": "哈哈哈別管幾百間，總之有你陪我一間間攻略嘛！下週有空嗎？",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "週六下午空出來了，這次換我提早訂位。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "gia",
+        "text": "耶！那我們到時候見，這週各自加油！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "從 VEX 賽場的偶然重逢，到走進彼此的日常，我們的話題早已遠遠超越了機器人。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1232,60 +1088,6 @@
             "value": "romance"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "欸我今天又發現一家店，我先存起來了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "妳的清單到底有多長？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "哈哈哈，不知道！反正有空再去。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好啊，我下週應該有一點空。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "那我們到時候確認，不用現在排。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人有各自的生活，也保留了下一次見面的期待。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "romance",
@@ -1298,7 +1100,7 @@
     "character": "gia",
     "mode": "vn",
     "background": "backgrounds/vn/cafe_day.webp",
-    "entry": "n003",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1313,22 +1115,49 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n003",
+        "id": "e01",
         "type": "line",
-        "speaker": "gia",
-        "text": "你有空再跟我說，我們找個時間吃飯。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n002"
+        "speaker": "narrator",
+        "text": "賽場外頭微風正好，Gia 把新存的美食清單連結丟進聊天室。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n002",
+        "id": "e02",
+        "type": "line",
+        "speaker": "gia",
+        "text": "上次講的那間店我傳給你了，你跟隊友有空可以去吃吃看！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_0"
+        "text": "謝啦，下次跨校活動遇到再跟妳回報心得。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "gia",
+        "text": "好啊，到時候記得留一點肚子，換你帶我去吃你們學校附近的！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "就算各自忙碌在不同的校園，偶爾交換一則生活裡的小發現，就足以讓重逢一直延續下去。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1345,60 +1174,6 @@
             "value": "friendship"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "下次活動如果有遇到再聊啊！",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "喔對，我把那家店的名字傳給你了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，謝謝。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "你去完可以跟我說好不好吃。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人依然能分享生活中的小事。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "friendship",
@@ -1411,7 +1186,7 @@
     "character": "gia",
     "mode": "vn",
     "background": "backgrounds/vn/cafe_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1436,31 +1211,58 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "gia",
-        "text": "最近我想先把自己的事情處理好，先不要一直約我了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "了解，妳先忙。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "他尊重了這次談話的結果。",
+        "text": "我打開行事曆，把尚未確認的跨校邀約一個個刪除。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "gia",
+        "text": "最近我想先把自己的事情顧好，先不要一直約我了。",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "了解，打擾了，妳先忙。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "Captain，明天早上九點 lab 集合，別忘了喔。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "知道了，明天見。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我尊重地退回原本的距離，把專注力重新放回機器人戰隊與眼前該完成的事。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1482,60 +1284,6 @@
             "stage": "route_closed"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "Gia 表示最近不想安排新的見面。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好，我知道了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他把未確認的邀約從行事曆中移除，沒有持續追問。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "Captain，明天記得集合。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "知道了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "隊伍還有需要他處理的事情，生活並未停止。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "route_bad",
@@ -1548,7 +1296,7 @@
     "character": "jj",
     "mode": "vn",
     "background": "backgrounds/vn/park_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1563,31 +1311,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "jj",
-        "text": "欸，我看到一個活動，等一下傳給你！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "週末早晨的陽光剛照進房間，手機就被 JJ 的新發現洗了版。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "先看日期喔。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e02",
         "type": "line",
         "speaker": "jj",
-        "text": "好啦，我知道！",
+        "text": "欸欸！我剛看到一個超酷的週末市集，連結傳給你了！",
         "expression": "laugh",
         "portrait": "characters/jj/vn/laugh.png",
-        "next": "ep_0"
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "等一下，先確認日期跟時間喔。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "jj",
+        "text": "HAHAHA 我這次有先看啦！星期六下午，剛好不會撞到你的社團！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "居然先幫我看好時間了，那必須去啊。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "jj",
+        "text": "耶！那我們下午兩點見，這次保證不會把行程塞滿到走不動！",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我們在訊息兩端笑成一團。和她在一起的日子，永遠不會有無聊的一天。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1604,60 +1388,6 @@
             "value": "romance"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "jj",
-        "text": "欸欸我又看到一個活動！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "等一下，先看日期。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "jj",
-        "text": "HAHAHA 好啦！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "星期六下午好像有空。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "jj",
-        "text": "那等我確認一下！我還有別的事。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人笑了起來。這次的行程沒有立刻塞滿整天。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "romance",
@@ -1670,7 +1400,7 @@
     "character": "jj",
     "mode": "vn",
     "background": "backgrounds/vn/park_day.webp",
-    "entry": "n003",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1685,22 +1415,49 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n003",
+        "id": "e01",
         "type": "line",
-        "speaker": "jj",
-        "text": "下次還要去玩那個合作遊戲！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "n002"
+        "speaker": "narrator",
+        "text": "公園散步結束後，我們站在出口道別，JJ 依然精力滿滿。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n002",
+        "id": "e02",
+        "type": "line",
+        "speaker": "jj",
+        "text": "下次如果還有那種合作桌遊或市集，我還是第一個問你要不要去喔！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好啊，這次先看規則。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_0"
+        "text": "可以啊，不過先講好這次我會先看規則、也會先對行事曆。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈，我們 Hsiabo 真的長大了欸！忙的話直接跟我講就行，下次見！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "不需要戀愛的標籤，這份充滿笑聲與活力的友情，依然隨時為下一場冒險敞開大門。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1717,60 +1474,6 @@
             "value": "friendship"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "jj",
-        "text": "欸下次如果還有活動，我再問你要不要去！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "可以啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "jj",
-        "text": "但你如果忙就先跟我講！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好啦，我有在用 Calendar。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "jj",
-        "text": "哈哈哈，進步了！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "共同活動依然開放，不以交往為條件。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "friendship",
@@ -1783,7 +1486,7 @@
     "character": "jj",
     "mode": "vn",
     "background": "backgrounds/vn/park_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1808,31 +1511,58 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "jj",
-        "text": "欸，我們之前約好的事情已經改了好幾次，我想先不要再排新的了。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好，抱歉。妳先忙自己的事情。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "行事曆上不再出現新的雙人活動。",
+        "text": "行事曆上少了好幾個原本標記好的雙人活動，畫面顯得格外空蕩。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我們約好的事已經改了好幾次，我想先不要再排新的了。",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "抱歉，是我時間沒排好。妳先忙自己的事。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "bro_07",
+        "text": "以後真的要先確定有空再答應人家啦。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，這一次我記住了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "錯過的約定無法重來，但這次教訓讓我真正學會了珍惜別人的時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1854,60 +1584,6 @@
             "stage": "route_closed"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "幾次已確認的行程未被遵守，JJ 決定暫時不再安排新活動。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我了解。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他取消尚未確認的邀約，先處理自己的行事曆。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "bro_07",
-        "text": "下次要先確定有空再答應。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "嗯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "這條關係路線結束，其他生活活動仍可繼續。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "route_bad",
@@ -1920,7 +1596,7 @@
     "character": "big_j",
     "mode": "vn",
     "background": "backgrounds/vn/japan_riverside_sunset.webp",
-    "entry": "n005",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -1935,40 +1611,76 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
+        "id": "e01",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "飛機降落桃園機場，手機剛切回台灣訊號，螢幕就立刻亮起一則來自日本的訊息。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
+      },
+      {
+        "id": "e02",
         "type": "line",
         "speaker": "big_j",
-        "text": "你到台灣了嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "n004"
+        "text": "落地了嗎？到家沒？",
+        "expression": "smile",
+        "portrait": "characters/big_j/vn/smile.png",
+        "next": "e03"
       },
       {
-        "id": "n004",
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "剛到。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
+        "text": "剛進家門，把行李放下來而已。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n003",
+        "id": "e04",
         "type": "line",
         "speaker": "big_j",
-        "text": "喔。那你現在最想吃什麼？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "n002"
+        "text": "辛苦啦！那第一題：你現在最想吃什麼，還是最想直接躺平睡覺？",
+        "expression": "laugh",
+        "portrait": "characters/big_j/vn/laugh.png",
+        "next": "e05"
       },
       {
-        "id": "n002",
+        "id": "e05",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "飯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_0"
+        "text": "兩個都想，但先跟妳報完平安再睡。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "哈哈好乖，那你快去休息吧。明天起床再慢慢跟我說你今天在飛機上都在想什麼。",
+        "expression": "smile",
+        "portrait": "characters/big_j/vn/smile.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，晚安，Jeanelle。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e08"
+      },
+      {
+        "id": "e08",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "一千多公里的海峽依然存在，但從前只是同班同學的我們，如今已經成了彼此最安心的牽掛。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -1985,69 +1697,6 @@
             "value": "romance"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "big_j",
-        "text": "你到家了嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "到了啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "big_j",
-        "text": "那你現在最想做什麼？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "睡覺，真的很累。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "big_j",
-        "text": "哈哈，那你先睡吧，下次再講。",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "嗯，晚安。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_6"
-      },
-      {
-        "id": "ep_6",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "距離依然存在，兩人的生活也各自繼續。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "romance",
@@ -2060,7 +1709,7 @@
     "character": "big_j",
     "mode": "vn",
     "background": "backgrounds/vn/japan_riverside_sunset.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2075,31 +1724,58 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "big_j",
-        "text": "你下次有來再跟我說。",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "回到台灣後的某個晚上，手機跳出隔著一小時時差的問候。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "欸，你下次放假什麼時候會再來日本？確定了記得提前講喔。",
+        "expression": "smile",
+        "portrait": "characters/big_j/vn/smile.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "要看寒暑假怎麼排，到時候一定提早跟妳說。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "big_j",
-        "text": "那先這樣，bye。",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "ep_0"
+        "text": "好啊，順便問一下——你今天晚餐吃什麼？",
+        "expression": "laugh",
+        "portrait": "characters/big_j/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳果然還是改不了想到就問的習慣，哈哈。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "隔著不同的城市與校園，這份失而復得的同窗情誼，成了日常裡最溫暖的驚喜。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -2116,69 +1792,6 @@
             "value": "friendship"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "big_j",
-        "text": "你下次什麼時候會再來？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "不知道，要看假期。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "big_j",
-        "text": "那你確定再講啊。",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "big_j",
-        "text": "你今天有吃晚餐嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "有啦，哈哈。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_6"
-      },
-      {
-        "id": "ep_6",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "隔著不同的城市，普通聊天仍然是可能的。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "friendship",
@@ -2191,7 +1804,7 @@
     "character": "big_j",
     "mode": "vn",
     "background": "backgrounds/vn/japan_riverside_sunset.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2216,31 +1829,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "big_j",
-        "text": "我最近不想一直回訊息，可以先讓我忙自己的事情嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好，知道了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "Hsiabo 把對話留在這裡，不再要求回覆。",
+        "text": "聊天視窗停在最後一句已讀的晚安，已經好一陣子沒有新的提問跳出來了。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "big_j",
+        "text": "我最近想先專心忙學校的事，不太想一直回訊息。",
+        "expression": "serious",
+        "portrait": "characters/big_j/vn/serious.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，我知道了，妳先忙。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我沒有再反覆傳訊打擾，把下一次的日本行程改成和家人一起慢慢走。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸，今天放學來不來 lab？",
+        "expression": null,
+        "portrait": null,
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "會啊，等下見。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "有些緣分會隨著距離慢慢淡去，而生活依然在自己的節奏裡向前推進。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -2262,60 +1911,6 @@
             "stage": "route_closed"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "一段時間沒有新的聊天邀約。Hsiabo 不再反覆發送訊息。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "……",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他把下一次日本旅行的計畫改成以家人與自己的行程為主。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "欸你今天要來 lab 嗎？",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "會啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "有些關係會慢慢改變，不必為此停下整個世界。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "route_bad",
@@ -2328,7 +1923,7 @@
     "character": "melody",
     "mode": "vn",
     "background": "backgrounds/vn/japan_station_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2343,31 +1938,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "melody",
-        "text": "hsr?",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "回到台北後的週末傍晚，遊戲好友欄的綠燈照常亮起，熟悉的那句開場白準時跳了出來。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "melody",
+        "text": "hsr? 你今天該不會又還沒解 daily 吧",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "等一下，我先吃飯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "剛寫完作業，正要開電腦！妳該不會已經打完了？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "melody",
-        "text": "okayyy 晚點再聊。",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_0"
+        "text": "當然，我早就打完在等你了。不過不准為了陪我打本又熬夜喔，打完兩場就去吃飯。",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "遵命，女朋友大人。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "melody",
+        "text": "HAHAHA 誰准你突然這樣叫的啦！快上線！",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "螢幕那頭傳來熟悉的笑聲。這段從遊戲開始的緣分，如今真正走進了彼此的生活。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -2384,69 +2015,6 @@
             "value": "romance"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "melody",
-        "text": "did you do daily",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "還沒",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "melody",
-        "text": "HAHAHA 你今天真的很忙喔",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "對啊 先寫完東西",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "melody",
-        "text": "okay 我也要先弄我的",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "晚點聊",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_6"
-      },
-      {
-        "id": "ep_6",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人各自關掉遊戲訊息視窗，回到自己的生活。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "romance",
@@ -2459,7 +2027,7 @@
     "character": "melody",
     "mode": "vn",
     "background": "backgrounds/vn/japan_station_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2474,31 +2042,58 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "melody",
-        "text": "send your build later",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "n003"
+        "speaker": "narrator",
+        "text": "晚間的電腦螢幕前，熟悉的跨海訊息框又彈了出來。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "melody",
+        "text": "send your build! 你該不會還穿著上個月那套破遺器吧",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "等一下啦，我真的刷不到雙爆啊！",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
         "type": "line",
         "speaker": "melody",
-        "text": "HAHAHA 這次不要又選錯。",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_0"
+        "text": "HAHAHA same，我們兩個都是非洲人。等下一起刷素材？",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "走啊，開房間拉我。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "不需要多餘的標籤，隔著螢幕互相吐槽的這份死黨默契，本身就無可取代。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -2515,60 +2110,6 @@
             "value": "friendship"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "melody",
-        "text": "send build",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "等一下",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "melody",
-        "text": "HAHAHA 你那套還沒換喔",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我真的刷不到好的",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "melody",
-        "text": "same",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "聊天回到原本熟悉的遊戲話題，不需要其他關係標籤。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "friendship",
@@ -2581,7 +2122,7 @@
     "character": "melody",
     "mode": "vn",
     "background": "backgrounds/vn/japan_station_day.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2606,31 +2147,67 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
-        "type": "line",
-        "speaker": "melody",
-        "text": "欸我前面說過最近不太想一直聊天了。",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔好，抱歉。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "他停止發送新訊息，把注意力放回自己的生活。",
+        "text": "遊戲依然可以照常登入，只是好友名單裡那個熟悉的頭像，已經不再跳出新的訊息。",
         "expression": null,
         "portrait": null,
-        "next": "ep_0"
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "melody",
+        "text": "我前面說過最近不太想一直聊天了，先這樣吧。",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "嗯，抱歉打擾了。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我沒有再拿抽卡結果或新活動當藉口反覆敲她，默默關掉了對話視窗。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "bro_04",
+        "text": "bro，新版本開了，要不要一起討論配隊？",
+        "expression": null,
+        "portrait": null,
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好啊，來吧。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e07"
+      },
+      {
+        "id": "e07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "尊重對方的邊界之後，原本熱愛的遊戲與校園日常依然在繼續。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
       },
       {
         "id": "n001",
@@ -2652,60 +2229,6 @@
             "stage": "route_closed"
           }
         ]
-      },
-      {
-        "id": "ep_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "遊戲仍然可以照常登入，但 Melody 已經表示不希望繼續這段互動。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_1"
-      },
-      {
-        "id": "ep_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_2"
-      },
-      {
-        "id": "ep_2",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他沒有再用抽卡結果或新活動作為反覆聯絡的理由。",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_3"
-      },
-      {
-        "id": "ep_3",
-        "type": "line",
-        "speaker": "bro_04",
-        "text": "bro 要不要來討論這個遊戲",
-        "expression": null,
-        "portrait": null,
-        "next": "ep_4"
-      },
-      {
-        "id": "ep_4",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好啊",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "ep_5"
-      },
-      {
-        "id": "ep_5",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "他可以繼續玩遊戲，並尊重對方的選擇。",
-        "expression": null,
-        "portrait": null,
-        "next": "n001"
       }
     ],
     "endingType": "route_bad",
@@ -2718,7 +2241,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/classroom_morning.webp",
-    "entry": "n006",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2733,46 +2256,55 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n006",
-        "type": "line",
-        "speaker": "teacher",
-        "text": "Your recent work shows substantial improvement.",
-        "expression": null,
-        "portrait": null,
-        "next": "n005"
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "Thank you.",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "欸你英文真的有進步欸。",
-        "expression": null,
-        "portrait": null,
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "有啦，這次有先寫。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "他第一次沒有把所有作業留到最後。",
+        "text": "期末英文文學評量發回來的那天，教室裡再次安靜下來。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "teacher",
+        "text": "Your recent annotations and essays show substantial, disciplined improvement. Well done.",
+        "expression": null,
+        "portrait": null,
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我翻開封面——紅筆寫著一個亮眼的高分，與開學初那張刺眼的 43 分判若兩人。",
+        "expression": null,
+        "portrait": null,
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸不是吧！你英文真的起飛了欸，你是不是偷偷找補習班？",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哪有，這次真的每一週都乖乖提早寫，沒再熬到最後一刻了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我把作業整齊收進資料夾。從 43 分一路爬上來的成就感，比任何幸運都來得踏實。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2799,7 +2331,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/vex_venue_day.webp",
-    "entry": "n005",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2814,37 +2346,55 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "我們真的做到了欸！",
-        "expression": null,
-        "portrait": null,
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "對啊，這次大家配合得滿好的。",
-        "expression": "smile",
-        "portrait": "characters/hsiabo/vn/smile.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "bro_02",
-        "text": "Captain，先去拍照啦。",
-        "expression": null,
-        "portrait": null,
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "隊員們把機器人推到合照區。",
+        "text": "決賽倒數的蜂鳴聲響徹體育館，計分板上的紅藍數字在最後一秒定格——我們贏了！",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "Captain！！我們真的做到了欸！autonomous 全程零失誤！",
+        "expression": null,
+        "portrait": null,
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "快快快，評審在叫隊伍上台合照了，把機器人推過去！",
+        "expression": null,
+        "portrait": null,
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈，這次是大家一起撐過那麼多個週六 lab 才換來的！",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "閃光燈亮起的那一刻，我扶著滿是刮痕的機器人，身邊是笑得最燦爛的一群隊友。",
+        "expression": null,
+        "portrait": null,
+        "next": "e06"
+      },
+      {
+        "id": "e06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "這個屬於 Captain Hsiabo 的賽季，將會被我們記住很久很久。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2871,7 +2421,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/school_cafeteria_day.webp",
-    "entry": "n005",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2886,37 +2436,46 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "欸，要吃飯了沒？",
-        "expression": null,
-        "portrait": null,
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "走啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "bro_02",
-        "text": "這次不要又討論半小時。",
-        "expression": null,
-        "portrait": null,
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "幾個人照常去吃午餐。",
+        "text": "放學後的校園餐廳熱鬧依舊，熟悉的那張長桌永遠為我們留著位置。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
+      },
+      {
+        "id": "e02",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸，今天到底吃什麼？先講好不准又討論半小時喔！",
+        "expression": null,
+        "portrait": null,
+        "next": "e03"
+      },
+      {
+        "id": "e03",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "我投雞腿飯一票，剛剛誰說要請飲料的自己承認。",
+        "expression": null,
+        "portrait": null,
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "走啦走啦，先搶位子再說。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "也許這學期沒有轟轟烈烈的戀愛劇本，但有一群隨時能胡鬧、也能在關鍵時刻挺身而出的兄弟，就已經足夠精彩。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2943,7 +2502,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -2958,28 +2517,46 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "作業完成了，隊伍行程也安排好了。",
+        "text": "晚上十點半，書桌上的待辦清單一項項全被劃掉——作業交完了、VEX 進度排妥了，連書包都已經收好。",
         "expression": null,
         "portrait": null,
-        "next": "n003"
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "今天可以早點睡欸。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "等等……我今天居然可以十一點前就睡覺？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e03"
       },
       {
-        "id": "n002",
+        "id": "e03",
         "type": "line",
         "speaker": "narrator",
-        "text": "手機上有幾則普通的晚安訊息。",
+        "text": "手機螢幕亮起幾則朋友的日常晚安訊息，沒有未讀焦慮，也沒有趕死線的窒息感。",
+        "expression": null,
+        "portrait": null,
+        "next": "e04"
+      },
+      {
+        "id": "e04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "原來把生活過順，是這種感覺啊。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e05"
+      },
+      {
+        "id": "e05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "我笑著關掉檯燈，安心迎接下一個充滿可能的明天。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3006,7 +2583,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n005",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -3021,37 +2598,46 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
+        "id": "e01",
         "type": "line",
         "speaker": "system",
-        "text": "多次學業警告及補救期限均未處理。本世界線結束。",
+        "text": "多次學業警告與補救期限均未完成，本學期評量未通過。",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "e02"
       },
       {
-        "id": "n004",
+        "id": "e02",
         "type": "line",
         "speaker": "narrator",
-        "text": "Hsiabo 看著未完成的作業清單。",
+        "text": "深夜的書桌前，我望著螢幕上整排亮紅燈的缺交清單，久久說不出話。",
         "expression": null,
         "portrait": null,
-        "next": "n003"
+        "next": "e03"
       },
       {
-        "id": "n003",
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我應該早一點開始的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "早知道當初就不該一直想著『明天再寫』……",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "所有好玩的事、想見的人，終究都得建立在先把眼前的責任顧好之上。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
         "type": "line",
         "speaker": "system",
-        "text": "可讀取先前存檔重新安排。",
+        "text": "本世界線結束。可讀取先前存檔重新規劃時間，逆轉這場學業危機。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3078,7 +2664,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n004",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -3093,28 +2679,46 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n004",
+        "id": "e01",
         "type": "line",
-        "speaker": "mom",
-        "text": "先暫停使用這張卡，等我們把預算談清楚。",
+        "speaker": "narrator",
+        "text": "餐桌上攤著這個月的帳單明細，媽媽的表情異常冷靜。",
         "expression": null,
         "portrait": null,
-        "next": "n003"
+        "next": "e02"
       },
       {
-        "id": "n003",
+        "id": "e02",
+        "type": "line",
+        "speaker": "mom",
+        "text": "這張卡先暫停使用，等我們把預算觀念重新講清楚再說。",
+        "expression": null,
+        "portrait": null,
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "……好，我知道錯了，花得太沒節制了。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "e04"
       },
       {
-        "id": "n002",
+        "id": "e04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "看著空空如也的錢包，我深刻體會到什麼叫『一時刷卡一時爽』。",
+        "expression": null,
+        "portrait": null,
+        "next": "e05"
+      },
+      {
+        "id": "e05",
         "type": "line",
         "speaker": "system",
-        "text": "虛構信用卡使用暫停。仍可使用現金、免費活動及繼續校園生活。",
+        "text": "信用卡已暫停使用。這段時間只能改用現金、參與免費校園活動，重新學會精打細算。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3141,7 +2745,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n005",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -3156,37 +2760,46 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "星期六。寫作業。",
+        "text": "星期六早上。寫文學 annotation。",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "e02"
       },
       {
-        "id": "n004",
+        "id": "e02",
         "type": "line",
         "speaker": "narrator",
-        "text": "星期日。寫作業。",
+        "text": "星期六深夜。還在寫 annotation。",
         "expression": null,
         "portrait": null,
-        "next": "n003"
+        "next": "e03"
       },
       {
-        "id": "n003",
+        "id": "e03",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "星期日黃昏。螢光筆已經沒水了，桌上堆起一座筆記小山。",
+        "expression": null,
+        "portrait": null,
+        "next": "e04"
+      },
+      {
+        "id": "e04",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "明天不是還有課嗎？",
+        "text": "終於寫完了……等等，明天不是又要發新的一篇嗎？！",
         "expression": "tired",
         "portrait": "characters/hsiabo/vn/tired.png",
-        "next": "n002"
+        "next": "e05"
       },
       {
-        "id": "n002",
+        "id": "e05",
         "type": "line",
         "speaker": "system",
-        "text": "Secret ending unlocked. 生活繼續。",
+        "text": "隱藏結局【Born to annotate】解鎖！你的閱讀理解力已經突破天際，生活繼續。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3213,7 +2826,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/classroom_morning.webp",
-    "entry": "n006",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 90,
     "once": true,
@@ -3228,46 +2841,55 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n006",
+        "id": "e01",
         "type": "line",
-        "speaker": "bro_01",
-        "text": "你等一下要去哪裡？",
+        "speaker": "narrator",
+        "text": "不知從哪一天開始，這三個字母已經成了我腦袋裡的自動反射神經。",
         "expression": null,
         "portrait": null,
-        "next": "n005"
+        "next": "e02"
       },
       {
-        "id": "n005",
+        "id": "e02",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸，放學等下要去哪裡？",
+        "expression": null,
+        "portrait": null,
+        "next": "e03"
+      },
+      {
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
         "text": "QVB。",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
+        "next": "e04"
       },
       {
-        "id": "n004",
+        "id": "e04",
         "type": "line",
         "speaker": "bro_02",
-        "text": "我就知道。",
+        "text": "……我就知道。兄弟，你已經沒救了。",
         "expression": null,
         "portrait": null,
-        "next": "n003"
+        "next": "e05"
       },
       {
-        "id": "n003",
+        "id": "e05",
         "type": "line",
         "speaker": "narrator",
-        "text": "沒有人因此獲得或失去好感度。",
+        "text": "沒有人因此獲得或失去好感度，但全班顯然永遠忘不掉這個梗了。",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "e06"
       },
       {
-        "id": "n002",
+        "id": "e06",
         "type": "line",
         "speaker": "system",
-        "text": "Running gag ending unlocked. 生活繼續。",
+        "text": "隱藏結局【QVB.】解鎖！傳說級口頭禪達成，生活繼續。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3294,7 +2916,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n001",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 50,
     "once": true,
@@ -3309,61 +2931,70 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n001",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "手機上三個活動同時變紅。",
+        "text": "手機螢幕在同一個早晨突然瘋狂震動，三個行程通知同時亮起刺眼的紅燈。",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "e02"
       },
       {
-        "id": "n002",
+        "id": "e02",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "蛤？",
-        "expression": "head_scratch",
-        "portrait": "characters/hsiabo/vn/head_scratch.png",
-        "next": "n003"
+        "text": "蛤？！為什麼全部都撞在同一天？！",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "e03"
       },
       {
-        "id": "n003",
+        "id": "e03",
         "type": "line",
         "speaker": "bro_01",
-        "text": "你今天到底去哪了？",
+        "text": "隊長你人呢？不是說好今天 lab 集合嗎！",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "e04"
       },
       {
-        "id": "n004",
+        "id": "e04",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我以為明天才是星期六。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n005"
+        "text": "等等，我以為明天才是星期六……",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "e05"
       },
       {
-        "id": "n005",
+        "id": "e05",
         "type": "line",
         "speaker": "bro_08",
-        "text": "calendar app exists for a reason。",
+        "text": "bro, calendar app exists for a reason.",
         "expression": null,
         "portrait": null,
-        "next": "n006"
+        "next": "e06"
       },
       {
-        "id": "n006",
+        "id": "e06",
         "type": "line",
         "speaker": "narrator",
-        "text": "他打開行事曆，把下一個行程設定成提醒。",
+        "text": "我痛定思痛打開行事曆，一口氣把接下來一個月的提醒全設滿。",
         "expression": null,
         "portrait": null,
-        "next": "n007"
+        "next": "e07"
       },
       {
-        "id": "n007",
+        "id": "e07",
+        "type": "line",
+        "speaker": "system",
+        "text": "隱藏結局【Calendar? Never Heard of It】解鎖！願行事曆與你同在。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
         "type": "end",
         "end": true,
         "effects": [
@@ -3384,7 +3015,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n001",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 50,
     "once": true,
@@ -3399,61 +3030,70 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n001",
+        "id": "e01",
         "type": "line",
         "speaker": "narrator",
-        "text": "連續七天，房間的電燈在午夜前關上。",
+        "text": "連續整整七天，我房間的電燈在午夜十二點前準時熄滅，締造了高中生涯的奇蹟。",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "e02"
       },
       {
-        "id": "n002",
+        "id": "e02",
         "type": "line",
         "speaker": "bro_04",
-        "text": "bro why are you not online",
+        "text": "bro why are you not online at 1am?? 你被盜帳號了嗎",
         "expression": null,
         "portrait": null,
-        "next": "n003"
+        "next": "e03"
       },
       {
-        "id": "n003",
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我要睡了",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
+        "text": "沒有，我真的要睡了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n004",
+        "id": "e04",
         "type": "line",
         "speaker": "bro_02",
-        "text": "真的假的",
+        "text": "真的假的，太陽明天要從西邊出來了。",
         "expression": null,
         "portrait": null,
-        "next": "n005"
+        "next": "e05"
       },
       {
-        "id": "n005",
+        "id": "e05",
         "type": "line",
         "speaker": "narrator",
-        "text": "隔天他準時起床，發現世界居然沒有消失。",
+        "text": "隔天早上七點，我在鬧鐘響之前自然醒來，驚訝地發現世界居然沒有因為少熬夜而毀滅。",
         "expression": null,
         "portrait": null,
-        "next": "n006"
+        "next": "e06"
       },
       {
-        "id": "n006",
+        "id": "e06",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔，還不錯欸。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n007"
+        "text": "喔……精神飽滿的感覺好像還滿爽的欸。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e07"
       },
       {
-        "id": "n007",
+        "id": "e07",
+        "type": "line",
+        "speaker": "system",
+        "text": "隱藏結局【Actually Went to Sleep】解鎖！健康作息大師誕生。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
         "type": "end",
         "end": true,
         "effects": [
@@ -3474,7 +3114,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n001",
+    "entry": "e01",
     "trigger": "ending_ready",
     "priority": 50,
     "once": true,
@@ -3489,61 +3129,70 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n001",
+        "id": "e01",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "週末的群組裡，大家照例互相試探到底有沒有偷偷唸書。",
+        "expression": null,
+        "portrait": null,
+        "next": "e02"
+      },
+      {
+        "id": "e02",
         "type": "line",
         "speaker": "bro_03",
-        "text": "你假日都在幹嘛？",
+        "text": "欸老實說，你這兩天假日都在幹嘛？",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "e03"
       },
       {
-        "id": "n002",
+        "id": "e03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "沒有讀書啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
+        "text": "就耍廢啊，完全沒讀書。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "e04"
       },
       {
-        "id": "n003",
+        "id": "e04",
         "type": "line",
         "speaker": "narrator",
-        "text": "鏡頭拉遠，桌上是一整排已寫完的習題。",
+        "text": "我的書桌上整整齊齊排著三本寫滿重點與彩色標籤的習題本。",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "e05"
       },
       {
-        "id": "n004",
+        "id": "e05",
         "type": "line",
         "speaker": "bro_08",
-        "text": "we have evidence。",
+        "text": "we have photographic evidence, bro. 你又在 book 瘋了。",
         "expression": null,
         "portrait": null,
-        "next": "n005"
+        "next": "e06"
       },
       {
-        "id": "n005",
+        "id": "e06",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "就這樣吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n006"
+        "text": "……隨便你們怎麼說啦。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "e07"
       },
       {
-        "id": "n006",
+        "id": "e07",
         "type": "line",
-        "speaker": "narrator",
-        "text": "稱號解鎖，生活繼續。",
+        "speaker": "system",
+        "text": "隱藏結局【Destined to Book】解鎖！嘴上說沒讀、筆記寫最滿的傳奇稱號達成。",
         "expression": null,
         "portrait": null,
-        "next": "n007"
+        "next": "n001"
       },
       {
-        "id": "n007",
+        "id": "n001",
         "type": "end",
         "end": true,
         "effects": [

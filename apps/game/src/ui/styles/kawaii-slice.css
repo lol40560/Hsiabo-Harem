@@ -25,21 +25,6 @@
   border: 3px solid var(--k-line);
   box-shadow: var(--k-shadow-pink), 0 6px 0 rgba(74, 58, 92, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.6);
 }
-.s3-phone-chassis::after {
-  content: '♥';
-  position: absolute;
-  right: -24px;
-  top: 84px;
-  font-size: 26px;
-  color: var(--k-berry);
-  -webkit-text-stroke: 2px var(--k-line);
-  text-shadow: 0 3px 0 rgba(74, 58, 92, 0.25);
-  transform-origin: top center;
-  animation: k-bob 3.4s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 9;
-}
-.mobile-phone-fullscreen .s3-phone-chassis::after { display: none; }
 .s3-phone-screen {
   flex: 1 1 0%;
   height: 100%;
@@ -65,7 +50,7 @@
 .s3-phone-cam-dot { background: radial-gradient(circle at 35% 35%, #ffd7e6, var(--k-berry)); }
 .s3-phone-close-pill {
   border: 2px solid var(--k-line);
-  background: #fff;
+  background: var(--k-card);
   color: var(--k-ink);
   box-shadow: 0 2px 0 rgba(74, 58, 92, 0.35);
   transition: transform 160ms var(--k-spring);
@@ -308,7 +293,7 @@
 .s3-phone-lockout strong { color: var(--k-berry-deep); }
 .s3-phone-lockout span { color: var(--k-ink) !important; }
 .s3-phone-lockout-icon {
-  background: #fff;
+  background: var(--k-card);
   border: 2.5px solid var(--k-line);
   color: var(--k-berry);
   border-radius: 24px;
@@ -430,8 +415,8 @@
   color: var(--k-ink);
 }
 .modal-panel[data-testid='modal-panel-social'] .modal-title-text { font-family: var(--font-display); font-weight: 900; color: var(--k-berry-deep); }
-.modal-panel[data-testid='modal-panel-social'] .modal-family-chip { background: #fff; color: var(--k-ink); border: 2px solid var(--k-line); }
-.modal-panel[data-testid='modal-panel-social'] .modal-close-action { background: #fff; color: var(--k-ink); border: 2px solid var(--k-line); border-radius: 999px; box-shadow: 0 2px 0 rgba(74,58,92,.35); }
+.modal-panel[data-testid='modal-panel-social'] .modal-family-chip { background: var(--k-card); color: var(--k-ink); border: 2px solid var(--k-line); }
+.modal-panel[data-testid='modal-panel-social'] .modal-close-action { background: var(--k-card); color: var(--k-ink); border: 2px solid var(--k-line); border-radius: 999px; box-shadow: 0 2px 0 rgba(74,58,92,.35); }
 .modal-panel[data-testid='modal-panel-social'] .modal-body { color: var(--k-ink); }
 .modal-panel[data-testid='modal-panel-social'] .sakura-tabs {
   background: var(--k-card);
@@ -489,7 +474,7 @@
 .s3-profile-art-stage {
   position: relative;
   margin-top: 12px;
-  background: #fff;
+  background: var(--k-card);
   border: 2.5px solid var(--k-line);
   border-radius: 8px;
   padding: 10px 10px 34px;
@@ -523,11 +508,14 @@
   font-family: var(--font-display);
   font-weight: 900;
   -webkit-text-stroke: 0;
-  text-shadow: 0 2px 0 #fff;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.sakura-app-root[data-color-mode='dark'] .s3-profile-name {
+  text-shadow: 0 2px 6px rgba(20, 12, 34, 0.55);
 }
 .s3-profile-role { color: var(--k-ink-soft); font-family: var(--font-hand); font-size: 14px; }
 .s3-profile-bond-desc {
-  background: #fff;
+  background: var(--k-card);
   border: 2px dashed var(--k-line);
   border-left-width: 2px;
   border-radius: var(--k-radius-md);

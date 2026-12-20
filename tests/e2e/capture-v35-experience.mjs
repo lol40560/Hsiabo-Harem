@@ -1,3 +1,4 @@
+import { travelFromMap } from './travel-from-map.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -221,7 +222,7 @@ async function run() {
 
   // Travel to Classroom on clean Day 1 daytime, measure Classroom perf, and capture Rizz minigame
   await page.getByTestId('rail-btn-map').click();
-  await page.getByTestId('map-travel-classroom-quick').click();
+  await travelFromMap(page, 'campus', 'classroom');
   await advanceVnToEnd(page);
   await page.waitForTimeout(260);
   await snap(page, 'classroom_1280x720.png', 'School Classroom World HUD & Sprite Anchoring');

@@ -1,11 +1,25 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronRight, Heart, Shield, Trophy, Users } from 'lucide-react';
+import { CHARACTER_BY_ID, CORE_ROMANCE_CANDIDATES, SCENES_BY_ID } from '@hsiabo/content';
+import { getDayIndex } from '@hsiabo/game-core';
+import { ChevronDown, ChevronRight, Heart, Lock, Shield, Trophy, Users } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { SakuraTabs } from '../components/sakura';
 import { ContactsProfileHub } from '../contacts/ContactsProfileHub';
+import { isFeatureUnlocked } from '../featureGates';
+
+const STAGE_LABEL_ZH: Record<string, string> = {
+  acquaintances: '初識點頭之交',
+  familiar: '熟悉日常',
+  close_friends: '好友默契',
+  trusted: '深度信賴',
+  mutual_interest: '心意相通',
+  dating: '戀人關係',
+  strained: '關係緊張'
+};
 
 export function SocialModal() {
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
   const user = useGameStore((s) => s.user);
   const activeDeviceId = useGameStore((s) => s.activeDeviceId);
   const friends = useGameStore((s) => s.friends);
@@ -15,7 +29,6 @@ export function SocialModal() {
   const leaderboardScope = useGameStore((s) => s.leaderboardScope);
   const developerMode = useGameStore((s) => s.developerMode);
 
-  const checkAndTriggerEnding = useGameStore((s) => s.checkAndTriggerEnding);
   const signInAsGuest = useGameStore((s) => s.signInAsGuest);
   const signInPreviewProfile = useGameStore((s) => s.signInPreviewProfile);
   const linkGuestSaves = useGameStore((s) => s.linkGuestSaves);
@@ -28,13 +41,28 @@ export function SocialModal() {
   const blockFriendUser = useGameStore((s) => s.blockFriendUser);
   const reportFriendUser = useGameStore((s) => s.reportFriendUser);
   const setLeaderboardFilter = useGameStore((s) => s.setLeaderboardFilter);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
-  const [tab, setTab] = useState<'bonds' | 'platform'>('bonds');
+  const [tab, setTab] = useState<'bonds' | 'endings' | 'platform'>('bonds');
   const [friendHandle, setFriendHandle] = useState('');
   const [feedScope, setFeedScope] = useState<'all' | 'friends'>('all');
   const [showSyncTools, setShowSyncTools] = useState(false);
 
   if (!gameState) return null;
+
+  const currentDay = getDayIndex(gameState.virtualMinute);
+  const endingsUnlocked = isFeatureUnlocked('endings_progress', gameState, accountMeta, developerMode);
+  const japanUnlocked = isFeatureUnlocked('japan_trip', gameState, accountMeta, developerMode);
+
+  const handleSelectTab = (nextTab: 'bonds' | 'endings' | 'platform') => {
+    if (nextTab === 'endings' && !endingsUnlocked) {
+      notifyLockedFeature('endings_progress');
+      return;
+    }
+    if (nextTab === 'endings') triggerFirstUseGuideIfNeeded('endings_progress');
+    setTab(nextTab);
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="social-modal">
@@ -42,9 +70,17 @@ export function SocialModal() {
         <SakuraTabs
           ariaLabel="社交檢視切換"
           activeId={tab}
-          onSelect={setTab}
+          onSelect={handleSelectTab}
           items={[
             { id: 'bonds', label: '人物羈絆檔案', icon: <Heart size={12} /> },
+            {
+              id: 'endings',
+              label: endingsUnlocked
+                ? `路線與結局進度 (${accountMeta.unlockedEndings.length}/32)`
+                : '路線與結局進度（未解鎖）',
+              icon: endingsUnlocked ? <Trophy size={12} /> : <Lock size={12} />,
+              testId: 'social-tab-endings'
+            },
             {
               id: 'platform',
               label: '本地社群預覽',
@@ -53,16 +89,83 @@ export function SocialModal() {
             }
           ]}
         />
-
-        {tab === 'bonds' && (
-          <button type="button" className="btn btn-sky btn-sm" onClick={checkAndTriggerEnding}>
-            <Trophy size={13} /> 檢視結局達成狀態
-          </button>
-        )}
       </div>
 
       {tab === 'bonds' ? (
         <ContactsProfileHub variant="desktop" />
+      ) : tab === 'endings' ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="ending-status-readonly">
+          <div className="s3-profile-section" style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <strong className="s3-profile-section-title" style={{ fontSize: 15 }}>
+                <Trophy size={14} style={{ marginRight: 6 }} />
+                目前時間線進度總覽（唯讀檢視，不會觸發結局）
+              </strong>
+              <span className="s3-profile-chip">Day {currentDay} / 35</span>
+            </div>
+            <div style={{ fontSize: 13, lineHeight: 1.6 }}>
+              已解鎖結局：<strong>{accountMeta.unlockedEndings.length} / 32</strong>
+              {japanUnlocked && (
+                <>
+                  　·　日本行程：{gameState.inJapan ? '進行中' : gameState.japanPlanApproved ? '已核准待出發' : '尚未規劃'}
+                </>
+              )}　·　
+              學業平均：<strong>{Math.round(gameState.player.grades.average)}</strong> 分
+            </div>
+            <div style={{ fontSize: 12, opacity: 0.85 }}>
+              提示：主要路線結局會在學期終點自動推進；此頁面僅供追蹤各角色羈絆與已收集結局，不會中斷目前遊玩進度。
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+            {CORE_ROMANCE_CANDIDATES.map((charId) => {
+              const rel = gameState.relationships[charId];
+              const def = CHARACTER_BY_ID[charId];
+              const stageLabel = STAGE_LABEL_ZH[rel?.rawStage ?? 'acquaintances'] ?? rel?.rawStage ?? '初識';
+              const met = developerMode || (gameState.metCharacterIds ?? []).includes(charId);
+              return (
+                <div
+                  key={charId}
+                  className={`s3-profile-section ${!met ? 'is-feature-locked' : ''}`}
+                  style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 6 }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <strong>{met ? (def?.displayName ?? charId) : '???'}</strong>
+                    <span className="s3-profile-chip" style={{ fontSize: 11 }}>{met ? stageLabel : '尚未正式結識'}</span>
+                  </div>
+                  <div style={{ fontSize: 12, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    {met ? (
+                      <>
+                        <span>熟悉 {rel?.familiarity ?? 0}</span>
+                        <span>信賴 {rel?.trust ?? 0}</span>
+                        <span>心動 {rel?.affection ?? 0}</span>
+                      </>
+                    ) : (
+                      <span style={{ opacity: 0.7 }}>推進劇情結識後解鎖詳情</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="s3-profile-section" style={{ padding: 14 }}>
+            <strong className="s3-profile-section-title" style={{ fontSize: 13.5 }}>已解鎖結局清單</strong>
+            {accountMeta.unlockedEndings.length === 0 ? (
+              <div style={{ fontSize: 12.5, marginTop: 6, opacity: 0.8 }}>
+                尚未解鎖任何結局。持續推進劇情、培養羈絆並迎接學期尾聲吧！
+              </div>
+            ) : (
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+                {accountMeta.unlockedEndings.map((endId) => (
+                  <span key={endId} className="s3-profile-chip">
+                    ★ {SCENES_BY_ID[endId]?.title ?? endId}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>

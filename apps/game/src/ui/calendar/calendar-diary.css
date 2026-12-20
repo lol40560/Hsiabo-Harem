@@ -348,3 +348,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Sakura V polish: ensure Day 29-30 bottom row is never clipped in monthly calendar */
+.s3-diary-month-grid {
+  padding-bottom: 18px;
+}
+
+.s3-diary-month-layout {
+  overflow-y: auto;
+  padding-bottom: 14px;
+}
+
+.s3-diary-day-cell {
+  min-height: 54px;
+}

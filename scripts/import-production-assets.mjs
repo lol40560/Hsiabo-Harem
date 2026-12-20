@@ -96,6 +96,9 @@ function resolveCanonicalKey(relPath, registryEntries, uiSlotSpecs, aliasMap, sp
   // Support matching .png/.jpg source files for .webp logical keys (e.g. backgrounds/vn/classroom_morning.png -> .webp)
   const ext = path.extname(relPath);
   const stem = relPath.slice(0, relPath.length - ext.length);
+  if (registryEntries[stem] || uiSlotSpecs[stem]) {
+    return { logicalKey: stem, via: 'extension_normalized' };
+  }
   for (const candidateExt of ['.png', '.webp']) {
     const cand = `${stem}${candidateExt}`;
     if (registryEntries[cand] || uiSlotSpecs[cand]) {
@@ -376,7 +379,7 @@ function resolveLoadingGroup(logicalKey, spec) {
 }
 
 function deriveTargetPaths(logicalKey, outDir, basePrefix) {
-  const noExt = logicalKey.replace(/\.[^/.]+$/, '');
+  const noExt = logicalKey.replace(/\.(png|webp|jpg|jpeg|svg)$/i, '');
   const desktopRel = `${noExt}.desktop.webp`;
   const mobileRel = `${noExt}.mobile.webp`;
   return {

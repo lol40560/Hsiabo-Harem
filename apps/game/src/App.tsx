@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
+import { Award, Gift } from 'lucide-react';
 import { soundEngine } from './audio/soundEngine';
 import { useGameStore } from './store/useGameStore';
 import { GameShell } from './ui/GameShell';
 import { InviteAndMenu } from './ui/InviteAndMenu';
 import { LandingPage } from './ui/LandingPage';
 import { BrandSlot, BrandSpriteStripSlot } from './ui/components/BrandSlot';
+import { AssetImage } from './ui/components/AssetImage';
 import { resolvePresentationTheme } from './ui/theme/themeResolver';
 
 export function App() {
@@ -18,6 +20,7 @@ export function App() {
   const presentationThemeMode =
     useGameStore((s) => s.accountMeta.settings.presentationThemeMode) ?? 'follow_time';
   const toasts = useGameStore((s) => s.toasts);
+  const resolveAsset = useGameStore((s) => s.resolveAsset);
   const dismissToast = useGameStore((s) => s.dismissToast);
   const navigateTo = useGameStore((s) => s.navigateTo);
 
@@ -57,6 +60,34 @@ export function App() {
     presentationThemeMode
   );
 
+  // Reactive BGM sync across Title, World maps, Time-of-day, VN scenes, Endings, and Minigames
+  useEffect(() => {
+    const activeSceneId = gameState?.activeScene?.sceneId;
+    const activeSceneCategory = activeSceneId
+      ? activeSceneId.includes('.ending.') || activeSceneId.startsWith('life.') || activeSceneId.startsWith('secret.')
+        ? 'endings'
+        : 'dialogue'
+      : null;
+    const ctx = soundEngine.resolveBgmContext({
+      route,
+      playScreen,
+      mapId: gameState?.currentMapId,
+      timeTheme: theme.timeTheme,
+      inJapan: gameState?.inJapan,
+      activeSceneCategory,
+      activeModal
+    });
+    soundEngine.transitionBgm(ctx);
+  }, [
+    route,
+    playScreen,
+    gameState?.currentMapId,
+    gameState?.inJapan,
+    gameState?.activeScene?.sceneId,
+    activeModal,
+    theme.timeTheme
+  ]);
+
   const hasActiveOverlay = activeModal !== 'none' || Boolean(gameState?.activeScene);
 
   return (
@@ -73,14 +104,19 @@ export function App() {
         aria-live="polite"
       >
         {toasts.slice(-2).map((t) => (
-          <div
+          <button type="button"
             key={t.id}
-            className={`toast-item toast-tone-${t.tone}`}
+            className={`toast-item toast-tone-${t.tone}${t.reward ? ' toast-reward' : ''}`}
             data-testid="toast-item"
             onClick={() => dismissToast(t.id)}
           >
-            {t.text}
-          </div>
+            {t.reward && (
+              t.reward.assetKey && resolveAsset(t.reward.assetKey, 'mobile').isApproved
+                ? <AssetImage logicalKey={t.reward.assetKey} alt="" className="toast-reward-art" />
+                : t.reward.kind === 'achievement' ? <Award size={21} aria-hidden="true" /> : <Gift size={21} aria-hidden="true" />
+            )}
+            <span>{t.reward && <small>{t.reward.kind === 'memory' ? '獲得紀念品' : '解鎖成就'}</small>}{t.text}</span>
+          </button>
         ))}
       </div>
 

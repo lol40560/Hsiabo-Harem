@@ -23,16 +23,16 @@
         "id": "n005",
         "type": "line",
         "speaker": "big_c",
-        "text": "欸，你怎麼現在才到？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "欸你來得剛剛好欸",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "還沒上課啊。",
+        "text": "還沒上課啊",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n003"
@@ -41,7 +41,7 @@
         "id": "n003",
         "type": "line",
         "speaker": "narrator",
-        "text": "她看向旁邊的女生，兩個人笑了一下。",
+        "text": "她往時鐘看了一眼，旁邊的同學跟著笑了。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -50,9 +50,9 @@
         "id": "n002",
         "type": "line",
         "speaker": "big_c",
-        "text": "喔，原來還有一分鐘。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "恭喜 剩一分鐘",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
         "next": "n001"
       },
       {
@@ -94,25 +94,25 @@
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "這題答案是多少？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "這題答案是多少",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "big_c",
-        "text": "你那個不是昨天的嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "你那張是昨天的欸",
+        "expression": "thoughtful",
+        "portrait": "characters/big_c/vn/thoughtful.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "narrator",
-        "text": "旁邊的人笑出聲。",
+        "text": "旁邊有人伸手把今天的講義推過來。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -121,9 +121,9 @@
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔，我翻錯頁了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "喔靠 我還在昨天",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n001"
       },
       {
@@ -165,34 +165,34 @@
         "id": "n005",
         "type": "line",
         "speaker": "big_c",
-        "text": "欸，你們今天又吃一樣的喔？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "欸你們今天盛肉盛得很快欸",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "不知道要吃什麼啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "晚到就只剩菜啊",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "big_c",
-        "text": "喔，滿專一的。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "哇 好有生存意識",
+        "expression": "surprised",
+        "portrait": "characters/big_c/vn/surprised.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "narrator",
-        "text": "她跟旁邊的女生對看，笑了一下。",
+        "text": "她笑著把自己的餐碗拿回座位。",
         "expression": null,
         "portrait": null,
         "next": "n001"

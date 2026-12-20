@@ -6,7 +6,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_morning.webp",
-    "entry": "n006",
+    "entry": "s01",
     "trigger": "new_game",
     "priority": 50,
     "once": true,
@@ -15,48 +15,249 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n006",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "鬧鐘響了第二次。窗外已經亮了。",
+        "text": "鬧鐘響第二次。你把臉埋回枕頭裡。",
         "expression": null,
         "portrait": null,
-        "next": "n005"
+        "next": "s01b"
       },
       {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "kill me…",
-        "expression": "tired",
-        "portrait": "characters/hsiabo/vn/tired.png",
-        "next": "n004"
-      },
-      {
-        "id": "n004",
+        "id": "s01b",
         "type": "line",
         "speaker": "narrator",
-        "text": "他把手機拿起來，看了一眼時間。",
-        "expression": null,
-        "portrait": null,
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "system",
-        "text": "今天有課。你可以先安排早上的活動，再出門。",
-        "expression": null,
-        "portrait": null,
-        "next": "n002"
-      },
-      {
-        "id": "n002",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好，先起來。",
+        "text": "今天開學。升高二的第一天，你本來打算提早到校。",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "s01b2"
+      },
+      {
+        "id": "s01b2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "昨晚還在 VEX 機器人校隊群提醒大家別遲到。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "s01c"
+      },
+      {
+        "id": "s01c",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "偏偏提醒是你發的，隊長也是你。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "s01d"
+      },
+      {
+        "id": "s01d",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "床頭的手機又震了一下。",
+        "expression": null,
+        "portrait": null,
+        "next": "s02"
+      },
+      {
+        "id": "s02",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "kill me… 開學第一天也太早了吧。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "s03"
+      },
+      {
+        "id": "s03",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你閉著眼睛把手機撈過來，螢幕刺眼地亮著 07:00，通知欄裡躺著兩則未讀。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "九人群組裡，Bro 01 一早就丟了三張物理筆記。Bro 02 回了一個「？」。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "另一則是以前的同班同學 Melody 從日本傳來的。",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
+        "next": "s05a"
+      },
+      {
+        "id": "s05a",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "「早。你崩鐵 daily 解了沒？還是又睡著了 HAHAHA」",
+        "expression": null,
+        "portrait": null,
+        "next": "s05a2"
+      },
+      {
+        "id": "s05a2",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "底下還有一行。「放假要不要來日本玩？我帶你去吃上次傳給你的那間。」",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
+        "next": "morning_choice"
+      },
+      {
+        "id": "s05b",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你滑掉短影音通知。桌上的 VEX 識別證底下，還壓著上回跨校賽的名單。Gia 的名字就在隔壁隊那一欄。你們見過幾次，還沒交換過聯絡方式。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "s05c"
+      },
+      {
+        "id": "s05c",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "班群也跳出幾則新訊息。明明天天見面，有幾個人你還是只敢在群組裡回。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05d"
+      },
+      {
+        "id": "s05d",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "靠窗那排的 Pheona 回了個「收到」。男生私下都叫她 QVB。",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "s05e"
+      },
+      {
+        "id": "s05e",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Christelle 把集合時間圈起來，順手補了一句「給還沒睡醒的人」。",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
+        "next": "s05f"
+      },
+      {
+        "id": "s05f",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "隔壁排的 Abrielle 跟著問：「欸，有人記得今天要交什麼嗎？」",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
+        "next": "s07"
+      },
+      {
+        "id": "morning_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "日本喔……等放假再說吧，先趕早自習。",
+            "next": "s06",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "現在就訂機票飛日本！學校什麼的明天再說！",
+            "next": "m_fly",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "崩鐵 daily、日本行、早自習全勤——我全都要！",
+            "next": "m_all",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "再睡五分鐘，我要創造全員都不遲到的奇蹟結局！",
+            "next": "m_sleep",
+            "effects": [],
+            "conditions": []
+          }
+        ]
+      },
+      {
+        "id": "m_fly",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你的手指在訂票頁面上懸空三秒，最後還是被錢包餘額和 07:40 的早自習無情拉回現實。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05b"
+      },
+      {
+        "id": "m_all",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "全都要才是高中生的浪漫……好，第一步先從床上爬起來再說。",
+        "expression": "confident",
+        "portrait": null,
+        "next": "s05b"
+      },
+      {
+        "id": "m_sleep",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "鬧鐘像是聽懂了你的宣言，下一秒毫不留情地響起第三輪。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05b"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "日本喔……等放假再說吧，現在連早自習都快遲到了。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "s05b"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "螢幕最上方跳出手帳提醒：07:40 到校集合。點右邊「地圖」或房間門口就能出發去學校。",
+        "expression": null,
+        "portrait": null,
+        "next": "s07b"
+      },
+      {
+        "id": "s07b",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "書桌上壓著媽媽的便條。「零用錢匯了。副卡別又拿去抽卡。早餐記得吃。」",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "完了，衣服都還沒換。先去學校，晚上回來再回 Melody。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "s09"
+      },
+      {
+        "id": "s09",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你抓起椅背上的制服外套和門邊書包，匆匆推開房門。",
+        "expression": null,
+        "portrait": null,
         "next": "n001"
       },
       {
@@ -74,7 +275,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/classroom_morning.webp",
-    "entry": "n009",
+    "entry": "s01",
     "trigger": "school_arrival",
     "priority": 50,
     "once": true,
@@ -88,73 +289,281 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n009",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "你昨天有讀 physics 嗎？",
-        "expression": null,
-        "portrait": null,
-        "next": "n008"
-      },
-      {
-        "id": "n008",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "沒啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n007"
-      },
-      {
-        "id": "n007",
-        "type": "line",
-        "speaker": "bro_02",
-        "text": "我讀了兩個小時還是不會。",
-        "expression": null,
-        "portrait": null,
-        "next": "n006"
-      },
-      {
-        "id": "n006",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "book 瘋了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n005"
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "你書包裡那本是什麼？",
-        "expression": null,
-        "portrait": null,
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，那是之前的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "書頁間露出一整排昨天才貼上的標籤。",
+        "text": "早晨的教室吵得像菜市場。你剛把書包丟上桌面，兩個固定搭檔就同時靠了過來。",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "s01b"
       },
       {
-        "id": "n002",
+        "id": "s01b",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "左邊抱著筆記本一臉焦慮的是卷王兼 VEX 隊員 Bro 01；右邊單手插口袋、隨時準備補刀的是你的毒舌損友 Bro 02。",
+        "expression": null,
+        "portrait": null,
+        "next": "s02"
+      },
+      {
+        "id": "s02",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸你昨天有把 physics 第三章看完嗎？我讀到兩點還是覺得今天小考會爆掉！",
+        "expression": null,
+        "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
         "type": "line",
         "speaker": "bro_02",
-        "text": "嗯哼。",
+        "text": "我沒看。反正會就是會，不會就是猜 C。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你怎麼可以每次都這麼淡定還每次都比我高五分？！",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我也沒讀啦，book 瘋了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Bro 02 眼神往你敞開的書包拉鍊一掃——裡面那本課本邊緣整齊貼著一整排昨天才寫的螢光標籤。",
+        "expression": null,
+        "portrait": null,
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "嗯，昨晚沒讀書的人，標籤會長出這麼多顏色喔。",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸真的假的！隊長你居然偷跑！對了，週四放學 VEX 戰隊開會，我等等把你拉進新學期群組！",
+        "expression": null,
+        "portrait": null,
+        "next": "s09"
+      },
+      {
+        "id": "s09",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那是之前的啦……好，群組我等下看。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "s09b"
+      },
+      {
+        "id": "s09b",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你們這支 VEX 校隊分工很明確：Bro 01 負責寫自動程式（Autonomous）兼賽前焦慮檢查螺絲，Bro 02 負責底盤機構與副駕吐槽，Bro 03 負責情蒐與後勤，而你則是扛下主控調度與決策的隊長。",
+        "expression": null,
+        "portrait": null,
+        "next": "s09c"
+      },
+      {
+        "id": "s09c",
+        "type": "line",
+        "speaker": "system",
+        "text": "VEX 社團提示：平日放學可透過地圖前往「VEX 機器人實驗室」進行機構、自動程式、操控與器材整備，拉高「戰隊準備度」與「士氣」，以應付週末的校外正式比賽。",
+        "expression": null,
+        "portrait": null,
+        "next": "weekend_invite"
+      },
+      {
+        "id": "weekend_invite",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "對了，週六早上九點有校外 VEX 比賽順便測底盤。隊長，你能來嗎？我等等要跟大家回報。",
+        "expression": null,
+        "portrait": null,
+        "next": "weekend_reply"
+      },
+      {
+        "id": "weekend_reply",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "先答應隊友。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "opening.vex_saturday_reply",
+                "value": "promised"
+              }
+            ],
+            "conditions": [],
+            "next": "weekend_yes"
+          },
+          {
+            "label": "確認行程，今晚再回覆。",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "opening.vex_saturday_reply",
+                "value": "pending"
+              }
+            ],
+            "conditions": [],
+            "next": "weekend_later"
+          },
+          {
+            "label": "全都要！改底盤、寫作業、打崩鐵，我是不需要睡眠的男人！",
+            "next": "weekend_all",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "opening.vex_saturday_reply",
+                "value": "promised"
+              }
+            ],
+            "conditions": []
+          },
+          {
+            "label": "週六早上我要去攻略全校，底盤你們先自己長出來。",
+            "next": "weekend_troll",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "opening.vex_saturday_reply",
+                "value": "promised"
+              }
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      {
+        "id": "weekend_yes",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我會到。先把底盤圖傳我，我晚上看。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "semester_goal_01"
+      },
+      {
+        "id": "weekend_later",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我先確認這週作業，晚上給你答覆。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "semester_goal_01"
+      },
+      {
+        "id": "weekend_all",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "行，那我先幫你預約週日早上的急診室。底盤圖我晚上還是傳給你。",
+        "expression": "smug",
+        "portrait": null,
+        "next": "semester_goal_01"
+      },
+      {
+        "id": "weekend_troll",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "全校？！隊長你先能跟前排女生正常講完一句話再說吧！週六九點我直接去你家敲門喔！",
+        "expression": "surprised",
+        "portrait": null,
+        "next": "semester_goal_01"
+      },
+      {
+        "id": "semester_goal_01",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "說到新學期，隊長，你自己的目標到底是什麼？",
+        "expression": null,
+        "portrait": null,
+        "next": "semester_goal_02"
+      },
+      {
+        "id": "semester_goal_02",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……這學期，我想交到女朋友。",
+        "textVariant": { "conditions": [{ "type": "flag_equals", "key": "fictional_romance_enabled", "value": false }], "text": "……這學期，我想多認識幾個真正聊得來的朋友。" },
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "semester_goal_03"
+      },
+      {
+        "id": "semester_goal_03",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你昨天連問人家借筆都要我幫忙欸！",
+        "expression": null,
+        "portrait": null,
+        "next": "semester_goal_04"
+      },
+      {
+        "id": "semester_goal_04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "所以才說是目標啊！先從好好認識人家開始。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "semester_goal_choice"
+      },
+      {
+        "id": "semester_goal_choice",
+        "type": "choice",
+        "choices": [
+          { "label": "這次我是認真的。", "next": "semester_goal_serious", "effects": [], "conditions": [] },
+          { "label": "先有人願意回我訊息再說。", "next": "semester_goal_message", "effects": [], "conditions": [] },
+          { "label": "不急啦，先認識大家。", "next": "semester_goal_easy", "effects": [], "conditions": [] }
+        ]
+      },
+      {
+        "id": "semester_goal_serious",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "好，那我們等著看你先鼓起勇氣打招呼。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "semester_goal_message",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "那你也要記得回人家訊息啊，隊長！",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "semester_goal_easy",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "這樣聽起來比較像人話。先當朋友也不錯。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -174,7 +583,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/classroom_morning.webp",
-    "entry": "n008",
+    "entry": "s01",
     "trigger": "interaction",
     "priority": 50,
     "once": true,
@@ -188,66 +597,150 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n008",
+        "id": "s01",
         "type": "line",
-        "speaker": "qvb",
-        "text": "欸，早。你知道今天第一節是什麼嗎？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "n007"
+        "speaker": "narrator",
+        "text": "第三節下課後，前排靠窗的女生抱著筆記本轉過身來。你認得她是你們幾個男生私底下叫「QVB」的前排同學——Pheona。",
+        "expression": null,
+        "portrait": null,
+        "next": "s02"
       },
       {
-        "id": "n007",
+        "id": "s02",
+        "type": "line",
+        "speaker": "qvb",
+        "text": "那個……你是 Hsiabo 對吧？不好意思，你知道下一節物理有沒有換教室嗎？",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
+        "next": "s03"
+      },
+      {
+        "id": "s03",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你的喉嚨莫名卡了一下，聲音瞬間掉了一個八度。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04"
+      },
+      {
+        "id": "s04",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "Math 吧，好像有換教室。",
+        "text": "好、好像在三樓……物理實驗室那邊。",
         "expression": "head_scratch",
         "portrait": "characters/hsiabo/vn/head_scratch.png",
-        "next": "n006"
+        "next": "s05"
       },
       {
-        "id": "n006",
+        "id": "s05",
         "type": "line",
         "speaker": "qvb",
-        "text": "喔好，謝謝。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
-        "next": "n005"
+        "text": "喔好，謝啦，我剛沒看清楚公告。那我先過去了。",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
+        "next": "s06"
       },
       {
-        "id": "n005",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "你剛剛不是講話超大聲？",
-        "expression": null,
-        "portrait": null,
-        "next": "n004"
-      },
-      {
-        "id": "n004",
+        "id": "s06",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "哪有。",
+        "text": "嗯、不會……",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
+        "next": "s07"
       },
       {
-        "id": "n003",
+        "id": "s07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Pheona 禮貌地點了點頭就轉身走回前排，整段對話前後不到十秒。",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
         "type": "line",
         "speaker": "bro_02",
-        "text": "我們兩個站在這邊都聽不到你講什麼。",
+        "text": "哇，剛剛那位 QVB 同學走過來，某人的音量鍵直接壞掉了欸。",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "s09"
       },
       {
-        "id": "n002",
+        "id": "s09",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "連我都聽不清楚你在講什麼！你是不是緊張到語無倫次了？",
+        "expression": null,
+        "portrait": null,
+        "next": "volume_choice"
+      },
+      {
+        "id": "volume_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "……再吵今天 VEX 電池你們自己扛。",
+            "next": "s10",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "那叫磁性低音砲，直男懂什麼叫氛圍感。",
+            "next": "v_bass",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "沒事，我只是剛在心裡把小孩名字都想好了。",
+            "next": "v_kids",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "我剛只是卡痰！現在大聲朗誦物理課文給全班聽要不要？！",
+            "next": "v_loud",
+            "effects": [],
+            "conditions": []
+          }
+        ]
+      },
+      {
+        "id": "v_bass",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "那不是低音砲，那是藍牙耳機快斷線前的雜訊。",
+        "expression": "smug",
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "v_kids",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "？！人家只是問物理教室在哪裡欸隊長！你的進度條是不是跳太快了？！",
+        "expression": "surprised",
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "v_loud",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "拜託冷靜，老師已經拿著粉筆往這邊看了。",
+        "expression": "neutral",
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "s10",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "你們很閒是不是。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "……再吵今天 VEX 電池你們自己扛。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n001"
       },
       {
@@ -259,13 +752,119 @@
     ]
   },
   {
+    "id": "common.03b",
+    "title": "Handout in the corridor",
+    "category": "story",
+    "character": "big_c",
+    "mode": "vn",
+    "background": "backgrounds/vn/school_corridor_day.webp",
+    "entry": "s01",
+    "trigger": "interaction",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "s01",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "午休的走廊人來人往。你抱著一疊剛印好的化學實驗講義，轉彎時手肘一滑，最上面幾張紙直接飄落在地。",
+        "expression": null,
+        "portrait": null,
+        "next": "s02"
+      },
+      {
+        "id": "s02",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你正蹲下去手忙腳亂地撿，一隻手先一步把飄到牆邊的兩張紙拾了起來。抬頭一看，是同班的 Christelle。",
+        "expression": null,
+        "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "喏，你的。頁碼已經全亂掉了喔，Hsiabo。",
+        "expression": "neutral",
+        "portrait": "characters/big_c/vn/neutral.png",
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "啊、不好意思！謝、謝謝妳幫我撿……我剛沒拿穩。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "小事啦。不過你進教室前最好重排一下順序，不然等等分組發下去，老師第一個點名的肯定是這疊。",
+        "expression": "thoughtful",
+        "portrait": "characters/big_c/vn/thoughtful.png",
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔、對吼，謝謝提醒……",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "big_c",
+        "text": "不會，那我先回教室了。",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Christelle 俐落地點了點頭就轉身走進教室，留下你抱著那疊講義站在走廊上——雖然還是講沒兩句就結巴，但至少今天終於好好跟她說上話了。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "set_flag",
+            "key": "big_c.week1_corridor_met",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "common.04",
     "title": "QVB.",
     "category": "story",
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/classroom_morning.webp",
-    "entry": "n008",
+    "entry": "s01",
     "trigger": "interaction",
     "priority": 50,
     "once": true,
@@ -279,66 +878,84 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n008",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "你等一下吃什麼？",
-        "expression": null,
-        "portrait": null,
-        "next": "n007"
-      },
-      {
-        "id": "n007",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "QVB。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n006"
-      },
-      {
-        "id": "n006",
-        "type": "line",
-        "speaker": "bro_02",
-        "text": "蛤？",
-        "expression": null,
-        "portrait": null,
-        "next": "n005"
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "沒有啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "我在問午餐欸。",
-        "expression": null,
-        "portrait": null,
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，那你們決定。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩個人對看了一下，繼續討論午餐。",
+        "text": "午休時，你還盯著筆記本上沒寫完的數學題發呆，腦袋裡卻還在重播上次那短短十秒、連聲音都卡住的對話。",
         "expression": null,
         "portrait": null,
+        "next": "s02"
+      },
+      {
+        "id": "s02",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "欸隊長，午餐吃什麼？再不決定福利社便當要被搶光了！",
+        "expression": null,
+        "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "QVB.",
+        "expression": "neutral",
+        "portrait": "characters/hsiabo/vn/neutral.png",
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "正要喝水的 Bro 02 當場差點噴出來，死死盯著你。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "蛤？便當什麼時候出了 QVB 口味？",
+        "expression": null,
+        "portrait": null,
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……我、我是說 Q 彈滑嫩牛肉麵啦！講太快黏在一起了！",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "喔～原來福利社有賣這個喔，我活了十六年第一次聽過。",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "走啦，去吃你的『Q 彈牛肉麵』，別在這裡自爆了。",
+        "expression": null,
+        "portrait": null,
+        "next": "s09"
+      },
+      {
+        "id": "s09",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……閉嘴，快走。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n001"
       },
       {
@@ -362,7 +979,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/classroom_morning.webp",
-    "entry": "n010",
+    "entry": "s01",
     "trigger": "literature_grade",
     "priority": 50,
     "once": true,
@@ -376,84 +993,147 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n010",
+        "id": "s01",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "英文文學課發回第一次作業，教室瞬間安靜得像考場。",
+        "expression": null,
+        "portrait": null,
+        "next": "s02"
+      },
+      {
+        "id": "s02",
         "type": "line",
         "speaker": "teacher",
         "text": "Please read the feedback before starting your next annotation.",
         "expression": null,
         "portrait": null,
-        "next": "n009"
+        "next": "s03"
       },
       {
-        "id": "n009",
+        "id": "s03",
         "type": "line",
         "speaker": "narrator",
-        "text": "Hsiabo 翻開作業。43。",
+        "text": "你翻開封面——紅筆在右上角劃下一個刺眼的數字：43。",
         "expression": null,
         "portrait": null,
-        "next": "n008"
+        "next": "s04"
       },
       {
-        "id": "n008",
+        "id": "s04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你的手指一僵，幾乎是反射動作就把考卷整個翻面扣在桌上。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
         "type": "line",
         "speaker": "bro_01",
-        "text": "多少？",
+        "text": "欸多少？怎麼那麼快蓋起來？",
         "expression": null,
         "portrait": null,
-        "next": "n007"
+        "next": "s06"
       },
       {
-        "id": "n007",
+        "id": "s06",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "四十三。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n006"
-      },
-      {
-        "id": "n006",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "蛤？",
-        "expression": null,
-        "portrait": null,
-        "next": "n005"
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我昨天寫到很晚欸。",
+        "text": "……沒事，不想看。",
         "expression": "tired",
         "portrait": "characters/hsiabo/vn/tired.png",
-        "next": "n004"
+        "next": "s07"
       },
       {
-        "id": "n004",
+        "id": "s07",
         "type": "line",
-        "speaker": "big_a",
-        "text": "欸你，他有寫要怎麼改嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
-        "next": "n003"
+        "speaker": "bro_02",
+        "text": "喔，這個反應不是 4 字頭就是 3 字頭。",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
       },
       {
-        "id": "n003",
+        "id": "s08",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "有，但我不太懂他的意思。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "我昨天真的寫到一點多欸，怎麼會這樣……",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "s09"
       },
       {
-        "id": "n002",
+        "id": "s09",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "一陣難堪的沉默壓下來。你盯著空白的桌面，連平常最會嘴硬的勁都消失了。",
+        "expression": null,
+        "portrait": null,
+        "next": "s10"
+      },
+      {
+        "id": "s10",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "坐在隔壁排的 Abrielle 沒有跟著起鬨。你們平常其實沒什麼交集，她猶豫了兩秒，才輕輕敲了敲你桌角，把自己的紙往中間推了一點。",
+        "expression": null,
+        "portrait": null,
+        "next": "s11"
+      },
+      {
+        "id": "s11",
         "type": "line",
         "speaker": "big_a",
-        "text": "那下課再看一下啊。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "text": "……那個，Hsiabo？看你臉色超差。其實這份我也抓不太到老師要什麼，被畫滿紅字了。",
+        "expression": "thoughtful",
+        "portrait": "characters/big_a/vn/thoughtful.png",
+        "next": "s12"
+      },
+      {
+        "id": "s12",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "啊、喔……沒事啦，我自己回家再看就好，不好意思打擾妳。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "s13"
+      },
+      {
+        "id": "s13",
+        "type": "line",
+        "speaker": "big_a",
+        "text": "不會啦，反正坐隔壁。下課如果不介意的話可以對一下批註，兩個人看總比一個人硬猜好。",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
+        "next": "s14"
+      },
+      {
+        "id": "s14",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你猶豫了一秒，終於慢慢把那張扣著的 43 分重新翻回正面。",
+        "expression": null,
+        "portrait": null,
+        "next": "s15"
+      },
+      {
+        "id": "s15",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……呃，好，謝謝妳。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "s16"
+      },
+      {
+        "id": "s16",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "剛收拾好心情，英文老師又在黑板角落補了一行提醒——明天第三節有本學期第一次計分英文單字隨堂考。想把 GPA 從 43 分拉回來，晚上回房間偷讀書（Book 瘋了）或刷單字本看來是逃不掉了。",
+        "expression": null,
+        "portrait": null,
         "next": "n001"
       },
       {
@@ -477,7 +1157,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/school_cafeteria_day.webp",
-    "entry": "n007",
+    "entry": "s01",
     "trigger": "lunch",
     "priority": 50,
     "once": true,
@@ -491,55 +1171,175 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n007",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "要不要去買飯？",
-        "expression": null,
-        "portrait": null,
-        "next": "n006"
-      },
-      {
-        "id": "n006",
-        "type": "line",
-        "speaker": "bro_02",
-        "text": "先不要走，我東西還沒收完。",
-        "expression": null,
-        "portrait": null,
-        "next": "n005"
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "你們慢慢來。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "bro_03",
-        "text": "誰要幫我留位子？",
-        "expression": null,
-        "portrait": null,
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "自己找啦。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "最後四個人還是在同一桌坐下。",
+        "text": "午休的餐廳吵到必須用喊的，四個人好不容易搶到一張靠風扇的長桌。",
+        "expression": null,
+        "portrait": null,
+        "next": "s02"
+      },
+      {
+        "id": "s02",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "等一下等一下！誰先幫我顧一下位子，我要去搶最後一份炸雞腿——",
+        "expression": null,
+        "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "不用搶了，剛那位學長一次端走三份，你沒戲了。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "什麼？！我上午第四節都在想那隻雞腿欸！",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "你居然還有心情想雞腿？我剛算了一下，離物理段考只剩十八天又六個小時！",
+        "expression": null,
+        "portrait": null,
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "Bro 01，你把算倒數的時間拿去睡覺，可能還比較不會失誤。",
+        "expression": null,
+        "portrait": null,
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈哈，真的，你再算下去我便當都吃不下了。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "Bro 03 悲憤地挖了一大口白飯，Bro 01 抱頭哀嚎，Bro 02 則面無表情地把自己餐盒裡半塊炸排骨夾給了 Bro 03。",
+        "expression": null,
+        "portrait": null,
+        "next": "s09"
+      },
+      {
+        "id": "s09",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "喏，別哭了，吃飽下午才有體力陪卷王崩潰。",
+        "expression": null,
+        "portrait": null,
+        "next": "s10"
+      },
+      {
+        "id": "s10",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "……兄弟！你簡直是再生父母！",
+        "expression": null,
+        "portrait": null,
+        "next": "s11"
+      },
+      {
+        "id": "s11",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "喂，那誰要幫我複習第三章？",
+        "expression": null,
+        "portrait": null,
+        "next": "lunch_choice"
+      },
+      {
+        "id": "lunch_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "行啦，下午自習我陪你對題目。別再倒數了。",
+            "next": "s12",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "全都要！雞腿、排骨、物理滿分，我要創造全員吃飽的結局！",
+            "next": "l_all",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "我下午行程很滿，要去偶遇班上女生（認真臉）。",
+            "next": "l_rizz",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "我說你先吃飯你耳朵聾了嗎？再倒數就把你筆記拿去墊便當！",
+            "next": "l_deaf",
+            "effects": [],
+            "conditions": []
+          }
+        ]
+      },
+      {
+        "id": "l_all",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "隊長說得太有格局了！那你便當裡那塊滷蛋也順便分我一半！",
+        "expression": "happy",
+        "portrait": null,
+        "next": "s13"
+      },
+      {
+        "id": "l_rizz",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "可以，等你偶遇完記得順便把上午掉的音量鍵撿回來。",
+        "expression": "smug",
+        "portrait": null,
+        "next": "s13"
+      },
+      {
+        "id": "l_deaf",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "不要啊隊長！！那本是我寫到凌晨兩點的心血！我吃飯我吃飯還不行嗎！",
+        "expression": "surprised",
+        "portrait": null,
+        "next": "s13"
+      },
+      {
+        "id": "s12",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "行啦，下午自習我陪你對題目。別再倒數了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "s13"
+      },
+      {
+        "id": "s13",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "桌上又爆出一陣胡鬧的笑聲。那一刻沒有作業死線、也沒有什麼戀愛煩惱，只有四個普通高中生搶不到雞腿的吵鬧午休。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -559,7 +1359,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/classroom_morning.webp",
-    "entry": "n005",
+    "entry": "n007",
     "trigger": "rizz_tutorial",
     "priority": 50,
     "once": true,
@@ -573,19 +1373,37 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
+        "id": "n007",
         "type": "line",
         "speaker": "narrator",
-        "text": "上課鐘響了。大家陸續坐好。",
+        "text": "上課鐘響了。教室安靜下來，只剩粉筆敲在黑板上的聲音。",
         "expression": null,
         "portrait": null,
+        "next": "n006"
+      },
+      {
+        "id": "n006",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "老師正在背對大家寫板書。你的目光不自覺飄向前排靠窗的方向——老毛病又犯了。",
+        "expression": null,
+        "portrait": null,
+        "next": "n005"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "（只、只偷看兩秒應該不會被發現吧……反正我也不敢主動走過去講話。）",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "system",
-        "text": "反應挑戰：留意畫面中的動作提示，在提示出現時放開按鍵。",
+        "text": "反應挑戰說明：上課偷瞄時，請按住按鍵觀察；一旦發現對方準備轉頭或老師回身，立刻放開裝沒事。",
         "expression": null,
         "portrait": null,
         "next": "n003"
@@ -594,7 +1412,7 @@
         "id": "n003",
         "type": "line",
         "speaker": "system",
-        "text": "角色如果表示不想被打擾，挑戰立即結束。也可直接跳過挑戰。",
+        "text": "抓準時機可獲得魅力（Rizz）與小驚喜；如果對方明顯不想被打擾，挑戰會立刻結束。你也可以隨時跳過。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -603,7 +1421,7 @@
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好，上課。",
+        "text": "好，深呼吸……專心上課。",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n001"
@@ -617,13 +1435,146 @@
     ]
   },
   {
+    "id": "common.07b",
+    "title": "First lab practice",
+    "category": "story",
+    "character": null,
+    "mode": "vn",
+    "background": "backgrounds/vn/vex_lab_day.webp",
+    "entry": "s01",
+    "trigger": "vex_lab_arrival",
+    "priority": 50,
+    "once": true,
+    "cooldownDays": 0,
+    "conditions": [
+      {
+        "type": "scene_completed",
+        "sceneId": "common.02"
+      }
+    ],
+    "activity": null,
+    "nodes": [
+      {
+        "id": "s01",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "週四放學後推開 VEX 機器人實驗室的門，熟悉的機油味、鋁材切削聲與螺絲起子敲在工作台上的清脆聲響立刻撲面而來。",
+        "expression": null,
+        "portrait": null,
+        "next": "s02"
+      },
+      {
+        "id": "s02",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "隊長你終於來了！15 秒自動程式在第二個轉彎又飄偏兩公分，我已經重寫三版了！",
+        "expression": null,
+        "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "不是你程式寫爛，是左前輪軸套剛鎖太緊。螺絲幫我遞一下，底盤再不調好週六上去就是去表演原地打轉。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "bro_03",
+        "text": "四顆備用電池都充飽貼好編號了！週六跨校友誼賽的名單也出來了，聽說好幾間強校都會帶新底盤來測。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "平常在班上跟女生講話容易結巴的你，一走進實驗室站到工作台前，語氣與節奏立刻穩了下來。",
+        "expression": null,
+        "portrait": null,
+        "next": "lab_choice"
+      },
+      {
+        "id": "lab_choice",
+        "type": "choice",
+        "choices": [
+          {
+            "label": "先鎖緊底盤結構，再測自動路線。",
+            "next": "s06a",
+            "effects": [],
+            "conditions": []
+          },
+          {
+            "label": "先跑自動程式定位，邊測邊修機械誤差。",
+            "next": "s06b",
+            "effects": [],
+            "conditions": []
+          }
+        ]
+      },
+      {
+        "id": "s06a",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先顧底盤。Bro 02 你跟我把左前輪軸套重鎖，Bro 01 等硬體定型再校準自動路線，週六上線才不會飄。",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "s07"
+      },
+      {
+        "id": "s06b",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先在場地跑兩趟自動程式把偏移量錄下來，我們對著數據調軸套跟滾輪，效率最高。",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "收到隊長！那週六九點校外賽場，我們一定把第一場拿下來！",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "實驗室的日光燈下，你們四個人圍著金屬底盤分工開工——這學期第一場跨校 VEX 賽事，正式進入倒數。",
+        "expression": null,
+        "portrait": null,
+        "next": "n001"
+      },
+      {
+        "id": "n001",
+        "type": "end",
+        "end": true,
+        "effects": [
+          {
+            "type": "set_flag",
+            "key": "vex.first_lab_practice_seen",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "common.08",
     "title": "The weekend calendar",
     "category": "story",
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n007",
+    "entry": "s01",
     "trigger": "assignment_issued",
     "priority": 50,
     "once": true,
@@ -637,57 +1588,85 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n007",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "手機上同時出現了作業提醒、隊伍訊息和遊戲通知。",
+        "text": "放學鐘才剛打，你的手機螢幕像炸鍋一樣在五秒內連震了三下。",
         "expression": null,
         "portrait": null,
-        "next": "n006"
+        "next": "s02"
       },
       {
-        "id": "n006",
+        "id": "s02",
         "type": "line",
         "speaker": "teacher",
-        "text": "Annotations are due on Monday.",
+        "text": "文學精讀標註報告（Annotation）：週一 08:00 準時截稿（預估剩餘 7 小時）。",
         "expression": null,
         "portrait": null,
-        "next": "n005"
+        "next": "s03"
       },
       {
-        "id": "n005",
+        "id": "s03",
         "type": "line",
         "speaker": "bro_01",
-        "text": "週六來不來 lab？",
+        "text": "隊長！明天早上九點 VEX 要改底盤順便比賽，你今晚能給我答案嗎？",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "s04",
+        "textVariant": {
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "opening.vex_saturday_reply",
+              "value": "promised"
+            }
+          ],
+          "text": "隊長！明天九點 VEX 比賽集合，我已經跟大家說你會來了喔。"
+        }
       },
       {
-        "id": "n004",
+        "id": "s04",
         "type": "line",
         "speaker": "melody",
-        "text": "did you see the banner",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
-        "next": "n003"
+        "text": "did you see the new banner?! 你不抽我真的笑死。",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
+        "next": "s05"
       },
       {
-        "id": "n003",
+        "id": "s05",
         "type": "line",
-        "speaker": "hsiabo",
-        "text": "我還有七個小時的 annotation 欸。",
-        "expression": "tired",
-        "portrait": "characters/hsiabo/vn/tired.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
-        "type": "line",
-        "speaker": "system",
-        "text": "作業可以分段完成。請在行事曆安排你的時間。",
+        "speaker": "narrator",
+        "text": "你點開「行事曆」——週六早上已經被 VEX 塗滿，剩下的空白根本塞不下七小時的文學標註。",
         "expression": null,
         "portrait": null,
+        "next": "s05b"
+      },
+      {
+        "id": "s05b",
+        "type": "line",
+        "speaker": "system",
+        "text": "你可以隨時在右欄打開「行事曆」檢查截稿日，並在房間書桌或筆電進行「文學標註」分段累積進度。",
+        "expression": null,
+        "portrait": null,
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "七個小時……要是明天再拖一格，星期一我連進教室的勇氣都沒有。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先排優先順序。硬撐沒用，得一塊一塊切開做完。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n001"
       },
       {
@@ -705,7 +1684,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n005",
+    "entry": "s01",
     "trigger": "home_arrival",
     "priority": 50,
     "once": true,
@@ -719,37 +1698,64 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "房間終於安靜下來。",
+        "text": "把書包往椅背上一靠，房間終於安靜下來。這是你每天晚上可以自由運用的休息時間。",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "s02"
       },
       {
-        "id": "n004",
+        "id": "s02",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "今天到底做了什麼……",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
+        "text": "開學第一天……感覺像過了一整個禮拜。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "s03"
       },
       {
-        "id": "n003",
+        "id": "s03",
         "type": "line",
         "speaker": "narrator",
-        "text": "書桌、電腦和手機都在等著他。",
+        "text": "你望向窗外。書桌上的手機螢幕輕輕亮起——Melody 早上傳來的《崩鐵》訊息還掛在未讀欄裡，問你每日任務解了沒。",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "s03a"
       },
       {
-        "id": "n002",
+        "id": "s03a",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "旁邊還壓著媽媽的叮嚀便條：零用金和模擬副卡額度都要節制，別一時手癢刷爆抽卡，也別為了讀書或打遊戲熬夜太晚。",
+        "expression": null,
+        "portrait": null,
+        "next": "s03b"
+      },
+      {
+        "id": "s03b",
         "type": "line",
         "speaker": "system",
-        "text": "自由生活已開啟：可讀書、遊戲、回覆訊息或休息。",
+        "text": "晚間小提示：「手機」可回覆訊息；「桌機」可處理崩鐵日常與功課；準備好結束一天時，可用上方按鈕或床鋪睡到明早。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "先喘口氣，晚點回 Melody，再決定要不要碰作業。",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "檯燈的光落在書桌上，屬於你的晚間時間正式開始。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -769,7 +1775,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/school_corridor_day.webp",
-    "entry": "n007",
+    "entry": "s01",
     "trigger": "interaction",
     "priority": 50,
     "once": true,
@@ -783,55 +1789,73 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n007",
+        "id": "s01",
         "type": "line",
-        "speaker": "bro_01",
-        "text": "你到底想要交女朋友還是想要每天讀書？",
+        "speaker": "narrator",
+        "text": "午休長桌上，你一邊啃三明治一邊對著行事曆發愁，對面兩個人看得一清二楚。",
         "expression": null,
         "portrait": null,
-        "next": "n006"
+        "next": "s02"
       },
       {
-        "id": "n006",
+        "id": "s02",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "隊長你老實說，你這學期到底想把 GPA 拉起來，還是想脫單？",
+        "expression": null,
+        "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
         "type": "line",
         "speaker": "hsiabo",
         "text": "兩個又不衝突。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n005"
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "s04"
       },
       {
-        "id": "n005",
+        "id": "s04",
         "type": "line",
         "speaker": "bro_02",
-        "text": "你的行事曆看起來滿衝突的。",
+        "text": "你的英文考卷還躺在資料夾裡，上面寫著 43。它本人看起來非常有意見。",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "s05"
       },
       {
-        "id": "n004",
+        "id": "s05",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "那我排一下啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
+        "text": "……那是意外。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "s06"
       },
       {
-        "id": "n003",
+        "id": "s06",
         "type": "line",
         "speaker": "bro_01",
-        "text": "你先把星期一的作業交出來。",
+        "text": "不行啦，如果你連週一死線都排不開，到時候約人出來也只會一邊吃飯一邊打哈欠！",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "s07"
       },
       {
-        "id": "n002",
+        "id": "s07",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "講真的，先把自己顧好，不然你講兩句就又會脱口而出 QVB 了。",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "知道啦。",
+        "text": "……行行行，你們兩個嘴巴真毒。我重新排總行了吧。",
         "expression": "tired",
         "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n001"
@@ -851,7 +1875,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/vex_venue_day.webp",
-    "entry": "n007",
+    "entry": "s01",
     "trigger": "vex_arrival",
     "priority": 50,
     "once": true,
@@ -860,64 +1884,183 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n007",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "Captain，等下第一場。",
-        "expression": null,
-        "portrait": null,
-        "next": "n006"
-      },
-      {
-        "id": "n006",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "先確認電池跟 autonomous，然後去排隊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n005"
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "bro_02",
-        "text": "你等一下還要去找其他學校的人嗎？",
-        "expression": null,
-        "portrait": null,
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "有空再去啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "場地裡傳來另一隊機器人的聲音。",
+        "text": "週六早晨的體育館大門一推開，馬達測試聲、裁判廣播與各校隊伍的歡呼瞬間湧了過來。",
         "expression": null,
         "portrait": null,
-        "next": "n002"
+        "next": "s02"
       },
       {
-        "id": "n002",
+        "id": "s02",
         "type": "line",
-        "speaker": "system",
-        "text": "跨校交流事件已開啟，請保留足夠的比賽準備時間。",
+        "speaker": "bro_01",
+        "text": "Captain 完了完了，檢錄剛過，十分鐘後第一場資格賽！我的手在抖！",
         "expression": null,
         "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "深呼吸啦，手抖到螺絲掉地上你才真的完了。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "收到。電池全換滿電，autonomous 路線再跑一次最後確認，別在起跑線卡住。",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "s04b"
+      },
+      {
+        "id": "s04b",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "場館中央擺著標準 VEX 競技場，兩側紅藍聯盟要在限時內操控機器人搶拾場上的得分環、送進自家得分區；旁邊則是密密麻麻的 Pit 整備區，各校都在最後關頭鎖螺絲、換電池、測程式。",
+        "expression": null,
+        "portrait": null,
+        "next": "s04c"
+      },
+      {
+        "id": "s04c",
+        "type": "line",
+        "speaker": "system",
+        "text": "VEX 對戰說明：進入競技場後，可用 WASD（或方向按鈕）移動機器人，靠近得分環按 E 拾取，開進右側得分區按 Space 投分（每顆 +12 分）；賽前也能先做工作台調校，或依準備度快速模擬結算。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你正準備搬起工具箱，轉角突然傳來一聲輕呼——一位掛著他校識別證、手裡拿著兩杯冰飲的女生急煞在你面前。",
+        "expression": null,
+        "portrait": null,
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "jj",
+        "text": "啊抱歉抱歉！差點撞到你們的機器人！……咦，這台底盤走線超整齊的，你們是哪一隊？",
+        "expression": "surprised",
+        "portrait": "characters/jj/vn/surprised.png",
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "喔、沒關係沒撞到！我叫 Hsiabo，這隊的隊長。妳是來當觀眾還是別校的後勤？",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "jj",
+        "text": "我是 JJ！來幫朋友送螺絲起子結果迷路了哈哈！你們看起來超強的，等等第一場加油喔！",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
+        "next": "s09"
+      },
+      {
+        "id": "s09",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "遠處場地傳來倒數提醒，JJ 朝你們揮了揮手跑回走道。你在心裡記住了這個活力滿滿的名字。",
+        "expression": null,
+        "portrait": null,
+        "next": "s09b"
+      },
+      {
+        "id": "s09b",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你轉身想去搬工具箱，眼角卻突然掃到隔壁檢錄線旁一個熟悉的身影——正是之前在跨校賽遠遠見過、一直覺得很亮眼的那位他校女生，Gia。",
+        "expression": null,
+        "portrait": null,
+        "next": "s09c"
+      },
+      {
+        "id": "s09c",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "大概是你不小心多看了兩秒，她剛好抬頭對上你的視線，微微愣了一下後禮貌地走了過來。",
+        "expression": null,
+        "portrait": null,
+        "next": "s09d"
+      },
+      {
+        "id": "s09d",
+        "type": "line",
+        "speaker": "gia",
+        "text": "那個……不好意思，請問你是剛剛那隊的隊長嗎？我記得上次賽場好像看過你們隊的底盤。",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "s09e"
+      },
+      {
+        "id": "s09e",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "啊、對！我、我叫 Hsiabo……妳是 Gia 對吧？抱歉，之前在比賽看過妳們隊，但一直沒機會打招呼。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "s09f"
+      },
+      {
+        "id": "s09f",
+        "type": "line",
+        "speaker": "gia",
+        "text": "對，我是 Gia！原來你記得我們隊喔？那加個聯絡方式吧，之後有跨校練習或賽程異動也比較好互相通知。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "s09g"
+      },
+      {
+        "id": "s09g",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你手忙腳亂地亮出 QR Code，成功加上了 Gia 的聯絡方式。遠處場地隨即響起檢錄集合的蜂鳴聲。",
+        "expression": null,
+        "portrait": null,
+        "next": "s10"
+      },
+      {
+        "id": "s10",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "輪到我們了——上吧。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n001"
       },
       {
         "id": "n001",
         "type": "end",
         "end": true,
-        "effects": []
+        "effects": [
+          {
+            "type": "set_flag",
+            "key": "jj.first_met_at_vex",
+            "value": true
+          },
+          {
+            "type": "set_flag",
+            "key": "gia.first_met_at_vex",
+            "value": true
+          }
+        ]
       }
     ]
   },
@@ -981,6 +2124,42 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "全選！小孩子才做選擇，大人當然全都要！",
+            "next": "inv_all",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "schedule_conflict_addressed",
+                "value": true
+              }
+            ],
+            "conditions": []
+          },
+          {
+            "label": "我要創造全員幸福的結局！",
+            "next": "inv_happy",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "schedule_conflict_addressed",
+                "value": true
+              }
+            ],
+            "conditions": []
+          },
+          {
+            "label": "我說我全都要，行程表你耳朵聾了嗎？！",
+            "next": "inv_deaf",
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "schedule_conflict_addressed",
+                "value": true
+              }
+            ],
+            "conditions": []
           }
         ]
       },
@@ -989,15 +2168,15 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我今天可能沒辦法先答應。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "他把兩個活動都標記為待確認。",
+        "text": "你把兩個活動都標記為待確認。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -1006,7 +2185,7 @@
         "id": "n003",
         "type": "line",
         "speaker": "narrator",
-        "text": "他先打開行事曆，再回覆兩個邀約。",
+        "text": "你先打開行事曆，再回覆兩個邀約。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -1016,9 +2195,36 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我確認一下，晚點跟你說。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n001"
+      },
+      {
+        "id": "inv_all",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "只要我分身術練得夠快，兩邊同時出現就不是問題——好吧，先打開行事曆看看怎麼喬。",
+        "expression": "confident",
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "inv_happy",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒錯！絕不讓任何一方落單，這就是我的黃金時間管理路線！……前提是我先確認兩邊幾點開始。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "inv_deaf",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "手機行事曆默默彈出一個「行程衝突」的紅色驚嘆號，完全不理會你的怒吼。看來還是得老實喬時間。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
@@ -1035,7 +2241,7 @@
     "character": null,
     "mode": "vn",
     "background": "backgrounds/vn/bedroom_night.webp",
-    "entry": "n006",
+    "entry": "s01",
     "trigger": "japan_planning",
     "priority": 50,
     "once": true,
@@ -1044,46 +2250,73 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n006",
+        "id": "s01",
         "type": "line",
-        "speaker": "mom",
-        "text": "你想去日本的話，先把日期跟行程整理好。",
+        "speaker": "narrator",
+        "text": "晚餐後的餐桌安靜下來。你把這陣子查好的班機、時間與預算筆記本推到媽媽面前。",
         "expression": null,
         "portrait": null,
-        "next": "n005"
+        "next": "s02"
       },
       {
-        "id": "n005",
+        "id": "s02",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好，我先看假期。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
+        "text": "媽，這次家族旅行我想去日本一趟，順便找以前在台灣同班、現在搬去日本的朋友。",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "s03"
       },
       {
-        "id": "n004",
+        "id": "s03",
         "type": "line",
         "speaker": "mom",
-        "text": "作業也要先處理。到那邊怎麼移動要先說清楚。",
+        "text": "去日本找以前台灣同班的朋友？不是臨時起意吧。日期、住宿跟預算都算過了嗎？",
         "expression": null,
         "portrait": null,
-        "next": "n003"
+        "next": "s04"
       },
       {
-        "id": "n003",
+        "id": "s04",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "嗯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "嗯。放學後再出發，碰到上課日會先請假。老師說作業可以線上交，零用錢我自己出。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "s05"
       },
       {
-        "id": "n002",
+        "id": "s05",
         "type": "line",
-        "speaker": "system",
-        "text": "旅行需要假期、預算、家長同意及見面邀約確認。",
+        "speaker": "mom",
+        "text": "聽起來比平常有條理多了。先把課業跟作業收尾，到那邊的移動路線跟見面安排也寫清楚給我看。",
+        "expression": null,
+        "portrait": null,
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，出發前我全部整理好給妳檢查。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "媽媽看著筆記本上密密麻麻的表格，眼神柔和了下來，輕輕點頭。",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "mom",
+        "text": "行，等你都準備齊，我們再一起訂票。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -1102,8 +2335,8 @@
     "category": "story",
     "character": null,
     "mode": "vn",
-    "background": "backgrounds/vn/park_day.webp",
-    "entry": "n005",
+    "background": "backgrounds/vn/bedroom_night.webp",
+    "entry": "s01",
     "trigger": "milestone",
     "priority": 50,
     "once": true,
@@ -1118,39 +2351,75 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n005",
+        "id": "s01",
         "type": "line",
         "speaker": "narrator",
-        "text": "平常急著找話題的 Hsiabo，今天沒有急著打開手機。",
+        "text": "晚風從半開的窗戶吹進來，書桌上的檯燈照著攤開的筆記本與靜靜躺著的手機。",
         "expression": null,
         "portrait": null,
-        "next": "n004"
+        "next": "s02"
       },
       {
-        "id": "n004",
+        "id": "s02",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "平常總是急著刷訊息、找話題的你，今晚卻沒有第一時間點亮螢幕。",
+        "expression": null,
+        "portrait": null,
+        "next": "s03"
+      },
+      {
+        "id": "s03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我好像之前一直想著要交女朋友。",
+        "text": "剛開學那時候，我好像滿腦子都在想著『一定要交到女朋友』、『不能輸給誰』。",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "s04"
+      },
+      {
+        "id": "s04",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "腦海裡卻先浮現了別的畫面——那張扣在桌上的 43 分、餐廳裡搶不到雞腿卻笑成一團的四個人、VEX 場邊震耳欲聾的倒數蜂鳴，還有一句句慢慢累積起來的對話。",
+        "expression": null,
+        "portrait": null,
+        "next": "s05"
+      },
+      {
+        "id": "s05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "結果真正讓我記住的，反而是跟這群人一起熬過狼狽、在普通的一天裡笑出來的那些瞬間。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "s06"
+      },
+      {
+        "id": "s06",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "有認真想完成的事，也有願意好好聽自己說話的人——這樣其實就已經很真實了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "s07"
+      },
+      {
+        "id": "s07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "手機螢幕這時輕輕亮起一則新訊息，你笑了笑，平靜地伸手拿起來。",
+        "expression": null,
+        "portrait": null,
+        "next": "s08"
+      },
+      {
+        "id": "s08",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "好，明天還有課呢。",
         "expression": "thoughtful",
         "portrait": "characters/hsiabo/vn/thoughtful.png",
-        "next": "n003"
-      },
-      {
-        "id": "n003",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "但其實每天有事情做，也有朋友可以聊，就滿好了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
-      },
-      {
-        "id": "n002",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "明天還有課。今天的故事暫時停在這裡。",
-        "expression": null,
-        "portrait": null,
         "next": "n001"
       },
       {

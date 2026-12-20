@@ -1,3 +1,4 @@
+import { travelFromMap } from './travel-from-map.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -243,7 +244,7 @@ async function run() {
   await page.keyboard.press('Escape');
 
   await page.getByTestId('rail-btn-map').click();
-  await page.getByTestId('map-travel-classroom-quick').click();
+  await travelFromMap(page, 'campus', 'classroom');
   await advanceVnToEnd(page);
   const locText = await page.getByTestId('hud-location-pill').textContent();
   assert.match(locText || '', /教室/);

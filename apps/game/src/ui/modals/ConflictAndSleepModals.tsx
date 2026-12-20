@@ -1,5 +1,6 @@
-import { SCENES_BY_ID } from '@hsiabo/content';
+import { GAMEPLAY_CONFIG, SCENES_BY_ID } from '@hsiabo/content';
 import { useGameStore } from '../../store/useGameStore';
+import './sleep-report.css';
 
 export function ConflictModal() {
   const conflict = useGameStore((s) => s.pendingSyncConflict);
@@ -60,31 +61,30 @@ export function SleepReportModal() {
   const closeModal = useGameStore((s) => s.closeModal);
 
   if (!gameState) return null;
-  const dreamTitle = gameState.daySummary.lastDreamSceneId
-    ? SCENES_BY_ID[gameState.daySummary.lastDreamSceneId]?.title ?? gameState.daySummary.lastDreamSceneId
-    : '無特殊夢境（一夜好眠）';
+  const { day, eventsAttended, eventsMissed, lastDreamSceneId, notes } = gameState.daySummary;
+  const dreamTitle = lastDreamSceneId ? SCENES_BY_ID[lastDreamSceneId]?.title : undefined;
+  const reminders = [...new Set(notes)];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="sleep-report-modal">
-      <h3 style={{ margin: 0 }}>☀ 早安！新的一天開始 (Day {gameState.daySummary.day})</h3>
-      <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13 }}>
-        <div>目前體力：<strong>{gameState.player.energy}/100</strong></div>
-        <div>昨晚夢境：{dreamTitle}</div>
-        <div>連續早睡天數：{gameState.hsiabopedia.consecutiveBeforeMidnightSleeps} 天</div>
-      </div>
-      {gameState.daySummary.notes.length > 0 && (
-        <div className="card">
-          <strong style={{ fontSize: 12 }}>過夜結算與行程提醒：</strong>
-          <div style={{ fontSize: 12, color: '#cfc8de', marginTop: 6 }}>
-            {gameState.daySummary.notes.map((n, i) => (
-              <div key={i}>• {n}</div>
-            ))}
-          </div>
-        </div>
+    <section className="morning-report" data-testid="sleep-report-modal">
+      <h2>第 {day} 天 · 07:00</h2>
+      <dl>
+        <div><dt>體力</dt><dd>{gameState.player.energy} / {GAMEPLAY_CONFIG.player.energyMax}</dd></div>
+        {dreamTitle && <div><dt>昨晚的夢</dt><dd>{dreamTitle}</dd></div>}
+        {gameState.hsiabopedia.consecutiveBeforeMidnightSleeps > 0 && (
+          <div><dt>連續早睡</dt><dd>{gameState.hsiabopedia.consecutiveBeforeMidnightSleeps} 天</dd></div>
+        )}
+        {(eventsAttended.length > 0 || eventsMissed.length > 0) && (
+          <div><dt>昨日行程</dt><dd>完成 {eventsAttended.length} 項{eventsMissed.length > 0 && ` · 錯過 ${eventsMissed.length} 項`}</dd></div>
+        )}
+      </dl>
+      {reminders.length > 0 && (
+        <details>
+          <summary>過夜提醒（{reminders.length}）</summary>
+          <ul>{reminders.map((note) => <li key={note}>{note}</li>)}</ul>
+        </details>
       )}
-      <button type="button" className="btn btn-primary" onClick={closeModal}>
-        精神飽滿地出門！
-      </button>
-    </div>
+      <button type="button" className="morning-report-continue" onClick={closeModal}>開始新的一天</button>
+    </section>
   );
 }

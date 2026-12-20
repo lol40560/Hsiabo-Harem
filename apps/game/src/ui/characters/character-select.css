@@ -270,3 +270,13 @@
     padding: 10px 14px 12px;
   }
 }
+
+/* Sakura V polish: cleaner portrait head/face framing in Character Select */
+.s3-char-portrait-img,
+.s3-char-dock-avatar img {
+  object-position: 50% 10%;
+}
+
+.s3-char-portrait-stage {
+  padding-top: 10px;
+}

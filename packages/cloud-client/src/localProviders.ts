@@ -29,6 +29,8 @@ import { defaultLocalDb, HsiaboLocalDatabase, PREVIEW_PROFILES } from './localDb
 
 export const SLOT_IDS = Array.from({ length: 10 }, (_, i) => `slot_${i + 1}`);
 
+export class SaveSlotChangedError extends Error {}
+
 export class LocalIndexedDbSaveRepository implements SaveRepository {
   private readonly db: HsiaboLocalDatabase;
 
@@ -45,7 +47,12 @@ export class LocalIndexedDbSaveRepository implements SaveRepository {
     });
   }
 
-  public async saveSlot(ownerUserId: string, slotId: string, state: GameState): Promise<SaveSlotRecord> {
+  public async saveSlot(
+    ownerUserId: string,
+    slotId: string,
+    state: GameState,
+    options?: { expectedSlot: SaveSlotRecord | null }
+  ): Promise<SaveSlotRecord> {
     if (!SLOT_IDS.includes(slotId)) {
       throw new Error(`Invalid slot ID ${slotId}; must be slot_1..slot_10`);
     }
@@ -72,13 +79,49 @@ export class LocalIndexedDbSaveRepository implements SaveRepository {
         }
       }
     };
-    await this.db.saveSlots.put(record);
+    if (options) {
+      await this.db.transaction('rw', this.db.saveSlots, async () => {
+        const current = await this.db.saveSlots.get(record.pk);
+        const expected = options.expectedSlot;
+        const matches = expected
+          ? current?.updatedAtIso === expected.updatedAtIso &&
+            current.checksum === expected.checksum && current.name === expected.name
+          : !current;
+        if (!matches) throw new SaveSlotChangedError();
+        await this.db.saveSlots.put(record);
+      });
+    } else {
+      await this.db.saveSlots.put(record);
+    }
     return record;
   }
 
   public async loadSlot(ownerUserId: string, slotId: string): Promise<SaveSlotRecord | null> {
     const row = await this.db.saveSlots.get(`${ownerUserId}:${slotId}`);
     return row ?? null;
+  }
+
+  public async saveEnding(
+    ownerUserId: string,
+    slotId: string,
+    state: GameState,
+    endingIds: string[],
+    ngPlusUnlocked: boolean
+  ): Promise<{ slot: SaveSlotRecord; meta: AccountMeta }> {
+    return this.db.transaction('rw', this.db.saveSlots, this.db.accountMeta, async () => {
+      const existing = await this.loadSlot(ownerUserId, slotId);
+      if (existing && (existing.timelineId !== state.timelineId || existing.revision > state.revision)) {
+        throw new SaveSlotChangedError();
+      }
+      const current = await this.getAccountMeta(ownerUserId);
+      const slot = await this.saveSlot(ownerUserId, slotId, state);
+      const meta = await this.saveAccountMeta(ownerUserId, {
+        ...current,
+        unlockedEndings: [...new Set([...current.unlockedEndings, ...endingIds])],
+        ngPlusUnlocked: current.ngPlusUnlocked || ngPlusUnlocked
+      });
+      return { slot, meta };
+    });
   }
 
   public async renameSlot(ownerUserId: string, slotId: string, newName: string): Promise<void> {

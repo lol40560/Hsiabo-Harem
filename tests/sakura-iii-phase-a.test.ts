@@ -108,7 +108,7 @@ describe('Sakura III Phase A — Stabilization & Device Policy Regression', () =
     const meta = createDefaultAccountMeta();
     s = {
       ...s,
-      virtualMinute: toAbsoluteMinute(7, 12 * 60 + 20),
+      virtualMinute: toAbsoluteMinute(7, 21 * 60 + 30),
       completedScenes: { ...s.completedScenes, 'jj.route.01': { count: 1, firstDay: 3, lastDay: 3 } }
     };
     s = startScene(s, 'jj.route.02', { sourceTrigger: 'test' }).state;
@@ -181,13 +181,13 @@ describe('Sakura III Phase A — Stabilization & Device Policy Regression', () =
   it('B11: markMessageThreadRead clears unreadCount and stores lastReadMinute cleanly across shared threads', () => {
     const s0 = createNewGameState({ startWithIntroScene: false });
     const meta = createDefaultAccountMeta();
-    const unreadBefore = s0.messages.threads.dm_big_j.unreadCount;
+    const unreadBefore = s0.messages.threads.dm_melody.unreadCount;
     expect(unreadBefore).toBeGreaterThan(0);
 
-    const readRes = markMessageThreadRead(s0, meta, 'dm_big_j');
+    const readRes = markMessageThreadRead(s0, meta, 'dm_melody');
     expect(readRes.result.ok).toBe(true);
-    expect(readRes.result.state.messages.threads.dm_big_j.unreadCount).toBe(0);
-    expect(readRes.result.state.messages.threads.dm_big_j.lastReadMinute).toBe(s0.virtualMinute);
+    expect(readRes.result.state.messages.threads.dm_melody.unreadCount).toBe(0);
+    expect(readRes.result.state.messages.threads.dm_melody.lastReadMinute).toBe(s0.virtualMinute);
   });
 
   it('Device access policy handles home, school, vex, explicit unresolved mun, off_campus, and japan contexts', () => {

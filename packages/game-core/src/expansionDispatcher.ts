@@ -15,6 +15,7 @@ import { getDayIndex } from './clock';
 import { computeNormalizedStage, isDreamEligible, resolveFlag } from './flags';
 import { evaluateConditions } from './narrative';
 import { getNpcSchedules } from './npcSchedule';
+import { filterPhoneScenesByContext, isPhoneSceneContextEligible } from './phoneContext';
 import { hashString, shuffleWithSeed } from './rng';
 import type { GameState } from './types';
 
@@ -363,6 +364,8 @@ export function evaluateExpansionSceneEligibility(
     }
   }
 
+  if (meta.availability === 'phone_contacts' && !isPhoneSceneContextEligible(state,sceneId))
+    return {eligible:false, reasonCode:'location_mismatch', reason:'現在不適合這段對話。', pool:meta.pool, meta};
   return { eligible: true, reasonCode: 'ok', reason: null, pool: meta.pool, meta };
 }
 
@@ -522,7 +525,8 @@ export function selectBoysGroupScene(
       s.id.startsWith('boys.normal.') &&
       evaluateConditions(state, s.conditions)
   );
-  const unseenBase = baseNormals.filter((s) => !state.completedScenes[s.id]);
+  const contextualBase = baseNormals.filter((s) => isPhoneSceneContextEligible(state, s.id));
+  const unseenBase = contextualBase.filter((s) => !state.completedScenes[s.id]);
   if (unseenBase.length > 0) {
     return { scene: unseenBase[0], blockedReason: null };
   }
@@ -532,16 +536,18 @@ export function selectBoysGroupScene(
     if (!meta || meta.pool !== 'campus' || meta.groupThread !== 'the_boys') return false;
     return evaluateExpansionSceneEligibility(state, s.id, { contextMode: 'phone' }).eligible;
   });
+  const contextualExp = filterPhoneScenesByContext(state, expPool);
 
-  if (expPool.length > 0) {
-    const unseenExp = expPool.filter((s) => !state.completedScenes[s.id]);
-    const pool = unseenExp.length > 0 ? unseenExp : expPool;
+  if (contextualExp.length > 0) {
+    const unseenExp = contextualExp.filter((s) => !state.completedScenes[s.id]);
+    const pool = unseenExp.length > 0 ? unseenExp : contextualExp;
     const picked = shuffleWithSeed(pool, hashString(`${state.rngSeed}:${day}:boys_group`))[0];
     return { scene: picked ?? null, blockedReason: null };
   }
 
-  if (baseNormals.length > 0) {
-    const picked = shuffleWithSeed(baseNormals, hashString(`${state.rngSeed}:${day}:boys_fallback`))[0];
+  const fallbackBase = filterPhoneScenesByContext(state, baseNormals);
+  if (fallbackBase.length > 0) {
+    const picked = shuffleWithSeed(fallbackBase, hashString(`${state.rngSeed}:${day}:boys_fallback`))[0];
     return { scene: picked, blockedReason: null };
   }
 
@@ -576,8 +582,9 @@ export function selectOptInGroupScene(
     };
   }
 
-  const unseen = candidates.filter((s) => !state.completedScenes[s.id]);
-  const pool = unseen.length > 0 ? unseen : candidates;
+  const contextual = filterPhoneScenesByContext(state, candidates);
+  const unseen = contextual.filter((s) => !state.completedScenes[s.id]);
+  const pool = unseen.length > 0 ? unseen : contextual;
   const picked = shuffleWithSeed(pool, hashString(`${state.rngSeed}:${day}:opt_in_group`))[0];
   return { scene: picked ?? null, blockedReason: null };
 }
@@ -633,7 +640,11 @@ export function selectNgPlusScene(
   });
 
   if (candidates.length === 0) return null;
-  const unseen = candidates.filter((s) => !state.completedScenes[s.id]);
+  const contextual =
+    options.contextMode === 'phone' || options.contextMode === 'boys_group'
+      ? filterPhoneScenesByContext(state, candidates)
+      : candidates;
+  const unseen = contextual.filter((s) => !state.completedScenes[s.id]);
   if (unseen.length === 0) return null;
   return shuffleWithSeed(unseen, hashString(`${state.rngSeed}:${day}:ngplus`))[0] ?? null;
 }

@@ -251,6 +251,7 @@ export interface GameState {
     lastReviewedWeek: number;
   };
   relationships: Record<CharacterId, RelationshipState>;
+  metCharacterIds: string[];
   bookings: PendingBooking[];
   attendedOutings: string[];
   flags: Record<string, boolean | string | number | null>;
@@ -341,6 +342,7 @@ export interface AccountMeta {
   ngPlusUnlocked: boolean;
   settings: {
     audioVolume: number;
+    bgmVolume?: number;
     muted: boolean;
     reducedMotion: boolean;
     textSpeed: 'slow' | 'normal' | 'fast';

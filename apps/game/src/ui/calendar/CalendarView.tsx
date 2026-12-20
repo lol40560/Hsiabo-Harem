@@ -113,6 +113,10 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
 
   if (!gameState) return null;
 
+  const localTime = (minute:number, day:number) => {
+    const inJapan = gameState.inJapan && day >= (gameState.japanDepartDay ?? curDay) && day < (gameState.japanReturnDay ?? Infinity);
+    return formatTimeHHMM((minute + (inJapan ? 60 : 0)) % 1440);
+  };
   const reminders = getUpcomingReminders(gameState).filter(
     (r) => !isSpoilerCalendarEvent(gameState, r.event)
   );
@@ -146,13 +150,13 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
           ) : (
             <span className="s3-diary-stamp is-active num-tabular">
               {gameState.virtualMinute < ev.absStartMinute - 15
-                ? `將於 ${formatTimeHHMM(ev.startMinute)} 開課`
+                ? `將於 ${localTime(ev.startMinute,ev.day)} 開課`
                 : '本節時段已結束'}
             </span>
           );
         })()}
 
-        {ev.sceneId && (ev.kind === 'opportunity' || ev.kind === 'notice') && !isDoneOrClosed && isToday && (
+        {ev.sceneId && (ev.kind === 'opportunity' || ev.kind === 'notice' || ev.kind === 'invitation') && !isDoneOrClosed && isToday && (
           <button
             type="button"
             className="btn btn-primary btn-sm"
@@ -167,7 +171,7 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
             <button
               type="button"
               className="btn btn-ivory btn-sm"
-              onClick={() => rescheduleCalendarEvent(ev.id, ev.day + 1, ev.startMinute)}
+              onClick={() => rescheduleCalendarEvent(ev.id, ev.day + 1, ev.id === 'd07.mun_invite' ? 1170 : ev.startMinute)}
             >
               改期明日
             </button>
@@ -238,7 +242,7 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
             className="num-tabular"
             style={{ width: 42, fontSize: 12, fontWeight: 700, color: '#4c465e', flexShrink: 0 }}
           >
-            {formatTimeHHMM(ev.startMinute)}
+            {localTime(ev.startMinute,ev.day)}
           </span>
           <span className="s3-diary-dot" style={{ background: dotColor, flexShrink: 0 }} />
           <div style={{ minWidth: 0 }}>
@@ -289,7 +293,7 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
 
           <div className="num-tabular" style={{ fontSize: 12, color: '#4c465e', display: 'flex', flexDirection: 'column', gap: 3 }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Clock size={12} /> Day {selectedEvent.day} · {formatTimeHHMM(selectedEvent.startMinute)}
+              <Clock size={12} /> Day {selectedEvent.day} · {localTime(selectedEvent.startMinute,selectedEvent.day)}
               {selectedEvent.durationMinutes > 0 ? `（${selectedEvent.durationMinutes} 分鐘）` : '（時間節點）'}
             </span>
             {selectedEvent.effectiveLocation && (
@@ -328,7 +332,7 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
         <SakuraMeter value={annPct} max={100} label="文學標註作業進度" compact tone="sky" />
         <div style={{ fontSize: 11, color: '#5d5575' }}>
           {gameState.annotation.dueDay
-            ? `截止：Day ${gameState.annotation.dueDay} ${formatTimeHHMM(gameState.annotation.dueMinute ?? 480)}`
+            ? `截止：Day ${gameState.annotation.dueDay} ${localTime(gameState.annotation.dueMinute ?? 480,gameState.annotation.dueDay ?? curDay)}`
             : '平日可於書桌或筆電累積閱讀筆記'}
         </div>
       </button>
@@ -423,7 +427,7 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
               </span>
               <span className="num-tabular" style={{ fontSize: 11, color: '#5d5575' }}>
                 {selectedDay === curDay
-                  ? `現在 ${formatTimeHHMM(getMinuteOfDay(gameState.virtualMinute))}`
+                  ? `現在 ${localTime(getMinuteOfDay(gameState.virtualMinute),curDay)}`
                   : `${dayEvents.length} 項紀錄`}
               </span>
             </div>
@@ -484,7 +488,7 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
                     evs.slice(0, 6).map((e) => (
                       <div key={e.id} className="s3-diary-week-item">
                         <span className="s3-diary-dot" style={{ background: KIND_ACCENT[e.kind] ?? '#4e769b', flexShrink: 0 }} />
-                        <span className="num-tabular" style={{ color: '#5d5575' }}>{formatTimeHHMM(e.startMinute)}</span>
+                        <span className="num-tabular" style={{ color: '#5d5575' }}>{localTime(e.startMinute,e.day)}</span>
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {localizeEventTitle(e)}
                         </span>
@@ -564,7 +568,7 @@ export function CalendarView({ compact = false }: CalendarViewProps) {
               dayEvents.slice(0, 6).map((e) => (
                 <div key={e.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '4px 0', borderBottom: '1px dashed rgba(41,38,56,0.1)' }}>
                   <span>
-                    <strong className="num-tabular">{formatTimeHHMM(e.startMinute)}</strong> {localizeEventTitle(e)}
+                    <strong className="num-tabular">{localTime(e.startMinute,e.day)}</strong> {localizeEventTitle(e)}
                   </span>
                   <span style={{ fontSize: 11, color: '#5d5575' }}>
                     {getEventStatusInfo(gameState, e, curDay).label}

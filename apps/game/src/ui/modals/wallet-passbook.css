@@ -1,0 +1,105 @@
+.sakura-app-root .modal-backdrop .modal-panel[data-testid="modal-panel-wallet"] {
+  width: min(600px, 100%);
+  background-color: #fff7ec;
+  color: #292638;
+}
+.sakura-app-root .modal-backdrop .modal-panel[data-testid="modal-panel-wallet"] :is(.modal-title-text, .modal-close-action) {
+  color: #74354f;
+}
+
+.allowance-passbook {
+  display: grid;
+  gap: 12px;
+  color: #292638;
+  font-variant-numeric: tabular-nums;
+}
+
+.allowance-balance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f9e6ee 0%, #f1d8e4 100%);
+  border: 1px solid #e5c6d4;
+}
+.allowance-balance span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #74354f;
+}
+.allowance-balance strong { font: 800 clamp(26px, 5vw, 36px)/1.1 var(--font-display); color: #3f1f32; }
+
+.allowance-passbook h3, .allowance-passbook dl, .allowance-passbook dd,
+.allowance-passbook p, .allowance-ledger { margin: 0; }
+
+.allowance-details {
+  font-size: 13px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffdfb;
+  border: 1px solid #e8d5dc;
+}
+
+.allowance-details > div, .allowance-ledger li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  border-top: 1px solid #efe0e6;
+  padding: 9px 12px;
+}
+
+.allowance-details > div:first-child,
+.allowance-ledger li:first-child {
+  border-top: 0;
+}
+
+.allowance-details dt, .allowance-note { color: #67465a; }
+.allowance-details dd { text-align: right; font-weight: 700; color: #352336; }
+.allowance-passbook h3 { font: 700 16px/1.3 var(--font-display); color: #4b293e; }
+
+.allowance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.allowance-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid #dfc6d0;
+  background: #fffdfb;
+  color: #65394f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.allowance-actions button.allowance-meal { background: #eed0dd; border-color: #d9b0c2; }
+.allowance-actions button:hover { border-color: #a8788e; }
+.allowance-actions button:focus-visible { outline: 2px solid #87354f; outline-offset: 2px; }
+
+.allowance-receipt {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #eed0dd;
+  color: #4b293e;
+  font-size: 13px;
+}
+
+.allowance-ledger {
+  list-style: none;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffdfb;
+  border: 1px solid #e8d5dc;
+}
+.allowance-ledger li div { min-width: 0; }
+.allowance-ledger li strong { overflow-wrap: anywhere; font-size: 13px; color: #2f2031; }
+.allowance-ledger li small { display: block; color: #67465a; font-size: 11px; }
+.allowance-ledger li > span { flex: none; font-size: 13px; font-weight: 700; color: #5b2d43; }

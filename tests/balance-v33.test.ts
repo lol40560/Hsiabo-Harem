@@ -269,7 +269,7 @@ describe('v3.3 Progression Balance, Outings & Long-Term Calendar/Economy', () =>
     expect(jLow.selfFundedAffordable).toBe(false);
     expect(planOrDepartJapanAction(s, meta, 'self_fund').result.ok).toBe(false);
 
-    const sRich = { ...s, player: { ...s.player, cashTwd: 22500 } };
+    const sRich = { ...s, virtualMinute: toAbsoluteMinute(23, 1200), player: { ...s.player, cashTwd: 22500 } };
     const jRich = getJapanTravelAffordability(sRich);
     expect(jRich.selfFundedAffordable).toBe(true);
     const selfRes = planOrDepartJapanAction(sRich, meta, 'self_fund');

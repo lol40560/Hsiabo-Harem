@@ -1,0 +1,179 @@
+.stage-interaction,
+.stage-interaction-prop {
+  display: grid;
+  gap: 12px;
+  color: #292638;
+}
+
+.stage-interaction {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.stage-interaction-speaker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  margin-bottom: 4px;
+}
+
+.stage-interaction-portrait {
+  width: 76px;
+  height: 98px;
+  flex: none;
+  border-radius: 18px;
+  object-fit: cover;
+  object-position: center 14%;
+  background: #eed8df;
+  box-shadow: 0 6px 16px rgba(41, 38, 56, 0.14);
+}
+
+.stage-interaction-speaker h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 4vw, 29px);
+}
+
+.stage-interaction-speaker p {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+.stage-interaction-bond > summary {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  color: #74354f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.stage-interaction-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.stage-interaction-actions button,
+.stage-interaction-leave {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid rgba(153, 120, 139, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms var(--q-ease, ease), background 160ms ease, border-color 160ms ease;
+}
+
+.stage-interaction-actions .stage-interaction-main {
+  background: linear-gradient(135deg, #f3cedd 0%, #e7b5c9 100%);
+  border-color: rgba(184, 96, 132, 0.34);
+  font-weight: 800;
+}
+
+.stage-interaction-actions button:hover:not(:disabled),
+.stage-interaction-leave:hover {
+  background: #edd0de;
+  transform: translateY(-1px);
+}
+
+.stage-interaction-leave {
+  text-align: center;
+  background: transparent;
+  border-color: rgba(153, 120, 139, 0.3);
+}
+
+.stage-interaction :is(summary, button):focus-visible {
+  outline: 2px solid #87354f;
+  outline-offset: 2px;
+}
+
+.modal-panel[data-testid="modal-panel-interaction"]:has(.stage-interaction-prop) {
+  width: min(560px, 100%);
+  border-radius: 26px !important;
+}
+
+.sakura-app-root .modal-backdrop .modal-panel[data-testid="modal-panel-interaction"] {
+  background-color: #fff7ec;
+  color: #292638;
+  border-radius: 26px !important;
+}
+
+.sakura-app-root .modal-backdrop .modal-panel[data-testid="modal-panel-interaction"] :is(.modal-title-text, .modal-close-action) {
+  color: #74354f;
+}
+
+.stage-interaction-prop > h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+}
+
+.stage-prop-options {
+  display: grid;
+  gap: 8px;
+}
+
+.stage-prop-options button,
+.stage-interaction-prop > button {
+  min-height: 44px;
+  padding: 9px 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(153, 120, 139, 0.28);
+  border-radius: 999px;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms var(--q-ease, ease), background 160ms ease, border-color 160ms ease;
+}
+
+.stage-prop-options .stage-prop-main,
+.stage-interaction-prop > .stage-prop-main {
+  background: linear-gradient(135deg, #f3cedd 0%, #e7b5c9 100%);
+  border-color: rgba(184, 96, 132, 0.34);
+  font-weight: 800;
+}
+
+.stage-prop-options button[aria-pressed="true"] {
+  background: #eed0dd;
+  border-color: rgba(135, 53, 79, 0.45);
+  font-weight: 700;
+}
+
+.stage-prop-options button:hover:not(:disabled),
+.stage-interaction-prop > button:hover:not(:disabled) {
+  background: #ecd0dd;
+  transform: translateY(-1px);
+}
+
+.stage-prop-options button:disabled {
+  color: #6b5963;
+  cursor: default;
+}
+
+.stage-interaction-prop button:focus-visible {
+  outline: 2px solid #87354f;
+  outline-offset: 2px;
+}
+
+.stage-prop-class {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(153, 120, 139, 0.22);
+}
+
+.stage-prop-class button {
+  border-radius: 999px;
+}

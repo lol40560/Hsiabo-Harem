@@ -1,16 +1,21 @@
+import { melodyReplied } from '@hsiabo/game-core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CHARACTER_BY_ID, type CharacterId } from '@hsiabo/content';
 import {
+  getEligibleStageChat,
+  evaluateConditions,
   formatTimeHHMM,
   getAvailableOptionalArcChapters,
+  getCharacterStoryStatus,
   getDayIndex,
   getMinuteOfDay,
   resolveFlag,
   selectNgPlusScene
 } from '@hsiabo/game-core';
-import { CalendarHeart, ChevronLeft, MessageCircle, Send, UserRound, Users } from 'lucide-react';
+import { CalendarHeart, ChevronLeft, Lock, MessageCircle, Send, UserRound, Users } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
+import { isFeatureUnlocked } from '../featureGates';
 import { localizeMapName } from '../hudLocalization';
 import './messages.css';
 
@@ -28,9 +33,13 @@ export function MessagesClient({
   onOpenContactProfile
 }: MessagesClientProps) {
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
+  const developerMode = useGameStore((s) => s.developerMode);
   const selectedThreadId = useGameStore((s) => s.selectedThreadId);
   const setSelectedThreadId = useGameStore((s) => s.setSelectedThreadId);
   const markThreadRead = useGameStore((s) => s.markThreadRead);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
   const talkToNpc = useGameStore((s) => s.talkToNpc);
   const startGroupScene = useGameStore((s) => s.startGroupScene);
@@ -74,8 +83,18 @@ export function MessagesClient({
 
   const threads = useMemo(() => {
     if (!gameState) return [];
+    const metSet = new Set(gameState.metCharacterIds ?? ['melody']);
     return Object.values(gameState.messages.threads)
       .filter((t) => {
+        if (t.type === 'private' && t.id.startsWith('dm_')) {
+          const charId = t.id.replace('dm_', '');
+          if (!metSet.has(charId) && t.messages.length === 0 && t.unreadCount === 0) {
+            return false;
+          }
+        }
+        if (t.id === 'opt_in_group' && !metSet.has('big_j') && t.messages.length === 0) {
+          return false;
+        }
         if (filter === 'private') return t.type === 'private';
         if (filter === 'group') return t.type !== 'private';
         return true;
@@ -146,6 +165,7 @@ export function MessagesClient({
             <button
               key={key}
               type="button"
+              data-testid={`msg-filter-${key}`}
               className={`s3-msg-filter-chip ${filter === key ? 'active' : ''}`}
               onClick={() => setFilter(key)}
             >
@@ -178,7 +198,12 @@ export function MessagesClient({
               {renderThreadAvatar(th.id, displayTitle, th.type)}
               <div className="s3-msg-thread-meta">
                 <div className="s3-msg-thread-top">
-                  <span className="s3-msg-thread-name">{displayTitle}</span>
+                  <span className="s3-msg-thread-name">
+                    {displayTitle}
+                    {charId && getCharacterStoryStatus(gameState, charId as CharacterId, evaluateConditions, 'phone').hasNewStory && (
+                      <span style={{ marginLeft: 5, color: '#E5A9BD', fontSize: 11 }} title="有新劇情">★</span>
+                    )}
+                  </span>
                   <span className="s3-msg-thread-time num-tabular">{lastTime}</span>
                 </div>
                 <div className="s3-msg-thread-snippet">
@@ -331,13 +356,26 @@ export function MessagesClient({
               >
                 群聊日常 (15m)
               </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => startGroupScene('boys.qvb.02', deviceOrigin)}
-              >
-                提及 QVB
-              </button>
+              {(() => {
+                const qvbUnlocked = isFeatureUnlocked('qvb_meme', gameState, accountMeta, developerMode);
+                return (
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${!qvbUnlocked ? 'is-feature-locked' : ''}`}
+                    onClick={() => {
+                      if (!qvbUnlocked) {
+                        notifyLockedFeature('qvb_meme');
+                        return;
+                      }
+                      triggerFirstUseGuideIfNeeded('qvb_meme');
+                      startGroupScene('boys.qvb.02', deviceOrigin);
+                    }}
+                  >
+                    {!qvbUnlocked && <Lock size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />}
+                    提及 QVB
+                  </button>
+                );
+              })()}
               {selectNgPlusScene(gameState, { contextMode: 'boys_group' }) && (
                 <button
                   type="button"
@@ -388,54 +426,84 @@ export function MessagesClient({
           )}
 
           {dmChar && (() => {
+            const phoneStory = getCharacterStoryStatus(gameState, dmChar, evaluateConditions, 'phone');
             const phoneArcs = getAvailableOptionalArcChapters(gameState, dmChar, 'phone');
             const phoneNgPlus = selectNgPlusScene(gameState, { characterId: dmChar, contextMode: 'phone' });
             return (
-              <div className="s3-msg-actions-row">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-primary"
-                  onClick={() => talkToNpc(dmChar, 'stage_chat', 'phone', deviceOrigin)}
-                >
-                  傳訊聊天 (5m)
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-sky"
-                  onClick={() => talkToNpc(dmChar, 'route_next', 'phone', deviceOrigin)}
-                >
-                  推進專屬對話
-                </button>
-                {phoneArcs.map((arcInfo) => (
-                  <button
-                    key={arcInfo.nextScene.id}
-                    type="button"
-                    className="btn btn-sm badge-sakura"
-                    onClick={() =>
-                      startOptionalArcChapter(arcInfo.nextScene.id, {
-                        contextMode: 'phone',
-                        deviceOrigin
-                      })
-                    }
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {phoneStory.hint && (
+                  <div
+                    style={{
+                      fontSize: 11,
+                      padding: '4px 8px',
+                      borderRadius: 6,
+                      background: phoneStory.hasNewStory
+                        ? 'rgba(229, 169, 189, 0.22)'
+                        : 'rgba(255, 247, 236, 0.08)',
+                      color: phoneStory.hasNewStory ? '#F7C9D7' : 'var(--text-light-muted)'
+                    }}
                   >
-                    支線：{arcInfo.arc.title} ({arcInfo.chapterNumber}/{arcInfo.totalChapters})
-                  </button>
-                ))}
-                {phoneNgPlus && (
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={() =>
-                      startNgPlusScene({
-                        characterId: dmChar,
-                        contextMode: 'phone',
-                        deviceOrigin
-                      })
-                    }
-                  >
-                    NG+ 傳訊
-                  </button>
+                    {phoneStory.hasNewStory ? '★ ' : '提示：'}{phoneStory.hint}
+                  </div>
                 )}
+                <div className="s3-msg-actions-row">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary"
+                    disabled={!getEligibleStageChat(gameState, dmChar, evaluateConditions, {contextMode:'phone'}).scene}
+                    onClick={() => talkToNpc(dmChar, 'stage_chat', 'phone', deviceOrigin)}
+                  >
+                    隨意聊聊（5 分鐘）
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-sky"
+                    disabled={!['route_next','route_finale'].includes(phoneStory.actionKind)}
+                    data-testid={`msg-story-${dmChar}`}
+                    onClick={() => talkToNpc(dmChar, phoneStory.actionKind === 'route_finale' ? 'route_finale' : 'route_next', 'phone', deviceOrigin)}
+                  >
+                    {phoneStory.actionKind === 'route_finale' ? '★ 視訊告別' : phoneStory.actionKind === 'route_next' ? (dmChar === 'melody' && !gameState.completedScenes['melody.route.01'] ? (melodyReplied(gameState) ? '★ 繼續和 Melody 聊天' : '★ 回覆 Melody 的訊息') : `★ 繼續與 ${activeThread.title.replace(/（.*?）/g, '')} 的故事`) : '查看專屬對話'}
+                  </button>
+                  {(phoneStory.needsOuting || phoneStory.actionKind === 'route_finale') && onOpenContactProfile && (
+                    <button
+                      type="button"
+                      className="btn btn-sm badge-sakura"
+                      onClick={() => onOpenContactProfile(dmChar)}
+                    >
+                      📅 直接約她見面
+                    </button>
+                  )}
+                  {phoneArcs.map((arcInfo) => (
+                    <button
+                      key={arcInfo.nextScene.id}
+                      type="button"
+                      className="btn btn-sm badge-sakura"
+                      onClick={() =>
+                        startOptionalArcChapter(arcInfo.nextScene.id, {
+                          contextMode: 'phone',
+                          deviceOrigin
+                        })
+                      }
+                    >
+                      支線：{arcInfo.arc.title} ({arcInfo.chapterNumber}/{arcInfo.totalChapters})
+                    </button>
+                  ))}
+                  {phoneNgPlus && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() =>
+                        startNgPlusScene({
+                          characterId: dmChar,
+                          contextMode: 'phone',
+                          deviceOrigin
+                        })
+                      }
+                    >
+                      NG+ 傳訊
+                    </button>
+                  )}
+                </div>
               </div>
             );
           })()}

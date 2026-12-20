@@ -689,42 +689,59 @@
   font-family: var(--font-display);
 }
 
-/* ---------- 5. Compact VN Dialogue Box & Rail (Geometry Preserved 100%) ---------- */
-.s2-vn-root[data-vn-tone='light'] .s2-aokana-box {
-  background: linear-gradient(180deg, rgba(255, 250, 244, 0.96) 0%, rgba(255, 240, 232, 0.96) 100%);
-  border: 2.5px solid #4a3a5c;
-  box-shadow: 0 12px 28px rgba(217, 97, 139, 0.22), 0 4px 0 rgba(74, 58, 92, 0.28);
-  color: #4a3a5c;
-}
-.s2-vn-root[data-vn-tone='dark'] .s2-aokana-box {
-  background: linear-gradient(180deg, rgba(58, 47, 82, 0.95) 0%, rgba(46, 36, 66, 0.95) 100%);
-  border: 2.5px solid #f6c7d8;
-  color: #fdeaf2;
-}
-.s2-aokana-nameplate {
-  border: 2px solid #4a3a5c !important;
-  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.35) !important;
-  font-family: var(--font-display);
-}
-.s2-vn-root[data-vn-tone='light'] .s2-unified-rail {
-  background: rgba(255, 248, 240, 0.96);
-  border: 2px solid #4a3a5c;
-  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.24);
-}
-.s2-vn-root[data-vn-tone='light'] .s2-rail-btn {
-  color: #4a3a5c;
-  font-weight: 800;
-}
-.s2-vn-root[data-vn-tone='light'] .s2-rail-btn:hover {
-  background: #ffe7ef;
-}
-.s2-vn-root[data-vn-tone='light'] .s2-rail-btn.is-active {
-  background: #c44773;
-  color: #fff;
-}
+/* ---------- 5. Compact VN Dialogue Box & Rail (Managed directly in sakura-ii-vn.css) ---------- */
 
 @media (max-width: 899px) {
   .k-os-mascot {
     display: none;
   }
+}
+
+/* ---------- 6. Night-Mode & Day-Mode Contrast Safety Net (Zero Unreadable Text) ---------- */
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-paper,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-notebook,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .mg-book-left,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .mg-book-right,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .card,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-diary-detail-card,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-diary-event-row,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-profile-bond-desc,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .annotation-passage {
+  background: #241f36 !important;
+  color: #f6f1fa !important;
+  border-color: rgba(246, 214, 228, 0.28) !important;
+}
+
+.sakura-app-root[data-color-mode='dark'] .modal-panel .badge-warn,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .planner-reminders-strip {
+  background: #3d2e12 !important;
+  color: #ffe3a3 !important;
+  border-color: #d49b38 !important;
+}
+
+.sakura-app-root[data-color-mode='dark'] .modal-panel .planner-reminders-title {
+  color: #ffd98a !important;
+}
+
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-paper *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-notebook *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .mg-book-left *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-diary-detail-card *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .annotation-passage * {
+  color: inherit;
+}
+
+.sakura-app-root[data-color-mode='dark'] .s3-phone-app-label {
+  -webkit-text-stroke: 3px rgba(41, 32, 61, 0.92);
+}
+
+.sakura-app-root[data-color-mode='dark'] .s3-computer-root .s3-os-school-notice {
+  background: var(--k-butter);
+  color: var(--k-ink);
+}
+
+/* Prevent white-on-pink low contrast in heroine status / sakura badges */
+.badge-sakura {
+  color: #3a1f2d !important;
+  font-weight: 700;
 }

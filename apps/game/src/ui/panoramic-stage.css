@@ -1,0 +1,277 @@
+.pano-stage-root {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #1a1626;
+  user-select: none;
+}
+
+.pano-stage-root.is-dragging {
+  cursor: grabbing;
+}
+
+.pano-scroller {
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.pano-stage-root.has-pan .pano-scroller {
+  cursor: grab;
+}
+
+.pano-stage-root.is-fixed-view .pano-scroller {
+  overflow-x: hidden;
+  cursor: default;
+}
+
+.pano-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.pano-stage-root.is-dragging .pano-scroller {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.pano-canvas {
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+}
+
+.pano-canvas.is-panorama {
+  width: max(145vw, 1800px);
+}
+
+.pano-canvas.is-standard-bg {
+  width: 100%;
+}
+
+.pano-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.pano-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 300ms ease;
+}
+
+.pano-atmosphere.is-morning {
+  background: linear-gradient(180deg, rgba(255, 245, 232, 0.05) 0%, rgba(25, 20, 38, 0.14) 100%);
+}
+
+.pano-atmosphere.is-afternoon {
+  background: linear-gradient(180deg, rgba(255, 249, 240, 0.04) 0%, rgba(25, 20, 38, 0.16) 100%);
+}
+
+.pano-atmosphere.is-dusk {
+  background: linear-gradient(180deg, rgba(235, 140, 108, 0.16) 0%, rgba(44, 24, 52, 0.24) 100%);
+}
+
+.pano-atmosphere.is-night {
+  background: linear-gradient(180deg, rgba(28, 34, 68, 0.26) 0%, rgba(16, 14, 30, 0.36) 100%);
+}
+
+.pano-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.pano-stage-root.has-pan .pano-scroller { touch-action: pan-y; }
+
+.pano-prop-hotspot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #292638;
+}
+
+.pano-pin-beacon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #6c4d64;
+  border-radius: 50%;
+  background: #fff7ec;
+}
+
+.pano-prop-label {
+  display: none;
+  position: absolute;
+  top: calc(100% - 4px);
+  padding: 4px 7px;
+  background: #292638;
+  color: #fff7ec;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pano-prop-hotspot:hover, .pano-prop-hotspot:focus-visible { z-index: 3; }
+.pano-prop-hotspot:hover .pano-prop-label, .pano-prop-hotspot:focus-visible .pano-prop-label { display: block; }
+.pano-prop-hotspot:hover .pano-pin-beacon, .pano-prop-hotspot:focus-visible .pano-pin-beacon { background: #e5a9bd; }
+
+.pano-arrival {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 23%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border: 1px solid #c996ad;
+  background: #292638;
+  color: #fff7ec;
+  font-family: var(--font-display);
+  font-size: clamp(15px, 2vw, 21px);
+  pointer-events: none;
+}
+
+.pano-bottom-dock {
+  position: absolute;
+  left: 20px;
+  right: calc(var(--rail-width, 72px) + 20px);
+  bottom: 20px;
+  z-index: 8;
+  width: fit-content;
+  max-width: min(680px, calc(100% - var(--rail-width, 72px) - 40px));
+  margin-inline: auto;
+  border: 1px solid #897686;
+  background: #fff7ec;
+  color: #292638;
+  box-shadow: 0 5px 16px rgba(24, 16, 36, 0.21);
+}
+
+.pano-npc-strip, .pano-exits-bar, .pano-exit-list {
+  display: flex;
+  align-items: center;
+}
+
+.pano-npc-strip, .pano-exit-list {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.pano-npc-strip { border-bottom: 1px solid #d8bec6; }
+
+.pano-npc-pill, .pano-exit-chip, .pano-object-menu > summary, .pano-object-menu button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pano-npc-pill + .pano-npc-pill,
+.pano-exit-chip + .pano-exit-chip,
+.pano-exit-list:not(:empty) + .pano-exit-chip { border-left: 1px solid #d8bec6; }
+
+.pano-npc-pill:hover, .pano-exit-chip:hover, .pano-object-menu summary:hover,
+.pano-object-menu button:hover, .pano-object-menu[open] summary { background: #eed0dd; }
+
+.pano-object-menu {
+  position: relative;
+  border-left: 1px solid #d8bec6;
+}
+.pano-object-menu > summary { list-style: none; }
+.pano-object-menu > summary::-webkit-details-marker { display: none; }
+.pano-object-menu > div {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 0;
+  width: min(270px, 78vw);
+  max-height: min(44dvh, 300px);
+  overflow-y: auto;
+  display: grid;
+  border: 1px solid #897686;
+  background: #fff7ec;
+}
+.pano-object-menu button {
+  white-space: normal;
+  text-align: left;
+}
+.pano-object-menu button + button { border-top: 1px solid #d8bec6; }
+
+.pano-npc-avatar {
+  width: 27px;
+  height: 33px;
+  overflow: hidden;
+  background: #f2dbe4;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pano-npc-avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.pano-npc-met-badge { font-size: 11px; color: #744258; }
+
+.pano-pan-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 44px;
+  height: 52px;
+  border: 1px solid #e6c9d4;
+  background: #292638;
+  color: #fff7ec;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pano-pan-btn:hover { background: #603c58; }
+.pano-pan-btn.is-left { left: 10px; }
+.pano-pan-btn.is-right { right: calc(var(--rail-width, 72px) + 10px); }
+.pano-stage-root button:focus-visible, .pano-stage-root summary:focus-visible {
+  outline: 2px solid #9b375a;
+  outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+  .pano-canvas.is-panorama { width: max(210vw, 1300px); }
+}
+.shell-mobile-portrait .pano-pan-btn.is-right { right: 10px; }
+.shell-mobile-portrait .pano-bottom-dock {
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--mobile-dock-height, 64px) + env(safe-area-inset-bottom) + 8px);
+  max-width: calc(100% - 16px);
+}
+.shell-mobile-landscape .pano-bottom-dock { bottom: 8px; }
+
+.reduced-motion .pano-atmosphere { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pano-scroller { scroll-behavior: auto; }
+  .pano-atmosphere { transition: none; }
+}

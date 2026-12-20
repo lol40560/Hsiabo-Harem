@@ -47,6 +47,7 @@ const KNOWN_EVENT_LABELS_ZH: Record<string, string> = {
   'First morning': '清晨起床',
   'School arrival': '到校集合',
   'First evening': '晚間回房整理',
+  'Volume control': 'Pheona 的初遇',
   'Lunch break': '午休自由時間',
   'VEX practice': 'VEX 社團集訓',
   'VEX Weekly Lab Practice': 'VEX 每週社團集訓',
@@ -68,8 +69,18 @@ const KNOWN_EVENT_LABELS_ZH: Record<string, string> = {
   'Free Sunday / optional outings': '週日自由外出時間',
   'Monthly VEX Check-in': '每月 VEX 戰隊檢查',
   'Review upcoming deadlines': '近期作業截稿檢視',
-  'The Boys group outing offer': '男生群組假日出遊邀約'
+  'The Boys group outing offer': '男生群組假日出遊邀約',
+  'Literature feedback': '文學課堂回饋',
+  'QVB running gag': '午餐時的玩笑',
+  'Corridor handouts': '走廊上的講義',
+  'Handout in the corridor': '走廊上的講義',
+  'Classroom reaction tutorial': '課堂眼神察看練習',
+  'Black pen': '黑筆小插曲'
 };
+
+export function localizeSceneTitle(title: string): string {
+  return KNOWN_EVENT_LABELS_ZH[title] ?? title;
+}
 
 export function localizeMapName(mapId: string): string {
   return ENRICHED_MAPS[mapId]?.labelZh ?? mapId;
@@ -135,15 +146,35 @@ export function formatRemainingVirtualMinutes(deltaMinutes: number): string {
   return remH > 0 ? `${d} 天 ${remH} 小時後` : `${d} 天後`;
 }
 
+const RELATIONSHIP_STAGE_ZH: Record<string, string> = {
+  strangers: '初識',
+  acquaintances: '初識同學',
+  casual_friends: '點頭之交',
+  friends: '普通朋友',
+  close_friends: '熟識好友',
+  trusted_confidant: '知心好友',
+  mutual_interest: '心動曖昧',
+  dating: '交往中',
+  estranged: '疏遠中',
+  strained: '關係緊繃'
+};
+
+export function localizeRelationshipStage(stage: string): string {
+  return RELATIONSHIP_STAGE_ZH[stage] ?? stage;
+}
+
 export interface PlayerFacingNextEvent {
   id: string;
+  kind: ResolvedCalendarEvent['kind'];
   title: string;
   day: number;
+  absStartMinute: number;
   startTimeText: string;
   remainingText: string;
   remainingMinutes: number;
   isOngoing: boolean;
   isUrgent: boolean;
+  locationMapId: string | null;
   locationLabel: string | null;
 }
 
@@ -174,13 +205,16 @@ export function getPlayerFacingNextEvent(state: GameState): PlayerFacingNextEven
         const isOngoing = ev.absStartMinute < state.virtualMinute && ev.absEndMinute > state.virtualMinute;
         return {
           id: ev.id,
+          kind: ev.kind,
           title: localizeEventTitle(ev),
           day: ev.day,
+          absStartMinute: ev.absStartMinute,
           startTimeText: formatTimeHHMM(getMinuteOfDay(ev.startMinute)),
           remainingText: isOngoing ? '進行中' : formatRemainingVirtualMinutes(diff),
           remainingMinutes: diff,
           isOngoing,
           isUrgent: !isOngoing && diff <= 30,
+          locationMapId: ev.effectiveLocation ?? null,
           locationLabel: ev.effectiveLocation ? localizeMapName(ev.effectiveLocation) : null
         };
       }

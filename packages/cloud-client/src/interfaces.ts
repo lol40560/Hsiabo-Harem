@@ -107,7 +107,19 @@ export interface InviteProvider {
 
 export interface SaveRepository {
   listSlots(ownerUserId: string): Promise<SaveSlotRecord[]>;
-  saveSlot(ownerUserId: string, slotId: string, state: GameState): Promise<SaveSlotRecord>;
+  saveSlot(
+    ownerUserId: string,
+    slotId: string,
+    state: GameState,
+    options?: { expectedSlot: SaveSlotRecord | null }
+  ): Promise<SaveSlotRecord>;
+  saveEnding(
+    ownerUserId: string,
+    slotId: string,
+    state: GameState,
+    endingIds: string[],
+    ngPlusUnlocked: boolean
+  ): Promise<{ slot: SaveSlotRecord; meta: AccountMeta }>;
   loadSlot(ownerUserId: string, slotId: string): Promise<SaveSlotRecord | null>;
   renameSlot(ownerUserId: string, slotId: string, newName: string): Promise<void>;
   deleteSlot(ownerUserId: string, slotId: string): Promise<void>;

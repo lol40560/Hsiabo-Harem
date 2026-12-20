@@ -59,6 +59,7 @@ export class WorldScene extends Phaser.Scene {
   private currentDevDebugKey = '';
   private currentThemeKey = '';
   private currentCameraKey = '';
+  private currentWorldRenderTick = -1;
   private effectiveCameraMode: 'follow' | 'overview' = 'overview';
 
   private floorGraphics!: Phaser.GameObjects.Graphics;
@@ -500,6 +501,10 @@ export class WorldScene extends Phaser.Scene {
     store.openModal('interaction');
   }
 
+  public forceRecoverVisuals(): void {
+    this.syncFromStore(true);
+  }
+
   private syncFromStore(forceRebuild = false): void {
     const store = useGameStore.getState();
     const gs = store.gameState;
@@ -521,6 +526,8 @@ export class WorldScene extends Phaser.Scene {
     const devChanged = devDebugKey !== this.currentDevDebugKey;
     const themeChanged = themeKey !== this.currentThemeKey;
     const cameraChanged = cameraKey !== this.currentCameraKey;
+    const modalRecovered = store.worldRenderTick !== this.currentWorldRenderTick;
+    const missingSceneObjects = Boolean(this.currentMapId && this.sceneObjects.length === 0);
 
     if (mapChanged) {
       this.playerCell = [...gs.playerCell] as [number, number];
@@ -533,7 +540,7 @@ export class WorldScene extends Phaser.Scene {
     const showDebug = store.developerMode && store.showWorldDebug;
     this.playerLabel.setVisible(showDebug);
 
-    if (forceRebuild || mapChanged || assetChanged || memChanged || devChanged) {
+    if (forceRebuild || mapChanged || assetChanged || memChanged || devChanged || missingSceneObjects) {
       const t0 = performance.now();
       this.currentMapId = gs.currentMapId;
       this.currentAssetTick = store.assetTick;
@@ -541,6 +548,7 @@ export class WorldScene extends Phaser.Scene {
       this.currentDevDebugKey = devDebugKey;
       this.currentThemeKey = themeKey;
       this.currentCameraKey = cameraKey;
+      this.currentWorldRenderTick = store.worldRenderTick;
       this.activeSceneTextureKeys.clear();
       this.rebuildMapVisuals(activeMap, theme);
       this.syncNpcs(forceRebuild || assetChanged);
@@ -562,9 +570,11 @@ export class WorldScene extends Phaser.Scene {
         this.currentThemeKey = themeKey;
         this.applyWorldThemeLighting(activeMap, theme);
       }
-      if (cameraChanged) {
+      if (cameraChanged || modalRecovered) {
         this.currentCameraKey = cameraKey;
+        this.currentWorldRenderTick = store.worldRenderTick;
         this.applyCameraMode();
+        this.syncNpcs();
       }
     }
 
@@ -1097,12 +1107,33 @@ export class WorldScene extends Phaser.Scene {
     let next: NearbyTarget | null = null;
     let ringCell: [number, number] | null = null;
 
-    const nearNpc = getNpcSchedules(gs).find(
-      (n) =>
-        n.mapId === this.currentMapId &&
-        n.cell &&
-        Math.abs(n.cell[0] - pc) + Math.abs(n.cell[1] - pr) <= 2
-    );
+    const facingOffset: Record<Facing, [number, number]> = {
+      se: [1, 0],
+      nw: [-1, 0],
+      sw: [0, 1],
+      ne: [0, -1]
+    };
+    const [fc, fr] = facingOffset[this.playerFacing];
+    const npcsInRange = getNpcSchedules(gs)
+      .filter(
+        (n) =>
+          n.mapId === this.currentMapId &&
+          n.cell &&
+          Math.abs(n.cell[0] - pc) + Math.abs(n.cell[1] - pr) <= 2
+      )
+      .sort((a, b) => {
+        const da = Math.abs(a.cell![0] - pc) + Math.abs(a.cell![1] - pr);
+        const db = Math.abs(b.cell![0] - pc) + Math.abs(b.cell![1] - pr);
+        if (da !== db) return da - db;
+        const fa = a.cell![0] === pc + fc && a.cell![1] === pr + fr ? 0 : 1;
+        const fb = b.cell![0] === pc + fc && b.cell![1] === pr + fr ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        const ca = a.characterId.startsWith('bro_') ? 1 : 0;
+        const cb = b.characterId.startsWith('bro_') ? 1 : 0;
+        if (ca !== cb) return ca - cb;
+        return a.characterId.localeCompare(b.characterId);
+      });
+    const nearNpc = npcsInRange[0];
     if (nearNpc) {
       next = { kind: 'npc', id: nearNpc.characterId, label: `與 ${nearNpc.displayName} 對話` };
       ringCell = nearNpc.cell;

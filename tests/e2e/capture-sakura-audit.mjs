@@ -1,3 +1,4 @@
+import { travelFromMap } from './travel-from-map.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
@@ -169,7 +170,7 @@ async function run() {
     await page.screenshot({ path: path.join(OUT_DIR, `${modalId}_1280x720.png`) });
   }
 
-  await page.getByTestId('map-travel-classroom-quick').click();
+  await travelFromMap(page, 'campus', 'classroom');
   await advanceVnToEnd(page);
   await page.waitForTimeout(260);
   await page.screenshot({ path: path.join(OUT_DIR, 'classroom_1280x720.png') });

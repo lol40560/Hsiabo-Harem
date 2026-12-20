@@ -48,16 +48,23 @@ class SoundEngine {
   private unlocked = false;
   private pausedByVisibility = false;
   private activeBgmContext: string | null = null;
+  private playingBgmContext: string | null = null;
   private pendingBgmContext: string | null = null;
+  private bgmAudio: HTMLAudioElement | null = null;
+  private bgmFadeTimer: ReturnType<typeof setInterval> | null = null;
   private lastTransitionFadeMs: { fadeOutMs: number; fadeInMs: number } | null = null;
   private lastSfxId: string | null = null;
   private lastSaveTransitionAt: number | null = null;
 
-  public configure(muted: boolean, volume: number): void {
+  public configure(muted: boolean, volume: number, bgmVolume?: number): void {
     this.muted = muted;
     this.volume = Math.max(0, Math.min(1, volume));
     this.busVolumes.master = this.volume;
+    if (typeof bgmVolume === 'number' && !Number.isNaN(bgmVolume)) {
+      this.busVolumes.bgm = Math.max(0, Math.min(1, bgmVolume));
+    }
     this.syncGainNodes();
+    this.syncBgmElementVolume();
   }
 
   public setBusVolume(bus: AudioBusName, volume: number): void {
@@ -67,6 +74,7 @@ class SoundEngine {
       this.volume = clamped;
     }
     this.syncGainNodes();
+    this.syncBgmElementVolume();
   }
 
   public unlock(): boolean {
@@ -75,10 +83,10 @@ class SoundEngine {
     if (ctx && ctx.state === 'suspended') {
       ctx.resume().catch(() => {});
     }
-    if (this.pendingBgmContext) {
-      const queued = this.pendingBgmContext;
+    const target = this.pendingBgmContext ?? this.activeBgmContext ?? 'bgm/title_sakura';
+    if (target) {
       this.pendingBgmContext = null;
-      this.transitionBgm(queued);
+      this.transitionBgm(target);
     }
     return Boolean(ctx);
   }
@@ -96,6 +104,13 @@ class SoundEngine {
     if (this.ctx && this.ctx.state === 'running') {
       this.ctx.suspend().catch(() => {});
     }
+    if (this.bgmAudio && !this.bgmAudio.paused) {
+      try {
+        this.bgmAudio.pause();
+      } catch {
+        // Ignore
+      }
+    }
   }
 
   public resumeFromVisibility(): void {
@@ -105,6 +120,10 @@ class SoundEngine {
       this.ctx.resume().catch(() => {});
     }
     this.syncGainNodes();
+    this.syncBgmElementVolume();
+    if (this.unlocked && this.bgmAudio && this.bgmAudio.paused && this.getTargetBgmGain() > 0) {
+      this.bgmAudio.play().catch(() => {});
+    }
   }
 
   public resolveBgmContext(input: BgmContextInput): string {
@@ -146,6 +165,95 @@ class SoundEngine {
     return 'bgm/city_taipei';
   }
 
+  private getTargetBgmGain(): number {
+    if (this.muted || this.pausedByVisibility) return 0;
+    return Math.max(0, Math.min(1, this.busVolumes.master * this.busVolumes.bgm));
+  }
+
+  private syncBgmElementVolume(): void {
+    if (!this.bgmAudio) return;
+    const target = this.getTargetBgmGain();
+    this.bgmAudio.muted = this.muted;
+    this.bgmAudio.volume = target;
+    if (target <= 0) {
+      if (!this.bgmAudio.paused) {
+        try {
+          this.bgmAudio.pause();
+        } catch {
+          // Ignore
+        }
+      }
+    } else if (this.unlocked && !this.pausedByVisibility && this.bgmAudio.paused) {
+      this.bgmAudio.play().catch(() => {});
+    }
+  }
+
+  private startBgmElement(approvedPath: string, fadeInMs: number, fadeOutMs: number): void {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
+    if (this.bgmFadeTimer) {
+      clearInterval(this.bgmFadeTimer);
+      this.bgmFadeTimer = null;
+    }
+
+    const oldAudio = this.bgmAudio;
+    if (oldAudio) {
+      const startVol = oldAudio.volume;
+      const steps = Math.max(1, Math.round(Math.min(fadeOutMs, 600) / 40));
+      let step = 0;
+      const fadeOut = setInterval(() => {
+        step += 1;
+        oldAudio.volume = Math.max(0, startVol * (1 - step / steps));
+        if (step >= steps) {
+          clearInterval(fadeOut);
+          try {
+            oldAudio.pause();
+            oldAudio.src = '';
+          } catch {
+            // Ignore
+          }
+        }
+      }, 40);
+    }
+
+    const baseSrc = approvedPath.startsWith('./') || approvedPath.startsWith('/') ? approvedPath : `./${approvedPath}`;
+    const probe = new Audio();
+    const supportsOgg = Boolean(probe.canPlayType('audio/ogg; codecs="vorbis"'));
+    const preferredSrc = !supportsOgg && baseSrc.endsWith('.ogg') ? baseSrc.replace(/\.ogg$/, '.mp3') : baseSrc;
+    const audio = new Audio(preferredSrc);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.muted = this.muted;
+    audio.volume = 0;
+    audio.onerror = () => {
+      if (audio.src.endsWith('.ogg')) {
+        audio.src = baseSrc.replace(/\.ogg$/, '.mp3');
+        audio.play().catch(() => {});
+      }
+    };
+    this.bgmAudio = audio;
+
+    const targetGain = this.getTargetBgmGain();
+    if (targetGain > 0 && !this.pausedByVisibility) {
+      audio.play().catch(() => {});
+      const steps = Math.max(1, Math.round(Math.min(fadeInMs, 800) / 40));
+      let step = 0;
+      this.bgmFadeTimer = setInterval(() => {
+        if (this.bgmAudio !== audio) {
+          if (this.bgmFadeTimer) clearInterval(this.bgmFadeTimer);
+          this.bgmFadeTimer = null;
+          return;
+        }
+        step += 1;
+        const currentTarget = this.getTargetBgmGain();
+        audio.volume = Math.min(currentTarget, currentTarget * (step / steps));
+        if (step >= steps) {
+          if (this.bgmFadeTimer) clearInterval(this.bgmFadeTimer);
+          this.bgmFadeTimer = null;
+        }
+      }, 40);
+    }
+  }
+
   public transitionBgm(
     contextId: string,
     opts?: { fadeOutMs?: number; fadeInMs?: number }
@@ -168,11 +276,17 @@ class SoundEngine {
       return;
     }
 
-    if (this.activeBgmContext === contextId) return;
+    if (this.activeBgmContext === contextId && this.playingBgmContext === contextId) {
+      if (this.bgmAudio && this.bgmAudio.paused && this.getTargetBgmGain() > 0) {
+        this.bgmAudio.play().catch(() => {});
+      }
+      return;
+    }
+
     this.activeBgmContext = contextId;
-    // Only approved local files may be decoded/played. Currently all BGM entries have approvalStatus !== 'approved'.
     if (spec.approvalStatus === 'approved' && spec.approvedPath) {
-      // Reserved for post-v3.6B approved OGG/MP3 streaming
+      this.playingBgmContext = contextId;
+      this.startBgmElement(spec.approvedPath, fadeInMs, fadeOutMs);
     }
   }
 

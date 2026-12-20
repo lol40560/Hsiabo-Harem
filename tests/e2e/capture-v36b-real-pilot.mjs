@@ -1,3 +1,4 @@
+import { travelFromMap } from './travel-from-map.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -242,7 +243,7 @@ async function run() {
 
   const travelTo = async (mapId) => {
     await page.getByTestId('rail-btn-map').click();
-    await page.getByTestId(`map-travel-${mapId}-quick`).click();
+    await travelFromMap(page, mapId === 'bedroom' ? 'home' : 'campus', mapId);
     await advanceVnToEnd(page);
     await page.waitForTimeout(280);
   };

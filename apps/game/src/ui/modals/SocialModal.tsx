@@ -1,53 +1,25 @@
 import { useState } from 'react';
-import { CHARACTER_BY_ID, MEMORIES_BY_ID, SCENES_BY_ID, type CharacterId } from '@hsiabo/content';
-import { getAllRelationshipSummaries } from '@hsiabo/game-core';
-import {
-  BookHeart,
-  ChevronDown,
-  ChevronRight,
-  Gift,
-  Heart,
-  MessageSquare,
-  Shield,
-  Sparkles,
-  Trophy,
-  Users
-} from 'lucide-react';
+import { CHARACTER_BY_ID, CORE_ROMANCE_CANDIDATES, SCENES_BY_ID } from '@hsiabo/content';
+import { getDayIndex } from '@hsiabo/game-core';
+import { ChevronDown, ChevronRight, Heart, Lock, Shield, Trophy, Users } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
-import { AssetImage } from '../components/AssetImage';
 import { SakuraTabs } from '../components/sakura';
+import { ContactsProfileHub } from '../contacts/ContactsProfileHub';
+import { isFeatureUnlocked } from '../featureGates';
 
 const STAGE_LABEL_ZH: Record<string, string> = {
-  acquaintances: '點頭之交',
-  friends: '朋友',
-  close_friends: '摯友',
-  mutual_interest: '互有好感',
-  dating: '約會中',
-  relationship: '正式交往'
-};
-
-const CHAR_ACCENT: Record<string, string> = {
-  qvb: 'var(--char-qvb)',
-  big_c: 'var(--char-big_c)',
-  big_a: 'var(--char-big_a)',
-  gia: 'var(--char-gia)',
-  jj: 'var(--char-jj)',
-  big_j: 'var(--char-big_j)',
-  melody: 'var(--char-melody)'
-};
-
-const CHAR_FLAVOR_ROLE: Record<string, string> = {
-  qvb: '同班同學 · 簡短文字與微妙表情',
-  big_c: '同班同學 · 嘴硬笑鬧與日常反差',
-  big_a: '同班同學 · 「欸你」開場與細膩傾聽',
-  gia: '跨校交流 · 日常生活感（虛構同儕）',
-  jj: '跨校好友 · MUN 雙人代表搭檔',
-  big_j: '日本舊識 · 無厘頭問題與跨國通話',
-  melody: '日本舊識 · 星旅攻略與省錢共鳴'
+  acquaintances: '初識點頭之交',
+  familiar: '熟悉日常',
+  close_friends: '好友默契',
+  trusted: '深度信賴',
+  mutual_interest: '心意相通',
+  dating: '戀人關係',
+  strained: '關係緊張'
 };
 
 export function SocialModal() {
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
   const user = useGameStore((s) => s.user);
   const activeDeviceId = useGameStore((s) => s.activeDeviceId);
   const friends = useGameStore((s) => s.friends);
@@ -57,8 +29,6 @@ export function SocialModal() {
   const leaderboardScope = useGameStore((s) => s.leaderboardScope);
   const developerMode = useGameStore((s) => s.developerMode);
 
-  const talkToNpc = useGameStore((s) => s.talkToNpc);
-  const checkAndTriggerEnding = useGameStore((s) => s.checkAndTriggerEnding);
   const signInAsGuest = useGameStore((s) => s.signInAsGuest);
   const signInPreviewProfile = useGameStore((s) => s.signInPreviewProfile);
   const linkGuestSaves = useGameStore((s) => s.linkGuestSaves);
@@ -71,40 +41,28 @@ export function SocialModal() {
   const blockFriendUser = useGameStore((s) => s.blockFriendUser);
   const reportFriendUser = useGameStore((s) => s.reportFriendUser);
   const setLeaderboardFilter = useGameStore((s) => s.setLeaderboardFilter);
-  const openModal = useGameStore((s) => s.openModal);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
-  const [tab, setTab] = useState<'bonds' | 'platform'>('bonds');
-  const [selectedChar, setSelectedChar] = useState<CharacterId>('qvb');
-  const [showStatsDetails, setShowStatsDetails] = useState(false);
+  const [tab, setTab] = useState<'bonds' | 'endings' | 'platform'>('bonds');
   const [friendHandle, setFriendHandle] = useState('');
   const [feedScope, setFeedScope] = useState<'all' | 'friends'>('all');
   const [showSyncTools, setShowSyncTools] = useState(false);
 
   if (!gameState) return null;
-  const rels = getAllRelationshipSummaries(gameState);
-  const activeRel = rels.find((r) => r.characterId === selectedChar) ?? rels[0];
-  const activeAccent = CHAR_ACCENT[activeRel.characterId] ?? 'var(--brand-sakura)';
 
-  // Actual shared memories & recorded scenes from real state only (zero invented history)
-  const sharedMemories = gameState.inventory.ownedMemoryIds
-    .map((id) => MEMORIES_BY_ID[id])
-    .filter((m) => m && m.character === activeRel.characterId);
+  const currentDay = getDayIndex(gameState.virtualMinute);
+  const endingsUnlocked = isFeatureUnlocked('endings_progress', gameState, accountMeta, developerMode);
+  const japanUnlocked = isFeatureUnlocked('japan_trip', gameState, accountMeta, developerMode);
 
-  const completedCharScenes = Object.keys(gameState.completedScenes)
-    .map((sid) => SCENES_BY_ID[sid])
-    .filter((sc) => sc && sc.character === activeRel.characterId);
-
-  const renderStatBar = (label: string, val: number, color: string) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5 }}>
-        <span>{label}</span>
-        <strong className="num-tabular">{val}/100</strong>
-      </div>
-      <div style={{ height: 7, background: 'rgba(41, 38, 56, 0.14)', borderRadius: 999, overflow: 'hidden' }}>
-        <div style={{ width: `${Math.min(100, val)}%`, height: '100%', background: color, borderRadius: 999 }} />
-      </div>
-    </div>
-  );
+  const handleSelectTab = (nextTab: 'bonds' | 'endings' | 'platform') => {
+    if (nextTab === 'endings' && !endingsUnlocked) {
+      notifyLockedFeature('endings_progress');
+      return;
+    }
+    if (nextTab === 'endings') triggerFirstUseGuideIfNeeded('endings_progress');
+    setTab(nextTab);
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="social-modal">
@@ -112,9 +70,17 @@ export function SocialModal() {
         <SakuraTabs
           ariaLabel="社交檢視切換"
           activeId={tab}
-          onSelect={setTab}
+          onSelect={handleSelectTab}
           items={[
-            { id: 'bonds', label: '人物羈絆手札', icon: <Heart size={12} /> },
+            { id: 'bonds', label: '人物羈絆檔案', icon: <Heart size={12} /> },
+            {
+              id: 'endings',
+              label: endingsUnlocked
+                ? `路線與結局進度 (${accountMeta.unlockedEndings.length}/32)`
+                : '路線與結局進度（未解鎖）',
+              icon: endingsUnlocked ? <Trophy size={12} /> : <Lock size={12} />,
+              testId: 'social-tab-endings'
+            },
             {
               id: 'platform',
               label: '本地社群預覽',
@@ -123,175 +89,81 @@ export function SocialModal() {
             }
           ]}
         />
-
-        {tab === 'bonds' && (
-          <button type="button" className="btn btn-sky btn-sm" onClick={checkAndTriggerEnding}>
-            <Trophy size={13} /> 檢視達成結局條件
-          </button>
-        )}
       </div>
 
       {tab === 'bonds' ? (
-        <div className="bond-journal-layout">
-          {/* Left Character Bookmark Roster */}
-          <div className="bond-roster-col" role="listbox" aria-label="人物名單">
-            {rels.map((r) => {
-              const isSel = r.characterId === selectedChar;
-              const charAccent = CHAR_ACCENT[r.characterId] ?? 'var(--brand-sakura)';
+        <ContactsProfileHub variant="desktop" />
+      ) : tab === 'endings' ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="ending-status-readonly">
+          <div className="s3-profile-section" style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <strong className="s3-profile-section-title" style={{ fontSize: 15 }}>
+                <Trophy size={14} style={{ marginRight: 6 }} />
+                目前時間線進度總覽（唯讀檢視，不會觸發結局）
+              </strong>
+              <span className="s3-profile-chip">Day {currentDay} / 35</span>
+            </div>
+            <div style={{ fontSize: 13, lineHeight: 1.6 }}>
+              已解鎖結局：<strong>{accountMeta.unlockedEndings.length} / 32</strong>
+              {japanUnlocked && (
+                <>
+                  　·　日本行程：{gameState.inJapan ? '進行中' : gameState.japanPlanApproved ? '已核准待出發' : '尚未規劃'}
+                </>
+              )}　·　
+              學業平均：<strong>{Math.round(gameState.player.grades.average)}</strong> 分
+            </div>
+            <div style={{ fontSize: 12, opacity: 0.85 }}>
+              提示：主要路線結局會在學期終點自動推進；此頁面僅供追蹤各角色羈絆與已收集結局，不會中斷目前遊玩進度。
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+            {CORE_ROMANCE_CANDIDATES.map((charId) => {
+              const rel = gameState.relationships[charId];
+              const def = CHARACTER_BY_ID[charId];
+              const stageLabel = STAGE_LABEL_ZH[rel?.rawStage ?? 'acquaintances'] ?? rel?.rawStage ?? '初識';
+              const met = developerMode || (gameState.metCharacterIds ?? []).includes(charId);
               return (
-                <button
-                  key={r.characterId}
-                  type="button"
-                  role="option"
-                  aria-selected={isSel}
-                  onClick={() => setSelectedChar(r.characterId)}
-                  className={`bond-roster-btn ${isSel ? 'is-selected' : ''}`}
-                  style={{ '--bond-accent': charAccent } as React.CSSProperties}
+                <div
+                  key={charId}
+                  className={`s3-profile-section ${!met ? 'is-feature-locked' : ''}`}
+                  style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 6 }}
                 >
-                  <div className="bond-roster-left">
-                    <span className="bond-accent-bar" aria-hidden="true" />
-                    <AssetImage
-                      logicalKey={`characters/${r.characterId}/vn/neutral.png`}
-                      alt={CHARACTER_BY_ID[r.characterId].displayName}
-                      style={{ width: 30, height: 36, objectFit: 'contain' }}
-                    />
-                    <div style={{ textAlign: 'left' }}>
-                      <strong style={{ fontSize: 13 }}>{CHARACTER_BY_ID[r.characterId].displayName}</strong>
-                      <div style={{ fontSize: 10.5, opacity: 0.72 }}>
-                        {STAGE_LABEL_ZH[r.stage] ?? r.stage}
-                      </div>
-                    </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <strong>{met ? (def?.displayName ?? charId) : '???'}</strong>
+                    <span className="s3-profile-chip" style={{ fontSize: 11 }}>{met ? stageLabel : '尚未正式結識'}</span>
                   </div>
-                  <ChevronRight size={14} style={{ opacity: isSel ? 1 : 0.4 }} />
-                </button>
+                  <div style={{ fontSize: 12, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    {met ? (
+                      <>
+                        <span>熟悉 {rel?.familiarity ?? 0}</span>
+                        <span>信賴 {rel?.trust ?? 0}</span>
+                        <span>心動 {rel?.affection ?? 0}</span>
+                      </>
+                    ) : (
+                      <span style={{ opacity: 0.7 }}>推進劇情結識後解鎖詳情</span>
+                    )}
+                  </div>
+                </div>
               );
             })}
           </div>
 
-          {/* Right Character Bond Journal Spread */}
-          <div
-            className="bond-dossier-spread"
-            style={{ '--bond-accent': activeAccent } as React.CSSProperties}
-          >
-            <div className="bond-dossier-top">
-              <div className="bond-portrait-mount">
-                <AssetImage
-                  logicalKey={`characters/${activeRel.characterId}/vn/smile.png`}
-                  alt={CHARACTER_BY_ID[activeRel.characterId].displayName}
-                  style={{ height: 136, objectFit: 'contain' }}
-                />
+          <div className="s3-profile-section" style={{ padding: 14 }}>
+            <strong className="s3-profile-section-title" style={{ fontSize: 13.5 }}>已解鎖結局清單</strong>
+            {accountMeta.unlockedEndings.length === 0 ? (
+              <div style={{ fontSize: 12.5, marginTop: 6, opacity: 0.8 }}>
+                尚未解鎖任何結局。持續推進劇情、培養羈絆並迎接學期尾聲吧！
               </div>
-
-              <div className="bond-identity-col">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <h3 className="bond-char-name">
-                    {CHARACTER_BY_ID[activeRel.characterId].displayName}
-                  </h3>
-                  <span className="bond-stage-stamp">
-                    {STAGE_LABEL_ZH[activeRel.stage] ?? activeRel.stage}
+            ) : (
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+                {accountMeta.unlockedEndings.map((endId) => (
+                  <span key={endId} className="s3-profile-chip">
+                    ★ {SCENES_BY_ID[endId]?.title ?? endId}
                   </span>
-                </div>
-                <div className="bond-char-role">
-                  {CHAR_FLAVOR_ROLE[activeRel.characterId] ?? '同學與夥伴'}
-                </div>
-
-                <div className="bond-facts-row">
-                  <span className="bond-fact-pill">
-                    <BookHeart size={12} /> 已知互動紀錄：{completedCharScenes.length} 段
-                  </span>
-                  <span className="bond-fact-pill">
-                    <Sparkles size={12} /> 共同紀念品：{sharedMemories.length} 件
-                  </span>
-                  {activeRel.birthdayDisclosed && (
-                    <span className="bond-fact-pill">🎂 已交換生日</span>
-                  )}
-                </div>
-
-                {activeRel.outcome && (
-                  <div className="bond-outcome-stamp">
-                    已達成結局路線
-                  </div>
-                )}
+                ))}
               </div>
-            </div>
-
-            {/* Shared Memories Strip (real owned items only) */}
-            <div className="bond-memories-box">
-              <div className="bond-section-label">共同回憶收藏</div>
-              {sharedMemories.length === 0 ? (
-                <div className="bond-empty-note">
-                  尚未收藏與 {CHARACTER_BY_ID[activeRel.characterId].displayName} 相關的紀念物品。隨著關係進展或外出同行後，獲得的回憶會收錄於此。
-                </div>
-              ) : (
-                <div className="bond-memories-chips">
-                  {sharedMemories.map((m) => (
-                    <div key={m.id} className="bond-memory-chip" title={m.description}>
-                      <AssetImage
-                        logicalKey={`memory.${m.id}`}
-                        alt={m.name}
-                        style={{ width: 24, height: 24, objectFit: 'contain' }}
-                      />
-                      <span>{m.name}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Primary Actions */}
-            <div className="bond-actions-bar">
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={() => talkToNpc(activeRel.characterId, 'stage_chat')}
-              >
-                <MessageSquare size={13} /> 階段對話
-              </button>
-              <button
-                type="button"
-                className="btn btn-sky btn-sm"
-                onClick={() => talkToNpc(activeRel.characterId, 'route_next')}
-              >
-                推進專屬劇情
-              </button>
-              <button
-                type="button"
-                className="btn btn-ivory btn-sm"
-                onClick={() => openModal('phone', { phoneApp: 'contacts' })}
-              >
-                約定外出
-              </button>
-              {activeRel.pendingGiftStage && (
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => talkToNpc(activeRel.characterId, 'claim_gift')}
-                >
-                  <Gift size={13} /> 收下 {STAGE_LABEL_ZH[activeRel.pendingGiftStage]} 紀念品
-                </button>
-              )}
-            </div>
-
-            {/* Secondary Collapsible Relationship Statistics */}
-            <div className="bond-stats-accordion">
-              <button
-                type="button"
-                className="bond-stats-toggle"
-                data-testid="bond-stats-toggle"
-                onClick={() => setShowStatsDetails((v) => !v)}
-              >
-                <span>關係細部數值（CP {activeRel.cp}）</span>
-                {showStatsDetails ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-              </button>
-              {showStatsDetails && (
-                <div className="bond-stats-grid">
-                  {renderStatBar('熟悉度 Familiarity', activeRel.familiarity, '#9DBCD8')}
-                  {renderStatBar('信任度 Trust', activeRel.trust, '#89cfa3')}
-                  {renderStatBar('好感度 Affection', activeRel.affection, '#E5A9BD')}
-                  {renderStatBar('尷尬度 Awkwardness', activeRel.awkwardness, '#B5A3D1')}
-                </div>
-              )}
-            </div>
+            )}
           </div>
         </div>
       ) : (

@@ -38,11 +38,11 @@
     "story": 14
   },
   "nodes": {
-    "line": 6859,
+    "line": 6862,
     "end": 1000,
-    "choice": 162
+    "choice": 163
   },
-  "choiceOptions": 331,
+  "choiceOptions": 333,
   "assetKeys": [
     "backgrounds/vn/amusement_park_day.webp",
     "backgrounds/vn/arcade_day.webp",
@@ -210,6 +210,7 @@
     "big_a.outcome",
     "big_a.romance_interest_confirmed",
     "big_c.arcade_invited",
+    "big_c.cup_sleeve_obtained",
     "big_c.outcome",
     "big_c.romance_interest_confirmed",
     "big_j.meetup_requested",
@@ -225,6 +226,7 @@
     "jj.mun_accepted",
     "jj.mun_completed",
     "jj.mun_declined",
+    "jj.mun_draft_review",
     "jj.mun_pending",
     "jj.outcome",
     "jj.romance_interest_confirmed",
@@ -266,6 +268,8 @@
     "memory_eligible.qvb.leaf_card",
     "memory_eligible.qvb.menu_card",
     "memory_eligible.qvb.ticket",
+    "opening.vex_saturday_reply",
+    "qvb.asked_about_smile",
     "qvb.cafe_invited",
     "qvb.outcome",
     "qvb.romance_interest_confirmed",

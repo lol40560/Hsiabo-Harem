@@ -28,8 +28,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "你這次拿到的講義有完整嗎？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -46,8 +46,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "那就不用再去印。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
         "next": "n004"
       },
       {
@@ -55,8 +55,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我怎麼覺得好像以前印過。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -64,8 +64,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "可能之前有類似的講義吧。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -114,8 +114,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "這個位置有空，你要坐嗎？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -123,8 +123,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "喔，這邊好像很熟悉。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n003"
       },
       {
@@ -132,8 +132,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "你昨天不是也坐這附近？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -141,8 +141,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "可能吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -150,8 +150,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "先把自己的書拿出來。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
         "next": "n006"
       },
       {
@@ -200,8 +200,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "我回訊息可能只打一個表情。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -209,8 +209,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我知道，不一定有意思。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "confident",
+        "portrait": "characters/hsiabo/vn/confident.png",
         "next": "n003"
       },
       {
@@ -286,8 +286,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "你今天有看行事曆嗎？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -295,8 +295,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "有，先確認了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n003"
       },
       {
@@ -313,8 +313,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "這次應該不會排到同一天。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -322,8 +322,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "哪一次？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -372,8 +372,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "這張紙是空白的，你要用嗎？",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/qvb/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -381,8 +381,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n003"
       },
       {
@@ -390,8 +390,8 @@
         "type": "line",
         "speaker": "qvb",
         "text": "上面不用寫太多，先寫重點。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
         "next": "n004"
       },
       {
@@ -407,7 +407,7 @@
         "id": "n005",
         "type": "line",
         "speaker": "narrator",
-        "text": "他想起其他可能的開局，卻沒有把它當成她的回憶。",
+        "text": "我想起其他可能的開局，卻沒有把它當成她的回憶。",
         "expression": null,
         "portrait": null,
         "next": "n006"
@@ -457,7 +457,7 @@
         "id": "n001",
         "type": "line",
         "speaker": "narrator",
-        "text": "Big C：（她和旁邊同學笑了起來。）",
+        "text": "Christelle：（她和旁邊同學笑了起來。）",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -467,8 +467,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "這次我不猜在笑什麼。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -476,8 +476,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "蛤，我們在講海報。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/big_c/vn/surprised.png",
         "next": "n004"
       },
       {
@@ -494,8 +494,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "你今天怎麼突然那麼正常？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/big_c/vn/surprised.png",
         "next": "n006"
       },
       {
@@ -503,8 +503,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "叫！",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "end"
       },
       {
@@ -544,8 +544,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "你要再比一次嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_c/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -553,8 +553,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "不用，今天先這樣。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -571,8 +571,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我好像以前玩太多次。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -580,8 +580,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "你自己知道就好。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
         "next": "n006"
       },
       {
@@ -630,8 +630,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "你桌上那本書是什麼？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_c/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -639,8 +639,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "Physics。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -648,8 +648,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "你竟然直接承認喔？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/big_c/vn/surprised.png",
         "next": "n004"
       },
       {
@@ -665,7 +665,7 @@
         "id": "n005",
         "type": "line",
         "speaker": "narrator",
-        "text": "Big C：（她看向同學笑了一下。）",
+        "text": "Christelle：（她看向同學笑了一下。）",
         "expression": null,
         "portrait": null,
         "next": "n006"
@@ -716,8 +716,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "我還沒講話欸。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
         "next": "n002"
       },
       {
@@ -734,8 +734,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "你怎麼已經準備好回覆了？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_c/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -802,8 +802,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "今天那個笑話我不懂欸。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
         "next": "n002"
       },
       {
@@ -820,8 +820,8 @@
         "type": "line",
         "speaker": "big_c",
         "text": "你不打算假裝懂了？",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_c/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -888,8 +888,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "欸你，我有件事想說。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n002"
       },
       {
@@ -897,8 +897,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "妳想要我聽還是給建議？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -906,8 +906,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "欸，先聽好了。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n004"
       },
       {
@@ -924,8 +924,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "你今天好有效率喔。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n006"
       },
       {
@@ -974,8 +974,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "欸你，英文是不是又很多？",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_a/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -983,8 +983,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "對，我先分段做。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -992,8 +992,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "喔，這次沒有先抱怨半小時。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n004"
       },
       {
@@ -1001,8 +1001,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "Kill me 還是會啦。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -1060,8 +1060,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "欸你，你今天不需要幫我全部弄好。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1069,8 +1069,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我知道，妳自己決定。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n003"
       },
       {
@@ -1078,8 +1078,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "嗯，我只想問一個問題。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n004"
       },
       {
@@ -1146,8 +1146,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "欸你，這週末有安排嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_a/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -1155,8 +1155,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "留了一段自由時間。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -1173,8 +1173,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "之前好像太滿。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -1182,8 +1182,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "那就不用再加了。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n006"
       },
       {
@@ -1232,8 +1232,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "欸你，打鐘了。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1241,8 +1241,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "每次都這個聲音。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -1250,8 +1250,8 @@
         "type": "line",
         "speaker": "big_a",
         "text": "不然還要換音樂喔？",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_a/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -1318,8 +1318,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "我今天有帶傘！",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1327,8 +1327,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "有記得拿嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n003"
       },
       {
@@ -1336,8 +1336,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "有啊，為什麼突然問？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
         "next": "n004"
       },
       {
@@ -1345,8 +1345,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "就想到可能會忘。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -1354,8 +1354,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "哈哈，我今天真的有拿。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n006"
       },
       {
@@ -1404,8 +1404,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "我找到一間新的點心店。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1413,8 +1413,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "先查公休？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -1422,8 +1422,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "我還沒講完欸！哈哈。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n004"
       },
       {
@@ -1431,8 +1431,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "喔抱歉。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
         "next": "n005"
       },
       {
@@ -1440,8 +1440,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "我有查，今天有開。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n006"
       },
       {
@@ -1490,8 +1490,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "我今天只能聊一下。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1508,8 +1508,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "喔，你不用等我回覆。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n004"
       },
       {
@@ -1526,8 +1526,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "改天再講故事。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n006"
       },
       {
@@ -1576,8 +1576,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "我昨天看到一個很漂亮的杯子。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1585,8 +1585,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "妳有買嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -1594,8 +1594,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "沒有，拍照就好。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n004"
       },
       {
@@ -1612,8 +1612,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "你怎麼知道我要說這個？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -1662,8 +1662,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "我想找一天自己去走走。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1671,8 +1671,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n003"
       },
       {
@@ -1680,8 +1680,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "有時候自己走比較自由。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -1698,8 +1698,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "下次再分享看到的東西。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -1748,8 +1748,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸欸我找到一個地方！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1757,8 +1757,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "先看營業時間。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -1784,8 +1784,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "好，我先查！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n006"
       },
       {
@@ -1834,8 +1834,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸我們可以排五個地方！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1843,8 +1843,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "選兩個？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -1861,8 +1861,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "留點時間休息。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -1870,8 +1870,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "對！我這次不要跑！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n006"
       },
       {
@@ -1920,8 +1920,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸我想練一段 speech！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1929,8 +1929,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "好，先設計時器。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -1938,8 +1938,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "喔對！不然我會講太久！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n004"
       },
       {
@@ -1956,8 +1956,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "這次我要兩分鐘！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n006"
       },
       {
@@ -1965,8 +1965,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "加油。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "end"
       },
       {
@@ -2006,8 +2006,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸我今天有三件事要講！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n002"
       },
       {
@@ -2015,8 +2015,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我猜妳會忘一件。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -2042,8 +2042,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "等我想一下！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -2092,8 +2092,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸今天什麼都沒安排！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n002"
       },
       {
@@ -2119,8 +2119,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "不用一定要發生什麼。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n005"
       },
       {
@@ -2128,8 +2128,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "對欸！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n006"
       },
       {
@@ -2178,8 +2178,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "你覺得星期二是什麼顏色？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2196,8 +2196,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "你怎麼答那麼快？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -2205,8 +2205,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "不知道。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -2214,8 +2214,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "喔，我今天覺得是綠色。",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -2264,8 +2264,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "你今天第一件事要做什麼？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2282,8 +2282,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "第二個呢？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -2350,8 +2350,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "你先做哪個作業？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2368,8 +2368,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "那是什麼？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -2386,8 +2386,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "好，這樣不是很清楚？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -2436,8 +2436,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "如果有兩條一樣長的路，你會走哪條？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2445,8 +2445,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "以前沒走過的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -2454,8 +2454,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "為什麼？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -2522,8 +2522,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "你覺得同一件事可以有不同結尾嗎？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2540,8 +2540,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "那你今天想做什麼？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -2549,8 +2549,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "先把作業寫完。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -2566,7 +2566,7 @@
         "id": "n006",
         "type": "line",
         "speaker": "narrator",
-        "text": "過去的存檔只屬於玩家，不是 NPC 的記憶。",
+        "text": "有些似曾相識的瞬間，大概只是悄悄留在自己心底的記憶。",
         "expression": null,
         "portrait": null,
         "next": "end"
@@ -2608,8 +2608,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "jade count?",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2626,8 +2626,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "very sad",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n004"
       },
       {
@@ -2635,8 +2635,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "叫！",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n005"
       },
       {
@@ -2644,8 +2644,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "save it then",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n006"
       },
       {
@@ -2694,8 +2694,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "arcade next time?",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2703,8 +2703,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "先看規則。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n003"
       },
       {
@@ -2721,8 +2721,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我知道會按錯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -2730,8 +2730,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "you haven't played that machine yet",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n006"
       },
       {
@@ -2780,8 +2780,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "daily?",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2816,8 +2816,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "character development",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n006"
       },
       {
@@ -2866,8 +2866,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "send build",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n002"
       },
       {
@@ -2875,8 +2875,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我這次想試不一樣的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -2884,8 +2884,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "ok test one thing first",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n004"
       },
       {
@@ -2902,8 +2902,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "don't spend all night",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n006"
       },
       {
@@ -2952,8 +2952,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "你今天不打？",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -2961,8 +2961,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "對，想做別的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -2979,8 +2979,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "妳呢？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -2988,8 +2988,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "watching a movie",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n006"
       },
       {
@@ -3432,8 +3432,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "叫！",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "end"
       },
       {
@@ -3483,8 +3483,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我先看 calendar",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -3570,8 +3570,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "先不要吵，查原檔",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "annoyed",
+        "portrait": "characters/hsiabo/vn/annoyed.png",
         "next": "n003"
       },
       {

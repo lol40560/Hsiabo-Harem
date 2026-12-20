@@ -44,12 +44,30 @@ const MAP_BACKGROUND_FALLBACK: Record<string, { day: string; dusk?: string; nigh
   japan_riverside: { day: 'backgrounds/vn/japan_riverside_sunset.webp' }
 };
 
-function resolveMapBackgroundKey(mapId: string | undefined, minuteOfDay: number): string {
+export function resolveMapBackgroundKey(mapId: string | undefined, minuteOfDay: number): string {
   const entry = (mapId && MAP_BACKGROUND_FALLBACK[mapId]) || MAP_BACKGROUND_FALLBACK.bedroom;
   const hour = Math.floor(minuteOfDay / 60);
   if ((hour >= 19 || hour < 6) && entry.night) return entry.night;
   if (hour >= 16 && hour < 19 && entry.dusk) return entry.dusk;
   return entry.day;
+}
+
+export function formatLocalSaveTimestamp(iso?: string | null): string {
+  if (!iso) return '已儲存';
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return iso.slice(0, 16).replace('T', ' ');
+  try {
+    return new Intl.DateTimeFormat('zh-TW', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(dt);
+  } catch {
+    return iso.slice(0, 16).replace('T', ' ');
+  }
 }
 
 export function resolveSaveSlotVisual(rec: SaveSlotRecord): SaveSlotVisualMeta {
@@ -83,7 +101,7 @@ export function resolveSaveSlotVisual(rec: SaveSlotRecord): SaveSlotVisualMeta {
 
   const diffRaw = gs?.difficulty;
   const difficultyLabel = diffRaw === 'easy' ? 'Easy' : diffRaw === 'hard' ? 'Hard' : 'Normal';
-  const savedAtLabel = (rec.updatedAtIso || gs?.updatedAtIso || '').slice(0, 16).replace('T', ' ') || '已儲存';
+  const savedAtLabel = formatLocalSaveTimestamp(rec.updatedAtIso || gs?.updatedAtIso);
 
   return {
     bgKey,

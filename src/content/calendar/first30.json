@@ -421,6 +421,16 @@
           "onMiss": "none"
         },
         {
+          "id": "d03.christelle",
+          "title": "Corridor handouts",
+          "kind": "opportunity",
+          "startMinute": 735,
+          "durationMinutes": 5,
+          "sceneId": "common.03b",
+          "requires": [],
+          "onMiss": "none"
+        },
+        {
           "id": "d03.period5",
           "title": "english",
           "kind": "class",
@@ -523,6 +533,18 @@
           "onMiss": "none"
         },
         {
+          "id": "d04.qvb_notes",
+          "title": "Borrowed physics notes",
+          "kind": "opportunity",
+          "startMinute": 735,
+          "durationMinutes": 15,
+          "sceneId": "qvb.route.01",
+          "requires": [
+            "scene_completed:common.03"
+          ],
+          "onMiss": "none"
+        },
+        {
           "id": "d04.period5",
           "title": "physics",
           "kind": "class",
@@ -564,7 +586,7 @@
           "kind": "fixed",
           "startMinute": 975,
           "durationMinutes": 120,
-          "sceneId": null,
+          "sceneId": "common.07b",
           "requires": [],
           "onMiss": "vex_morale_minus_8",
           "location": "vex_lab"
@@ -684,6 +706,16 @@
           "workMinutes": 420,
           "dueDay": 8,
           "dueMinute": 480
+        },
+        {
+          "id": "d05.big_j_intro",
+          "title": "Message from Jeanelle",
+          "kind": "opportunity",
+          "startMinute": 1260,
+          "durationMinutes": 15,
+          "sceneId": "big_j.route.01",
+          "requires": [],
+          "onMiss": "none"
         }
       ]
     },
@@ -711,8 +743,8 @@
           "id": "d06.gia",
           "title": "Catch up with Gia",
           "kind": "opportunity",
-          "startMinute": 730,
-          "durationMinutes": 10,
+          "startMinute": 740,
+          "durationMinutes": 25,
           "sceneId": "gia.route.01",
           "requires": [
             "attended:d06.scrimmage"
@@ -723,8 +755,8 @@
           "id": "d06.jj",
           "title": "Catch up with JJ",
           "kind": "opportunity",
-          "startMinute": 745,
-          "durationMinutes": 10,
+          "startMinute": 800,
+          "durationMinutes": 20,
           "sceneId": "jj.route.01",
           "requires": [
             "attended:d06.scrimmage"
@@ -745,7 +777,7 @@
           "id": "d07.mun_invite",
           "title": "Double delegate invitation",
           "kind": "invitation",
-          "startMinute": 780,
+          "startMinute": 1290,
           "durationMinutes": 5,
           "sceneId": "jj.route.02",
           "requires": [
@@ -753,18 +785,6 @@
           ],
           "onMiss": "offer_expires_day_9",
           "offerExpiresDay": 9
-        },
-        {
-          "id": "d07.weekend",
-          "title": "Optional study session",
-          "kind": "opportunity",
-          "startMinute": 840,
-          "durationMinutes": 60,
-          "sceneId": "qvb.route.03",
-          "requires": [
-            "scene_completed:qvb.route.02"
-          ],
-          "onMiss": "none"
         }
       ]
     },
@@ -891,6 +911,18 @@
           ],
           "onMiss": "none",
           "optionalIfAlreadyAccepted": true
+        },
+        {
+          "id": "d08.qvb_smile",
+          "title": "Late night thank-you message",
+          "kind": "opportunity",
+          "startMinute": 1350,
+          "durationMinutes": 15,
+          "sceneId": "qvb.route.02",
+          "requires": [
+            "scene_completed:qvb.route.01"
+          ],
+          "onMiss": "none"
         }
       ]
     },
@@ -1363,6 +1395,18 @@
           "requires": [],
           "onMiss": "none",
           "location": "vex_lab"
+        },
+        {
+          "id": "d12.big_j_guide",
+          "title": "Jeanelle's guiding question",
+          "kind": "opportunity",
+          "startMinute": 1230,
+          "durationMinutes": 15,
+          "sceneId": "big_j.route.02",
+          "requires": [
+            "scene_completed:big_j.route.01"
+          ],
+          "onMiss": "none"
         }
       ]
     },
@@ -1405,6 +1449,18 @@
           "durationMinutes": 0,
           "sceneId": null,
           "requires": [],
+          "onMiss": "none"
+        },
+        {
+          "id": "d14.qvb_study",
+          "title": "Optional study session",
+          "kind": "opportunity",
+          "startMinute": 840,
+          "durationMinutes": 60,
+          "sceneId": "qvb.route.03",
+          "requires": [
+            "scene_completed:qvb.route.02"
+          ],
           "onMiss": "none"
         }
       ]
@@ -1880,6 +1936,18 @@
           "requires": [],
           "onMiss": "vex_morale_minus_8",
           "location": "vex_lab"
+        },
+        {
+          "id": "d18.big_j_call",
+          "title": "Cross-sea video call",
+          "kind": "opportunity",
+          "startMinute": 1230,
+          "durationMinutes": 20,
+          "sceneId": "big_j.route.03",
+          "requires": [
+            "scene_completed:big_j.route.02"
+          ],
+          "onMiss": "none"
         }
       ]
     },
@@ -2186,6 +2254,18 @@
             "scene_completed:jj.mun.06"
           ],
           "onMiss": "none"
+        },
+        {
+          "id": "d22.big_j_schools",
+          "title": "Two schools catch-up",
+          "kind": "opportunity",
+          "startMinute": 1230,
+          "durationMinutes": 15,
+          "sceneId": "big_j.route.04",
+          "requires": [
+            "scene_completed:big_j.route.03"
+          ],
+          "onMiss": "none"
         }
       ]
     },
@@ -2290,14 +2370,26 @@
           "quizMinutesIncluded": 0
         },
         {
-          "id": "d23.remote",
+          "id": "d26.big_j_call",
           "title": "Optional call planning",
           "kind": "opportunity",
-          "startMinute": 1200,
+          "startMinute": 1140,
           "durationMinutes": 5,
           "sceneId": "big_j.route.05",
           "requires": [
             "scene_completed:big_j.route.04"
+          ],
+          "onMiss": "none"
+        },
+        {
+          "id": "d23.japan_planning",
+          "title": "Holiday travel planning",
+          "kind": "opportunity",
+          "startMinute": 1200,
+          "durationMinutes": 20,
+          "sceneId": "common.13",
+          "requires": [
+            "flag:japan_planning_ready"
           ],
           "onMiss": "none"
         }
@@ -2641,18 +2733,6 @@
           "workMinutes": 420,
           "dueDay": 29,
           "dueMinute": 480
-        },
-        {
-          "id": "d26.trip",
-          "title": "Holiday travel planning",
-          "kind": "opportunity",
-          "startMinute": 1200,
-          "durationMinutes": 20,
-          "sceneId": "common.13",
-          "requires": [
-            "flag:japan_planning_ready"
-          ],
-          "onMiss": "none"
         }
       ]
     },

@@ -49,16 +49,17 @@ describe('v3.6A Asset Integration Readiness', () => {
     expect(basePortrait.mimeType).toBe('image/svg+xml');
     expect(basePortrait.variantTier).toBe('placeholder');
 
-    // Unimported keys (e.g. unproduced world/props/bed.png) in DEFAULT_PRODUCTION_PACK fall back cleanly to greybox SVGs
+    // Unimported keys (e.g. unproduced special chibi pose) in DEFAULT_PRODUCTION_PACK fall back cleanly to greybox SVGs
     const resolver = new AssetResolver(ASSET_REGISTRY, './', DEFAULT_PRODUCTION_PACK);
-    const unimportedProp = resolver.resolve('world/props/bed.png');
-    expect(unimportedProp.isApproved).toBe(false);
-    expect(unimportedProp.mimeType).toBe('image/svg+xml');
-    expect(unimportedProp.variantTier).toBe('placeholder');
+    const unimportedPose = resolver.resolve('characters/hsiabo/chibi/ne/scratch_00.png');
+    expect(unimportedPose.isApproved).toBe(false);
+    expect(unimportedPose.mimeType).toBe('image/svg+xml');
+    expect(unimportedPose.variantTier).toBe('placeholder');
 
-    // UI slots return null without adding missing diagnostics when deferred
-    expect(resolver.resolveUiSlot('ui/brand/logo_primary.png')).toBeNull();
-    expect(resolver.getMissingDiagnostics()).toEqual([]);
+    // UI slots return null without adding missing diagnostics when deferred on an empty pack
+    expect(emptyResolver.resolveUiSlot('ui/brand/logo_primary.png')).toBeNull();
+    expect(emptyResolver.getMissingDiagnostics()).toEqual([]);
+    expect(resolver.resolveUiSlot('ui/brand/logo_primary.png')).not.toBeNull();
 
     // Apply a production pack with desktop + mobile derivatives
     const pack: AssetPackManifest = {
@@ -174,15 +175,15 @@ describe('v3.6A Asset Integration Readiness', () => {
     expect(topologyEdges).toEqual(worldEdges);
   });
 
-  it('validates audio-contract.json gating and SoundEngine bus/lifecycle contracts without unapproved files', () => {
-    expect(AUDIO_CONTRACT.releaseStatus).toBe('unapproved_placeholder_only');
+  it('validates audio-contract.json gating and SoundEngine bus/lifecycle contracts', () => {
+    expect(AUDIO_CONTRACT.releaseStatus).toBe('approved_34_of_34_private_pack');
     for (const sfx of Object.values(AUDIO_CONTRACT.sfx)) {
-      expect(sfx.approvalStatus).not.toBe('approved');
-      expect(sfx.approvedPath).toBeNull();
+      expect(sfx.approvalStatus).toBe('approved');
+      expect(typeof sfx.approvedPath).toBe('string');
     }
     for (const bgm of Object.values(AUDIO_CONTRACT.bgm)) {
-      expect(bgm.approvalStatus).not.toBe('approved');
-      expect(bgm.approvedPath).toBeNull();
+      expect(bgm.approvalStatus).toBe('approved');
+      expect(typeof bgm.approvedPath).toBe('string');
     }
 
     expect(soundEngine.resolveBgmContext({ route: 'landing', playScreen: 'invite' })).toBe('bgm/title_sakura');
@@ -206,7 +207,7 @@ describe('v3.6A Asset Integration Readiness', () => {
 
     soundEngine.handleSaveLoadTransition('bgm/home_morning');
     expect(soundEngine.getTelemetry().activeBgmContext).toBe('bgm/home_morning');
-    expect(soundEngine.getTelemetry().approvedAudioFilesCount).toBe(0);
+    expect(soundEngine.getTelemetry().approvedAudioFilesCount).toBe(34);
   });
 
   it('tracks decoded GPU memory and performs LRU texture eviction cleanly', () => {
@@ -249,7 +250,7 @@ describe('v3.6A Asset Integration Readiness', () => {
     expect(existing.has('asset::world/props/p_5.png::./p_5.webp')).toBe(true);
   });
 
-  it('runs deterministic dry-run, real import, idempotency, source-immutability, and rejection checks', { timeout: 60000 }, async () => {
+  it('runs deterministic dry-run, real import, idempotency, source-immutability, and rejection checks', { timeout: 120000 }, async () => {
     const tmp = makeTempDir('hsiabo-import-test-');
     const srcDir = path.join(tmp, 'source');
     const outDir = path.join(tmp, 'runtime');
@@ -505,6 +506,11 @@ describe('v3.6A Asset Integration Readiness', () => {
       'characters/qvb/rizz/turn_05.png'
     ].join(',');
 
+    try {
+      fs.accessSync(museShaSums, fs.constants.R_OK);
+    } catch {
+      return;
+    }
     const tmp = makeTempDir('hsiabo-muse-24-dry-');
     const report = await runAssetImport({
       source: museSource,

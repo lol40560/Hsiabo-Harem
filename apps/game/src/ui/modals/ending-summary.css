@@ -1,0 +1,54 @@
+.ending-summary {
+  display: grid;
+  gap: 8px;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 12px 0;
+  color: #292638;
+}
+
+.sakura-app-root .modal-backdrop .modal-panel[data-testid="modal-panel-ending_summary"] {
+  width: min(560px, 100%);
+  background-color: #fff7ec;
+  color: #292638;
+}
+.sakura-app-root .modal-backdrop .modal-panel[data-testid="modal-panel-ending_summary"] :is(.modal-title-text, .modal-close-action) {
+  color: #74354f;
+}
+
+.ending-summary h2,
+.ending-summary p {
+  margin: 0;
+}
+
+.ending-summary h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4vw, 32px);
+}
+
+.ending-summary-actions {
+  display: grid;
+  margin-top: 12px;
+}
+
+.ending-summary-actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-top: 1px solid #dac8cd;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.ending-summary-actions button:hover:not(:disabled),
+.ending-summary-actions button:focus-visible {
+  background: #f2dbe4;
+}
+
+.ending-summary-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

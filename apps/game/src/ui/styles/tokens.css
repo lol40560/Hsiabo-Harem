@@ -125,6 +125,24 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  /* ======================== SAKURA III MATERIAL & TYPE SCALE ======================== */
+  --s3-type-hero: clamp(22px, 2.2vw, 30px);
+  --s3-type-title: clamp(16px, 1.35vw, 20px);
+  --s3-type-body: 14px;
+  --s3-type-caption: 12px;
+  --s3-type-micro: 11px;
+
+  --s3-phone-chassis: linear-gradient(155deg, #2b253d 0%, #1d192b 58%, #282138 100%);
+  --s3-phone-bezel-border: rgba(229, 169, 189, 0.45);
+  --s3-diary-paper-bg: #fff7ec;
+  --s3-diary-paper-warm: #f6ebd9;
+  --s3-diary-spine: #d9c3aa;
+  --s3-diary-rule: rgba(157, 188, 216, 0.24);
+  --s3-desktop-chrome: rgba(27, 24, 40, 0.88);
+  --s3-laptop-chrome: rgba(247, 243, 236, 0.92);
+  --s3-window-shadow: 0 22px 54px rgba(13, 10, 24, 0.48), 0 2px 8px rgba(13, 10, 24, 0.22);
 
   --touch-min: 44px;
   --rail-width: 82px;

@@ -1,19 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { SCENES_BY_ID } from '@hsiabo/content';
 import { useGameStore } from '../store/useGameStore';
-import { WorldCanvasHost } from '../world/WorldCanvasHost';
+import { CharacterIntroCard } from './components/CharacterIntroCard';
+import { FeatureUnlockGuide } from './components/FeatureUnlockGuide';
+import { SakuraConfirmDialog } from './components/sakura';
+import { isFeatureUnlocked, type FeatureId } from './featureGates';
 import { GameHud } from './GameHud';
 import { useViewportProfile } from './hooks/useViewportProfile';
 import { ModalHost } from './ModalHost';
+import { PanoramicStage } from './PanoramicStage';
 import { RightToolbar } from './RightToolbar';
 import { VNOverlay } from './vn/VNOverlay';
+import { DayOneTutorial } from './components/DayOneTutorial';
 
 export function GameShell() {
   const gameState = useGameStore((s) => s.gameState);
   const playScreen = useGameStore((s) => s.playScreen);
   const activeModal = useGameStore((s) => s.activeModal);
+  const confirmDialog = useGameStore((s) => s.confirmDialog);
+  const closeConfirmDialog = useGameStore((s) => s.closeConfirmDialog);
   const openModal = useGameStore((s) => s.openModal);
   const toggleModal = useGameStore((s) => s.toggleModal);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
+  const accountMeta = useGameStore((s) => s.accountMeta);
+  const developerMode = useGameStore((s) => s.developerMode);
   const collapsed = useGameStore((s) => s.rightRailCollapsed);
   const vnProtoMode = useGameStore((s) => s.vnProtoMode);
   const viewport = useViewportProfile();
@@ -23,25 +34,20 @@ export function GameShell() {
     vnProtoMode !== 'classic' && gameState?.activeScene && activeSceneObj?.mode !== 'phone'
   );
 
-  // Defer heavy Phaser mount during the opening fullscreen VN so the first frame paints immediately;
-  // once mounted, WorldCanvasHost never unmounts across modals or subsequent VN scenes.
-  const [worldReady, setWorldReady] = useState(() => !gameState?.activeScene);
-  useEffect(() => {
-    if (gameState && !gameState.activeScene && !worldReady) {
-      setWorldReady(true);
-    }
-  }, [gameState, worldReady]);
+
 
   // Global world-exploration hotkeys (M/P/J/I/C/B + Esc for System Menu)
   useEffect(() => {
-    if (playScreen !== 'world' || !gameState || gameState.activeScene || activeModal !== 'none') return;
+    if (playScreen !== 'world' || !gameState || gameState.activeScene || activeModal !== 'none' || confirmDialog) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (document.activeElement as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      const map: Record<string, 'map' | 'phone' | 'social' | 'items' | 'calendar' | 'wallet' | 'menu'> = {
+      const map: Record<string, 'map' | 'phone' | 'computer' | 'character_select' | 'social' | 'items' | 'calendar' | 'wallet' | 'menu'> = {
         KeyM: 'map',
         KeyP: 'phone',
+        KeyL: 'computer',
+        KeyT: 'character_select',
         KeyJ: 'social',
         KeyI: 'items',
         KeyC: 'calendar',
@@ -51,12 +57,25 @@ export function GameShell() {
       const target = map[e.code];
       if (target) {
         e.preventDefault();
+        const gateMap: Partial<Record<typeof target, FeatureId>> = {
+          computer: 'computer',
+          social: 'social',
+          items: 'items',
+          calendar: 'calendar',
+          wallet: 'wallet'
+        };
+        const gateId = gateMap[target];
+        if (gateId && !isFeatureUnlocked(gateId, gameState, accountMeta, developerMode)) {
+          notifyLockedFeature(gateId);
+          return;
+        }
         toggleModal(target);
+        if (gateId) triggerFirstUseGuideIfNeeded(gateId);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [playScreen, gameState, activeModal, toggleModal]);
+  }, [playScreen, gameState, accountMeta, developerMode, activeModal, confirmDialog, toggleModal, notifyLockedFeature, triggerFirstUseGuideIfNeeded]);
 
   const shellModeClass = viewport.isMobilePortrait
     ? 'shell-mobile-portrait'
@@ -77,10 +96,10 @@ export function GameShell() {
           : 'desktop'
       }
     >
-      {/* Persistent Phaser World Canvas: mounted once ready and never unmounted across modals or resizes */}
-      {worldReady && <WorldCanvasHost />}
+      {/* Galgame-First Panoramic Scrollable + Clickable Props Stage */}
+      {gameState && <PanoramicStage />}
 
-      {!gameState && (
+      {!gameState && activeModal === 'none' && (
         <div
           style={{
             position: 'absolute',
@@ -103,10 +122,30 @@ export function GameShell() {
         </div>
       )}
 
-      {!isImmersiveVnProto && <GameHud />}
-      {!isImmersiveVnProto && <RightToolbar />}
+      {Boolean(gameState) && !isImmersiveVnProto && <GameHud />}
+      {Boolean(gameState) && !isImmersiveVnProto && <RightToolbar />}
       <ModalHost />
-      <VNOverlay />
+      <div inert={Boolean(confirmDialog) || activeModal === 'menu'}>
+        <VNOverlay />
+      </div>
+      <CharacterIntroCard />
+      <FeatureUnlockGuide />
+      <DayOneTutorial />
+      {confirmDialog && (
+        <SakuraConfirmDialog
+          open
+          title={confirmDialog.title}
+          message={confirmDialog.message}
+          confirmLabel={confirmDialog.confirmLabel}
+          cancelLabel={confirmDialog.cancelLabel}
+          tone={confirmDialog.tone}
+          onCancel={closeConfirmDialog}
+          onConfirm={() => {
+            closeConfirmDialog();
+            confirmDialog.onConfirm();
+          }}
+        />
+      )}
     </div>
   );
 }

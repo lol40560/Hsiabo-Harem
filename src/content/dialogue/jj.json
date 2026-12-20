@@ -23,16 +23,16 @@
         "id": "n006",
         "type": "line",
         "speaker": "jj",
-        "text": "欸你看這個！！！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "LOOK AT THIS",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n005"
       },
       {
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "什麼東西？",
+        "text": "什麼",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n004"
@@ -41,27 +41,27 @@
         "id": "n004",
         "type": "line",
         "speaker": "jj",
-        "text": "我剛剛買的甜點，超大欸！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "我買的甜點超大欸！",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "妳吃得完喔？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "妳是要餵全家喔",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "jj",
-        "text": "HAHAHA 我試試看。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "HAHAHA 我先試試",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
         "next": "n001"
       },
       {
@@ -103,16 +103,16 @@
         "id": "n004",
         "type": "line",
         "speaker": "jj",
-        "text": "欸！我剛剛在找我朋友，結果她在另一邊。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "我剛剛找朋友 結果她在另一邊！",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "妳有找到她嗎？",
+        "text": "找到了嗎",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n002"
@@ -121,9 +121,9 @@
         "id": "n002",
         "type": "line",
         "speaker": "jj",
-        "text": "有啊！然後她又叫我去買水，笑死。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "有啊 她第一句叫我幫她買水 HAHAHA",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
         "next": "n001"
       },
       {
@@ -165,16 +165,16 @@
         "id": "n004",
         "type": "line",
         "speaker": "jj",
-        "text": "我剛剛在看一個 conference 的資料！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "欸我剛看一個 conference 的 topic 很有趣",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "什麼時候的？",
+        "text": "傳來看看",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n002"
@@ -183,9 +183,9 @@
         "id": "n002",
         "type": "line",
         "speaker": "jj",
-        "text": "還沒確定要不要去，我先看看 topic。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "好！我還沒決定要不要報",
+        "expression": "serious",
+        "portrait": "characters/jj/vn/serious.png",
         "next": "n001"
       },
       {

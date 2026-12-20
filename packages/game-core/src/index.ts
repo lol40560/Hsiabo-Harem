@@ -12,5 +12,7 @@ export * from './coverage';
 export * from './longSession';
 export * from './progression';
 export * from './autopilot';
+export * from './deviceAccess';
+export * from './phoneContext';
 export * from './activities';
 export * from './save';

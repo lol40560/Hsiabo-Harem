@@ -25,8 +25,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸你有看到我傳的時間嗎？",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
         "next": "n008"
       },
       {
@@ -34,8 +34,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "有，我剛剛看了一下。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n007"
       },
       {
@@ -43,8 +43,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "如果你那天有比賽就不要硬排，我們可以找別場。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/jj/vn/serious.png",
         "next": "n006"
       },
       {
@@ -84,6 +84,40 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "全都要！早上打 VEX 下午打 MUN，我是不需要肺活量的代表！",
+            "next": "hum_n006_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "jj.mun_accepted",
+                "value": true
+              },
+              {
+                "type": "set_flag",
+                "key": "jj.mun_pending",
+                "value": false
+              }
+            ]
+          },
+          {
+            "label": "為了搭檔，行程表你耳朵聾了嗎？給我空出那一天！",
+            "next": "hum_n006_2",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "jj.mun_accepted",
+                "value": true
+              },
+              {
+                "type": "set_flag",
+                "key": "jj.mun_pending",
+                "value": false
+              }
+            ]
           }
         ]
       },
@@ -92,8 +126,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "那天真的有事情，下次吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -101,8 +135,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "好啊，沒關係。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
       },
       {
@@ -110,8 +144,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "那天可以，我們一起報吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
@@ -119,9 +153,27 @@
         "type": "line",
         "speaker": "jj",
         "text": "YES！我先把準備資料整理給你。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
+      },
+      {
+        "id": "hum_n006_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "哈哈哈你先別立 Flag，到時候台上講到一半斷電我可扛不動你！那就確定搭檔囉。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "hum_n006_2",
+        "type": "line",
+        "speaker": "jj",
+        "text": "噗——幹嘛對著自己的行事曆生氣啦，好啦那我先把你的名字填進搭檔欄。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
@@ -161,8 +213,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "OKAY，所以我們要先看 topic。我想先分工，不然會一起卡住。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n009"
       },
       {
@@ -170,8 +222,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我們先把資料分類？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n008"
       },
       {
@@ -179,8 +231,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "好啊！我可以先整理背景，你找一下可能的方案？",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
         "next": "n007"
       },
       {
@@ -188,8 +240,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "可以。那我們最後一起對一下。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n006"
       },
       {
@@ -229,6 +281,40 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "先點兩杯珍奶壓驚，稿子會自己長出來的。",
+            "next": "hum_n006_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 15
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "label": "我們直接開外掛全寫完，創造全員準時睡覺的結局！",
+            "next": "hum_n006_2",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 15
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 8
+              }
+            ]
           }
         ]
       },
@@ -237,8 +323,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我們先各自找，晚點把重點合起來。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -246,8 +332,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "好啊，但記得標一下資料來源！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/jj/vn/serious.png",
         "next": "n001"
       },
       {
@@ -255,8 +341,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "先弄三個部分：問題、現有做法、提案。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -264,9 +350,27 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸可以！這樣比較不會寫到一半才發現漏掉。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
+      },
+      {
+        "id": "hum_n006_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "如果珍奶能自動生成立場文件，全校代表早就喝到糖尿病了啦！來，先列架構。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "hum_n006_2",
+        "type": "line",
+        "speaker": "jj",
+        "text": "這句我超喜歡！為了全員準時睡覺的世界線，衝吧搭檔！",
+        "expression": "excited",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
@@ -312,8 +416,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸你先念一次 opening speech 給我聽。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n010"
       },
       {
@@ -321,15 +425,15 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "Honorable Chair, distinguished delegates…",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n009"
       },
       {
         "id": "n009",
         "type": "line",
         "speaker": "narrator",
-        "text": "他低頭看稿，越念越快。",
+        "text": "你低頭看稿，越念越快。",
         "expression": null,
         "portrait": null,
         "next": "n008"
@@ -339,8 +443,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "等一下！你講慢一點，我剛剛沒聽到後面。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n007"
       },
       {
@@ -389,6 +493,23 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "用兩倍速唸完，用氣勢震懾全場所有國家代表！",
+            "next": "hum_n006_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 12
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 5
+              }
+            ]
           }
         ]
       },
@@ -397,8 +518,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我覺得這段太長了，先把重複的刪掉。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -406,8 +527,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "好！留時間講提案比較重要。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/jj/vn/serious.png",
         "next": "n001"
       },
       {
@@ -415,8 +536,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我把重點前面停一下，再念一次。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
@@ -424,9 +545,18 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸這次好多了！我也來試一下。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
+      },
+      {
+        "id": "hum_n006_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "主席會以為我們麥克風快轉壞掉啦！放慢一點、加個停頓氣場才更強。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
@@ -466,8 +596,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸！你有帶稿子嗎？",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n006"
       },
       {
@@ -475,8 +605,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "有，存在手機跟電腦裡。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -484,8 +614,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "GOOD！我還印了一份，怕等一下沒電。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n004"
       },
       {
@@ -493,8 +623,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "喔，滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n003"
       },
       {
@@ -511,8 +641,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "Okay okay，等等先看順序。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
       },
       {
@@ -547,7 +677,7 @@
         "id": "n011",
         "type": "line",
         "speaker": "chair",
-        "text": "The floor is now open for discussion on the fictional committee's school-library accessibility proposal.",
+        "text": "The floor is now open for discussion on the student committee's school-library accessibility proposal.",
         "expression": null,
         "portrait": null,
         "next": "n010"
@@ -566,8 +696,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸，我們可以把我們的方案跟他們的合起來嗎？",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
         "next": "n008"
       },
       {
@@ -575,8 +705,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "應該可以，先問一下他們想怎麼做。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n007"
       },
       {
@@ -616,6 +746,23 @@
             ],
             "conditions": [],
             "next": "n006"
+          },
+          {
+            "label": "小孩子才折衷，把所有人的提案通通塞進同一份決議！",
+            "next": "hum_n007_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 15
+              },
+              {
+                "type": "resource_delta",
+                "resource": "mun_readiness",
+                "value": 5
+              }
+            ]
           }
         ]
       },
@@ -624,8 +771,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "Let's identify what we already agree on before rewriting the draft.",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -633,8 +780,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "Yes, and then we can discuss the remaining points with the other delegates.",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
       },
       {
@@ -642,8 +789,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "Could you clarify which parts your delegation considers essential?",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -660,9 +807,18 @@
         "type": "line",
         "speaker": "jj",
         "text": "Then perhaps we could combine our draft sections. Let's compare them.",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
         "next": "n001"
+      },
+      {
+        "id": "hum_n007_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "那份決議案寫完會厚到可以防彈吧……不過先聽聽大家最在意什麼確實不錯。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n004"
       },
       {
         "id": "n001",
@@ -697,8 +853,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸，我們的草案差不多了，但這一條還沒講清楚誰負責。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n009"
       },
       {
@@ -706,8 +862,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "那補一個負責單位跟時間？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n008"
       },
       {
@@ -715,8 +871,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "好啊，然後我們再給其他人看一次。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n007"
       },
       {
@@ -730,6 +886,11 @@
                 "type": "resource_delta",
                 "resource": "mun_teamwork",
                 "value": 10
+              },
+              {
+                "type": "set_flag",
+                "key": "jj.mun_draft_review",
+                "value": "partners"
               }
             ],
             "conditions": [],
@@ -742,10 +903,32 @@
                 "type": "resource_delta",
                 "resource": "mun_teamwork",
                 "value": 10
+              },
+              {
+                "type": "set_flag",
+                "key": "jj.mun_draft_review",
+                "value": "delegates"
               }
             ],
             "conditions": [],
             "next": "n006"
+          },
+          {
+            "label": "先拍張合照留念，贏了當封面、輸了當黑歷史紀念。",
+            "next": "hum_n007_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "mun_teamwork",
+                "value": 10
+              },
+              {
+                "type": "set_flag",
+                "key": "jj.mun_draft_review",
+                "value": "partners"
+              }
+            ]
           }
         ]
       },
@@ -754,8 +937,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我們給他們看一下，有問題現在改。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n005"
       },
       {
@@ -772,8 +955,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "Okay, let's work it out.",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
       },
       {
@@ -781,8 +964,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "先看有沒有前後矛盾，再交。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -790,9 +973,18 @@
         "type": "line",
         "speaker": "jj",
         "text": "對！我們分開讀一次，然後一起確認。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/jj/vn/serious.png",
         "next": "n001"
+      },
+      {
+        "id": "hum_n007_1",
+        "type": "line",
+        "speaker": "jj",
+        "text": "還沒上台就先想好兩種用途會不會太周全！好啦拍完快來對最後一版草案。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
@@ -845,8 +1037,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "欸，終於結束了！我現在超餓。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
         "next": "n008"
       },
       {
@@ -854,8 +1046,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我也是，今天講好多話。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n007"
       },
       {
@@ -863,8 +1055,8 @@
         "type": "line",
         "speaker": "jj",
         "text": "你剛剛那段其實講得滿好的欸。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n006"
       },
       {
@@ -872,8 +1064,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "真的喔？我本來有點緊張。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
@@ -881,26 +1073,46 @@
         "type": "line",
         "speaker": "jj",
         "text": "真的啦！而且我們最後有把草案整理完。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
-        "next": "n004"
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
+        "next": "n004",
+        "textVariant": {
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "jj.mun_draft_review",
+              "value": "delegates"
+            }
+          ],
+          "text": "真的啦！還好你有找隔壁代表來看，他們那句追問剛好提醒我，口頭說的負責單位沒寫進草案。"
+        }
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
         "text": "對啊，還好有先分工。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "n003",
+        "textVariant": {
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "jj.mun_draft_review",
+              "value": "partners"
+            }
+          ],
+          "text": "對啊，幸好我們分開讀了一次，不然我沒發現第一條跟第三條寫了兩個不同的期限。"
+        }
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "jj",
         "text": "下次如果有適合的會議再一起！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n002"
       },
       {
@@ -970,7 +1182,7 @@
         "id": "n003",
         "type": "line",
         "speaker": "narrator",
-        "text": "他收起試卷，這次的成績已經確定。",
+        "text": "你收起試卷，這次的成績已經確定。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -1073,7 +1285,7 @@
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "遊戲觸發了一次虛構的測驗分數事件。",
+        "text": "發卷時你意外發現剛才臨時抱佛腳翻到的冷門題居然真的考出來了。",
         "expression": null,
         "portrait": null,
         "next": "n003"
@@ -1082,7 +1294,7 @@
         "id": "n003",
         "type": "line",
         "speaker": "system",
-        "text": "僅本次測驗的一題得分由測驗引擎處理，不提供實際作弊方法。",
+        "text": "這一題的臨場運氣替本次小考多救回了一點分數。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -1091,9 +1303,9 @@
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好，剩下的自己寫。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "好險有背到這題，剩下的還是得靠自己穩穩寫完。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n001"
       },
       {
@@ -1139,8 +1351,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "還不錯啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
@@ -1157,15 +1369,15 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我就看了一下而已。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "narrator",
-        "text": "他把考卷收進資料夾。",
+        "text": "你把考卷收進資料夾。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -1215,7 +1427,7 @@
         "id": "n003",
         "type": "line",
         "speaker": "narrator",
-        "text": "他存檔，重新看了一次截止時間。",
+        "text": "你存檔，重新看了一次截止時間。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -1266,15 +1478,15 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "Okay.",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "narrator",
-        "text": "他打開行事曆，發現還有兩項未完成的事情。",
+        "text": "你打開行事曆，發現還有兩項未完成的事情。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -1315,7 +1527,7 @@
         "id": "n005",
         "type": "line",
         "speaker": "mom",
-        "text": "我今天有給你一點零用錢，記得自己安排。",
+        "text": "我今天有多給你一點零用錢，記得自己規劃怎麼花。",
         "expression": null,
         "portrait": null,
         "next": "n004"
@@ -1324,16 +1536,16 @@
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔好，謝謝。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "喔太好了，謝謝媽！",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "narrator",
-        "text": "他打開遊戲內錢包。",
+        "text": "你點開手機記帳畫面，確認這筆意外入帳的餘額。",
         "expression": null,
         "portrait": null,
         "next": "n002"
@@ -1342,7 +1554,7 @@
         "id": "n002",
         "type": "line",
         "speaker": "system",
-        "text": "零用錢金額由經濟系統決定。",
+        "text": "零用錢已存入帳戶，接下來可以稍微寬裕一點安排放學行程。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -1380,8 +1592,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "wait 你真的買了喔",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/melody/vn/surprised.png",
         "next": "n007"
       },
       {
@@ -1398,8 +1610,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "HAHAHA 648???",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
         "next": "n005"
       },
       {
@@ -1407,8 +1619,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "🤔",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n004"
       },
       {
@@ -1475,8 +1687,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "對，我們先看是哪個地方出問題。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -1506,6 +1718,30 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "先請大家喝飲料，檢討的事交給明天的我們！",
+            "next": "hum_n006_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "vex_morale",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "label": "全體起立！今天誰敢偷滑手機，明天就負責扛機器人！",
+            "next": "hum_n006_2",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "resource_delta",
+                "resource": "vex_morale",
+                "value": 4
+              }
+            ]
           }
         ]
       },
@@ -1514,8 +1750,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我們先把影片跟分數整理起來，等一下看。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -1532,8 +1768,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "每個人先講一個，下次練習改掉。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n002"
       },
       {
@@ -1544,6 +1780,24 @@
         "expression": null,
         "portrait": null,
         "next": "n001"
+      },
+      {
+        "id": "hum_n006_1",
+        "type": "line",
+        "speaker": "bro_01",
+        "text": "隊長你這招收買人心太有效了，但我還是把失誤點抄在白板上了喔！",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
+      },
+      {
+        "id": "hum_n006_2",
+        "type": "line",
+        "speaker": "bro_02",
+        "text": "好，那我現在就把手機收起來。大家快點檢討完早點回家。",
+        "expression": "smug",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
@@ -1591,8 +1845,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "你們決定",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n004"
       },
       {
@@ -1609,8 +1863,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "好啊",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
@@ -1659,8 +1913,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我不知道",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n005"
       },
       {
@@ -1824,9 +2078,9 @@
         "id": "n013",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "可是我昨天已經改完另一個版本了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "可是我昨天熬夜才剛把另一個版本全部改完欸。",
+        "expression": "annoyed",
+        "portrait": "characters/hsiabo/vn/annoyed.png",
         "next": "n012"
       },
       {
@@ -1842,9 +2096,9 @@
         "id": "n011",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我有說啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我昨天下午在群組裡有貼過進度啊。",
+        "expression": "annoyed",
+        "portrait": "characters/hsiabo/vn/annoyed.png",
         "next": "n010"
       },
       {
@@ -1860,7 +2114,7 @@
         "id": "n009",
         "type": "line",
         "speaker": "narrator",
-        "text": "訊息越來越快。",
+        "text": "群組訊息跳得飛快，未讀數字一瞬間飆過二十則。",
         "expression": null,
         "portrait": null,
         "next": "x0_0"
@@ -1909,6 +2163,18 @@
             ],
             "conditions": [],
             "next": "n007"
+          },
+          {
+            "label": "全軍出擊！反正退群也是明天再被拉回來！",
+            "next": "hum_n008_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "war1_resolved",
+                "value": true
+              }
+            ]
           }
         ]
       },
@@ -1916,9 +2182,9 @@
         "id": "n007",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好，我們先確認現在要決定哪個版本。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "好，我先深呼吸。我們現在直接投票決定用哪一份當基準，改完就定案。",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n006"
       },
       {
@@ -1934,7 +2200,7 @@
         "id": "n005",
         "type": "line",
         "speaker": "narrator",
-        "text": "Hsiabo 離開了群組。",
+        "text": "你離開了群組。",
         "expression": null,
         "portrait": null,
         "next": "n004"
@@ -1952,9 +2218,9 @@
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我先不講了，晚點再說。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我現在腦袋有點亂，先下線冷靜一下，晚點再回來對版本。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n002"
       },
       {
@@ -1967,6 +2233,15 @@
         "next": "n001"
       },
       {
+        "id": "hum_n008_1",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你差點就把這句話送出去，最後還是深吸一口氣，決定先把問題條列清楚再說。",
+        "expression": null,
+        "portrait": null,
+        "next": "n007"
+      },
+      {
         "id": "n001",
         "type": "end",
         "end": true,
@@ -1976,7 +2251,7 @@
         "id": "x0_0",
         "type": "line",
         "speaker": "bro_04",
-        "text": "我剛剛才看到有兩份檔案。",
+        "text": "等等，我剛點開雲端資料夾，怎麼裡面躺著兩份檔名一模一樣的簡報？",
         "expression": null,
         "portrait": null,
         "next": "x0_1"
@@ -1985,7 +2260,7 @@
         "id": "x0_1",
         "type": "line",
         "speaker": "bro_06",
-        "text": "如果現在合併，哪一份要當基準？",
+        "text": "如果要合併的話，現在到底要拿誰這份當主檔？",
         "expression": null,
         "portrait": null,
         "next": "x0_2"
@@ -1994,16 +2269,16 @@
         "id": "x0_2",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我昨天那份已經弄完了啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我昨天那份連圖表都重做完了，直接用這版不是最快嗎？",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "x0_3"
       },
       {
         "id": "x0_3",
         "type": "line",
         "speaker": "bro_02",
-        "text": "可是你沒有跟大家確認。",
+        "text": "但你改整個大綱前沒在群組裡標大家確認，我前半段全白寫了啊。",
         "expression": null,
         "portrait": null,
         "next": "x0_4"
@@ -2012,7 +2287,7 @@
         "id": "x0_4",
         "type": "line",
         "speaker": "bro_05",
-        "text": "我以為我們要一起決定。",
+        "text": "對啊，我以為我們禮拜三講好要先定骨架再分工。",
         "expression": null,
         "portrait": null,
         "next": "x0_5"
@@ -2021,7 +2296,7 @@
         "id": "x0_5",
         "type": "line",
         "speaker": "bro_08",
-        "text": "先不要一直傳新檔案，我現在有三個版本。",
+        "text": "拜託先別再一直丟新檔上來了，我桌面上現在有三個「最終版_v2」。",
         "expression": null,
         "portrait": null,
         "next": "x0_6"
@@ -2030,7 +2305,7 @@
         "id": "x0_6",
         "type": "line",
         "speaker": "bro_07",
-        "text": "大家先停一下，到底有沒有同一份要求？",
+        "text": "各位先停火十秒，誰來把老師的評分表重新貼一次？",
         "expression": null,
         "portrait": null,
         "next": "x0_7"
@@ -2039,16 +2314,16 @@
         "id": "x0_7",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我覺得你們根本沒在聽我講。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "行，所以我熬夜改的這版你們連點開看都沒看就先否決就對了？",
+        "expression": "annoyed",
+        "portrait": "characters/hsiabo/vn/annoyed.png",
         "next": "x0_8"
       },
       {
         "id": "x0_8",
         "type": "line",
         "speaker": "bro_01",
-        "text": "不是，我們是要確認現在要做什麼。",
+        "text": "不是否決你啦，是我們現在連要照哪版收尾都還沒共識。",
         "expression": null,
         "portrait": null,
         "next": "x0_9"
@@ -2057,7 +2332,7 @@
         "id": "x0_9",
         "type": "line",
         "speaker": "narrator",
-        "text": "幾個人同時打字，Hsiabo 發現自己的意見沒有得到支持。",
+        "text": "螢幕上同時跳出好幾個「正在輸入…」，你盯著滿屏的紅字，胸口越堵越悶。",
         "expression": null,
         "portrait": null,
         "next": "x0_10"
@@ -2066,9 +2341,9 @@
         "id": "x0_10",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "就這樣吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "算了，隨便你們要怎麼合就怎麼合吧。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n008"
       }
     ]
@@ -2103,16 +2378,16 @@
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "欸，可以把我加回去嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "欸，上次是我太衝動了，方便把我加回群組嗎？",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "bro_01",
-        "text": "可以啊，你之前退群幹嘛。",
+        "text": "可以啊，早就在等你開口了，你之前幹嘛自己秒退群啦。",
         "expression": null,
         "portrait": null,
         "next": "n003"
@@ -2121,16 +2396,16 @@
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "沒事啦。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "就當時火氣上來手滑按太快，現在沒事了。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "narrator",
-        "text": "他重新加入群組。第一則訊息是有人在問明天有沒有考試。",
+        "text": "重新點進群組的瞬間，畫面立刻刷出一排熟悉又混亂的日常訊息。",
         "expression": null,
         "portrait": null,
         "next": "x0_0"
@@ -2156,7 +2431,7 @@
         "id": "x0_0",
         "type": "line",
         "speaker": "bro_07",
-        "text": "我先問一下大家，應該沒問題。",
+        "text": "我剛在裡面喊了一聲，大家說早就沒事了，直接拉你進來。",
         "expression": null,
         "portrait": null,
         "next": "x0_1"
@@ -2165,16 +2440,16 @@
         "id": "x0_1",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好，謝啦。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "謝啦，幫大忙了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "x0_2"
       },
       {
         "id": "x0_2",
         "type": "line",
         "speaker": "bro_01",
-        "text": "已經加回去了。",
+        "text": "已經邀請送出了，快點確認。",
         "expression": null,
         "portrait": null,
         "next": "x0_3"
@@ -2183,7 +2458,7 @@
         "id": "x0_3",
         "type": "line",
         "speaker": "bro_08",
-        "text": "welcome back。",
+        "text": "welcome back！少你一個群組裡都沒人幫忙吐槽英文老師。",
         "expression": null,
         "portrait": null,
         "next": "x0_4"
@@ -2192,7 +2467,7 @@
         "id": "x0_4",
         "type": "line",
         "speaker": "bro_04",
-        "text": "所以明天有沒有 quiz？",
+        "text": "順便問一下，明天第一節到底有沒有突擊小考啊？",
         "expression": null,
         "portrait": null,
         "next": "x0_5"
@@ -2201,16 +2476,16 @@
         "id": "x0_5",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "有吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "有喔，老師上週五下課前有提過會考第三章單字。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "x0_6"
       },
       {
         "id": "x0_6",
         "type": "line",
         "speaker": "bro_03",
-        "text": "考哪裡？",
+        "text": "救命，還好你回來了，差點完全忘記要背！",
         "expression": null,
         "portrait": null,
         "next": "x0_7"
@@ -2219,7 +2494,7 @@
         "id": "x0_7",
         "type": "line",
         "speaker": "narrator",
-        "text": "群組重新回到平常的話題。",
+        "text": "群組又恢復成以往吵鬧卻自在的節奏，彷彿那段冷戰早已翻篇。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2269,9 +2544,9 @@
         "id": "n012",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "可是那個時間我沒辦法。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "可是那個時段我剛好卡到別的安排，真的抽不開身。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n011"
       },
       {
@@ -2287,16 +2562,16 @@
         "id": "n010",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我以為還沒決定。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我以為上次只是先丟個草稿時間，還沒正式敲定。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n009"
       },
       {
         "id": "n009",
         "type": "line",
         "speaker": "narrator",
-        "text": "聊天再度變得混亂。",
+        "text": "原本平靜的群組再度炸開，訊息一條接一條往上頂。",
         "expression": null,
         "portrait": null,
         "next": "x0_0"
@@ -2345,6 +2620,18 @@
             ],
             "conditions": [],
             "next": "n007"
+          },
+          {
+            "label": "好了啦，誰再吵我就把昨天誰偷看答案的事截圖貼上來！",
+            "next": "hum_n008_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "war2_resolved",
+                "value": true
+              }
+            ]
           }
         ]
       },
@@ -2352,7 +2639,7 @@
         "id": "n007",
         "type": "line",
         "speaker": "narrator",
-        "text": "Hsiabo 離開了群組。",
+        "text": "你離開了群組。",
         "expression": null,
         "portrait": null,
         "next": "n006"
@@ -2361,7 +2648,7 @@
         "id": "n006",
         "type": "line",
         "speaker": "system",
-        "text": "仍可透過普通私訊和好，不會立即鎖死友情。",
+        "text": "雖然暫時退出了群組，但私下傳封訊息還是能把話說開。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2370,9 +2657,9 @@
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "晚點再講好了，我先去處理事情。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我先把這段對話放著，等我把行事曆核對完再回來跟你們敲時間。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n004"
       },
       {
@@ -2388,9 +2675,9 @@
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好，我剛剛沒確認清楚。現在還能改嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "抱歉，這次確實是我沒先回報清楚。我把明後天空檔貼上來，我們重喬一次行嗎？",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n002"
       },
       {
@@ -2403,6 +2690,15 @@
         "next": "n001"
       },
       {
+        "id": "hum_n008_1",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "群組瞬間安靜了整整十秒。趁這波冷卻，你趕緊把沒確認清楚的資訊補上說明。",
+        "expression": null,
+        "portrait": null,
+        "next": "n003"
+      },
+      {
         "id": "n001",
         "type": "end",
         "end": true,
@@ -2412,7 +2708,7 @@
         "id": "x0_0",
         "type": "line",
         "speaker": "bro_05",
-        "text": "我已經跟大家說那天有空了。",
+        "text": "我都特地把那天下午的補習調開了，現在改時間我會撞車欸。",
         "expression": null,
         "portrait": null,
         "next": "x0_1"
@@ -2421,7 +2717,7 @@
         "id": "x0_1",
         "type": "line",
         "speaker": "bro_06",
-        "text": "我們總不能到最後一刻又改。",
+        "text": "對啊，每次都在前一天才說不行，大家很難排。",
         "expression": null,
         "portrait": null,
         "next": "x0_2"
@@ -2430,16 +2726,16 @@
         "id": "x0_2",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "可是我那天真的有別的事情。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我不是故意拖到現在，是家裡跟社團剛剛才臨時把時間定死。",
+        "expression": "annoyed",
+        "portrait": "characters/hsiabo/vn/annoyed.png",
         "next": "x0_3"
       },
       {
         "id": "x0_3",
         "type": "line",
         "speaker": "bro_04",
-        "text": "你可以早一點講啊。",
+        "text": "就算不確定，你前兩天也可以先在群組裡講一聲有變數啊。",
         "expression": null,
         "portrait": null,
         "next": "x0_4"
@@ -2448,7 +2744,7 @@
         "id": "x0_4",
         "type": "line",
         "speaker": "bro_08",
-        "text": "我剛剛又去翻行事曆了。",
+        "text": "等一下，我剛重翻行事曆，我禮拜天早上其實也還擠得出來。",
         "expression": null,
         "portrait": null,
         "next": "x0_5"
@@ -2457,7 +2753,7 @@
         "id": "x0_5",
         "type": "line",
         "speaker": "bro_07",
-        "text": "先確認誰可以哪一天，不要再互相怪。",
+        "text": "好了別互相抓戰犯了，直接把每個人這週空的時段列出來比較快。",
         "expression": null,
         "portrait": null,
         "next": "x0_6"
@@ -2466,7 +2762,7 @@
         "id": "x0_6",
         "type": "line",
         "speaker": "bro_03",
-        "text": "現在問題是時間，不是誰比較忙。",
+        "text": "重點是把討論約成，不是在這邊比誰行程比較滿。",
         "expression": null,
         "portrait": null,
         "next": "x0_7"
@@ -2475,16 +2771,16 @@
         "id": "x0_7",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我知道啊，但你們一直講同一句。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我知道是我沒提早講，但你們四個人輪流重複同一句我也聽懂了啦。",
+        "expression": "annoyed",
+        "portrait": "characters/hsiabo/vn/annoyed.png",
         "next": "x0_8"
       },
       {
         "id": "x0_8",
         "type": "line",
         "speaker": "bro_01",
-        "text": "那你希望我們怎麼處理？",
+        "text": "那你直接說，你這週哪兩個時段確定可以？",
         "expression": null,
         "portrait": null,
         "next": "x0_9"
@@ -2493,7 +2789,7 @@
         "id": "x0_9",
         "type": "line",
         "speaker": "narrator",
-        "text": "訊息疊在螢幕上，Hsiabo 感覺又回到了第一次爭論。",
+        "text": "螢幕上的未讀訊息越疊越高，熟悉的窒息感瞬間湧上來，彷彿又回到上一次冷戰的起點。",
         "expression": null,
         "portrait": null,
         "next": "n008"
@@ -2535,8 +2831,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "蛤？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
         "next": "n004"
       },
       {
@@ -2609,8 +2905,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "看情況啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
@@ -2626,7 +2922,7 @@
         "id": "n002",
         "type": "line",
         "speaker": "narrator",
-        "text": "Hsiabo 醒來，第一件事是關掉鬧鐘。",
+        "text": "你醒來，第一件事是關掉鬧鐘。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2694,16 +2990,16 @@
         "id": "n009",
         "type": "line",
         "speaker": "qvb",
-        "text": "欸，之前跟你出去滿開心的。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "text": "欸我發現我其實還滿期待跟你出去的",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我也是。",
+        "text": "我也是啊",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n007"
@@ -2712,9 +3008,9 @@
         "id": "n007",
         "type": "line",
         "speaker": "qvb",
-        "text": "如果你也想的話，我想再多了解你一點，不只是同學那種。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "text": "那下次我們可以不要只當同學那樣約嗎？我有點喜歡你欸",
+        "expression": "smile",
+        "portrait": "characters/qvb/vn/smile.png",
         "next": "n006"
       },
       {
@@ -2767,16 +3063,16 @@
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我覺得我們當朋友就滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "欸我很喜歡跟妳當朋友 但目前沒有想交往",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人尊重這次談話的結果。",
+        "text": "她點點頭，把話題轉到下次見面的事。你們沒有因此斷了聯絡。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2785,18 +3081,18 @@
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "嗯，我也想。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我也喜歡妳啊",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "qvb",
-        "text": "好，那就慢慢來。",
-        "expression": "neutral",
-        "portrait": "characters/qvb/vn/neutral.png",
+        "text": "哈哈哈 好 那下次見面再聊",
+        "expression": "laugh",
+        "portrait": "characters/qvb/vn/laugh.png",
         "next": "n001"
       },
       {
@@ -2862,27 +3158,27 @@
         "id": "n009",
         "type": "line",
         "speaker": "big_c",
-        "text": "欸，這次我沒有在開玩笑。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "欸 之前那個問題 我想再問一次",
+        "expression": "smile",
+        "portrait": "characters/big_c/vn/smile.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "嗯？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "妳確定今天沒人躲在後面？",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n007"
       },
       {
         "id": "n007",
         "type": "line",
         "speaker": "big_c",
-        "text": "我覺得跟你相處滿有趣的，我想認真看看我們是不是可以不只當朋友。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "沒有啦！我認真欸 我最近是真的滿喜歡跟你出去的",
+        "expression": "serious",
+        "portrait": "characters/big_c/vn/serious.png",
         "next": "n006"
       },
       {
@@ -2935,16 +3231,16 @@
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我覺得我們當朋友就滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我覺得我們當朋友就很好啊",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人尊重這次談話的結果。",
+        "text": "她點點頭，沒再追問，順手把你擋住的講義抽回去。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -2953,18 +3249,18 @@
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔，好啊，我也想試試看。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我也是啊 只是妳每次都像在整我",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "big_c",
-        "text": "好，這次不用猜了。",
-        "expression": "neutral",
-        "portrait": "characters/big_c/vn/neutral.png",
+        "text": "好啦 那下次認真問你就不要裝傻",
+        "expression": "serious",
+        "portrait": "characters/big_c/vn/serious.png",
         "next": "n001"
       },
       {
@@ -3030,16 +3326,16 @@
         "id": "n009",
         "type": "line",
         "speaker": "big_a",
-        "text": "欸你，我最近滿期待跟你出去的。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "text": "欸你 我最近滿期待跟你出去的",
+        "expression": "smile",
+        "portrait": "characters/big_a/vn/smile.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "真的喔？",
+        "text": "我也是啊",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n007"
@@ -3048,9 +3344,9 @@
         "id": "n007",
         "type": "line",
         "speaker": "big_a",
-        "text": "嗯，如果你也有那個想法，我想再了解彼此一點。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "text": "哈哈哈 那我問一下 你是想跟我約會還是只想找個人陪你買喝的？",
+        "expression": "laugh",
+        "portrait": "characters/big_a/vn/laugh.png",
         "next": "n006"
       },
       {
@@ -3103,16 +3399,16 @@
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我覺得我們當朋友就滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我覺得當朋友就滿好的",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人尊重這次談話的結果。",
+        "text": "她笑著點頭，轉而問你下次想喝哪家。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3121,18 +3417,18 @@
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "有啊，我也滿期待的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "約會啊 不然我幹嘛一直找妳",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "big_a",
-        "text": "好，那我們慢慢來。",
-        "expression": "neutral",
-        "portrait": "characters/big_a/vn/neutral.png",
+        "text": "好欸 那下次你再約我",
+        "expression": "thoughtful",
+        "portrait": "characters/big_a/vn/thoughtful.png",
         "next": "n001"
       },
       {
@@ -3195,11 +3491,6 @@
         "type": "flag_equals",
         "key": "gia_fictional_peer_approved",
         "value": true
-      },
-      {
-        "type": "flag_equals",
-        "key": "gia_fictional_peer_approved",
-        "value": true
       }
     ],
     "activity": null,
@@ -3209,8 +3500,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "欸，我覺得我們後來聊的不只是比賽了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/gia/vn/serious.png",
         "next": "n008"
       },
       {
@@ -3227,8 +3518,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "如果你也有興趣，我想看看我們能不能再更熟一點。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n006"
       },
       {
@@ -3282,15 +3573,15 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我覺得我們當朋友就滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人尊重這次談話的結果。",
+        "text": "你們尊重這次談話的結果。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3300,8 +3591,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "嗯，可以啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
@@ -3309,8 +3600,8 @@
         "type": "line",
         "speaker": "gia",
         "text": "好，我們不用急著決定什麼。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "expression": "serious",
+        "portrait": "characters/gia/vn/serious.png",
         "next": "n001"
       },
       {
@@ -3376,27 +3667,27 @@
         "id": "n009",
         "type": "line",
         "speaker": "jj",
-        "text": "欸！我有個問題，但這次不是要約你參加活動。",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "欸我問你一個問題 你下次約我出去算 date 嗎",
+        "expression": "thoughtful",
+        "portrait": "characters/jj/vn/thoughtful.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "什麼？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "妳想算嗎？",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n007"
       },
       {
         "id": "n007",
         "type": "line",
         "speaker": "jj",
-        "text": "我覺得跟你在一起滿開心的，你有沒有想過我們可以不只是朋友？",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "YES 哈哈哈 我滿喜歡跟你出去的 不只是朋友那種",
+        "expression": "laugh",
+        "portrait": "characters/jj/vn/laugh.png",
         "next": "n006"
       },
       {
@@ -3449,16 +3740,16 @@
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我覺得我們當朋友就滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我覺得我們當朋友就很好玩啊",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人尊重這次談話的結果。",
+        "text": "你看見她點頭，話題慢慢轉回週末想去的地方。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3467,18 +3758,18 @@
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "有啊，我也有想過。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "想啊 我也滿喜歡妳的",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "jj",
-        "text": "OKAY，那我們先慢慢來！",
-        "expression": "neutral",
-        "portrait": "characters/jj/vn/neutral.png",
+        "text": "好欸 那下次換你約我！",
+        "expression": "smile",
+        "portrait": "characters/jj/vn/smile.png",
         "next": "n001"
       },
       {
@@ -3502,10 +3793,6 @@
     "once": true,
     "cooldownDays": 0,
     "conditions": [
-      {
-        "type": "scene_completed",
-        "sceneId": "big_j.route.07"
-      },
       {
         "type": "scene_completed",
         "sceneId": "big_j.route.07"
@@ -3545,8 +3832,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "欸，你覺得我們現在算是什麼關係？",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n008"
       },
       {
@@ -3554,8 +3841,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "怎麼突然問這個？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
         "next": "n007"
       },
       {
@@ -3563,8 +3850,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "因為我也在想，我想看看我們是不是能比朋友再多一點。",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/big_j/vn/smile.png",
         "next": "n006"
       },
       {
@@ -3618,15 +3905,15 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我覺得我們當朋友就滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人尊重這次談話的結果。",
+        "text": "你們尊重這次談話的結果。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3645,8 +3932,8 @@
         "type": "line",
         "speaker": "big_j",
         "text": "那我們先聊清楚遠距要怎麼安排。",
-        "expression": "neutral",
-        "portrait": "characters/big_j/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/big_j/vn/thoughtful.png",
         "next": "n001"
       },
       {
@@ -3670,10 +3957,6 @@
     "once": true,
     "cooldownDays": 0,
     "conditions": [
-      {
-        "type": "scene_completed",
-        "sceneId": "melody.route.07"
-      },
       {
         "type": "scene_completed",
         "sceneId": "melody.route.07"
@@ -3713,8 +3996,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "欸，serious question。",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n008"
       },
       {
@@ -3722,8 +4005,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "什麼？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n007"
       },
       {
@@ -3731,8 +4014,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "我覺得跟你不只聊 HSR 也滿開心的。你有想過我們可以不只當朋友嗎？",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n006"
       },
       {
@@ -3786,15 +4069,15 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "我覺得我們當朋友就滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人尊重這次談話的結果。",
+        "text": "你們尊重這次談話的結果。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -3804,8 +4087,8 @@
         "type": "line",
         "speaker": "hsiabo",
         "text": "有啊，我也有想過。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
@@ -3813,8 +4096,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "okay，那我們慢慢來。",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n001"
       },
       {

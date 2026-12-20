@@ -23,19 +23,30 @@ export function SakuraConfirmDialog({
   onCancel
 }: SakuraConfirmDialogProps) {
   const cancelBtnRef = useRef<HTMLButtonElement | null>(null);
+  const confirmBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    const previousFocus = document.activeElement;
     cancelBtnRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
         onCancel();
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const target = document.activeElement === cancelBtnRef.current ? confirmBtnRef.current : cancelBtnRef.current;
+        target?.focus();
       }
     };
     window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    };
   }, [open, onCancel]);
 
   if (!open) return null;
@@ -65,6 +76,7 @@ export function SakuraConfirmDialog({
             {cancelLabel}
           </SakuraButton>
           <SakuraButton
+            ref={confirmBtnRef}
             variant={tone === 'danger' ? 'danger' : 'primary'}
             size="sm"
             data-testid="sakura-confirm-accept"

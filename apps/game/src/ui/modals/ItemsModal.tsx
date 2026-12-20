@@ -11,12 +11,16 @@ import { Award, Backpack, BookOpen, Lock, Share2, Sparkles } from 'lucide-react'
 import { useGameStore } from '../../store/useGameStore';
 import { AssetImage } from '../components/AssetImage';
 import { SakuraTabs } from '../components/sakura';
+import { isFeatureUnlocked } from '../featureGates';
 import { localizeSkillName } from '../hudLocalization';
 
 export function ItemsModal() {
   const gameState = useGameStore((s) => s.gameState);
   const accountMeta = useGameStore((s) => s.accountMeta);
+  const developerMode = useGameStore((s) => s.developerMode);
   const shareAchievementToFeed = useGameStore((s) => s.shareAchievementToFeed);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
   const [tab, setTab] = useState<'inventory' | 'shelf' | 'stats' | 'achievements'>('inventory');
   const [charFilter, setCharFilter] = useState<string>('all');
@@ -26,6 +30,17 @@ export function ItemsModal() {
 
   const placedIds = new Set(Object.values(gameState.inventory.shelfPlacements));
   const ownedSet = new Set(gameState.inventory.ownedMemoryIds);
+  const metSet = new Set(gameState.metCharacterIds ?? ['melody']);
+  const shelfUnlocked = isFeatureUnlocked('memory_shelf', gameState, accountMeta, developerMode);
+
+  const handleSelectTab = (nextTab: 'inventory' | 'shelf' | 'stats' | 'achievements') => {
+    if (nextTab === 'shelf' && !shelfUnlocked) {
+      notifyLockedFeature('memory_shelf');
+      return;
+    }
+    if (nextTab === 'shelf') triggerFirstUseGuideIfNeeded('memory_shelf');
+    setTab(nextTab);
+  };
 
   const filteredCatalog = MEMORIES_CATALOG.filter((m) =>
     charFilter === 'all' ? true : m.character === charFilter
@@ -43,14 +58,18 @@ export function ItemsModal() {
       <SakuraTabs
         ariaLabel="記憶手札分頁"
         activeId={tab}
-        onSelect={setTab}
+        onSelect={handleSelectTab}
         items={[
           {
             id: 'inventory',
             label: `回憶圖鑑 (${gameState.inventory.ownedMemoryIds.length}/70)`,
             icon: <Backpack size={12} />
           },
-          { id: 'shelf', label: '臥室記憶架 (20格)', icon: <Sparkles size={12} /> },
+          {
+            id: 'shelf',
+            label: shelfUnlocked ? '臥室記憶架 (20格)' : '臥室記憶架（未解鎖）',
+            icon: shelfUnlocked ? <Sparkles size={12} /> : <Lock size={12} />
+          },
           { id: 'stats', label: '能力與 Hsiabopedia', icon: <BookOpen size={12} /> },
           {
             id: 'achievements',
@@ -70,16 +89,31 @@ export function ItemsModal() {
             >
               全部 ({gameState.inventory.ownedMemoryIds.length}/{MEMORIES_CATALOG.length})
             </button>
-            {CORE_ROMANCE_CANDIDATES.map((c) => (
-              <button
-                key={c}
-                type="button"
-                className={`btn btn-sm ${charFilter === c ? 'btn-primary' : ''}`}
-                onClick={() => setCharFilter(c)}
-              >
-                {CHARACTER_BY_ID[c].displayName}
-              </button>
-            ))}
+            {CORE_ROMANCE_CANDIDATES.map((c) => {
+              const met = developerMode || metSet.has(c);
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  className={`btn btn-sm ${charFilter === c ? 'btn-primary' : ''} ${!met ? 'is-feature-locked' : ''}`}
+                  onClick={() => {
+                    if (!met) {
+                      notifyLockedFeature('social', '在劇情中結識這位角色後，即可篩選其專屬回憶。');
+                      return;
+                    }
+                    setCharFilter(c);
+                  }}
+                >
+                  {met ? (
+                    CHARACTER_BY_ID[c].displayName
+                  ) : (
+                    <>
+                      <Lock size={11} style={{ marginRight: 3, verticalAlign: 'middle' }} /> ???
+                    </>
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           <div className="collection-journal-grid">

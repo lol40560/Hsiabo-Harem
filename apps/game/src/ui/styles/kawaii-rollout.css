@@ -1,0 +1,747 @@
+/* ======================== KAWAII ROLLOUT — SAKURA STATIONERY ACROSS ALL SURFACES ========================
+   Loaded AFTER kawaii-slice.css. Transforms Diary, Computer OS, Character Select,
+   Menu/Save-Load/Settings/Wallet/Items/Map, and Compact VN dialogue skin into unified
+   Sakura Stationery aesthetic (cream paper + blush/sky pastels + plum ink + washi & stickers;
+   night = cohesive dusk plum with the same stickers). */
+
+/* ---------- 0. Shared Gameplay Modal Frame Unification (Menu, Diary, Wallet, Items, Map, Academic) ---------- */
+.modal-panel[data-testid='modal-panel-calendar'],
+.modal-panel[data-testid='modal-panel-menu'],
+.modal-panel[data-testid='modal-panel-wallet'],
+.modal-panel[data-testid='modal-panel-items'],
+.modal-panel[data-testid='modal-panel-map'],
+.modal-panel[data-testid='modal-panel-annotation'],
+.modal-panel[data-testid='modal-panel-vocab'],
+.modal-panel[data-testid='modal-panel-interaction'],
+.modal-panel[data-testid='modal-panel-vex'] {
+  background: var(--k-paper);
+  background-image: var(--k-gingham);
+  border: 3px solid var(--k-line);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-pink), 0 6px 0 rgba(74, 58, 92, 0.36);
+  color: var(--k-ink);
+  --text-light: var(--k-ink);
+  --text-light-muted: var(--k-ink-soft);
+  --text-dark: var(--k-ink);
+  --text-dark-muted: var(--k-ink-soft);
+  --brand-ivory: var(--k-ink);
+}
+
+.modal-panel[data-testid='modal-panel-calendar'] .modal-header,
+.modal-panel[data-testid='modal-panel-menu'] .modal-header,
+.modal-panel[data-testid='modal-panel-wallet'] .modal-header,
+.modal-panel[data-testid='modal-panel-items'] .modal-header,
+.modal-panel[data-testid='modal-panel-map'] .modal-header,
+.modal-panel[data-testid='modal-panel-annotation'] .modal-header,
+.modal-panel[data-testid='modal-panel-vocab'] .modal-header,
+.modal-panel[data-testid='modal-panel-interaction'] .modal-header,
+.modal-panel[data-testid='modal-panel-vex'] .modal-header {
+  background: var(--k-blush-2);
+  border-bottom: 3px solid var(--k-line);
+  color: var(--k-ink);
+}
+
+.modal-panel[data-testid='modal-panel-calendar'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-menu'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-wallet'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-items'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-map'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-annotation'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-vocab'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-interaction'] .modal-title-text,
+.modal-panel[data-testid='modal-panel-vex'] .modal-title-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--k-berry-deep);
+}
+
+.modal-panel[data-testid='modal-panel-calendar'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-menu'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-wallet'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-items'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-map'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-annotation'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-vocab'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-interaction'] .modal-family-chip,
+.modal-panel[data-testid='modal-panel-vex'] .modal-family-chip {
+  background: var(--k-card);
+  color: var(--k-ink);
+  border: 2px solid var(--k-line);
+  font-family: var(--font-hand);
+}
+
+.modal-panel[data-testid='modal-panel-calendar'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-menu'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-wallet'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-items'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-map'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-annotation'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-vocab'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-interaction'] .modal-close-action,
+.modal-panel[data-testid='modal-panel-vex'] .modal-close-action {
+  background: var(--k-card);
+  color: var(--k-ink);
+  border: 2px solid var(--k-line);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.35);
+}
+
+/* Shared rounded kawaii buttons & tabs inside redesigned stationery modals */
+.modal-panel[data-testid='modal-panel-menu'] .btn,
+.modal-panel[data-testid='modal-panel-calendar'] .btn,
+.modal-panel[data-testid='modal-panel-wallet'] .btn,
+.modal-panel[data-testid='modal-panel-items'] .btn,
+.modal-panel[data-testid='modal-panel-map'] .btn,
+.modal-panel[data-testid='modal-panel-annotation'] .btn,
+.modal-panel[data-testid='modal-panel-vocab'] .btn,
+.modal-panel[data-testid='modal-panel-interaction'] .btn,
+.modal-panel[data-testid='modal-panel-vex'] .btn {
+  border: 2px solid var(--k-line);
+  border-radius: 999px;
+  background: var(--k-card);
+  color: var(--k-ink);
+  font-weight: 800;
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.32);
+  transition: transform 160ms var(--k-spring), background 140ms ease;
+}
+
+.modal-panel[data-testid='modal-panel-menu'] .btn:hover,
+.modal-panel[data-testid='modal-panel-calendar'] .btn:hover,
+.modal-panel[data-testid='modal-panel-wallet'] .btn:hover,
+.modal-panel[data-testid='modal-panel-items'] .btn:hover,
+.modal-panel[data-testid='modal-panel-map'] .btn:hover,
+.modal-panel[data-testid='modal-panel-annotation'] .btn:hover,
+.modal-panel[data-testid='modal-panel-vocab'] .btn:hover,
+.modal-panel[data-testid='modal-panel-interaction'] .btn:hover,
+.modal-panel[data-testid='modal-panel-vex'] .btn:hover {
+  transform: translateY(-1.5px) scale(1.03);
+}
+
+.modal-panel[data-testid='modal-panel-menu'] .btn-primary,
+.modal-panel[data-testid='modal-panel-calendar'] .btn-primary,
+.modal-panel[data-testid='modal-panel-wallet'] .btn-primary,
+.modal-panel[data-testid='modal-panel-items'] .btn-primary,
+.modal-panel[data-testid='modal-panel-map'] .btn-primary,
+.modal-panel[data-testid='modal-panel-annotation'] .btn-primary,
+.modal-panel[data-testid='modal-panel-vocab'] .btn-primary,
+.modal-panel[data-testid='modal-panel-interaction'] .btn-primary,
+.modal-panel[data-testid='modal-panel-vex'] .btn-primary {
+  background: var(--k-berry-btn);
+  color: #fff;
+}
+
+.modal-panel[data-testid='modal-panel-menu'] .btn-sky,
+.modal-panel[data-testid='modal-panel-calendar'] .btn-sky,
+.modal-panel[data-testid='modal-panel-wallet'] .btn-sky,
+.modal-panel[data-testid='modal-panel-items'] .btn-sky {
+  background: var(--k-sky);
+  color: var(--k-ink);
+}
+
+.modal-panel .sakura-tabs,
+.modal-panel .seg-tabs {
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.modal-panel .sakura-tab,
+.modal-panel .seg-tab {
+  color: var(--k-ink);
+  font-weight: 800;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.modal-panel .sakura-tab.is-active,
+.modal-panel .sakura-tab[aria-selected='true'],
+.modal-panel .seg-tab.active {
+  background: var(--k-berry-btn);
+  color: #fff;
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.35);
+}
+
+/* ---------- 1. Personal School Diary (CalendarView) ---------- */
+.s3-diary-root {
+  color: var(--k-ink);
+  font-family: var(--font-sans);
+}
+
+.s3-diary-topbar {
+  border-bottom: 2px dashed rgba(74, 58, 92, 0.25);
+}
+
+.s3-diary-date-pill {
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.24);
+  font-family: var(--font-hand);
+  color: var(--k-ink);
+}
+
+.s3-diary-phase-seal {
+  background: var(--k-butter);
+  border: 2px solid var(--k-line);
+  color: var(--k-ink);
+  font-family: var(--font-hand);
+  transform: rotate(-2deg);
+}
+
+.s3-diary-spread {
+  border: 2.5px solid var(--k-line);
+  border-radius: var(--k-radius-md);
+  background: var(--k-card);
+  box-shadow: 0 5px 0 rgba(74, 58, 92, 0.16);
+}
+
+.s3-diary-page-left {
+  background: var(--k-card);
+  border-right: 2px dashed rgba(74, 58, 92, 0.28);
+}
+
+.s3-diary-page-right {
+  background: var(--k-paper-2);
+}
+
+.s3-diary-event-row {
+  background: var(--k-paper);
+  border: 2px solid var(--k-line);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-ink);
+  transition: transform 160ms var(--k-spring), background 140ms ease;
+}
+
+.s3-diary-event-row:hover {
+  background: var(--k-blush);
+  transform: translateX(2px);
+}
+
+.s3-diary-event-row.is-selected {
+  background: var(--k-blush-2);
+  box-shadow: 0 3px 0 var(--k-berry-btn);
+}
+
+.s3-diary-detail-card {
+  position: relative;
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  border-radius: var(--k-radius-md);
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.18);
+  color: var(--k-ink);
+}
+
+.s3-diary-detail-card[data-testid='diary-selected-detail']::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  width: 62px;
+  height: 18px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.55) 0 5px, transparent 5px 10px),
+    rgba(244, 169, 194, 0.85);
+  transform: rotate(3deg);
+  box-shadow: 0 1px 3px rgba(74, 58, 92, 0.22);
+  pointer-events: none;
+}
+
+.s3-diary-stamp {
+  border-radius: 999px 14px 999px 14px;
+  border: 2px solid var(--k-line);
+  font-family: var(--font-hand);
+  transform: rotate(-3deg);
+}
+.s3-diary-stamp.is-done { background: var(--k-mint); color: var(--k-ink); }
+.s3-diary-stamp.is-missed { background: #ffd8dc; color: #781d2c; }
+.s3-diary-stamp.is-deadline { background: var(--k-butter); color: var(--k-ink); }
+
+.s3-diary-week-col,
+.s3-diary-month-cell {
+  background: var(--k-card);
+  border: 2px solid rgba(74, 58, 92, 0.35);
+  border-radius: 12px;
+  color: var(--k-ink);
+}
+
+.s3-diary-week-col.is-selected,
+.s3-diary-month-cell.is-selected {
+  border: 2.5px solid var(--k-berry-btn);
+  background: var(--k-blush);
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.22);
+}
+
+.s3-diary-month-cell.is-today {
+  background: var(--k-butter);
+}
+
+/* ---------- 2. Shared Fictional Computer OS (SakuraDesk OS & CampusBook OS) ---------- */
+.s3-computer-root {
+  border: 3px solid var(--k-line);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-pink), 0 8px 0 rgba(74, 58, 92, 0.42);
+  color: var(--k-ink);
+}
+
+.s3-computer-root[data-device-mode='home_desktop'] {
+  background:
+    var(--k-gingham),
+    radial-gradient(circle at 84% 18%, rgba(255, 240, 189, 0.85), transparent 40%),
+    radial-gradient(circle at 18% 82%, rgba(217, 236, 251, 0.85), transparent 48%),
+    linear-gradient(155deg, #fff6f9 0%, #ffe6ef 56%, #fff1df 100%);
+  --k-os-bar: var(--k-blush-2);
+  --k-os-accent: var(--k-berry-btn);
+}
+
+.s3-computer-root[data-device-mode='school_laptop'] {
+  background:
+    var(--k-gingham),
+    radial-gradient(circle at 80% 18%, rgba(255, 240, 189, 0.72), transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(232, 222, 250, 0.82), transparent 50%),
+    linear-gradient(155deg, #f0f8ff 0%, #dbeeff 56%, #fff7ec 100%);
+  --k-os-bar: var(--k-sky);
+  --k-os-accent: var(--k-sky-deep);
+}
+
+.sakura-app-root[data-color-mode='dark'] .s3-computer-root[data-device-mode='home_desktop'] {
+  background:
+    var(--k-gingham),
+    linear-gradient(155deg, #4b3963 0%, #5a3d66 56%, #3e3154 100%);
+  --k-os-bar: #5d416a;
+}
+
+.sakura-app-root[data-color-mode='dark'] .s3-computer-root[data-device-mode='school_laptop'] {
+  background:
+    var(--k-gingham),
+    linear-gradient(155deg, #32405e 0%, #3e4e73 56%, #2f3b58 100%);
+  --k-os-bar: #3d4e73;
+}
+
+.s3-os-topbar {
+  height: 44px;
+  background: var(--k-os-bar);
+  border-bottom: 3px solid var(--k-line);
+  color: var(--k-ink);
+  backdrop-filter: none;
+}
+
+.s3-os-badge {
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  color: var(--k-berry-deep);
+  font-family: var(--font-display);
+  font-weight: 900;
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.25);
+}
+
+.s3-os-school-notice {
+  background: var(--k-butter);
+  border: 2px dashed var(--k-line);
+  color: var(--k-ink);
+  font-weight: 700;
+}
+
+.s3-os-clock {
+  color: var(--k-ink);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.s3-os-power-close {
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  color: var(--k-ink);
+  font-weight: 800;
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.32);
+  transition: transform 160ms var(--k-spring);
+}
+.s3-os-power-close:hover {
+  background: var(--k-blush);
+  transform: translateY(-1px) scale(1.04);
+}
+
+.s3-os-launcher {
+  background: rgba(255, 248, 240, 0.82);
+  border-right: 2.5px dashed rgba(74, 58, 92, 0.35);
+}
+.sakura-app-root[data-color-mode='dark'] .s3-os-launcher {
+  background: rgba(58, 47, 82, 0.82);
+}
+
+.s3-os-app-btn {
+  color: var(--k-ink);
+  font-weight: 800;
+  border-radius: 16px;
+  transition: transform 160ms var(--k-spring), background 140ms ease;
+}
+.s3-os-app-btn:hover {
+  background: var(--k-blush);
+  transform: translateY(-2px) scale(1.05);
+}
+.s3-os-app-btn.active {
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  color: var(--k-berry-deep);
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.28);
+}
+
+.s3-os-app-icon {
+  background: var(--k-blush-2);
+  border: 2px solid var(--k-line);
+  color: var(--k-ink);
+  box-shadow: 0 2px 0 rgba(74, 58, 92, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+.s3-os-app-btn.active .s3-os-app-icon {
+  background: var(--k-berry-btn);
+  color: #fff;
+}
+.s3-os-app-badge {
+  background: var(--k-berry-btn);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--k-line);
+}
+
+.s3-os-desktop-watermark {
+  align-items: flex-start;
+  color: rgba(74, 58, 92, 0.38);
+  font-family: var(--font-hand);
+  letter-spacing: 0.08em;
+}
+.sakura-app-root[data-color-mode='dark'] .s3-os-desktop-watermark {
+  color: rgba(253, 234, 242, 0.35);
+}
+
+.k-os-mascot {
+  position: absolute;
+  right: 20px;
+  bottom: -2px;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+.k-os-mascot .k-mascot-img {
+  height: 58px;
+}
+.k-os-mascot .k-speech {
+  margin-bottom: 18px;
+  white-space: nowrap;
+}
+
+/* Pastel OS Windows */
+.s3-os-window {
+  background: var(--k-card);
+  color: var(--k-ink);
+  border: 2.5px solid var(--k-line);
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(74, 58, 92, 0.24), 0 4px 0 rgba(74, 58, 92, 0.3);
+  z-index: 5;
+}
+
+.s3-os-window.focused {
+  border-color: var(--k-line);
+  box-shadow: var(--k-shadow-pink), 0 5px 0 rgba(74, 58, 92, 0.36);
+}
+
+.s3-os-window-titlebar {
+  height: 40px;
+  background: var(--k-os-bar);
+  border-bottom: 2.5px solid var(--k-line);
+  color: var(--k-ink);
+}
+.s3-os-window-title {
+  color: var(--k-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.s3-os-win-ctrl {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid var(--k-line);
+  background: var(--k-butter);
+  color: var(--k-ink);
+}
+.s3-os-win-ctrl[data-testid*='-max-'] { background: var(--k-mint); }
+.s3-os-win-ctrl.close { background: var(--k-blush-2); }
+.s3-os-win-ctrl.close:hover { background: var(--k-berry-btn); border-color: var(--k-line); color: #fff; }
+
+.s3-os-window-content {
+  background: var(--k-paper);
+  color: var(--k-ink);
+  --text-light: var(--k-ink);
+  --text-light-muted: var(--k-ink-soft);
+  --text-dark: var(--k-ink);
+  --text-dark-muted: var(--k-ink-soft);
+  --brand-ivory: var(--k-ink);
+}
+
+.s3-os-card-pad {
+  color: var(--k-ink);
+}
+.s3-os-doc-card {
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  border-radius: var(--k-radius-md);
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.16);
+}
+.s3-os-doc-card h4,
+.s3-os-doc-card p { color: var(--k-ink); }
+.s3-os-doc-card .btn {
+  border: 2px solid var(--k-line);
+  border-radius: 999px;
+  font-weight: 800;
+}
+.s3-os-doc-card .btn-primary { background: var(--k-berry-btn); color: #fff; }
+.s3-os-doc-card .btn-secondary { background: var(--k-lav); color: var(--k-ink); }
+
+.s3-os-taskbar {
+  background: var(--k-os-bar);
+  border-top: 3px solid var(--k-line);
+  color: var(--k-ink);
+}
+.s3-os-taskbar span { color: var(--k-ink) !important; }
+.s3-os-task-chip {
+  background: var(--k-card);
+  border: 2px solid var(--k-line);
+  border-radius: 999px;
+  color: var(--k-ink);
+  font-weight: 800;
+}
+.s3-os-task-chip.active {
+  background: var(--k-berry-btn);
+  color: #fff;
+}
+.s3-os-task-chip.active span { color: #fff !important; }
+
+/* Unavailable Computer Fallback Card */
+.s3-os-unavailable {
+  background: var(--k-paper);
+  background-image: var(--k-gingham);
+  color: var(--k-ink);
+  border: 3px solid var(--k-line);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-pink);
+}
+.s3-os-unavailable p { color: var(--k-ink-soft); }
+.s3-os-unavailable .btn { border: 2px solid var(--k-line); border-radius: 999px; font-weight: 800; }
+.s3-os-unavailable .btn-primary { background: var(--k-berry-btn); color: #fff; }
+
+/* ---------- 3. Portrait Character Selection Overlay ---------- */
+.s3-char-select-root {
+  color: var(--k-ink);
+}
+.s3-char-select-scrim {
+  background:
+    radial-gradient(circle at 60% 35%, rgba(255, 224, 236, 0.35), transparent 58%),
+    linear-gradient(180deg, rgba(255, 240, 246, 0.25) 0%, rgba(255, 248, 240, 0.14) 55%, rgba(74, 58, 92, 0.55) 100%);
+}
+.sakura-app-root[data-color-mode='dark'] .s3-char-select-scrim {
+  background:
+    radial-gradient(circle at 60% 35%, rgba(181, 163, 209, 0.24), transparent 58%),
+    linear-gradient(180deg, rgba(41, 32, 61, 0.65) 0%, rgba(41, 32, 61, 0.32) 55%, rgba(26, 20, 40, 0.85) 100%);
+}
+
+.s3-char-select-loc,
+.s3-char-select-close {
+  background: var(--k-card);
+  border: 2.5px solid var(--k-line);
+  color: var(--k-ink);
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.28);
+  font-weight: 800;
+}
+.s3-char-select-close:hover { background: var(--k-blush-2); }
+
+.s3-char-card {
+  position: relative;
+  background: rgba(255, 248, 240, 0.96);
+  border: 3px solid var(--k-line);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-pink), 0 6px 0 rgba(74, 58, 92, 0.34);
+  color: var(--k-ink);
+  backdrop-filter: none;
+}
+.sakura-app-root[data-color-mode='dark'] .s3-char-card {
+  background: rgba(58, 47, 82, 0.95);
+}
+.sakura-app-root[data-color-mode='dark'] .s3-char-dock {
+  background: linear-gradient(180deg, transparent 0%, rgba(26, 20, 40, 0.78) 55%, rgba(26, 20, 40, 0.94) 100%);
+}
+/* Classic VN portraits flush behind box (no floating bottom gap) */
+.vn-portraits {
+  margin-bottom: -24px;
+}
+.s3-char-card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 28px;
+  width: 78px;
+  height: 20px;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,0.55) 0 5px, transparent 5px 10px), rgba(244, 169, 194, 0.88);
+  transform: rotate(-3deg);
+  box-shadow: 0 1px 3px rgba(74, 58, 92, 0.22);
+}
+
+.s3-char-title-row h2 {
+  color: var(--k-berry-deep);
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.s3-char-bond-pill {
+  background: var(--k-blush-2);
+  border: 2px solid var(--k-line);
+  color: var(--k-ink);
+  border-radius: 999px 16px 999px 16px;
+  font-family: var(--font-hand);
+}
+.k-char-hearts-row { display: flex; align-items: center; gap: 6px; }
+.s3-char-activity { color: var(--k-sky-deep); font-weight: 800; }
+.s3-char-bio { color: var(--k-ink); }
+
+.s3-char-actions .btn {
+  border: 2px solid var(--k-line);
+  border-radius: 999px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.35);
+}
+.s3-char-actions .btn-primary { background: var(--k-berry-btn); color: #fff; }
+.s3-char-actions .btn-secondary { background: var(--k-lav); color: var(--k-ink); }
+.s3-char-actions .btn-sky { background: var(--k-sky); color: var(--k-ink); }
+
+.s3-char-chip {
+  background: var(--k-card);
+  border: 2.5px solid var(--k-line);
+  color: var(--k-ink);
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.28);
+}
+.s3-char-chip.active {
+  background: var(--k-berry-btn);
+  border-color: var(--k-line);
+  color: #fff;
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* ---------- 4. Save / Load Polaroid Cards & Settings Storybook Cards ---------- */
+.save-gallery-card {
+  background: var(--k-card) !important;
+  border: 2.5px solid var(--k-line) !important;
+  border-radius: var(--k-radius-md) !important;
+  box-shadow: 0 4px 0 rgba(74, 58, 92, 0.2) !important;
+  color: var(--k-ink) !important;
+}
+.save-gallery-card.is-active {
+  border-color: var(--k-berry-btn) !important;
+  background: var(--k-blush) !important;
+}
+.save-card-body,
+.save-card-title-row,
+.save-card-title-row strong {
+  color: var(--k-ink) !important;
+}
+.save-thumb-empty {
+  background: var(--k-paper-2) !important;
+  color: var(--k-ink-soft) !important;
+  border-bottom: 2px dashed rgba(74, 58, 92, 0.25);
+}
+.save-slot-pill,
+.save-day-pill {
+  background: var(--k-butter) !important;
+  color: var(--k-ink) !important;
+  border: 1.5px solid var(--k-line);
+  font-family: var(--font-hand);
+}
+
+.modal-panel[data-testid='modal-panel-menu'] .surface-glass,
+.modal-panel[data-testid='modal-panel-wallet'] .wallet-passbook,
+.modal-panel[data-testid='modal-panel-wallet'] .wallet-cash-card,
+.modal-panel[data-testid='modal-panel-wallet'] .wallet-sim-card {
+  background: var(--k-card) !important;
+  border: 2px solid var(--k-line) !important;
+  border-radius: var(--k-radius-md) !important;
+  box-shadow: 0 3px 0 rgba(74, 58, 92, 0.16) !important;
+  color: var(--k-ink) !important;
+}
+.modal-panel[data-testid='modal-panel-menu'] .input,
+.modal-panel[data-testid='modal-panel-menu'] select {
+  background: var(--k-paper) !important;
+  color: var(--k-ink) !important;
+  border: 2px solid var(--k-line) !important;
+  border-radius: 12px !important;
+}
+.modal-panel[data-testid='modal-panel-menu'] [data-testid='settings-voice-unavailable'] {
+  background: var(--k-lav) !important;
+  border: 2px dashed var(--k-line) !important;
+  color: var(--k-ink) !important;
+}
+.modal-panel[data-testid='modal-panel-menu'] .badge {
+  background: var(--k-butter);
+  color: var(--k-ink);
+  border: 1.5px solid var(--k-line);
+}
+.modal-panel[data-testid='modal-panel-menu'] .surface-glass > strong:first-child {
+  color: var(--k-berry-deep) !important;
+  font-family: var(--font-display);
+}
+
+/* ---------- 5. Compact VN Dialogue Box & Rail (Managed directly in sakura-ii-vn.css) ---------- */
+
+@media (max-width: 899px) {
+  .k-os-mascot {
+    display: none;
+  }
+}
+
+/* ---------- 6. Night-Mode & Day-Mode Contrast Safety Net (Zero Unreadable Text) ---------- */
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-paper,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-notebook,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .mg-book-left,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .mg-book-right,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .card,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-diary-detail-card,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-diary-event-row,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-profile-bond-desc,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .annotation-passage {
+  background: #241f36 !important;
+  color: #f6f1fa !important;
+  border-color: rgba(246, 214, 228, 0.28) !important;
+}
+
+.sakura-app-root[data-color-mode='dark'] .modal-panel .badge-warn,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .planner-reminders-strip {
+  background: #3d2e12 !important;
+  color: #ffe3a3 !important;
+  border-color: #d49b38 !important;
+}
+
+.sakura-app-root[data-color-mode='dark'] .modal-panel .planner-reminders-title {
+  color: #ffd98a !important;
+}
+
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-paper *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .surface-notebook *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .mg-book-left *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .s3-diary-detail-card *,
+.sakura-app-root[data-color-mode='dark'] .modal-panel .annotation-passage * {
+  color: inherit;
+}
+
+.sakura-app-root[data-color-mode='dark'] .s3-phone-app-label {
+  -webkit-text-stroke: 3px rgba(41, 32, 61, 0.92);
+}
+
+.sakura-app-root[data-color-mode='dark'] .s3-computer-root .s3-os-school-notice {
+  background: var(--k-butter);
+  color: var(--k-ink);
+}
+
+/* Prevent white-on-pink low contrast in heroine status / sakura badges */
+.badge-sakura {
+  color: #3a1f2d !important;
+  font-weight: 700;
+}

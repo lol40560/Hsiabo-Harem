@@ -1,0 +1,530 @@
+/* Sakura III Phase A — Shared Fictional Computer OS (SakuraDesk OS & CampusBook OS) */
+
+.modal-panel.s3-computer-modal-host,
+.modal-panel.s3-stage-modal-host {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.modal-panel.s3-stage-modal-host {
+  width: 100vw !important;
+  height: 100dvh !important;
+}
+
+.s3-computer-root {
+  width: min(1240px, 95vw);
+  height: min(820px, 90vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(41, 38, 56, 0.24);
+  box-shadow: 0 28px 64px rgba(18, 16, 28, 0.45);
+  background: var(--s3-os-wallpaper, linear-gradient(135deg, #252236 0%, #342b44 55%, #463245 100%));
+  color: var(--s3-ink);
+  position: relative;
+  user-select: none;
+}
+
+.s3-computer-root[data-device-mode='home_desktop'] {
+  --s3-os-wallpaper:
+    radial-gradient(circle at 82% 20%, rgba(229, 169, 189, 0.28), transparent 46%),
+    radial-gradient(circle at 18% 85%, rgba(157, 188, 216, 0.2), transparent 50%),
+    linear-gradient(145deg, #221f33 0%, #312a44 55%, #3d2e42 100%);
+  --s3-os-chrome: rgba(25, 22, 36, 0.84);
+  --s3-os-accent: #e5a9bd;
+}
+
+.s3-computer-root[data-device-mode='school_laptop'] {
+  --s3-os-wallpaper:
+    radial-gradient(circle at 78% 18%, rgba(157, 188, 216, 0.28), transparent 48%),
+    radial-gradient(circle at 14% 82%, rgba(232, 198, 91, 0.14), transparent 52%),
+    linear-gradient(145deg, #1d2638 0%, #263348 56%, #2f3b52 100%);
+  --s3-os-chrome: rgba(21, 29, 44, 0.88);
+  --s3-os-accent: #9dbcd8;
+}
+
+/* Top OS Menu Bar */
+.s3-os-topbar {
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  background: var(--s3-os-chrome);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff7ec;
+  font-size: 0.78rem;
+}
+
+.s3-os-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.s3-os-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #fff7ec;
+}
+
+.s3-os-school-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(157, 188, 216, 0.22);
+  border: 1px solid rgba(157, 188, 216, 0.42);
+  color: #e6f2fc;
+  font-size: 0.71rem;
+  white-space: nowrap;
+}
+
+.s3-os-status-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s3-os-clock {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  color: rgba(255, 247, 236, 0.88);
+}
+
+.s3-os-power-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(229, 169, 189, 0.18);
+  color: #fff7ec;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.s3-os-power-close:hover {
+  background: rgba(229, 169, 189, 0.34);
+}
+
+/* Main OS Body: Left App Launcher + Workspace */
+.s3-os-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  position: relative;
+}
+
+.s3-os-launcher {
+  background: rgba(18, 16, 28, 0.56);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.s3-os-app-btn {
+  width: 66px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 247, 236, 0.86);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  font-size: 0.67rem;
+  line-height: 1.2;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.s3-os-app-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.s3-os-app-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--s3-os-accent, #e5a9bd);
+  color: #fff7ec;
+}
+
+.s3-os-app-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 247, 236, 0.12);
+  color: var(--s3-os-accent, #e5a9bd);
+}
+
+.s3-os-app-btn.active .s3-os-app-icon {
+  background: var(--s3-os-accent, #e5a9bd);
+  color: #292638;
+}
+
+.s3-os-app-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e25d7d;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Window Desktop Canvas */
+.s3-os-workspace {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 14px;
+}
+
+.s3-os-desktop-watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  color: rgba(255, 247, 236, 0.24);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+/* Draggable / Maximizable OS Window */
+.s3-os-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffaf3;
+  color: #292638;
+  border: 1px solid rgba(41, 38, 56, 0.22);
+  box-shadow: 0 18px 42px rgba(15, 13, 24, 0.36);
+  user-select: text;
+  transition: box-shadow 140ms ease;
+}
+
+.s3-os-window.focused {
+  border-color: rgba(229, 169, 189, 0.72);
+  box-shadow: 0 24px 52px rgba(10, 9, 18, 0.48);
+}
+
+.s3-os-window.maximized {
+  left: 10px !important;
+  top: 10px !important;
+  width: calc(100% - 20px) !important;
+  height: calc(100% - 20px) !important;
+}
+
+.s3-os-window-titlebar {
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  background: linear-gradient(90deg, #f4ebdf 0%, #efe2e8 100%);
+  border-bottom: 1px solid rgba(41, 38, 56, 0.12);
+  cursor: grab;
+  user-select: none;
+}
+
+.s3-os-window-titlebar:active {
+  cursor: grabbing;
+}
+
+.s3-os-window-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #292638;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.s3-os-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.s3-os-win-ctrl {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(41, 38, 56, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: #292638;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.s3-os-win-ctrl:hover {
+  background: #ffffff;
+}
+
+.s3-os-win-ctrl.close:hover {
+  background: #d94e67;
+  border-color: #d94e67;
+  color: #ffffff;
+}
+
+.s3-os-window-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #fffcf7;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override embedded modal widths inside Computer OS windows */
+.s3-os-window-content > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.s3-os-window-content .s3-messages-client {
+  height: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+.s3-os-window-content .s3-diary-root {
+  max-width: none;
+  padding: 12px;
+}
+
+/* Taskbar Dock */
+.s3-os-taskbar {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--s3-os-chrome);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff7ec;
+}
+
+.s3-os-task-items {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.s3-os-task-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff7ec;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.s3-os-task-chip.active {
+  background: rgba(229, 169, 189, 0.25);
+  border-color: var(--s3-os-accent, #e5a9bd);
+}
+
+.s3-os-task-chip.minimized {
+  opacity: 0.68;
+  border-style: dashed;
+}
+
+/* Study Docs & Rest Cards inside Computer OS */
+.s3-os-card-pad {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #292638;
+}
+
+.s3-os-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.s3-os-doc-card {
+  background: #ffffff;
+  border: 1px solid rgba(41, 38, 56, 0.12);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.s3-os-doc-card h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #292638;
+}
+
+.s3-os-doc-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #5b556e;
+  line-height: 1.5;
+}
+
+/* Unavailable / Offline device state */
+.s3-os-unavailable {
+  width: min(520px, 92vw);
+  padding: 28px;
+  border-radius: 18px;
+  background: #fff7ec;
+  color: #292638;
+  border: 1px solid rgba(41, 38, 56, 0.18);
+  box-shadow: 0 22px 48px rgba(15, 13, 24, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  align-items: center;
+}
+
+.s3-os-unavailable h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.s3-os-unavailable p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5b556e;
+  line-height: 1.55;
+}
+
+/* Narrow / Mobile / Tablet Compact Mode (< 900px) */
+@media (max-width: 899px) {
+  .s3-computer-root {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .s3-os-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .s3-os-launcher {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 6px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .s3-os-app-btn {
+    width: auto;
+    min-width: 62px;
+    flex-direction: row;
+    padding: 5px 8px;
+    gap: 6px;
+  }
+
+  .s3-os-app-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+
+  .s3-os-workspace {
+    padding: 8px;
+  }
+
+  .s3-os-window {
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    left: auto !important;
+    top: auto !important;
+  }
+
+  .s3-os-school-notice {
+    display: none;
+  }
+}
+
+/* Sakura V polish: soften heavy desktop OS borders for cleaner Kawaii readability */
+.s3-os-window {
+  border-width: 1.5px;
+  border-color: rgba(66, 51, 86, 0.28);
+  box-shadow: 0 18px 42px rgba(26, 20, 40, 0.22);
+}
+
+.s3-os-shell,
+.s3-os-taskbar {
+  border-color: rgba(66, 51, 86, 0.22);
+}

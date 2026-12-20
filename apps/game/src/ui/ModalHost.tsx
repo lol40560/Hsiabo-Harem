@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { useGameStore, type ModalId } from '../store/useGameStore';
 import { CalendarView } from './calendar/CalendarView';
-import { SakuraConfirmDialog } from './components/sakura';
+import { CharacterSelectOverlay } from './characters/CharacterSelectOverlay';
+import { ComputerOS } from './computer/ComputerOS';
 import { DevQaDrawer } from './dev/DevQaDrawer';
 import { useViewportProfile } from './hooks/useViewportProfile';
 import { AnnotationModal } from './minigames/AnnotationModal';
@@ -11,6 +12,7 @@ import { RizzMinigame } from './minigames/RizzMinigame';
 import { VexArenaMinigame } from './minigames/VexArenaMinigame';
 import { VocabQuizModal } from './minigames/VocabQuizModal';
 import { ConflictModal, SleepReportModal } from './modals/ConflictAndSleepModals';
+import { EndingSummaryModal } from './modals/EndingSummaryModal';
 import { InteractionModal } from './modals/InteractionModal';
 import { ItemsModal } from './modals/ItemsModal';
 import { MapModal } from './modals/MapModal';
@@ -20,7 +22,7 @@ import { WalletModal } from './modals/WalletModal';
 import { PhoneOS } from './phone/PhoneOS';
 import type { ThemeFamily } from './theme/themeResolver';
 
-type ModalLayoutCategory = 'gameplay_panel' | 'system_dialog' | 'phone_overlay';
+type ModalLayoutCategory = 'gameplay_panel' | 'system_dialog' | 'phone_overlay' | 'device_computer' | 'stage_fullscreen';
 
 interface ModalDescriptor {
   title: string;
@@ -41,6 +43,18 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
     familyLabel: '隨身手機',
     themeFamily: 'school-life',
     layout: 'phone_overlay'
+  },
+  computer: {
+    title: 'SakuraDesk / CampusBook',
+    familyLabel: '個人電腦',
+    themeFamily: 'school-life',
+    layout: 'device_computer'
+  },
+  character_select: {
+    title: '場內人物交流',
+    familyLabel: '人物選擇',
+    themeFamily: 'visual-novel',
+    layout: 'stage_fullscreen'
   },
   social: {
     title: '人物羈絆檔案',
@@ -103,7 +117,7 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
     layout: 'gameplay_panel'
   },
   hsr: {
-    title: '星旅 Astral Journey (PC)',
+    title: '崩鐵 (PC)',
     familyLabel: '校園生活',
     themeFamily: 'school-life',
     layout: 'gameplay_panel'
@@ -117,6 +131,12 @@ const MODAL_CONFIG: Record<Exclude<ModalId, 'none'>, ModalDescriptor> = {
   sleep_report: {
     title: '每日就寢結算報告',
     familyLabel: '回憶手札',
+    themeFamily: 'memories',
+    layout: 'system_dialog'
+  },
+  ending_summary: {
+    title: '通關紀錄',
+    familyLabel: '回憶圖鑑',
     themeFamily: 'memories',
     layout: 'system_dialog'
   },
@@ -141,13 +161,14 @@ export function ModalHost() {
   const collapsed = useGameStore((s) => s.rightRailCollapsed);
   const gameState = useGameStore((s) => s.gameState);
   const confirmDialog = useGameStore((s) => s.confirmDialog);
-  const closeConfirmDialog = useGameStore((s) => s.closeConfirmDialog);
+  const activeFeatureGuide = useGameStore((s) => s.activeFeatureGuide);
+  const interactionTarget = useGameStore((s) => s.interactionTarget);
 
   const viewport = useViewportProfile();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  const isVisible = activeModal !== 'none' && !gameState?.activeScene;
+  const isVisible = activeModal !== 'none' && (!gameState?.activeScene || activeModal === 'menu');
 
   useEffect(() => {
     if (!isVisible) return;
@@ -169,9 +190,11 @@ export function ModalHost() {
   useEffect(() => {
     if (!isVisible) return;
     const onKey = (e: KeyboardEvent) => {
-      if (confirmDialog) return;
+      if (confirmDialog || activeFeatureGuide) return;
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         closeModal();
         return;
       }
@@ -195,18 +218,23 @@ export function ModalHost() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isVisible, confirmDialog, closeModal]);
+  }, [isVisible, confirmDialog, activeFeatureGuide, closeModal]);
 
   if (!isVisible) return null;
 
   const cfg = MODAL_CONFIG[activeModal];
   const isPhone = cfg.layout === 'phone_overlay';
+  const isComputer = cfg.layout === 'device_computer';
+  const isStageFullscreen = cfg.layout === 'stage_fullscreen';
+  const isFrameless = isPhone || isComputer || isStageFullscreen;
   const isSystemDialog = cfg.layout === 'system_dialog';
-  const isMobileFullPhone = isPhone && viewport.isMobile;
+  const isMobileFullPhone = (isPhone || isComputer || isStageFullscreen) && viewport.isMobile;
   const isMobileSheet = viewport.isMobile && !isMobileFullPhone;
 
   const backdropClasses = [
     'modal-backdrop',
+    activeModal === 'interaction' && interactionTarget?.kind === 'npc' ? 'character-focus-backdrop' : '',
+    gameState?.activeScene ? 'modal-over-vn' : '',
     `modal-layout-${cfg.layout}`,
     !isSystemDialog && collapsed ? 'rail-collapsed' : '',
     viewport.isMobilePortrait ? 'is-mobile-portrait' : '',
@@ -217,7 +245,9 @@ export function ModalHost() {
 
   const panelClasses = [
     'modal-panel',
-    isPhone ? 'phone-frame' : '',
+    isPhone ? 'phone-frame s3-phone-modal-host' : '',
+    isComputer ? 's3-computer-modal-host' : '',
+    isStageFullscreen ? 's3-stage-modal-host' : '',
     isMobileFullPhone ? 'mobile-phone-fullscreen' : '',
     isMobileSheet ? 'mobile-sheet-panel' : ''
   ]
@@ -235,6 +265,7 @@ export function ModalHost() {
       role="dialog"
       aria-modal="true"
       aria-label={cfg.title}
+      inert={Boolean(confirmDialog || activeFeatureGuide)}
     >
       <div
         ref={panelRef}
@@ -251,26 +282,30 @@ export function ModalHost() {
           </div>
         )}
 
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-            <span className="modal-family-chip">{cfg.familyLabel}</span>
-            <strong className="modal-title-text">{cfg.title}</strong>
+        {!isFrameless && (
+          <div className="modal-header">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+              <span className="modal-family-chip">{cfg.familyLabel}</span>
+              <strong className="modal-title-text">{cfg.title}</strong>
+            </div>
+            <button
+              type="button"
+              className="btn btn-sm modal-close-action"
+              data-testid="modal-close-btn"
+              onClick={closeModal}
+              aria-label="關閉視窗"
+            >
+              <X size={15} />
+              <span>{viewport.isMobile ? '關閉' : '關閉 (Esc)'}</span>
+            </button>
           </div>
-          <button
-            type="button"
-            className="btn btn-sm modal-close-action"
-            data-testid="modal-close-btn"
-            onClick={closeModal}
-            aria-label="關閉視窗"
-          >
-            <X size={15} />
-            <span>{viewport.isMobile ? '關閉' : '關閉 (Esc)'}</span>
-          </button>
-        </div>
+        )}
 
-        <div className="modal-body">
+        <div className="modal-body" style={isFrameless ? { padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' } : undefined}>
           {activeModal === 'map' && <MapModal />}
           {activeModal === 'phone' && <PhoneOS />}
+          {activeModal === 'computer' && <ComputerOS />}
+          {activeModal === 'character_select' && <CharacterSelectOverlay />}
           {activeModal === 'social' && <SocialModal />}
           {activeModal === 'items' && <ItemsModal />}
           {activeModal === 'calendar' && <CalendarView />}
@@ -284,24 +319,11 @@ export function ModalHost() {
           {activeModal === 'hsr' && <HsrPcModal />}
           {activeModal === 'conflict' && <ConflictModal />}
           {activeModal === 'sleep_report' && <SleepReportModal />}
+          {activeModal === 'ending_summary' && <EndingSummaryModal />}
           {activeModal === 'dev_qa' && <DevQaDrawer />}
         </div>
       </div>
 
-      <SakuraConfirmDialog
-        open={Boolean(confirmDialog)}
-        title={confirmDialog?.title ?? ''}
-        message={confirmDialog?.message ?? ''}
-        confirmLabel={confirmDialog?.confirmLabel}
-        cancelLabel={confirmDialog?.cancelLabel}
-        tone={confirmDialog?.tone}
-        onCancel={closeConfirmDialog}
-        onConfirm={() => {
-          const fn = confirmDialog?.onConfirm;
-          closeConfirmDialog();
-          fn?.();
-        }}
-      />
     </div>
   );
 }

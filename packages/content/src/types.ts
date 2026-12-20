@@ -50,6 +50,7 @@ export type SceneNode =
       type: 'line';
       speaker: string;
       text: string;
+      textVariant?: { conditions: SceneCondition[]; text: string };
       expression: string | null;
       portrait: string | null;
       next: string;

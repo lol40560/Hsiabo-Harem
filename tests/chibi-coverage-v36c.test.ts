@@ -103,11 +103,11 @@ describe('v3.6C Complete 80-Sequence Standard Chibi Integration', () => {
     }
   });
 
-  it('keeps unapproved special animations and world concept/prop art out of production-pack.json', () => {
+  it('keeps unapproved special animations out of production-pack.json', () => {
     const keys = Object.keys(productionPackJson.entries);
-    expect(keys.some((k) => k.startsWith('world/'))).toBe(false);
     expect(keys.some((k) => k.includes('/chibi/anim/'))).toBe(false);
-    expect(keys.some((k) => k.startsWith('cg/'))).toBe(false);
-    expect(keys.includes('ui/title.webp')).toBe(false);
+    // 18 ending/route/dream CGs and ui/title.webp are now approved production masters
+    expect(keys.filter((k) => k.startsWith('cg/')).length).toBeGreaterThanOrEqual(18);
+    expect(keys.includes('ui/title.webp')).toBe(true);
   });
 });

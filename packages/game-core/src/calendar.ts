@@ -263,6 +263,10 @@ export function getEventsForDay(state: GameState, day: number): ResolvedCalendar
     : generateRecurringEventsForDay(state, day);
 
   const customForDay = state.calendar.customEvents.filter((e) => e.day === day);
+  if (day === 40 && !state.inJapan) customForDay.push({
+    id:'d40.ceremony',day,title:'學期結業式・班級合照',kind:'notice',startMinute:950,durationMinutes:0,
+    location:'classroom',onMiss:'none'
+  });
   const bookingEvents: CalendarEventTemplate[] = state.bookings
     .filter((b) => b.scheduledDay === day && b.confirmed)
     .map((b) => ({
@@ -312,7 +316,9 @@ export function getEventsForDay(state: GameState, day: number): ResolvedCalendar
     }
   }
 
-  return [...merged.filter((m) => m.day === day), ...movedIntoThisDay].sort((a, b) => {
+  const onLeave = state.inJapan && day > (state.japanDepartDay ?? 0) && day < (state.japanReturnDay ?? Infinity);
+  return [...merged.filter((m) => m.day === day), ...movedIntoThisDay].filter(e =>
+    !onLeave || !['class','class_overlay','fixed','free_window'].includes(e.kind)).sort((a, b) => {
     if (a.absStartMinute !== b.absStartMinute) return a.absStartMinute - b.absStartMinute;
     return a.id.localeCompare(b.id);
   });
@@ -543,6 +549,7 @@ function applyMissHandler(
       break;
     }
     case 'offer_expires_day_9': {
+      if (next.virtualMinute < toAbsoluteMinute(9,1260)) break;
       next.flags = { ...next.flags, 'jj.mun_pending': false };
       notifications.push('JJ 的 MUN 雙人代表邀請已過期。');
       break;
@@ -653,8 +660,14 @@ export function advanceClockWithBoundaries(
         next.inJapan = false;
         next.japanDepartDay = null;
         next.japanReturnDay = null;
+        next.japanPlanApproved = false;
+        next.japanBudgetArranged = false;
         next.currentMapId = 'bedroom';
         next.playerCell = [1, 10];
+        next.flags = {
+          ...next.flags,
+          japan_trip_completed: true
+        };
         next.hsiabopedia = {
           ...next.hsiabopedia,
           japanTripsCompleted: next.hsiabopedia.japanTripsCompleted + 1
@@ -701,6 +714,11 @@ export function advanceClockWithBoundaries(
       }
     }
 
+    if (d === 40 && state.virtualMinute < toAbsoluteMinute(40,950) && targetMinute >= toAbsoluteMinute(40,950) && !next.inJapan) {
+      const present = ['classroom','corridor','school_gate','school_library','sports_field','courtyard'].includes(next.currentMapId);
+      if (present) next.flags = {...next.flags,photoUntil:toAbsoluteMinute(40,1040)};
+      notifications.push(present ? '結業式後，全班在教室拍了張合照。週日再一起回顧這學期吧。' : '今天是結業式，週日將進入學期回顧。');
+    }
     const dayEvents = getEventsForDay(next, d);
     for (const ev of dayEvents) {
       if (next.calendar.settledEventIds.includes(ev.id)) continue;
@@ -775,6 +793,21 @@ export function advanceClockWithBoundaries(
         next.calendar = {
           ...next.calendar,
           settledEventIds: [...next.calendar.settledEventIds, ev.id]
+        };
+        continue;
+      }
+
+      // Already satisfied deadlines/registrations must never be marked missed
+      const alreadySatisfied =
+        (ev.onMiss === 'grade_partial_or_late' && next.annotation.submitted) ||
+        (ev.onMiss === 'mun_readiness_minus_20' && next.munState.paperSubmitted) ||
+        (ev.onMiss === 'registration_closes_unconfirmed_only' && next.munState.registered);
+
+      if (alreadySatisfied) {
+        next.calendar = {
+          ...next.calendar,
+          settledEventIds: [...next.calendar.settledEventIds, ev.id],
+          attendedEventIds: [...next.calendar.attendedEventIds, ev.id]
         };
         continue;
       }

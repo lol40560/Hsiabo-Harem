@@ -4,6 +4,7 @@ import { WorldScene } from './WorldScene';
 
 /**
  * Mounts Phaser 3 world once and keeps it continuously alive across React modal transitions.
+ * Guards against modal/viewport resizes and WebGL context loss (B9).
  */
 export function WorldCanvasHost() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -33,7 +34,29 @@ export function WorldCanvasHost() {
     const game = new Phaser.Game(config);
     gameRef.current = game;
 
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            for (const entry of entries) {
+              const w = Math.round(entry.contentRect.width);
+              const h = Math.round(entry.contentRect.height);
+              if (w > 0 && h > 0 && game.scale) {
+                game.scale.resize(w, h);
+              }
+            }
+          })
+        : null;
+    ro?.observe(el);
+
+    const onContextRestored = () => {
+      const ws = game.scene.getScene('WorldScene') as WorldScene | undefined;
+      ws?.forceRecoverVisuals();
+    };
+    el.addEventListener('webglcontextrestored', onContextRestored, true);
+
     return () => {
+      ro?.disconnect();
+      el.removeEventListener('webglcontextrestored', onContextRestored, true);
       game.destroy(true);
       gameRef.current = null;
     };

@@ -9,12 +9,15 @@ import {
 } from '@hsiabo/content';
 import {
   advanceActiveScene,
+  advanceCampusScheduleAction,
   advanceClockWithBoundaries,
   applyMemoryGiftAcceptance,
   attendClassAction,
+  attendSpecialCalendarEventAction,
   bookOutingOrDateAction,
   cancelActiveScene,
   checkAndQueueStageMemoryGift,
+  chooseFirstLunchAction,
   commitRizzResult,
   commitVexMatchAction,
   computeNextAutopilotStep,
@@ -22,29 +25,40 @@ import {
   createNewGameState,
   createNgPlusFromState,
   declineCalendarEventAction,
+  dismissFirstDayGuideAction,
   eatMealAction,
   evaluateAchievements,
   evaluateConditions,
+  getActiveNode,
+  getCampusSchedule,
   getDayIndex,
   getEventsForDay,
   getNextWakeMinute,
   getVirtualDateParts,
+  getVisibleChoices,
   hsrDailyAction,
   hsrSimulated648Action,
   munAction,
+  movePlayerToMap,
+  passCampusScheduleStop,
   planOrDepartJapanAction,
   rescheduleCalendarEventAction,
   resolveFlag,
+  resolveSceneLineText,
   resolveVocabAskBehind,
+  isPhoneSceneContextEligible,
   restNapAction,
   selectActiveSceneChoice,
+  selectBoysGroupScene,
   setDifficultyAction,
   sleepUntilMorningAction,
   startScene,
   startVocabQuizAction,
   submitAnnotationAction,
   submitVocabQuizAction,
+  talkToNpcAction,
   toAbsoluteMinute,
+  triggerAnyEligibleEnding,
   vexPrepAction,
   workAnnotationAction
 } from '@hsiabo/game-core';
@@ -107,7 +121,7 @@ describe('Clock, Calendar & Boundary Engine (Acceptance #2)', () => {
     expect(att2.result.ok).toBe(false);
 
     // Reschedule & decline
-    const resch = rescheduleCalendarEventAction(s, meta, 'd07.mun_invite', 8, 780);
+    const resch = rescheduleCalendarEventAction(s, meta, 'd07.mun_invite', 8, 1170);
     expect(getEventsForDay(resch.result.state, 8).some((e) => e.id === 'd07.mun_invite')).toBe(true);
     const decl = declineCalendarEventAction(s, meta, 'd07.mun_invite');
     expect(decl.result.state.calendar.declinedEventIds).toContain('d07.mun_invite');
@@ -123,6 +137,7 @@ describe('Clock, Calendar & Boundary Engine (Acceptance #2)', () => {
 describe('VN Idempotency, Routes & All 32 Endings (Acceptance #4)', () => {
   it('restores exact mid-choice state, enforces idempotent commit, read-only replay, and cancel before commit', () => {
     const s0 = createNewGameState({ startWithIntroScene: false });
+    s0.completedScenes['common.03'] = {count:1,firstDay:1,lastDay:1};
     const started = startScene(s0, 'qvb.route.01', { actionId: 'test_qvb_1' });
     let s = started.state;
 
@@ -188,6 +203,84 @@ describe('VN Idempotency, Routes & All 32 Endings (Acceptance #4)', () => {
     }
   });
 
+  it.each([
+    { romanceEnabled: true, choice: 0, outcome: 'romance' },
+    { romanceEnabled: true, choice: 1, outcome: 'friendship' },
+    { romanceEnabled: false, choice: 1, outcome: 'friendship' }
+  ])('honors Abrielle’s $outcome finale at semester end (romance enabled: $romanceEnabled)', ({
+    romanceEnabled,
+    choice,
+    outcome
+  }) => {
+    const meta = createDefaultAccountMeta();
+    const state = createNewGameState({
+      startWithIntroScene: false,
+      fictionalRomanceEnabled: romanceEnabled
+    });
+    state.virtualMinute = toAbsoluteMinute(41, 1200);
+    state.player.grades.average = 75;
+    Object.assign(state.relationships.big_a, { familiarity: 40, trust: 40, affection: 60 });
+    const completedChapter = { count: 1, firstDay: 40, lastDay: 40 };
+    state.completedScenes['big_a.route.06'] = completedChapter;
+    state.completedScenes['big_a.route.07'] = completedChapter;
+    if (romanceEnabled) {
+      state.completedScenes['big_a.mutual_interest'] = completedChapter;
+      state.flags['big_a.romance_interest_confirmed'] = true;
+    }
+
+    // Neither high affection nor a mutual-interest conversation replaces the final decision.
+    expect(sleepUntilMorningAction(state, meta).result.triggeredSceneId).toBe('life.balanced');
+    expect(triggerAnyEligibleEnding(state, meta).result.triggeredSceneId).toBe('life.balanced');
+
+    const finale = talkToNpcAction(state, meta, 'big_a', 'route_finale').result;
+    expect(finale.triggeredSceneId).toBe('big_a.route.08');
+    let current = finale.state;
+    while (current.activeScene && getActiveNode(current.activeScene)?.type === 'line') {
+      current = advanceActiveScene(current).state;
+    }
+    const confession = '我不想再只當互相救作業的戰友而已';
+    expect(current.activeScene?.history.some(({ text }) => text.includes(confession))).toBe(false);
+    expect(getVisibleChoices(current, current.activeScene!).find((option) => option.originalIndex === 0)?.available)
+      .toBe(romanceEnabled);
+    const selected = selectActiveSceneChoice(current, choice);
+    expect(selected.ok).toBe(true);
+    current = selected.state;
+    expect(getActiveNode(current.activeScene)).toMatchObject({ id: choice === 0 ? 'r01' : 'f01' });
+    expect(current.activeScene?.history.some(({ text }) => text.includes(confession))).toBe(choice === 0);
+    while (current.activeScene?.sceneId === 'big_a.route.08') {
+      current = advanceActiveScene(current).state;
+    }
+
+    const endingId = `big_a.ending.${outcome}`;
+    expect(current.activeScene?.sceneId).toBe(endingId);
+    expect(current.flags['big_a.outcome']).toBe(outcome);
+    const pending = cancelActiveScene(current);
+    expect(sleepUntilMorningAction(pending, meta).result.triggeredSceneId).toBe(endingId);
+    expect(triggerAnyEligibleEnding(pending, meta).result.triggeredSceneId).toBe(endingId);
+    while (current.activeScene) {
+      current = advanceActiveScene(current).state;
+    }
+    expect(current.completedScenes[endingId]).toBeDefined();
+    expect(sleepUntilMorningAction(current, meta).result.triggeredSceneId).toBe('life.balanced');
+  });
+
+  it('ignores a legacy romance outcome without a finished finale and respects disabled romance', () => {
+    const meta = createDefaultAccountMeta();
+    const state = createNewGameState({ startWithIntroScene: false, fictionalRomanceEnabled: true });
+    state.virtualMinute = toAbsoluteMinute(41, 1200);
+    state.player.grades.average = 75;
+    state.relationships.qvb.affection = 80;
+    state.flags['qvb.outcome'] = 'romance';
+    state.flags['qvb.romance_interest_confirmed'] = true;
+    state.flags['exclusive_commitment'] = 'qvb';
+    expect(sleepUntilMorningAction(state, meta).result.triggeredSceneId).toBe('life.balanced');
+
+    state.completedScenes['qvb.route.08'] = { count: 1, firstDay: 40, lastDay: 40 };
+    state.qaConfig.fictionalRomanceEnabled = false;
+    expect(sleepUntilMorningAction(state, meta).result.triggeredSceneId).toBe('life.balanced');
+    expect(triggerAnyEligibleEnding(state, meta).result.triggeredSceneId).toBe('life.balanced');
+  });
+
   it('evaluates all 32 endings and confirms only academic_bad ends worldline', () => {
     const endings = ALL_SCENES.filter((s) => s.category === 'endings');
     expect(endings).toHaveLength(32);
@@ -237,6 +330,130 @@ describe('VN Idempotency, Routes & All 32 Endings (Acceptance #4)', () => {
       }
       expect(evaluateConditions(s, end.conditions), `Ending ${end.id} should be reachable`).toBe(true);
     }
+  });
+});
+
+describe('First days of the campus story', () => {
+  function finishScene(state: ReturnType<typeof createNewGameState>, choice = 0) {
+    while (state.activeScene) {
+      state = getActiveNode(state.activeScene)?.type === 'choice'
+        ? selectActiveSceneChoice(state, choice).state
+        : advanceActiveScene(state).state;
+    }
+    return state;
+  }
+
+  it('stops for Pheona, lunch, and the 43 on two fresh school days', () => {
+    const meta = createDefaultAccountMeta();
+    const fresh = finishScene(createNewGameState());
+    const arrived = movePlayerToMap(fresh, meta, 'classroom', [6, 5]).result.state;
+    const morning = finishScene(arrived);
+    const breakTimeResult = advanceCampusScheduleAction(morning, meta).result;
+    const breakTime = breakTimeResult.state;
+    expect(breakTime.virtualMinute).toBe(655);
+    expect(breakTime.academicReview.attendanceTotalThisWeek).toBe(3);
+    expect(breakTime.player.energy).toBeLessThan(morning.player.energy);
+    expect(breakTime.activeScene?.sceneId).toBe('common.03');
+    expect(breakTimeResult.message).toContain('Pheona');
+    const introduction = breakTime;
+
+    const lunch = advanceCampusScheduleAction(finishScene(introduction), meta).result.state;
+    expect(lunch.virtualMinute).toBe(720);
+    expect(getCampusSchedule(lunch).stop?.id).toBe('d01.lunch');
+    const eat = chooseFirstLunchAction(lunch, meta, 'friends').result.state;
+    const visit = chooseFirstLunchAction(lunch, meta, 'pheona').result.state;
+    const rest = chooseFirstLunchAction(lunch, meta, 'rest').result.state;
+    expect(eat.activeScene?.sceneId).toBe('common.06');
+    expect(visit.activeScene?.sceneId).toBe('qvb.route.01');
+    expect(visit.virtualMinute).toBeGreaterThan(lunch.virtualMinute);
+    expect(rest.virtualMinute).toBe(750);
+    expect(rest.player.energy).toBeGreaterThan(lunch.player.energy);
+    expect(getCampusSchedule(rest).stop?.id).not.toBe('d01.lunch');
+
+    const dismissal = advanceCampusScheduleAction(rest, meta).result.state;
+    expect(dismissal.virtualMinute).toBe(950);
+    expect(dismissal.academicReview.attendanceTotalThisWeek).toBe(7);
+    const home = finishScene(movePlayerToMap(dismissal, meta, 'bedroom', [5, 5]).result.state);
+    const evening = talkToNpcAction(home, meta, 'melody', 'route_next', 'phone').result.state;
+    expect(evening.activeScene?.sceneId).toBe('melody.route.01');
+    const dismissed = dismissFirstDayGuideAction(finishScene(evening), meta).result.state;
+    const secondDay = finishScene(sleepUntilMorningAction(dismissed, meta).result.state);
+    expect(secondDay.flags.first_day_guide_dismissed).toBe(true);
+    expect(secondDay.virtualMinute).toBe(toAbsoluteMinute(2, 420));
+    const feedback = advanceCampusScheduleAction(secondDay, meta).result;
+    expect(feedback.triggeredSceneId).toBe('common.05');
+    expect(feedback.state.player.grades.literature).toBe(43);
+    expect(feedback.message).not.toContain('放學');
+    const resumed = advanceCampusScheduleAction(finishScene(feedback.state), meta).result.state;
+    expect(resumed.virtualMinute).toBe(toAbsoluteMinute(2, 720));
+    expect(getCampusSchedule(resumed).stop?.kind).toBe('free_window');
+    const afternoon = passCampusScheduleStop(resumed, meta, getCampusSchedule(resumed).stop!.id).result.state;
+    expect(afternoon.virtualMinute).toBe(toAbsoluteMinute(2, 765));
+    expect(getCampusSchedule(afternoon).stop?.sceneId).toBe('common.04');
+  });
+
+  it('preserves the weekend promise and the emoji response through later scenes', () => {
+    const meta = createDefaultAccountMeta();
+    const fresh = finishScene(createNewGameState());
+    const arrival = movePlayerToMap(fresh, meta, 'classroom', [6, 5]).result.state;
+    for (const [choice, expected] of [[0, '已經跟大家說你會來'], [1, '今晚能給我答案']] as const) {
+      const dayFive = finishScene(arrival, choice);
+      dayFive.completedScenes['common.05'] = { count: 1, firstDay: 2, lastDay: 2 };
+      dayFive.virtualMinute = toAbsoluteMinute(5, 950);
+      const assignment = advanceCampusScheduleAction(dayFive, meta).result;
+      expect(assignment.triggeredSceneId).toBe('common.08');
+      const reply = SCENES_BY_ID['common.08'].nodes.find((node) => node.id === 's03');
+      expect(reply?.type === 'line' && resolveSceneLineText(assignment.state, reply)).toContain(expected);
+    }
+
+    fresh.completedScenes['qvb.route.01'] = {count:1,firstDay:1,lastDay:1};
+    fresh.virtualMinute = toAbsoluteMinute(5,1320);
+    const emoji = startScene(fresh, 'qvb.route.02').state;
+    const callback = SCENES_BY_ID['qvb.route.07'].nodes.find((node) => node.id === 'n012');
+    expect(callback?.type).toBe('line');
+    if (callback?.type !== 'line') throw new Error('Missing Pheona callback');
+    expect(resolveSceneLineText(finishScene(emoji, 0), callback)).toContain('又補兩句');
+    expect(resolveSceneLineText(finishScene(emoji, 1), callback)).toContain('你直接問我');
+  });
+
+  it('hands an in-class quiz and an overlapping invitation back to the player', () => {
+    const meta = createDefaultAccountMeta();
+    const state = createNewGameState({ startWithIntroScene: false });
+    state.currentMapId = 'classroom';
+    state.virtualMinute = toAbsoluteMinute(3, 590);
+    const quizStop = advanceCampusScheduleAction(state, meta).result.state;
+    expect(quizStop.virtualMinute).toBe(toAbsoluteMinute(3, 600));
+    const quiz = getCampusSchedule(quizStop).stop!;
+    expect(quiz.id).toBe('d03.period3');
+    expect(quizStop.calendar.attendedEventIds).not.toContain(quiz.id);
+
+    const skippedQuiz = passCampusScheduleStop(quizStop, meta, quiz.id).result;
+    expect(skippedQuiz.ok).toBe(true);
+    expect(skippedQuiz.state.vocab.classQuizDoneIds).not.toContain(quiz.id);
+    expect(skippedQuiz.state.player.gradeHistory).toEqual(quizStop.player.gradeHistory);
+
+    const takingQuiz = startVocabQuizAction(quizStop, meta, {
+      isGraded: true,
+      classEventId: quiz.id,
+      untimed: true
+    }).result.state;
+    expect(passCampusScheduleStop(takingQuiz, meta, quiz.id).result.ok).toBe(false);
+    const graded = submitVocabQuizAction(takingQuiz, meta, {}, true).result.state;
+    const resumed = advanceCampusScheduleAction(graded, meta).result.state;
+    expect(resumed.calendar.attendedEventIds).toContain(quiz.id);
+    expect(resumed.vocab.classQuizDoneIds).toEqual([quiz.id]);
+
+    const withInvite = createNewGameState({ startWithIntroScene: false });
+    withInvite.currentMapId = 'classroom';
+    withInvite.virtualMinute = 470;
+    withInvite.calendar.customEvents.push({
+      id: 'test.lunch_invitation', title: '先確認邀約', kind: 'invitation',
+      day: 1, startMinute: 510, durationMinutes: 10
+    });
+    const stopped = advanceCampusScheduleAction(withInvite, meta).result.state;
+    expect(stopped.virtualMinute).toBe(510);
+    expect(getCampusSchedule(stopped).stop?.id).toBe('test.lunch_invitation');
+    expect(stopped.calendar.declinedEventIds).not.toContain('test.lunch_invitation');
   });
 });
 
@@ -303,14 +520,14 @@ describe('Minigames, MUN, HSR, Japan, Autopilot, Gifts & NG+ (Acceptance #5, #6,
     expect(slp.result.state.virtualMinute).toBe(getNextWakeMinute(p648.result.state.virtualMinute));
 
     // Japan trip sets inJapan & resolves booking
-    const jpPlan = planOrDepartJapanAction(slp.result.state, slp.meta, 'approve_plan');
+    const jpPlan = planOrDepartJapanAction({ ...slp.result.state, virtualMinute: toAbsoluteMinute(26, 990), activeScene: null, completedScenes: { ...slp.result.state.completedScenes, 'common.13': {count:1, firstDay:23, lastDay:23} } }, slp.meta, 'approve_plan');
     const jpGo = planOrDepartJapanAction(jpPlan.result.state, jpPlan.meta, 'depart');
     expect(jpGo.result.state.inJapan).toBe(true);
     const readyRizz = { ...jpGo.result.state, player: { ...jpGo.result.state.player, rizz: 30 } };
     const bk = bookOutingOrDateAction(readyRizz, jpGo.meta, {
       character: 'big_j',
       sceneId: 'big_j.outing.park.01',
-      day: getDayIndex(jpGo.result.state.virtualMinute),
+      day: getDayIndex(jpGo.result.state.virtualMinute) + 1,
       minuteOfDay: 720
     });
     expect(bk.result.ok).toBe(true);
@@ -363,5 +580,48 @@ describe('Minigames, MUN, HSR, Japan, Autopilot, Gifts & NG+ (Acceptance #5, #6,
     expect(ng.result.state.isNgPlus).toBe(true);
     expect(ng.result.state.inventory.ownedMemoryIds).toHaveLength(0);
     expect(ng.meta.achievements).toContain('day30');
+  });
+});
+
+describe('Phone Message Realism & Time-of-Day Gating', () => {
+  it('seeds Day 1 07:00 messages matching Monday morning canon and avoids wrong-day early-class text', () => {
+    const s0 = createNewGameState({ startWithIntroScene: false });
+    const boysInit = s0.messages.threads.boys_group.messages[0];
+    const melodyInit = s0.messages.threads.dm_melody.messages[0];
+    expect(boysInit.text).not.toContain('明天又要早八');
+    expect(boysInit.text).toContain('物理');
+    expect(melodyInit.text).toContain('崩鐵 daily');
+  });
+
+  it('gates lunch, dinner, goodnight, and late-night phone scenes by virtual clock and weekday', () => {
+    const base = createNewGameState({ startWithIntroScene: false });
+    const lunchState = { ...base, currentMapId: 'cafeteria', virtualMinute: toAbsoluteMinute(1, 720) };
+    const nightState = { ...base, virtualMinute: toAbsoluteMinute(1, 1320) };
+    const morningState = { ...base, virtualMinute: toAbsoluteMinute(1, 540) };
+
+    expect(isPhoneSceneContextEligible(lunchState, 'boys.normal.01')).toBe(true);
+    expect(isPhoneSceneContextEligible(nightState, 'boys.normal.01')).toBe(false);
+    expect(selectBoysGroupScene(nightState).scene?.id).not.toBe('boys.normal.01');
+
+    expect(isPhoneSceneContextEligible(morningState, 'exp3.daily.jj.26')).toBe(false);
+    expect(isPhoneSceneContextEligible(nightState, 'exp3.daily.jj.26')).toBe(true);
+
+    expect(isPhoneSceneContextEligible(morningState, 'exp3.mixed.036')).toBe(false);
+    expect(isPhoneSceneContextEligible({ ...base, virtualMinute: toAbsoluteMinute(1, 1260) }, 'exp3.mixed.036')).toBe(true);
+  });
+
+  it('filters narrator lines and choice labels out of SMS thread history when phone scenes finish', () => {
+    const base = createNewGameState({ startWithIntroScene: false });
+    base.completedScenes['qvb.route.01'] = {count:1, firstDay:1, lastDay:1};
+    base.virtualMinute = toAbsoluteMinute(2,1320);
+    let s = startScene(base, 'qvb.route.02').state;
+    while (s.activeScene) {
+      const node = getActiveNode(s.activeScene);
+      if (node?.type === 'choice') s = selectActiveSceneChoice(s, 0).state;
+      else s = advanceActiveScene(s).state;
+    }
+    const qvbMsgs = s.messages.threads.dm_qvb.messages;
+    expect(qvbMsgs.length).toBeGreaterThan(0);
+    expect(qvbMsgs.some((m) => m.senderName === 'narrator' || m.senderName === '選擇' || m.senderName === 'system')).toBe(false);
   });
 });

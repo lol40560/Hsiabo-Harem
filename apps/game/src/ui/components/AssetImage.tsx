@@ -12,15 +12,26 @@ interface AssetImageProps {
 
 /**
  * Renders any game image exclusively through AssetResolver by logical key.
- * Automatically selects desktop/mobile derivative tier and falls back cleanly on load error.
+ * Automatically selects desktop/mobile derivative tier and falls back cleanly
+ * through approved neutral portraits before placeholder fallback (B10).
  */
 export function AssetImage({ logicalKey, alt, className, style }: AssetImageProps) {
   useGameStore((s) => s.assetTick);
-  useGameStore((s) => s.accountMeta.settings.preferGreybox);
+  const preferGreybox = useGameStore((s) => s.accountMeta.settings.preferGreybox);
   const resolveAsset = useGameStore((s) => s.resolveAsset);
   const viewport = useViewportProfile();
   const viewportTier = viewport.isMobile ? 'mobile' : 'desktop';
-  const resolved = resolveAsset(logicalKey, viewportTier);
+
+  let resolved = resolveAsset(logicalKey, viewportTier);
+  // If a specific portrait expression lacks an approved image, step gracefully to approved neutral.png
+  const portraitMatch = logicalKey.match(/^characters\/([^/]+)\/vn\/([^/]+)\.png$/);
+  if (!preferGreybox && !resolved.isApproved && portraitMatch && portraitMatch[2] !== 'neutral') {
+    const neutralFallback = resolveAsset(`characters/${portraitMatch[1]}/vn/neutral.png`, viewportTier);
+    if (neutralFallback.isApproved) {
+      resolved = neutralFallback;
+    }
+  }
+
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   useEffect(() => {

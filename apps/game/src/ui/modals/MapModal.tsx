@@ -1,307 +1,272 @@
 import { useState } from 'react';
-import { estimateTravelMinutes, getNpcSchedules } from '@hsiabo/game-core';
-import { Clock, Compass, Lock, MapPin, Plane, Users } from 'lucide-react';
+import {
+  estimateTravelMinutes,
+  evaluateConditions,
+  getCharacterStoryStatus,
+  getDayIndex,
+  getNpcSchedules
+} from '@hsiabo/game-core';
+import type { CharacterId } from '@hsiabo/content';
+import { ArrowLeft, ArrowRight, List, Lock, MapPin, Plane } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { ENRICHED_MAPS, type EnrichedMapData } from '../../world/mapCatalog';
-import { useBrandSlotSrc } from '../components/BrandSlot';
-import { SakuraTabs } from '../components/sakura';
+import { getMapFeatureId, isFeatureUnlocked, type FeatureId } from '../featureGates';
+import { getPlayerFacingNextEvent } from '../hudLocalization';
+import './travel-map.css';
 
-type RegionFilter = 'all' | EnrichedMapData['region'];
+type Region = EnrichedMapData['region'];
 
-const MAP_PIN_COORDS: Record<string, { x: number; y: number }> = {
-  bedroom: { x: 64, y: 176 },
-  school_gate: { x: 162, y: 166 },
-  courtyard: { x: 224, y: 146 },
-  corridor: { x: 274, y: 102 },
-  classroom: { x: 334, y: 72 },
-  english_classroom: { x: 344, y: 112 },
-  science_lab: { x: 282, y: 54 },
-  school_library: { x: 214, y: 74 },
-  cafeteria: { x: 170, y: 116 },
-  vex_lab: { x: 278, y: 172 },
-  sports_field: { x: 214, y: 204 },
-  cafe: { x: 432, y: 72 },
-  park: { x: 488, y: 106 },
-  cinema: { x: 444, y: 144 },
-  arcade: { x: 504, y: 166 },
-  restaurant: { x: 422, y: 192 },
-  mall: { x: 492, y: 56 },
-  amusement_park: { x: 548, y: 114 },
-  vex_venue: { x: 544, y: 192 },
-  mun_venue: { x: 468, y: 216 },
-  airport: { x: 566, y: 52 },
-  japan_station: { x: 650, y: 66 },
-  japan_street: { x: 678, y: 124 },
-  japan_riverside: { x: 644, y: 184 }
+const REGION_PAGES: Record<Region, { title: string; art: string }> = {
+  home: { title: '居家區', art: './sakura_v/maps/map_home.jpg' },
+  campus: { title: '校園生活圈', art: './sakura_v/maps/map_campus.jpg' },
+  city: { title: '台北街區', art: './sakura_v/maps/map_taipei.jpg' },
+  japan: { title: '日本行程', art: './sakura_v/maps/map_japan.jpg' }
 };
 
-const REGION_ART_KEY: Record<Exclude<RegionFilter, 'all'>, string> = {
-  home: 'ui/maps/region_home.webp',
-  campus: 'ui/maps/region_campus.webp',
-  city: 'ui/maps/region_taipei.webp',
-  japan: 'ui/maps/region_japan.webp'
+// Coordinates are percentages of the corresponding illustrated region.
+const LANDMARKS: Record<string, [number, number]> = {
+  bedroom: [34, 55],
+  school_gate: [15, 76], courtyard: [38, 64], classroom: [59, 23],
+  corridor: [62, 40], english_classroom: [68, 53], science_lab: [84, 55],
+  school_library: [35, 29], cafeteria: [86, 29], vex_lab: [62, 69], sports_field: [43, 85],
+  cafe: [18, 65], park: [46, 46], cinema: [30, 57], arcade: [51, 66],
+  restaurant: [28, 31], mall: [51, 28], amusement_park: [71, 51],
+  vex_venue: [80, 76], mun_venue: [35, 83], airport: [81, 36],
+  japan_station: [34, 33], japan_street: [65, 48], japan_riverside: [70, 77]
+};
+
+const PRIMARY_LANDMARK_NAMES: Record<string, string> = {
+  bedroom: '房間',
+  school_gate: '校門', courtyard: '中庭', classroom: '教室', school_library: '圖書館', sports_field: '操場',
+  cafe: '咖啡廳', park: '公園', mall: '購物中心', amusement_park: '遊樂園', vex_venue: '競技會場', airport: '機場',
+  japan_station: '車站', japan_street: '商店街', japan_riverside: '河畔步道'
+};
+
+const getRegionFeatureId = (r: Region): FeatureId | null =>
+  r === 'city' ? 'city_map' : r === 'japan' ? 'japan_trip' : null;
+
+const getLockedLabel = (mapId: string, fallback: string) => {
+  if (mapId === 'vex_venue') return '活動會場';
+  if (mapId === 'mun_venue') return '會議會場';
+  return fallback;
 };
 
 export function MapModal() {
   const gameState = useGameStore((s) => s.gameState);
+  const accountMeta = useGameStore((s) => s.accountMeta);
+  const developerMode = useGameStore((s) => s.developerMode);
+  const newUnlockedFeatures = useGameStore((s) => s.newUnlockedFeatures);
   const moveToMap = useGameStore((s) => s.moveToMap);
   const planOrDepartJapan = useGameStore((s) => s.planOrDepartJapan);
+  const notifyLockedFeature = useGameStore((s) => s.notifyLockedFeature);
+  const triggerFirstUseGuideIfNeeded = useGameStore((s) => s.triggerFirstUseGuideIfNeeded);
 
-  const [regionFilter, setRegionFilter] = useState<RegionFilter>('all');
-  const [selectedMapId, setSelectedMapId] = useState<string>(gameState?.currentMapId ?? 'classroom');
-
-  // Safe optional illustrated map slot: renders only if approved/overridden in pack, registry, or overrides
-  const regionArtKey = regionFilter === 'all' ? '' : REGION_ART_KEY[regionFilter];
-  const approvedRegionArtUrl = useBrandSlotSrc(regionArtKey);
-
+  const [region, setRegion] = useState<Region | null>(null);
+  const [selectedMapId, setSelectedMapId] = useState<string | null>(null);
+  const [showList, setShowList] = useState(false);
   if (!gameState) return null;
 
-  const schedules = getNpcSchedules(gameState);
-  const selectedMap = ENRICHED_MAPS[selectedMapId] ?? ENRICHED_MAPS.classroom;
-  const isHere = gameState.currentMapId === selectedMap.id;
-  const lockedJapan = selectedMap.region === 'japan' && !gameState.inJapan;
-  const travelMin = estimateTravelMinutes(gameState.currentMapId, selectedMap.id);
-  const npcsAtSelected = schedules.filter((n) => n.mapId === selectedMap.id && !n.characterId.startsWith('bro_'));
-
-  const visibleMaps = Object.values(ENRICHED_MAPS).filter((m) =>
-    regionFilter === 'all' ? true : m.region === regionFilter
+  const here = ENRICHED_MAPS[gameState.currentMapId];
+  const currentDay = getDayIndex(gameState.virtualMinute);
+  const nextEvent = getPlayerFacingNextEvent(gameState);
+  const nextStopId = here?.id === 'bedroom' && !gameState.completedScenes['common.02']
+    ? 'school_gate'
+    : nextEvent?.day === currentDay ? nextEvent.locationMapId : null;
+  const nextStop = nextStopId ? ENRICHED_MAPS[nextStopId] : undefined;
+  const showNextStop = nextStop && nextStop.id !== here?.id && (nextStop.region !== 'japan' || gameState.inJapan);
+  const regions = Object.keys(REGION_PAGES) as Region[];
+  const destinations = Object.values(ENRICHED_MAPS).filter((map) => map.region === region);
+  const selected = selectedMapId ? ENRICHED_MAPS[selectedMapId] : undefined;
+  const isHere = selected?.id === here?.id;
+  const selectedFeature = selected ? getMapFeatureId(selected.id, selected.region) : null;
+  const selectedFeatureLocked = Boolean(
+    selectedFeature && !isFeatureUnlocked(selectedFeature, gameState, accountMeta, developerMode)
   );
+  const locked = selectedFeatureLocked || Boolean(selected && (selected.region === 'japan') !== gameState.inJapan);
+  const people = selected ? getNpcSchedules(gameState)
+    .filter((npc) => npc.mapId === selected.id && !npc.characterId.startsWith('bro_')) : [];
+  const hasReadyStoryOnMap = (mapId: string) =>
+    getNpcSchedules(gameState).some(
+      (npc) =>
+        npc.mapId === mapId &&
+        !npc.characterId.startsWith('bro_') &&
+        getCharacterStoryStatus(gameState, npc.characterId as CharacterId, evaluateConditions, 'in_person').hasNewStory
+    );
+  const formatNpcWithBadge = (npc: { characterId: string; displayName: string }) => {
+    const ready = getCharacterStoryStatus(gameState, npc.characterId as CharacterId, evaluateConditions, 'in_person').hasNewStory;
+    return ready ? `${npc.displayName}★` : npc.displayName;
+  };
+
+  const openRegion = (id: Region) => {
+    const rf = getRegionFeatureId(id);
+    if (rf && !isFeatureUnlocked(rf, gameState, accountMeta, developerMode)) {
+      notifyLockedFeature(rf);
+      return;
+    }
+    if (rf) triggerFirstUseGuideIfNeeded(rf);
+    setRegion(id);
+    setSelectedMapId(here?.region === id ? here.id : null);
+  };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="map-modal">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <SakuraTabs
-          ariaLabel="區域篩選"
-          activeId={regionFilter}
-          onSelect={setRegionFilter}
-          items={[
-            { id: 'all', label: '全區總覽' },
-            { id: 'home', label: '居家區' },
-            { id: 'campus', label: '校園生活圈' },
-            { id: 'city', label: '台北街區' },
-            { id: 'japan', label: '日本行程' }
-          ]}
-        />
-
-        {!gameState.japanPlanApproved ? (
-          <button type="button" className="btn btn-sm" onClick={() => planOrDepartJapan('approve_plan')}>
-            <Plane size={13} /> 申請日本行核准
-          </button>
-        ) : !gameState.inJapan ? (
-          <button type="button" className="btn btn-sky btn-sm" onClick={() => planOrDepartJapan('depart')}>
-            <Plane size={13} /> 出發前往日本
-          </button>
+    <div className="travel-map" data-testid="map-modal">
+      <div className="travel-map-heading">
+        {region ? (
+          <button type="button" className="travel-map-link" onClick={() => {
+            setRegion(null);
+            setSelectedMapId(null);
+          }}><ArrowLeft size={16} /> 區域總覽</button>
         ) : (
-          <span className="badge badge-sakura">日本旅行中</span>
+          <span><MapPin size={16} /> {here?.labelZh ?? '目前位置'}</span>
         )}
-      </div>
-
-      {/* Illustrated Regional Canvas + Dynamic Runtime Hotspots */}
-      <div className="map-canvas-frame">
-        {approvedRegionArtUrl && (
-          <img
-            src={approvedRegionArtUrl}
-            alt="區域插畫底圖"
-            className="map-illustrated-bg"
-          />
-        )}
-        <svg viewBox="0 0 720 245" className="map-svg-overlay" aria-label="互動式區域路線圖">
-          <defs>
-            <linearGradient id="mapGroundGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#262238" />
-              <stop offset="100%" stopColor="#1b1828" />
-            </linearGradient>
-          </defs>
-          {!approvedRegionArtUrl && <rect x="0" y="0" width="720" height="245" rx="12" fill="url(#mapGroundGrad)" />}
-
-          {/* Illustrated Terrain Districts */}
-          <rect
-            x="12"
-            y="14"
-            width="108"
-            height="216"
-            rx="14"
-            fill="rgba(229,169,189,0.1)"
-            stroke="rgba(229,169,189,0.34)"
-            opacity={regionFilter === 'all' || regionFilter === 'home' ? 1 : 0.25}
-          />
-          <text x="66" y="32" textAnchor="middle" fill="#E5A9BD" fontSize="11" fontWeight="700">
-            居家區
-          </text>
-
-          <rect
-            x="130"
-            y="14"
-            width="250"
-            height="216"
-            rx="14"
-            fill="rgba(157,188,216,0.1)"
-            stroke="rgba(157,188,216,0.34)"
-            opacity={regionFilter === 'all' || regionFilter === 'campus' ? 1 : 0.25}
-          />
-          <text x="255" y="32" textAnchor="middle" fill="#9DBCD8" fontSize="11" fontWeight="700">
-            校園生活圈（步行免費）
-          </text>
-
-          <rect
-            x="390"
-            y="14"
-            width="214"
-            height="216"
-            rx="14"
-            fill="rgba(181,163,209,0.1)"
-            stroke="rgba(181,163,209,0.34)"
-            opacity={regionFilter === 'all' || regionFilter === 'city' ? 1 : 0.25}
-          />
-          <text x="497" y="32" textAnchor="middle" fill="#B5A3D1" fontSize="11" fontWeight="700">
-            台北街區與競技會場
-          </text>
-
-          <rect
-            x="612"
-            y="14"
-            width="96"
-            height="216"
-            rx="14"
-            fill="rgba(232,198,91,0.08)"
-            stroke="rgba(232,198,91,0.28)"
-            opacity={regionFilter === 'all' || regionFilter === 'japan' ? 1 : 0.25}
-          />
-          <text x="660" y="32" textAnchor="middle" fill="#E8C65B" fontSize="11" fontWeight="700">
-            日本區域
-          </text>
-
-          {/* Transit Corridors */}
-          <path
-            d="M 64 176 L 162 166 L 224 146 L 274 102 L 334 72"
-            stroke="rgba(255,247,236,0.24)"
-            strokeWidth="2"
-            fill="none"
-            strokeDasharray="4 3"
-          />
-          <path
-            d="M 224 146 L 278 172 M 224 146 L 170 116 M 274 102 L 214 74"
-            stroke="rgba(157,188,216,0.35)"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M 566 52 L 650 66 L 678 124 L 644 184"
-            stroke="rgba(229,169,189,0.38)"
-            strokeWidth="2"
-            strokeDasharray="4 4"
-            fill="none"
-          />
-
-          {/* Interactive Location Hotspots */}
-          {Object.values(ENRICHED_MAPS).map((m) => {
-            const pt = MAP_PIN_COORDS[m.id];
-            if (!pt) return null;
-            const inRegion = regionFilter === 'all' || m.region === regionFilter;
-            const active = selectedMapId === m.id;
-            const cur = gameState.currentMapId === m.id;
-            const isLocked = m.region === 'japan' && !gameState.inJapan;
-            const hasNpc = schedules.some((n) => n.mapId === m.id && !n.characterId.startsWith('bro_'));
-
-            return (
-              <g
-                key={m.id}
-                style={{ cursor: 'pointer', opacity: inRegion ? 1 : 0.22 }}
-                onClick={() => setSelectedMapId(m.id)}
-              >
-                {cur && <circle cx={pt.x} cy={pt.y} r="14" fill="rgba(229,169,189,0.24)" />}
-                <circle
-                  cx={pt.x}
-                  cy={pt.y}
-                  r={cur ? 9.5 : active ? 8.5 : 6}
-                  fill={cur ? '#E5A9BD' : active ? '#FFF7EC' : isLocked ? '#544d6b' : '#9DBCD8'}
-                  stroke="#292638"
-                  strokeWidth="2"
-                />
-                {hasNpc && <circle cx={pt.x + 8} cy={pt.y - 8} r="3.5" fill="#E8C65B" />}
-                <text
-                  x={pt.x}
-                  y={pt.y + 17}
-                  textAnchor="middle"
-                  fill={active || cur ? '#FFF7EC' : '#cfc7df'}
-                  fontSize="9.5"
-                  fontWeight={active || cur ? '700' : '500'}
-                >
-                  {m.labelZh.replace('Hsiabo 的', '').replace(' (G11)', '')}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      {/* Selected Location Card + Accessible Fallback List */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 12 }}>
-        <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 9, justifyContent: 'space-between' }}>
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong style={{ fontSize: 16 }}>{selectedMap.labelZh}</strong>
-              <span className="badge" style={{ background: '#292638', color: '#FFF7EC' }}>
-                {selectedMap.region === 'campus'
-                  ? '校園區域'
-                  : selectedMap.region === 'home'
-                  ? '居家'
-                  : selectedMap.region === 'japan'
-                  ? '日本行程'
-                  : '台北街區'}
-              </span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, color: 'var(--text-dark-muted)', marginTop: 6, flexWrap: 'wrap' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <Clock size={13} /> {isHere ? '已在當地' : `交通預估 ${travelMin} 分鐘`}
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <Users size={13} /> {npcsAtSelected.length > 0 ? npcsAtSelected.map((n) => n.displayName).join('、') : '目前無主要人物'}
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            disabled={isHere || lockedJapan}
-            className="btn btn-primary"
-            data-testid={`map-travel-${selectedMap.id}`}
-            onClick={() => moveToMap(selectedMap.id, selectedMap.spawn)}
-          >
-            {lockedJapan ? <Lock size={15} /> : <Compass size={15} />}
-            {isHere ? '目前所在地點' : lockedJapan ? '需搭機前往日本後解鎖' : `前往 ${selectedMap.labelZh}`}
+        {region && <h2 className="travel-map-region-title">{REGION_PAGES[region].title}</h2>}
+        {region && (
+          <button type="button" className="travel-map-link" aria-pressed={showList}
+            onClick={() => setShowList((visible) => !visible)}>
+            <List size={16} /> {showList ? '顯示插畫地圖' : '顯示地點清單'}
           </button>
-        </div>
+        )}
+      </div>
 
-        <div className="surface-glass" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <strong style={{ fontSize: 13 }}>區域地點清單（無障礙快選）</strong>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', maxHeight: 135, overflowY: 'auto' }}>
-            {visibleMaps.map((m) => {
-              const tMin = estimateTravelMinutes(gameState.currentMapId, m.id);
-              const isJpLocked = m.region === 'japan' && !gameState.inJapan;
+      {!region ? (
+        <>
+          {showNextStop && (
+            <button type="button" className="travel-map-next" data-testid="map-next-stop" onClick={() => {
+              setRegion(nextStop.region);
+              setSelectedMapId(nextStop.id);
+            }}>
+              <span>下一站　<strong>{nextStop.labelZh}</strong></span>
+              <ArrowRight size={16} />
+            </button>
+          )}
+          <div className="travel-map-overview">
+            {regions.map((id) => {
+              const rf = getRegionFeatureId(id);
+              const regionUnlocked = !rf || isFeatureUnlocked(rf, gameState, accountMeta, developerMode);
+              const isNew = Boolean(rf && regionUnlocked && newUnlockedFeatures[rf]);
+              const regionLabel = !regionUnlocked && id === 'japan' ? '遠方旅程' : REGION_PAGES[id].title;
               return (
                 <button
-                  key={m.id}
                   type="button"
-                  className={`btn btn-sm ${selectedMapId === m.id ? 'btn-primary' : ''}`}
-                  data-testid={`map-travel-${m.id}-quick`}
-                  onClick={() => {
-                    setSelectedMapId(m.id);
-                    if (gameState.currentMapId !== m.id && !isJpLocked) {
-                      moveToMap(m.id, m.spawn);
-                    }
-                  }}
-                  disabled={isJpLocked}
+                  key={id}
+                  data-testid={`map-region-${id}`}
+                  className={`travel-map-region ${!regionUnlocked ? 'is-feature-locked' : ''}`}
+                  data-feature-locked={!regionUnlocked ? 'true' : undefined}
+                  onClick={() => openRegion(id)}
                 >
-                  <MapPin size={11} />
-                  <span>{m.labelZh}</span>
-                  {!isJpLocked && tMin > 0 && <span className="num-tabular" style={{ opacity: 0.72 }}>{tMin}m</span>}
+                  <img src={REGION_PAGES[id].art} alt="" />
+                  <span>
+                    {!regionUnlocked && <Lock size={13} style={{ marginRight: 4, verticalAlign: 'middle' }} />}
+                    {regionLabel}
+                    {here?.region === id && <small>目前區域</small>}
+                    {!regionUnlocked && <small>尚未解鎖</small>}
+                    {isNew && <span className="feature-new-dot" aria-label="新解鎖" />}
+                  </span>
                 </button>
               );
             })}
           </div>
-        </div>
-      </div>
+        </>
+      ) : (
+        <>
+          {region === 'japan' && !gameState.inJapan && (
+            <div>
+            <p>第 26–37 天 16:00–20:59 可出發。每學期一次，五日後返台。想見面請先聊完各自的第五章，抵達後到聯絡人頁預約。</p>
+            <button type="button" className="travel-map-link" onClick={() =>
+              planOrDepartJapan(gameState.japanPlanApproved ? 'depart' : 'approve_plan')}>
+              <Plane size={16} /> {gameState.japanPlanApproved ? '出發前往日本' : '申請日本行核准'}
+            </button>
+            </div>
+          )}
+          {showList ? (
+            <div className="travel-map-list" aria-label="地點清單">
+              {destinations.map((map) => {
+                const mf = getMapFeatureId(map.id, map.region);
+                const fLocked = Boolean(mf && !isFeatureUnlocked(mf, gameState, accountMeta, developerMode));
+                const unavailable = fLocked || (map.region === 'japan') !== gameState.inJapan;
+                return (
+                  <button
+                    type="button"
+                    key={map.id}
+                    data-testid={`map-travel-${map.id}-quick`}
+                    className={fLocked ? 'is-feature-locked' : undefined}
+                    aria-pressed={map.id === selectedMapId}
+                    onClick={() => {
+                      if (fLocked && mf) {
+                        notifyLockedFeature(mf);
+                        return;
+                      }
+                      setSelectedMapId(map.id);
+                    }}
+                  >
+                    <span>{fLocked ? getLockedLabel(map.id, map.labelZh) : map.labelZh}{!fLocked && hasReadyStoryOnMap(map.id) ? ' ★' : ''}</span>
+                    {map.id === here?.id && <small>目前所在地</small>}
+                    {unavailable && <Lock size={14} aria-label="尚未開放" />}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="travel-map-plate" aria-label={`${REGION_PAGES[region].title}地點`}>
+              <img src={REGION_PAGES[region].art} alt="" />
+              {destinations.map((map) => {
+                const anchor = LANDMARKS[map.id];
+                if (!anchor) return null;
+                const current = map.id === here?.id;
+                const mf = getMapFeatureId(map.id, map.region);
+                const fLocked = Boolean(mf && !isFeatureUnlocked(mf, gameState, accountMeta, developerMode));
+                const unavailable = fLocked || (map.region === 'japan') !== gameState.inJapan;
+                const landmarkName = PRIMARY_LANDMARK_NAMES[map.id];
+                const displayTitle = fLocked ? getLockedLabel(map.id, landmarkName ?? map.labelZh) : (landmarkName ?? map.labelZh);
+                const pinHasStory = !unavailable && hasReadyStoryOnMap(map.id);
+                return (
+                  <button
+                    type="button"
+                    key={map.id}
+                    className={`travel-map-marker ${fLocked ? 'is-feature-locked' : ''}`}
+                    data-feature-locked={fLocked ? 'true' : undefined}
+                    data-testid={`map-pin-${map.id}`}
+                    style={{ left: `${anchor[0]}%`, top: `${anchor[1]}%` }}
+                    aria-label={`${displayTitle}${current ? '，目前所在地' : ''}${pinHasStory ? '，有新劇情' : ''}${unavailable ? '，尚未開放' : ''}`}
+                    aria-pressed={map.id === selectedMapId}
+                    data-current={current || undefined}
+                    data-landmark={Boolean(landmarkName) || undefined}
+                    onClick={() => {
+                      if (fLocked && mf) {
+                        notifyLockedFeature(mf);
+                        return;
+                      }
+                      setSelectedMapId(map.id);
+                    }}
+                  >
+                    {unavailable ? <Lock size={15} /> : <MapPin size={17} />}
+                    <span aria-hidden="true">{displayTitle}{pinHasStory ? ' ★' : ''}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <div className="travel-map-preview" aria-live="polite">
+            {selected ? (
+              <>
+                <div>
+                  <strong>{selected.labelZh}</strong>
+                  <span>{isHere ? '目前所在地' : locked ? '搭機抵達日本後開放' :
+                    `約 ${estimateTravelMinutes(gameState.currentMapId, selected.id)} 分鐘`}
+                    {people.length > 0 && `　·　在場：${people.map(formatNpcWithBadge).join('、')}`}
+                  </span>
+                </div>
+                {!isHere && !locked && (
+                  <button type="button" className="travel-map-go" data-testid={`map-travel-${selected.id}`}
+                    onClick={() => moveToMap(selected.id, selected.spawn)}>
+                    前往 <ArrowRight size={16} />
+                  </button>
+                )}
+              </>
+            ) : <span>選擇想去的地點。</span>}
+          </div>
+        </>
+      )}
     </div>
   );
 }

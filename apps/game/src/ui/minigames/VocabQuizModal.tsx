@@ -102,28 +102,81 @@ export function VocabQuizModal() {
 
   if (!quiz) {
     return (
-      <div className="surface-paper" style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="vocab-launcher">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <FileText size={24} color="#292638" />
-          <div>
-            <strong style={{ fontSize: 16 }}>高二上英文單字測驗卷 (V1100)</strong>
-            <div style={{ fontSize: 12, color: 'var(--text-dark-muted)' }}>
-              10 題不重複試題（5 英翻中 · 3 中翻英 · 2 單字拼寫），已自動排除待覆核字詞
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }} data-testid="vocab-launcher">
+        {/* Dedicated Explanation CG Banner */}
+        <div
+          style={{
+            position: 'relative',
+            borderRadius: 22,
+            overflow: 'hidden',
+            border: '1px solid rgba(153, 120, 139, 0.28)',
+            background: '#241f35',
+            boxShadow: '0 12px 30px rgba(24, 18, 42, 0.18)'
+          }}
+        >
+          <img
+            src="./sakura_v/cg/guide_vocab.jpg"
+            alt="英文單字隨堂測驗說明插圖"
+            style={{ width: '100%', height: 185, objectFit: 'cover', display: 'block' }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, rgba(22,18,36,0.12) 0%, rgba(22,18,36,0.84) 100%)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'flex-end',
+              padding: '16px 20px',
+              color: '#fff'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <FileText size={18} color="#f6bfd6" />
+              <strong style={{ fontSize: 17 }}>高二英文單字測驗 (V1100)</strong>
             </div>
+            <p style={{ margin: '6px 0 0', fontSize: 12.5, lineHeight: 1.55, color: 'rgba(255,248,252,0.92)' }}>
+              每次隨機抽出 10 題不重複試題：<strong>5 題英翻中</strong>、<strong>3 題中翻英</strong>、<strong>2 題單字拼寫</strong>（每題 10 分，可切換練習或正式計分）。
+              這和 English Literature 的文學標註作業是分開計分的！
+            </p>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="btn btn-primary"
-            data-testid="vocab-start-graded-btn"
-            onClick={() => startVocabQuiz({ isGraded: true })}
-          >
-            發下正式測驗卷 (計入學期成績)
-          </button>
-          <button type="button" className="btn btn-ivory" onClick={() => startVocabQuiz({ isGraded: false })}>
-            自由複習測驗 (15m · 不計分)
-          </button>
+
+        <div className="surface-paper" style={{ borderRadius: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+            <div style={{ padding: '10px 12px', borderRadius: 14, background: 'rgba(229,169,189,0.18)', textAlign: 'center' }}>
+              <div style={{ fontSize: 11, opacity: 0.72 }}>英翻中</div>
+              <strong style={{ fontSize: 16 }}>5 題</strong>
+            </div>
+            <div style={{ padding: '10px 12px', borderRadius: 14, background: 'rgba(157,188,216,0.22)', textAlign: 'center' }}>
+              <div style={{ fontSize: 11, opacity: 0.72 }}>中翻英</div>
+              <strong style={{ fontSize: 16 }}>3 題</strong>
+            </div>
+            <div style={{ padding: '10px 12px', borderRadius: 14, background: 'rgba(196,178,224,0.22)', textAlign: 'center' }}>
+              <div style={{ fontSize: 11, opacity: 0.72 }}>拼寫填空</div>
+              <strong style={{ fontSize: 16 }}>2 題</strong>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ borderRadius: 999, flex: '1 1 200px', justifyContent: 'center' }}
+              data-testid="vocab-start-graded-btn"
+              onClick={() => startVocabQuiz({ isGraded: true })}
+            >
+              發下正式測驗卷 (計入學期成績)
+            </button>
+            <button
+              type="button"
+              className="btn btn-ivory"
+              style={{ borderRadius: 999, flex: '1 1 180px', justifyContent: 'center' }}
+              onClick={() => startVocabQuiz({ isGraded: false })}
+            >
+              自由複習測驗 (15m · 不計分)
+            </button>
+          </div>
         </div>
       </div>
     );

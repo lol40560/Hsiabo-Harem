@@ -24,8 +24,8 @@
         "type": "line",
         "speaker": "melody",
         "text": "daily done?",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
         "next": "n004"
       },
       {
@@ -41,18 +41,18 @@
         "id": "n003",
         "type": "line",
         "speaker": "melody",
-        "text": "finally HAHAHA",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "text": "WOW on time for once",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "🤔",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "HAHAHAHA",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
         "next": "n001"
       },
       {
@@ -94,36 +94,36 @@
         "id": "n005",
         "type": "line",
         "speaker": "melody",
-        "text": "你會抽下一個嗎",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "text": "u pulling next banner?",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "不知道 看一下",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "depends",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "melody",
-        "text": "BRO 你每次都這樣講",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "text": "BRO that's not an answer",
+        "expression": "smile",
+        "portrait": "characters/melody/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我還在囤啊",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "my savings are an answer",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n001"
       },
       {
@@ -166,15 +166,15 @@
         "type": "line",
         "speaker": "melody",
         "text": "hello???",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "expression": "thoughtful",
+        "portrait": "characters/melody/vn/thoughtful.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "剛剛在讀書",
+        "text": "剛在讀書",
         "expression": "neutral",
         "portrait": "characters/hsiabo/vn/neutral.png",
         "next": "n003"
@@ -183,18 +183,18 @@
         "id": "n003",
         "type": "line",
         "speaker": "melody",
-        "text": "HAHAHA book 瘋了",
-        "expression": "neutral",
-        "portrait": "characters/melody/vn/neutral.png",
+        "text": "HAHAHA book spotted",
+        "expression": "laugh",
+        "portrait": "characters/melody/vn/laugh.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "🫩",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "no evidence",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n001"
       },
       {

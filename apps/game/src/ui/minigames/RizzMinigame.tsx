@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GAMEPLAY_CONFIG, type CharacterId } from '@hsiabo/content';
+import { CHARACTER_BY_ID, GAMEPLAY_CONFIG, type CharacterId } from '@hsiabo/content';
 import { getDayIndex } from '@hsiabo/game-core';
 import { Award, Eye, EyeOff, Pause, Play, Sparkles, Timer } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
@@ -238,7 +238,7 @@ export function RizzMinigame() {
               className={`seg-tab ${targetChar === c ? 'active' : ''}`}
               onClick={() => setTargetChar(c)}
             >
-              {c.toUpperCase()}
+              {CHARACTER_BY_ID[c]?.displayName ?? c}
             </button>
           ))}
         </div>

@@ -16,26 +16,26 @@ export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
   const isMorningCorridor = isSchoolDay && mod >= 455 && mod <= 474; // 07:35-07:54
   const isSchoolHours = isSchoolDay && mod >= 475 && mod <= 950; // 07:55-15:50
   const isLunch = isSchoolHours && mod >= 720 && mod < 780; // 12:00-12:59
-  const isAfterSchoolCorridor = isSchoolDay && mod > 950 && mod <= 975; // 15:51-16:15
-  const isAfterSchoolLibrary = isSchoolDay && mod > 975 && mod <= 1010; // 16:16-16:50
-  const isDismissalGate = isSchoolDay && mod > 1010 && mod <= 1045; // 16:51-17:25
+  const isAfterSchoolCorridor = isSchoolDay && mod > 950 && mod <= 970; // 15:51-16:10
+  const isAfterSchoolLibrary = isSchoolDay && mod > 970 && mod <= 1040; // 16:11-17:20 (extended window)
+  const isDismissalGate = isSchoolDay && mod > 1040 && mod <= 1080; // 17:21-18:00
 
   const isVexLabTime =
-    !parts.isSchoolVacation && parts.weekdayIndex === 4 && mod >= 960 && mod <= 1095;
-  const isVexScrimmage = day === 6 && mod >= 520 && mod <= 750;
+    !parts.isSchoolVacation && parts.weekdayIndex === 4 && mod >= 960 && mod <= 1110;
+  const isVexScrimmage = day === 6 && mod >= 520 && mod <= 830;
   const isVexRegional =
     (day === 13 || (day > 30 && (day - 13) % 28 === 0)) && mod >= 470 && mod <= 1020;
   const isMunDays =
     (day === 20 || day === 21) && state.munState.registered && mod >= 470 && mod <= 1020;
 
   const isSaturdayMorningCafe =
-    !state.inJapan && parts.weekdayIndex === 6 && mod >= 600 && mod < 780 && !isVexScrimmage && !isVexRegional;
+    !state.inJapan && parts.weekdayIndex === 6 && mod >= 570 && mod < 810 && !isVexScrimmage && !isVexRegional;
   const isSaturdayAfternoonArcade =
-    !state.inJapan && parts.weekdayIndex === 6 && mod >= 840 && mod <= 1050 && !isVexRegional;
+    !state.inJapan && parts.weekdayIndex === 6 && mod >= 810 && mod <= 1080 && !isVexRegional;
   const isSundayMorningCafeOrPark =
-    !state.inJapan && parts.weekdayIndex === 0 && mod >= 600 && mod < 780 && !isMunDays;
+    !state.inJapan && parts.weekdayIndex === 0 && mod >= 570 && mod < 810 && !isMunDays;
   const isSundayAfternoonPark =
-    !state.inJapan && parts.weekdayIndex === 0 && mod >= 840 && mod <= 1050 && !isMunDays;
+    !state.inJapan && parts.weekdayIndex === 0 && mod >= 810 && mod <= 1080 && !isMunDays;
 
   const list: NpcScheduleInfo[] = [];
 
@@ -109,7 +109,8 @@ export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
         b.confirmed &&
         b.character === g.id &&
         b.scheduledDay === day &&
-        Math.abs(mod - b.scheduledMinute) <= 60
+        mod >= b.scheduledMinute - 120 &&
+        mod <= b.scheduledMinute + Math.max(120, b.durationMinutes + 60)
     );
     if (activeBooking) {
       mapId = activeBooking.location;
@@ -185,7 +186,8 @@ export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
         b.confirmed &&
         b.character === crossId &&
         b.scheduledDay === day &&
-        Math.abs(mod - b.scheduledMinute) <= 60
+        mod >= b.scheduledMinute - 120 &&
+        mod <= b.scheduledMinute + Math.max(120, b.durationMinutes + 60)
     );
     if (activeBooking) {
       mapId = activeBooking.location;
@@ -228,7 +230,7 @@ export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
           Math.abs(mod - b.scheduledMinute) <= 60
       );
     if (activeBooking) {
-      mapId = activeBooking.location;
+      mapId = activeBooking.type === 'meetup' ? 'japan_station' : activeBooking.location === 'park' ? 'japan_riverside' : 'japan_street';
       cell = [6, 5];
       activityLabel = `日本約定見面 (${activeBooking.location})`;
     }

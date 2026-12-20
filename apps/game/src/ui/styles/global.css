@@ -129,9 +129,10 @@
 
 .badge-warn,
 .sakura-stamp-warn {
-  background: rgba(240, 184, 96, 0.22);
-  border-color: #f0b860;
-  color: #ffebca;
+  background: #fff3d1;
+  border-color: #c98916;
+  color: #5c3900;
+  font-weight: 700;
 }
 
 .badge-mint,
@@ -170,11 +171,11 @@
 .sakura-surface-notebook {
   background: repeating-linear-gradient(
     to bottom,
-    var(--brand-ivory) 0px,
-    var(--brand-ivory) 27px,
+    #fffdf7 0px,
+    #fffdf7 27px,
     rgba(157, 188, 216, 0.24) 28px
   );
-  color: var(--text-dark);
+  color: #1f1b2e;
   border: 1px solid var(--border-ivory);
   border-left: 4px solid var(--brand-sakura);
   border-radius: var(--radius-md);
@@ -528,6 +529,58 @@
   pointer-events: auto;
 }
 
+.hud-campus-guide {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(100%, 26rem);
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--sakura-hud-text);
+  pointer-events: auto;
+}
+
+.hud-campus-guide p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hud-campus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.hud-campus-actions button {
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--sakura-hud-accent);
+  border-radius: 8px;
+  background: var(--sakura-surface-hud-sub);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.hud-campus-actions .hud-guide-dismiss {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hud-campus-actions button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .hud-campus-actions button {
+    min-height: 44px;
+  }
+}
+
 .hud-primary-card {
   padding: 8px 14px;
   display: flex;
@@ -622,6 +675,41 @@
 .hud-next-event-btn.is-urgent {
   border-color: var(--brand-hsiabo-yellow);
   background: var(--sakura-surface-hud-sub);
+}
+
+.hud-objective-cta {
+  background: linear-gradient(135deg, #d84b7f 0%, #c43a6c 100%) !important;
+  color: #fffdf9 !important;
+  border: 2px solid #ffd4e3 !important;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 8px 15px;
+  box-shadow: 0 10px 26px rgba(196, 58, 108, 0.42);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.hud-objective-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(196, 58, 108, 0.56);
+  filter: brightness(1.06);
+}
+
+.hud-cta-arrow {
+  color: #fffdf9;
+  flex-shrink: 0;
+}
+
+.hud-skip-classes-btn {
+  background: var(--sakura-surface-hud) !important;
+  color: var(--sakura-hud-text) !important;
+  border: 1.5px solid var(--sakura-hud-accent) !important;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 7px 12px;
+}
+
+.hud-skip-classes-btn:hover {
+  background: var(--sakura-hud-accent-soft) !important;
 }
 
 .hud-next-icon {
@@ -1371,6 +1459,28 @@
   right: 0;
 }
 
+.game-viewport-root .modal-backdrop.modal-over-vn {
+  right: 0;
+  z-index: 76;
+}
+
+.sys-ng-plus-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.sys-ng-plus-actions select {
+  max-width: 100%;
+  min-height: 44px;
+}
+
+.sys-ng-plus-actions .btn {
+  min-height: 44px;
+}
+
 .modal-panel {
   width: min(920px, 100%);
   max-height: min(88vh, 800px);
@@ -1582,9 +1692,28 @@
 }
 
 .vn-phone-backdrop {
-  background: rgba(16, 13, 26, 0.9);
+  background: rgba(16, 13, 26, 0.88);
+  backdrop-filter: blur(8px);
   justify-content: center;
   align-items: center;
+  padding: 20px;
+}
+
+.vn-phone-backdrop .modal-panel.phone-frame {
+  width: min(460px, 100%);
+  min-height: min(560px, 78dvh);
+  max-height: min(820px, 90dvh);
+  border-radius: 34px;
+  border: 4px solid #f4a9c2;
+  background: linear-gradient(180deg, #27223a 0%, #1c182c 100%);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 247, 236, 0.14);
+}
+
+.vn-phone-backdrop .modal-body.phone-wallpaper {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   padding: 16px;
 }
 
@@ -2096,8 +2225,9 @@
 }
 
 .vn-dialogue-text.is-narration {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
 }
 
 .vn-caret {
@@ -2268,14 +2398,15 @@
   flex-wrap: wrap;
   padding: 8px 12px;
   border-radius: 10px;
-  background: rgba(232, 198, 91, 0.18);
-  border: 1px dashed rgba(154, 108, 12, 0.35);
+  background: #fff4d6;
+  color: #3d2b06;
+  border: 1px dashed #b88212;
 }
 
 .planner-reminders-title {
   font-size: 12px;
   font-weight: 800;
-  color: #7c5808;
+  color: #5c3b00;
 }
 
 .planner-timeline-sheet {
@@ -3659,6 +3790,13 @@
   top: calc(58px + var(--safe-top));
   left: calc(50% - var(--rail-width) / 2);
   width: min(330px, calc(100vw - var(--rail-width) - 48px));
+}
+
+.sakura-app-root:has(.hud-mobile-top .hud-campus-guide) .toast-stack.toast-lane-world {
+  top: auto;
+  bottom: calc(104px + var(--safe-bottom));
+  left: 50%;
+  width: min(330px, calc(100vw - 24px));
 }
 
 .toast-stack.toast-lane-overlay {

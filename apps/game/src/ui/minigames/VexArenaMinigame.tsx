@@ -255,6 +255,30 @@ export function VexArenaMinigame() {
 
   return (
     <div className="mg-vex-workbench" data-testid="vex-arena">
+      {/* VEX Rules & Controls Intro Banner */}
+      {!running && !ended && (
+        <div
+          className="surface-paper"
+          style={{
+            padding: '10px 14px',
+            borderRadius: 14,
+            fontSize: 12.5,
+            lineHeight: 1.55,
+            color: 'var(--text-dark-muted)'
+          }}
+        >
+          <div style={{ fontWeight: 700, color: 'var(--text-dark)', marginBottom: 4 }}>
+            VEX 機器人競技場說明
+          </div>
+          <div>
+            <strong>賽前整備：</strong>點選下方工程工作台可進行機構、自動程式、操控與器材調校，提升「準備度」與「士氣」。
+          </div>
+          <div>
+            <strong>對戰操作：</strong>使用 <code>W A S D</code>（或下方方向鍵）移動紅方機器人，靠近金環按 <code>E</code> 拾取，開至右側粉色「得分區」按 <code>Space</code> 投分（每顆 +12 分），60 秒內高於藍方即獲勝。
+          </div>
+        </div>
+      )}
+
       {/* Engineering Telemetry Scoreboard Header */}
       <div className="mg-vex-telemetry">
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

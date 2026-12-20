@@ -70,10 +70,10 @@ function completeActiveScene(state: GameState): GameState {
 }
 
 describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
-  it('imports all 693 new scenes alongside 307 unchanged base IDs and reports clean reachability', () => {
+  it('imports all 693 new scenes alongside 309 canonical base IDs and reports clean reachability', () => {
     const exp3 = ALL_SCENES.filter((s) => s.id.startsWith('exp3.'));
     const base = ALL_SCENES.filter((s) => !s.id.startsWith('exp3.'));
-    expect(base).toHaveLength(307);
+    expect(base).toHaveLength(309);
     expect(exp3).toHaveLength(693);
     expect(Object.keys(EXPANSION_SCENE_META)).toHaveLength(693);
     expect(EXPANSION_ARCS).toHaveLength(35);
@@ -81,8 +81,8 @@ describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
     const state = createNewGameState({ startWithIntroScene: false });
     const resolver = new AssetResolver(ASSET_REGISTRY, './');
     const report = computeNarrativeCoverageReport(state, resolver);
-    expect(report.totalScenes).toBe(1000);
-    expect(report.baseScenes).toBe(307);
+    expect(report.totalScenes).toBe(1002);
+    expect(report.baseScenes).toBe(309);
     expect(report.expansionScenes).toBe(693);
     expect(report.missingAssetKeys).toHaveLength(0);
     expect(report.unreachableScenes).toHaveLength(0);
@@ -137,7 +137,7 @@ describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
     };
 
     // Main route progression must NEVER be blocked or replaced by exp3 arcs
-    const nextMain = getNextEligibleRouteChapter(state, 'qvb', evaluateConditions);
+    const nextMain = getNextEligibleRouteChapter({...state,virtualMinute:toAbsoluteMinute(2,1320)}, 'qvb', evaluateConditions);
     expect(nextMain.scene?.id).toBe('qvb.route.02');
 
     // multi_day arc (exp3.arc.qvb.01) requires minDaysAfterPrevious = 1 after qvb.route.01 (day 1 -> day 2)
@@ -342,7 +342,7 @@ describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
       character: 'jj',
       sceneId: 'jj.outing.cafe.01',
       day: 2,
-      minuteOfDay: 540
+      minuteOfDay: 1020
     });
     expect(booked.result.ok).toBe(true);
     state = booked.result.state;
@@ -351,6 +351,7 @@ describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
     expect(pickedVariant.startsWith('exp3.outing.jj.cafe.')).toBe(true);
 
     const cashBefore = state.player.cashTwd;
+    state.virtualMinute = toAbsoluteMinute(2, 1020);
     const exec = executeBookingAction(state, meta, bookingId);
     expect(exec.result.ok).toBe(true);
     expect(exec.result.triggeredSceneId).toBe(pickedVariant);
@@ -418,7 +419,7 @@ describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
       virtualMinute: toAbsoluteMinute(16, 1320),
       lastDreamNightDay: 0,
       dreamLastShownDay: {},
-      annotation: { ...state.annotation, submitted: false, workMinutesDone: 0, baseWorkMinutes: 420 },
+      annotation: { ...state.annotation, activeTaskId: 'd05.annotation', submitted: false, workMinutesDone: 0, baseWorkMinutes: 420 },
       completedScenes: {
         ...state.completedScenes,
         'special.dream_annotation': { count: 1, firstDay: 2, lastDay: 2 },
@@ -552,7 +553,7 @@ describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
     );
     state = completeActiveScene(talkToNpcAction(state, meta, 'qvb', 'stage_chat', 'in_person').result.state);
     // Main route remains completely unblocked after expansion scenes
-    expect(getNextEligibleRouteChapter(state, 'qvb', evaluateConditions).scene?.id).toBe('qvb.route.02');
+    expect(getNextEligibleRouteChapter({...state,virtualMinute:toAbsoluteMinute(2,1320)}, 'qvb', evaluateConditions).scene?.id).toBe('qvb.route.02');
 
     state = { ...state, virtualMinute: toAbsoluteMinute(2, 725), currentMapId: 'cafeteria' };
     const day2Mixed = getAvailableCoPresentCampusScenes(state);
@@ -572,6 +573,7 @@ describe('Dialogue Expansion v3.2 Integration & Dispatch Tests', () => {
     expect(weekendArcs.some((a) => a.arc.pace === 'single_visit')).toBe(true);
 
     // Japan trip approval + depart: physically in Japan -> phone & riverside reachable
+    state.virtualMinute = toAbsoluteMinute(26, 990);
     const jpApprove = planOrDepartJapanAction(state, meta, 'approve_plan');
     state = completeActiveScene(jpApprove.result.state);
     const jpDepart = planOrDepartJapanAction(state, meta, 'depart');

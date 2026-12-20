@@ -10,6 +10,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@fontsource/huninn": "^5.3.2",
+    "@fontsource/yomogi": "^5.3.2",
+    "@fontsource/zen-maru-gothic": "^5.3.2",
     "@hsiabo/cloud-client": "workspace:*",
     "@hsiabo/content": "workspace:*",
     "@hsiabo/game-core": "workspace:*",

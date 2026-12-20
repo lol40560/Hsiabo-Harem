@@ -1,0 +1,42 @@
+{
+  "generatedAtIso": "2026-12-16T12:38:48.405Z",
+  "previewUrl": "http://127.0.0.1:4175",
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "externalRequestsCount": 0,
+  "viewportChecks": [
+    {
+      "viewport": "desktop-1440x900",
+      "hudOverflow": false,
+      "compOverflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "desktop-1280x720",
+      "hudOverflow": false,
+      "compOverflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "mobile-portrait-390x844",
+      "hudOverflow": false,
+      "compOverflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "mobile-small-360x740",
+      "hudOverflow": false,
+      "compOverflow": false,
+      "pass": true
+    },
+    {
+      "viewport": "mobile-landscape-844x390",
+      "hudOverflow": false,
+      "compOverflow": false,
+      "pass": true
+    }
+  ],
+  "recordedVideoPath": "reports/phase-a/recordings/sakura-iii-phase-a-walkthrough.webm",
+  "contactSheetPng": "reports/phase-a/contact-sheet.png",
+  "pass": true
+}

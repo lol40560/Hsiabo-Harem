@@ -1,12 +1,12 @@
 [
   {
     "id": "gia.route.01",
-    "title": "Long time no see",
+    "title": "First real chat",
     "category": "routes",
     "character": "gia",
     "mode": "vn",
     "background": "backgrounds/vn/vex_venue_day.webp",
-    "entry": "n007",
+    "entry": "n014",
     "trigger": "interaction",
     "priority": 50,
     "once": true,
@@ -20,57 +20,120 @@
     "activity": null,
     "nodes": [
       {
+        "id": "n014",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "早上的比賽結束，你趁著收好工具的空檔出來透氣，剛轉過檢錄區的走廊，你正好撞見剛加上聯絡方式的 Gia 站在自動販賣機前。",
+        "expression": null,
+        "portrait": null,
+        "next": "n013"
+      },
+      {
+        "id": "n013",
+        "type": "line",
+        "speaker": "gia",
+        "text": "啊，Hsiabo？剛好遇到你。你們剛剛那一輪還順利嗎？",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "n012"
+      },
+      {
+        "id": "n012",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "呃、還行，就……起跑的時候有一點小抖，還好後面有救回來。妳們隊呢？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n011"
+      },
+      {
+        "id": "n011",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我們也打完了。我今天六點多就起床，現在有點睏，想說出來買杯飲料醒腦。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "六點多……那真的蠻早的。",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
+        "next": "n009"
+      },
+      {
+        "id": "n009",
+        "type": "line",
+        "speaker": "gia",
+        "text": "而且我以為體育館冷氣會很強，穿了厚外套，結果裡面人超多反而好熱。",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
+        "next": "n008"
+      },
+      {
+        "id": "n008",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "對，我剛在 pit 區調程式也快流汗了……那個，販賣機這邊好像賣完不少。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "n007"
+      },
+      {
         "id": "n007",
         "type": "line",
         "speaker": "gia",
-        "text": "欸，好久不見！你們今天也有來喔？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "咦，真的欸，冰的幾乎都亮紅燈了。你知道場館外面附近有便利商店嗎？",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n006"
       },
       {
         "id": "n006",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "對啊，早上才到。",
-        "expression": "head_scratch",
-        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "text": "出口右轉過馬路就有一間，走過去大概兩三分鐘。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
         "id": "n005",
         "type": "line",
         "speaker": "gia",
-        "text": "我今天超早就起床，路上還差點睡著。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "太好了，謝謝你！不然我差點要在這邊發呆。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
-        "speaker": "hsiabo",
-        "text": "妳幾點起來的？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "speaker": "narrator",
+        "text": "遠處傳來各隊集合拍照的廣播，她看了一眼手錶。",
+        "expression": null,
+        "portrait": null,
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "gia",
-        "text": "六點多吧，然後出門才發現我忘記帶早餐。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_0"
+        "text": "啊，我們隊在叫我了。那我先回去，有空再訊你喔！",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔，那也太早了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "喔、好，拍照記得把外套脫掉……那、那等下見。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n001"
       },
       {
@@ -85,96 +148,6 @@
             "value": 3
           }
         ]
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "而且我本來以為今天會很冷，帶了外套，結果裡面超熱。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "對啊，這邊人很多。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "你們搭車過來多久？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "大概四十分鐘吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "那還好。我朋友剛才傳訊息說她還在路上。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔喔。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "gia",
-        "text": "我等一下想去附近買個東西，你知道這邊有什麼嗎？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "好像外面有便利商店。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "gia",
-        "text": "真的喔，那等一下去看看。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "遠處有人喊集合，她看了一眼時間。",
-        "expression": null,
-        "portrait": null,
-        "next": "n002"
       }
     ]
   },
@@ -202,28 +175,118 @@
         "id": "n009",
         "type": "line",
         "speaker": "gia",
-        "text": "我們學校附近開了一間店，我上次跟朋友去，結果排超久，後來還是去旁邊吃。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "欸我跟你說！我們學校後門新開了一間排隊名店，我上次拉朋友衝過去，結果門口人龍轉了兩個彎，最後只好撤退去隔壁吃！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔，那間到底賣什麼？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "轉兩個彎也太誇張了吧，到底在賣什麼神仙料理？",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
         "next": "n007"
       },
       {
         "id": "n007",
         "type": "line",
         "speaker": "gia",
-        "text": "甜點啊，看起來很好吃。可是我們後來那間也不錯。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "手作千層蛋糕啊！櫥窗看起來超夢幻。不過我們臨時轉彎進去的那家小店居然大爆冷門！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "x0_0"
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我們本來發誓只點一塊蛋糕解饞，結果菜單打開每一頁都超誘人，差點連老闆推薦的鹹派都一起打包。",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈那妳們最後到底點了什麼？",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "gia",
+        "text": "一塊超濃的生巧克力塔，還有一杯名字長到像咒語的特調氣泡飲！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "名字像咒語的飲料通常都很危險……喝起來怎麼樣？",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "gia",
+        "text": "叫什麼『仲夏夜星河微光』，結果喝第一口根本就是雪碧加兩顆藍莓！",
+        "expression": "annoyed",
+        "portrait": "characters/gia/vn/annoyed.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那還真的花錢買了一場文學體驗欸。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "gia",
+        "text": "對吧！我當下立刻在備忘錄寫下紅字警告：下次先偷看隔壁桌點什麼再下手！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你原本還想問她剛才資格賽打得順不順，沒想到聽她講吃的反而讓緊繃的比賽氣氛一掃而空。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "講到這個，我們學校附近巷子裡也有一間低調的紅茶店，絕不踩雷。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "gia",
+        "text": "真的假的？快報店名，我要立刻存進我的美食雷達裡！",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "n006"
       },
       {
         "id": "n006",
@@ -254,140 +317,72 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "不只報店名，我直接把整條街的美食地圖背給妳聽！",
+            "next": "hum_n006_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "gia",
+                "stat": "familiarity",
+                "value": 3
+              }
+            ]
           }
         ]
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我上次跟朋友去吃一家，等超久但還不錯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "gia",
-        "text": "哪家？給我看看。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n001"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "妳們後來吃什麼？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "先等一下，妳還沒講妳們後來去隔壁那間正餐點了什麼耶。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "gia",
-        "text": "義大利麵！我朋友那份超大，我還幫她吃。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "奶油明太子義大利麵！我朋友高估自己食量點了大份，最後半盤都是我幫她消滅的，超滿足！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n001"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我上週跟隊友去吃一間巷口拉麵，也是排了四十分鐘，但叉燒端上來直接原諒全世界。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔喔喔聽起來超強！快把地址傳給我，下次比賽完我也去朝聖！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "n001"
+      },
+      {
+        "id": "hum_n006_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哇，你是活體美食雷達嗎？快點全部交出來！",
+        "expression": "excited",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
         "type": "end",
         "end": true,
         "effects": []
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "我們本來只想買一個蛋糕，後來菜單看了半天，差點每個都點。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "哈哈，那妳們最後點什麼？",
-        "expression": "laugh",
-        "portrait": "characters/hsiabo/vn/laugh.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "一個巧克力的，還有一杯很奇怪的飲料。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "怎麼奇怪？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "名字很好聽，喝起來就像普通汽水。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，那也太貴。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "gia",
-        "text": "對！所以我下次要先看別人點什麼。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "Hsiabo 原本想講自己最近的比賽，發現這個話題也很有趣。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我們學校附近也有一間飲料店，還不錯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "gia",
-        "text": "欸叫什麼？我可以存一下。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n006"
       }
     ]
   },
@@ -415,28 +410,118 @@
         "id": "n009",
         "type": "line",
         "speaker": "gia",
-        "text": "你們學校最近是不是很多考試？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "欸，你們學校這週是不是也進入考前地獄模式了？我看你昨天半夜還掛在線上。",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "對，然後英文有很多作業。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "對啊，物理小考加英文長篇報告，寫到快懷疑人生。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
         "next": "n007"
       },
       {
         "id": "n007",
         "type": "line",
         "speaker": "gia",
-        "text": "我們最近也一堆事情，有一天我回家才發現我忘記一個 deadline。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "同病相憐！我昨天回到家滑手機才驚覺有一份個人簡報晚上十二點截止，差點當場心臟驟停。",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
         "next": "x0_0"
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "最慘的是我原本還跟朋友約好放學去逛街，結果訊息一跳出提醒我整個人石化在捷運站。",
+        "expression": "annoyed",
+        "portrait": "characters/gia/vn/annoyed.png",
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哇，這種時候最崩潰，那妳只好臨時放朋友鴿子？",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "gia",
+        "text": "趕緊打電話跟她求饒改成隔天，幸好她人超好沒把我掐死。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我們最近也是 deadline 一個接一個，感覺剛交完這份下一份又冒出來。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "gia",
+        "text": "那你平常都會把所有死線記在行事曆裡嗎？",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "現在會了，以前自以為腦容量夠大都用背的，結果慘烈翻車過兩次。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哈哈哈我也是翻車完才乖乖開始寫待辦清單！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "但最陰險的是記得哪一天，卻記錯是中午十二點還是晚上十二點。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "gia",
+        "text": "對對對！！每次看到『12:00 PM』跟『12:00 AM』我都要盯著螢幕思考人生十秒鐘！",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "x0_9"
+      },
+      {
+        "id": "x0_9",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "雖然讀不同學校，聊起被作業追著跑的崩潰日常，你們的節奏卻意外地合拍。",
+        "expression": null,
+        "portrait": null,
+        "next": "n006"
       },
       {
         "id": "n006",
@@ -467,140 +552,72 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "兩間學校的作業加起來算我的，我要創造全員準時下課的結局！",
+            "next": "hum_n006_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "gia",
+                "stat": "trust",
+                "value": 3
+              }
+            ]
           }
         ]
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我最近也常這樣，事情全部擠在一起。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "gia",
-        "text": "你可以先把時間寫下來，不然真的會忘記。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n001"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "後來有交到嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "那份簡報最後有在十二點前壓線交出去嗎？",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "gia",
-        "text": "有啊，晚上趕完，隔天超累。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "十一點五十四分按下送出！雖然隔天第一節課差點跟課本融為一體，但總算活下來了。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n001"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我這禮拜也一樣，VEX 練習跟英文作文全擠在星期四，只能靠咖啡撐著。",
+        "expression": "tired",
+        "portrait": "characters/hsiabo/vn/tired.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "別硬撐壞身體喔！忙完這波記得好好睡一覺，到時候我們再來慶祝解脫。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "n001"
+      },
+      {
+        "id": "hum_n006_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "你也太誇張了吧！不過聽起來莫名可靠是怎麼回事。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
         "type": "end",
         "end": true,
         "effects": []
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "我本來還跟朋友約好要出門，結果那個作業晚上就要交。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "那真的很麻煩。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "我後來先跟朋友講，改成隔天。好險她也有空。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我們最近也一直有 deadline。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "你會把東西記在行事曆嗎？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "現在會，以前都用腦袋記。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "gia",
-        "text": "我也是後來才開始記，不然真的會忘。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "而且有時候是記得日期，不記得時間。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "gia",
-        "text": "對對對，就是這個問題！",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "話題轉到彼此放學後的生活。",
-        "expression": null,
-        "portrait": null,
-        "next": "n006"
       }
     ]
   },
@@ -628,16 +645,70 @@
         "id": "n013",
         "type": "line",
         "speaker": "gia",
-        "text": "然後我朋友那天還——",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "然後我朋友那天搭公車滑手機滑太入迷，結果——",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "x0_0"
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "她一路坐到山上的總站，司機回頭問她『同學妳要跟著洗車嗎』她才醒過來，我笑到快沒氣！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "哈哈哈坐到總站也太離譜了吧，她都沒覺得窗外風景越來越荒涼嗎？",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "gia",
+        "text": "她戴著降噪耳機在追劇，整個人跟世界斷線了啦！對了，說到這個——",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "話還沒說完，你眼角瞥見自己隊上的 Bro 01 正抱著檢錄夾板，一臉焦急地從 pit 區小跑過來。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸，那位拿著板子衝過來的，是不是在找你？",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "慘了，看他那個奔跑速度，八成是機器人馬達又出狀況了。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n012"
       },
       {
         "id": "n012",
         "type": "line",
         "speaker": "bro_01",
-        "text": "Captain，等下要檢查機器人。",
+        "text": "Captain！還好你在這！裁判剛通知下一輪檢錄提早了，機器人尺寸跟程式要馬上最後確認！",
         "expression": null,
         "portrait": null,
         "next": "n011"
@@ -646,9 +717,9 @@
         "id": "n011",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔，等一下。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "提早了？！等我一下——",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
         "next": "n010"
       },
       {
@@ -702,50 +773,59 @@
             ],
             "conditions": [],
             "next": "n009"
+          },
+          {
+            "label": "跟隊友說隊長被外星人綁架了，三十分鐘後自動歸隊！",
+            "next": "hum_n010_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "gia.team_responsibility",
+                "value": true
+              },
+              {
+                "type": "relationship_delta",
+                "character": "gia",
+                "stat": "trust",
+                "value": 2
+              }
+            ]
           }
         ]
       },
       {
-        "id": "n009",
+        "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "你先等一下。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n008"
+        "text": "抱歉 Gia，檢錄提早我得先趕回 pit 區處理，等等比完這場我再來聽妳講後半段？",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "n002"
       },
       {
-        "id": "n008",
+        "id": "n002",
         "type": "line",
         "speaker": "gia",
-        "text": "欸，你要不要先去？我等等還在這裡。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n007"
-      },
-      {
-        "id": "n007",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，好。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "快去快去！隊長跑掉他們會慌的，故事我先幫你留著，比賽加油喔！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n001"
       },
       {
         "id": "n006",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "現在就要嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "現在只剩幾分鐘？馬達線接好了沒？",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
         "next": "n005"
       },
       {
         "id": "n005",
         "type": "line",
         "speaker": "bro_01",
-        "text": "對，快輪到我們了。",
+        "text": "線接好了，就剩五分鐘，需要你做最後主控測試！",
         "expression": null,
         "portrait": null,
         "next": "n004"
@@ -754,124 +834,52 @@
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好，我來了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "好，馬上跟你走！Gia 抱歉先失陪一下，晚點見！",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
         "next": "n001"
       },
       {
-        "id": "n003",
+        "id": "n009",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "不好意思，我先去看一下，晚點再聊？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n002"
+        "text": "你先幫我把電池裝好，給我兩分鐘我馬上過去。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "n008"
       },
       {
-        "id": "n002",
+        "id": "n008",
         "type": "line",
         "speaker": "gia",
-        "text": "好啊，你快去。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "欸別讓我害你們遲到啦！你趕快先跟隊友去，我們又不是以後遇不到了。",
+        "expression": "serious",
+        "portrait": "characters/gia/vn/serious.png",
+        "next": "n007"
+      },
+      {
+        "id": "n007",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "……也是，抱歉，那我先衝了！",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
         "next": "n001"
+      },
+      {
+        "id": "hum_n010_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哈哈哈他們一定會回你「外星人記得先把底盤修好再還我們」啦！快先確認急不急。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n006"
       },
       {
         "id": "n001",
         "type": "end",
         "end": true,
         "effects": []
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "她後來居然直接坐到終點站，我聽到的時候笑死。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "蛤，她沒發現喔？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "沒有啊，她戴耳機。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "Bro 01 手上拿著檢查清單，顯然需要隊長確認。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "欸，現在可以過來一下嗎？",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "是剛剛那個問題嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "bro_01",
-        "text": "對，還有一個東西要確認。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "gia",
-        "text": "你有事先去忙啊，我等一下也要回去找朋友。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔，好。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "這段聊天可以稍後繼續，不需要把隊務和社交變成二選一。",
-        "expression": null,
-        "portrait": null,
-        "next": "n012"
       }
     ]
   },
@@ -899,28 +907,109 @@
         "id": "n009",
         "type": "line",
         "speaker": "gia",
-        "text": "你上次說的那間店叫什麼？我忘記存了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "救命，你上次在比賽場地推薦我的那間紅茶甜點店叫什麼來著？我那天忘記存進地圖了！",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "等一下，我找一下。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我就猜到妳手機裡口袋名單太多會被洗掉，等我翻一下。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n007"
       },
       {
         "id": "n007",
         "type": "line",
         "speaker": "gia",
-        "text": "我這週可能會經過那邊。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "剛好我這週下午會經過你們那站附近，想說順路去朝聖一下！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "x0_0"
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "找到了，就在捷運二號出口左轉第二條巷子，招牌小小的很容易走過頭。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喔喔我知道那一區！我朋友上次還跟我說那條巷子裡有一間超好逛的文具選物店！",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳平常也會逛文具店喔？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "gia",
+        "text": "會啊！明明家裡原子筆已經多到能開小攤了，但看到可愛的筆記本跟紙膠帶還是會忍不住站半小時。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我都是筆沒水了才會直奔架子拿一支結帳，全程不超過三分鐘。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "gia",
+        "text": "哈哈哈也太有效率了吧！那你以後逛文具店絕對不能跟我一起，會被我拖到天黑。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她又補了一句這週社團行程有點滿，還不確定哪天有空經過那邊。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "既然那間店很容易走過頭，妳自己找說不定會迷路喔。",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "x0_8"
+      },
+      {
+        "id": "x0_8",
+        "type": "line",
+        "speaker": "gia",
+        "text": "喂，我方向感也沒有差到那種地步好不好……雖然上次確實多繞了一條街。",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
+        "next": "n006"
       },
       {
         "id": "n006",
@@ -950,140 +1039,71 @@
             ],
             "conditions": [],
             "next": "n005"
+          },
+          {
+            "label": "那下次我當妳的人肉 GPS，保證不讓妳多繞半條街！",
+            "next": "hum_n006_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "set_flag",
+                "key": "gia.cafe_invited",
+                "value": true
+              }
+            ]
           }
         ]
-      },
-      {
-        "id": "n005",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "是這間，我傳給妳。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n004"
-      },
-      {
-        "id": "n004",
-        "type": "line",
-        "speaker": "gia",
-        "text": "喔喔，謝啦！",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n001"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "要不要有空一起去？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "那不如等妳忙完，我們找一天直接一起去？我當免費地陪，保證不讓妳踩雷也不讓妳迷路。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "gia",
-        "text": "可以啊，但我這週不一定有空，等我確認。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "喔？居然有地陪服務！好啊，我明天確認完時間就敲你，到時候不准聊機器人喔！",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
         "next": "n001"
+      },
+      {
+        "id": "n005",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "店名跟地圖座標一起傳給妳了，記得點他們的伯爵千層，下午四點前比較不會賣完。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n004"
+      },
+      {
+        "id": "n004",
+        "type": "line",
+        "speaker": "gia",
+        "text": "收到！這次我立刻釘選起來，吃完再跟你回報評分！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "n001"
+      },
+      {
+        "id": "hum_n006_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "一言為定喔！到時候要是連你也迷路，飲料就歸你請。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n003"
       },
       {
         "id": "n001",
         "type": "end",
         "end": true,
         "effects": []
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我看一下，應該在捷運站旁邊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "gia",
-        "text": "喔，那我知道是哪一區了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "我朋友上次說那邊有一家文具店也很可愛。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "妳會逛文具店喔？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "有時候啊，不一定買東西，就是看看。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我通常是要買筆才去。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "gia",
-        "text": "哈哈，那你逛得也太有效率。",
-        "expression": "laugh",
-        "portrait": "characters/gia/vn/laugh.png",
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "她提到週末另有行程，還不能確認哪天有空。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "那等妳有空再說。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "gia",
-        "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n006"
       }
     ]
   },
@@ -1123,55 +1143,127 @@
         "id": "n029",
         "type": "line",
         "speaker": "gia",
-        "text": "終於不用在那個超吵的場地講話了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "呼——終於不用在全是廣播跟馬達聲的場館裡扯著喉嚨講話了。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n028"
       },
       {
         "id": "n028",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "對啊，今天滿安靜的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "真的，現在耳根子清靜到有點不習慣。",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
         "next": "n027"
       },
       {
         "id": "n027",
         "type": "line",
         "speaker": "gia",
-        "text": "你看這個菜單，我想點的東西有三個。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "可是我有一個大危機——這本菜單上有三個甜點都在對我招手。",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n026"
       },
       {
         "id": "n026",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "那妳選最想吃的？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "那就選最想吃的那個？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n025"
       },
       {
         "id": "n025",
         "type": "line",
         "speaker": "gia",
-        "text": "問題就是我都想吃。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "問題就是三個都並列第一名啊！",
+        "expression": "annoyed",
+        "portrait": "characters/gia/vn/annoyed.png",
         "next": "n024"
       },
       {
         "id": "n024",
         "type": "line",
         "speaker": "narrator",
-        "text": "她翻回第一頁，重新看了一遍。",
+        "text": "她一臉嚴肅地翻回菜單第一頁，神情簡直比在賽場看計分板還專注。",
         "expression": null,
         "portrait": null,
         "next": "x0_0"
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "而且你看隔壁桌那個玻璃杯，造型也太可愛了吧！",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "妳剛剛不是還在糾結蛋糕嗎，怎麼瞬間被杯子拐走了？",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "gia",
+        "text": "因為旁邊那杯冰茶看起來也很欠喝嘛！你都不會有選擇障礙嗎？",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我通常翻到第一頁看到順眼的就決定了，很少翻到後面。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "gia",
+        "text": "蛤！那樣萬一招牌藏在最後一頁不就虧大了？",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "所以今天有妳這位美食雷達幫忙掃描，我完全不用動腦。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "gia",
+        "text": "嘴這麼甜，那我就不客氣慢慢研究囉！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "店員微笑著走過來提醒你們隨時可以點餐，Gia 卻還是盯著焦糖布丁與伯爵千層猶豫不決。",
+        "expression": null,
+        "portrait": null,
+        "next": "n023"
       },
       {
         "id": "n023",
@@ -1202,50 +1294,63 @@
             ],
             "conditions": [],
             "next": "n022"
+          },
+          {
+            "label": "焦糖布丁跟伯爵千層——全選！全都要！我要創造兩個甜點都進肚子的結局！",
+            "next": "hum_n023_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "gia",
+                "stat": "familiarity",
+                "value": 2
+              }
+            ]
           }
         ]
-      },
-      {
-        "id": "n022",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我平常選東西也滿久的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n021"
-      },
-      {
-        "id": "n021",
-        "type": "line",
-        "speaker": "gia",
-        "text": "真的假的，我還以為你都直接決定。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n018"
       },
       {
         "id": "n020",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "這兩個好像差在口味。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "不然妳點焦糖布丁、我點伯爵千層，兩份一起分著吃不就一次解鎖兩個？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n019"
       },
       {
         "id": "n019",
         "type": "line",
         "speaker": "gia",
-        "text": "欸對，我剛剛沒看到。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "天才！！你這個提議根本該拿年度最佳策略獎！就這麼辦！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "n018"
+      },
+      {
+        "id": "n022",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "其實如果菜單每道都看起來超好吃，我也會卡超久，妳慢慢挑沒關係。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "n021"
+      },
+      {
+        "id": "n021",
+        "type": "line",
+        "speaker": "gia",
+        "text": "真的喔？還以為隊長都是秒做決定的類型，這樣我就放心糾結了！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n018"
       },
       {
         "id": "n018",
         "type": "line",
         "speaker": "narrator",
-        "text": "餐點送來。話題從午餐轉到學校，再轉到假日。",
+        "text": "甜點與冰茶送上桌，你們邊吃邊聊，從她上週跟朋友搭錯車的糗事一路聊到各自學校的奇葩老師。",
         "expression": null,
         "portrait": null,
         "next": "n017"
@@ -1254,45 +1359,45 @@
         "id": "n017",
         "type": "line",
         "speaker": "gia",
-        "text": "你假日真的都這麼忙喔？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "說起來，看你平常在 VEX 場上超忙的，週末真的還有自己的時間嗎？",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n016"
       },
       {
         "id": "n016",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "有時候啊，有比賽的時候比較忙。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "賽季前真的滿硬的，有時候連禮拜天都在調程式。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
         "next": "n015"
       },
       {
         "id": "n015",
         "type": "line",
         "speaker": "gia",
-        "text": "我有時候週末就想整天什麼都不做。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "我懂那種被行程追著跑的感覺。所以我只要逮到空檔，就只想關掉鬧鐘睡到中午，然後找間好店坐一下午。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n014"
       },
       {
         "id": "n014",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "那也滿好的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "聽起來超療癒，今天這樣坐著確實比盯著程式碼舒服多了。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n013"
       },
       {
         "id": "n013",
         "type": "line",
         "speaker": "gia",
-        "text": "對啊，難得可以不用設鬧鐘。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "對吧！而且我發現不聊機器人的 Hsiabo，其實比賽場上好聊十倍耶。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n012"
       },
       {
@@ -1324,50 +1429,63 @@
             ],
             "conditions": [],
             "next": "n011"
+          },
+          {
+            "label": "那是因為在賽場上我忙著帥，平常才開放搞笑模式。",
+            "next": "hum_n012_1",
+            "conditions": [],
+            "effects": [
+              {
+                "type": "relationship_delta",
+                "character": "gia",
+                "stat": "trust",
+                "value": 3
+              }
+            ]
           }
         ]
-      },
-      {
-        "id": "n011",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我最近都在打遊戲，有時候也會出去吃飯。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n010"
-      },
-      {
-        "id": "n010",
-        "type": "line",
-        "speaker": "gia",
-        "text": "喔，那你平常跟誰出去？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n007"
       },
       {
         "id": "n009",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "妳最近有什麼想做的事情嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "那妳最近除了這間店，還有什麼特別期待想去的地方嗎？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n008"
       },
       {
         "id": "n008",
         "type": "line",
         "speaker": "gia",
-        "text": "想找時間出去走走，最近一直待在學校。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "想找個放晴的週末去逛河濱市集，順便把手機裡存的十家口袋名單慢慢清掉——如果有人願意陪我一起吃就更好了。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "n007"
+      },
+      {
+        "id": "n011",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "我平常放假除了打遊戲，其實也滿喜歡亂逛找好吃的，只是以前沒人一起研究菜單。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "n010"
+      },
+      {
+        "id": "n010",
+        "type": "line",
+        "speaker": "gia",
+        "text": "那你現在找到專業搭檔啦！以後找新店記得先問我！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "n007"
       },
       {
         "id": "n007",
         "type": "line",
         "speaker": "narrator",
-        "text": "窗外開始下起小雨。",
+        "text": "聊得正開心，玻璃窗上忽然敲響了細碎的雨點，外頭飄起一陣午後小雨。",
         "expression": null,
         "portrait": null,
         "next": "n006"
@@ -1376,46 +1494,64 @@
         "id": "n006",
         "type": "line",
         "speaker": "gia",
-        "text": "欸，我今天有帶傘，還好。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "咦，下雨了！幸好我今天出門有記得塞摺疊傘。",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
         "next": "n005"
       },
       {
         "id": "n005",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我也有。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "我書包裡也有一把。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "gia",
-        "text": "那我們等雨小一點再走？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "那也不用急著淋雨嘛，我們再多坐十分鐘，等雨小一點再走？",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好啊。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "好啊，剛好妳剛才那個搭錯車的故事還沒講完結局。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "narrator",
-        "text": "兩人繼續聊了一會兒。",
+        "text": "窗外雨聲淅瀝，你們又笑著續了一段輕鬆的話，誰都沒有急著看時間。",
         "expression": null,
         "portrait": null,
         "next": "n001"
+      },
+      {
+        "id": "hum_n023_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "！！你完全說中我的心聲！那我們兩個各點一個分著吃！",
+        "expression": "excited",
+        "portrait": null,
+        "next": "n020"
+      },
+      {
+        "id": "hum_n012_1",
+        "type": "line",
+        "speaker": "gia",
+        "text": "自稱忙著帥也太不害臊了吧！不過搞笑模式確實滿加分的。",
+        "expression": "happy",
+        "portrait": null,
+        "next": "n009"
       },
       {
         "id": "n001",
@@ -1435,114 +1571,6 @@
             "value": 5
           }
         ]
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "我覺得這間的杯子滿好看的。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "妳剛剛不是在看蛋糕？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "對，可是旁邊那杯也很想喝。你都不會選很久嗎？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我通常看第一頁就選了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "真的假的，這樣不會錯過後面的東西嗎？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "有時候會吧。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "餐點送上來，她開始說上週跟朋友搭錯車的故事。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "gia",
-        "text": "然後我們走回去的時候還遇到同一個人，超尷尬。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "哈哈哈，怎麼會這樣。",
-        "expression": "laugh",
-        "portrait": "characters/hsiabo/vn/laugh.png",
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "gia",
-        "text": "反正後來有到就好了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_10"
-      },
-      {
-        "id": "x0_10",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "妳的故事也太多了。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_11"
-      },
-      {
-        "id": "x0_11",
-        "type": "line",
-        "speaker": "gia",
-        "text": "欸我還沒講完欸。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n023"
       }
     ]
   },
@@ -1570,52 +1598,124 @@
         "id": "n007",
         "type": "line",
         "speaker": "gia",
-        "text": "欸，我今天終於去那間甜點店了。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "快看！那間每次都排到轉角的千層，我今天終於吃到了！",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
         "next": "n006"
       },
       {
         "id": "n006",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "好吃嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "居然排到了？怎麼樣，值得排轉兩個彎嗎？",
+        "expression": "surprised",
+        "portrait": "characters/hsiabo/vn/surprised.png",
         "next": "n005"
       },
       {
         "id": "n005",
         "type": "line",
         "speaker": "gia",
-        "text": "還不錯！但我還是比較喜歡上次那家。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "草莓很甜，奶油也好吃。可是我排了四十分鐘，吃完只花四分鐘欸。",
+        "expression": "thoughtful",
+        "portrait": "characters/gia/vn/thoughtful.png",
         "next": "n004"
       },
       {
         "id": "n004",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "喔喔，下次可以再去。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "妳下次找我去。兩個人輪流排，至少還能去旁邊買杯喝的。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n003"
       },
       {
         "id": "n003",
         "type": "line",
         "speaker": "gia",
-        "text": "可以啊，等我們都有空。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "那我要先去逛文具店。你確定敢放我進去？",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
         "next": "x0_0"
+      },
+      {
+        "id": "x0_0",
+        "type": "line",
+        "speaker": "gia",
+        "text": "……我收回剛剛那句。妳進去一趟，店都打烊了。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "x0_1"
+      },
+      {
+        "id": "x0_1",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "除了甜點店，妳最近還有想逛什麼嗎？",
+        "expression": "thoughtful",
+        "portrait": "characters/hsiabo/vn/thoughtful.png",
+        "next": "x0_2"
+      },
+      {
+        "id": "x0_2",
+        "type": "line",
+        "speaker": "gia",
+        "text": "想去看一個插畫展，或者去文創市集散步！感覺比整天關在家裡滑手機開心多了。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "x0_3"
+      },
+      {
+        "id": "x0_3",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "聽起來很棒，我也覺得偶爾出門透氣一下，回來反而比較寫得動作業。",
+        "expression": "head_scratch",
+        "portrait": "characters/hsiabo/vn/head_scratch.png",
+        "next": "x0_4"
+      },
+      {
+        "id": "x0_4",
+        "type": "line",
+        "speaker": "gia",
+        "text": "那就這麼說定了，隊長。你挑一天，我挑地方。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "x0_5"
+      },
+      {
+        "id": "x0_5",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "她傳來一張草莓千層的照片。右下角用手寫字補了一行「蛋糕九分，排隊兩分」。",
+        "expression": null,
+        "portrait": null,
+        "next": "x0_6"
+      },
+      {
+        "id": "x0_6",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "那如果有人陪妳排呢？",
+        "expression": "laugh",
+        "portrait": "characters/hsiabo/vn/laugh.png",
+        "next": "x0_7"
+      },
+      {
+        "id": "x0_7",
+        "type": "line",
+        "speaker": "gia",
+        "text": "看誰啊。你的話……下次排完再告訴你。",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
+        "next": "n002"
       },
       {
         "id": "n002",
         "type": "line",
         "speaker": "narrator",
-        "text": "這次的聊天完全沒有提到機器人。",
+        "text": "關掉聊天視窗時你才發現，整整一小時的對話裡，你們從頭到尾一個字都沒提到機器人。",
         "expression": null,
         "portrait": null,
         "next": "n001"
@@ -1632,107 +1732,17 @@
             "value": 3
           }
         ]
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "gia",
-        "text": "而且我最近想找一些週末可以做的事情，不想一直待在家。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "像什麼？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "看展、逛街，或去找朋友啊。還沒決定。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "喔喔，我平常週末常常有作業。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "那你有空的時候可以出去走走啊。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "嗯，有時候出去回來反而比較能讀書。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "gia",
-        "text": "對啊，我也覺得。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "她傳來一張不含私人資訊的甜點示意照片。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "看起來不錯欸。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "gia",
-        "text": "下次有空再推薦你別家。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n002"
       }
     ]
   },
   {
     "id": "gia.route.08",
-    "title": "An honest conversation",
+    "title": "Side by side",
     "category": "routes",
     "character": "gia",
     "mode": "vn",
     "background": "backgrounds/vn/cafe_day.webp",
-    "entry": "n010",
+    "entry": "p01",
     "trigger": "interaction",
     "priority": 50,
     "once": true,
@@ -1751,38 +1761,83 @@
     "activity": null,
     "nodes": [
       {
-        "id": "n010",
+        "id": "p01",
         "type": "line",
-        "speaker": "gia",
-        "text": "欸，你今天話怎麼突然變少？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n009"
+        "speaker": "narrator",
+        "text": "午後的咖啡廳飄著烘焙香氣，你們聊完各自學校的近況，桌上還攤著 Gia 密密麻麻的美食口袋名單。",
+        "expression": null,
+        "portrait": null,
+        "next": "p02"
       },
       {
-        "id": "n009",
+        "id": "p02",
+        "type": "line",
+        "speaker": "gia",
+        "text": "欸，隊長，你今天怎麼這麼安靜？在場邊隔兩個場地都聽得到你耶。",
+        "expression": "surprised",
+        "portrait": "characters/gia/vn/surprised.png",
+        "next": "p03"
+      },
+      {
+        "id": "p03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我在想一件事情。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n008"
+        "text": "因為今天不是在比賽啊，是有件事想認真問妳。",
+        "expression": "embarrassed",
+        "portrait": "characters/hsiabo/vn/embarrassed.png",
+        "next": "p04"
       },
       {
-        "id": "n008",
+        "id": "p04",
         "type": "line",
         "speaker": "gia",
-        "text": "那你想講就講啊，不急。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_0"
+        "text": "講啊，我又不會吃掉你。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "p05"
+      },
+      {
+        "id": "p05",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "以前好像只有在 VEX 場館才會遇到妳，沒想到現在連找到好吃的店都會第一個想傳給妳。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "p06"
+      },
+      {
+        "id": "p06",
+        "type": "line",
+        "speaker": "gia",
+        "text": "有發現啊。我現在看到甜點店，第一個念頭也是拍給你看。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "p07"
+      },
+      {
+        "id": "p07",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你放下飲料，Gia 笑著托起下巴，眼神清亮地等著你把話說完。",
+        "expression": null,
+        "portrait": null,
+        "next": "p08"
+      },
+      {
+        "id": "p08",
+        "type": "line",
+        "speaker": "gia",
+        "text": "講啦，不用在腦袋裡打草稿。",
+        "expression": "smile",
+        "portrait": "characters/gia/vn/smile.png",
+        "next": "n007"
       },
       {
         "id": "n007",
         "type": "choice",
         "choices": [
           {
-            "label": "在已經確認雙方有意願的前提下，提出交往。",
+            "label": "告訴 Gia 想一起走遍她的清單，問她願不願意交往",
             "effects": [
               {
                 "type": "set_flag",
@@ -1850,10 +1905,10 @@
                 "value": true
               }
             ],
-            "next": "n004"
+            "next": "r01"
           },
           {
-            "label": "選擇維持友情。",
+            "label": "把這份跨校默契留在輕鬆的飯友友情",
             "effects": [
               {
                 "type": "set_flag",
@@ -1867,53 +1922,80 @@
               }
             ],
             "conditions": [],
-            "next": "n006"
+            "next": "f01"
           }
         ]
       },
       {
-        "id": "n006",
+        "id": "r01",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "覺得認識妳滿好的，以後有空還是可以一起出來。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n005"
+        "text": "其實有幾次我根本沒那麼想吃甜點。我就是想見妳。Gia，妳願意跟我交往嗎？",
+        "expression": "serious",
+        "portrait": "characters/hsiabo/vn/serious.png",
+        "next": "r02"
       },
       {
-        "id": "n005",
+        "id": "r02",
         "type": "line",
         "speaker": "gia",
-        "text": "對啊，我也是這樣想。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
+        "text": "嗯……你終於肯開口啦？",
+        "expression": "embarrassed",
+        "portrait": "characters/gia/vn/embarrassed.png",
+        "next": "r03"
+      },
+      {
+        "id": "r03",
+        "type": "line",
+        "speaker": "gia",
+        "text": "我也覺得跟你在一起很舒服。只要我們都願意配合彼此的時間、慢慢把清單一間間吃遍，可以啊！",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "r04"
+      },
+      {
+        "id": "r04",
+        "type": "line",
+        "speaker": "hsiabo",
+        "text": "沒問題，下一間就交給我來訂位。",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "r05"
+      },
+      {
+        "id": "r05",
+        "type": "line",
+        "speaker": "narrator",
+        "text": "你們碰了碰手中的杯子，原本只是場邊偶遇的緣分，正式翻開了新的一頁。",
+        "expression": null,
+        "portrait": null,
         "next": "n001"
       },
       {
-        "id": "n004",
+        "id": "f01",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "我滿喜歡跟妳聊天的。妳會想跟我試著交往嗎？",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "n003"
+        "text": "就是想說，以後就算沒有比賽，也可以隨時約出來探店吃飯吧？",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
+        "next": "f02"
       },
       {
-        "id": "n003",
+        "id": "f02",
         "type": "line",
         "speaker": "gia",
-        "text": "我也覺得我們相處得不錯。如果我們都願意慢慢安排時間，可以啊。",
-        "expression": "smile",
-        "portrait": "characters/gia/vn/smile.png",
-        "next": "n002"
+        "text": "當然啊！不過下次換你挑店，我也想看看你收藏了哪幾間。",
+        "expression": "laugh",
+        "portrait": "characters/gia/vn/laugh.png",
+        "next": "f03"
       },
       {
-        "id": "n002",
+        "id": "f03",
         "type": "line",
         "speaker": "hsiabo",
-        "text": "嗯，好。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
+        "text": "好啦，下次換我找店！",
+        "expression": "smile",
+        "portrait": "characters/hsiabo/vn/smile.png",
         "next": "n001"
       },
       {
@@ -1921,96 +2003,6 @@
         "type": "end",
         "end": true,
         "effects": []
-      },
-      {
-        "id": "x0_0",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "兩人約好在公共場所見面，聊完近況後，Hsiabo 才提起這次來的原因。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_1"
-      },
-      {
-        "id": "x0_1",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "之前我們都是在活動遇到，後來也會聊其他事情。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_2"
-      },
-      {
-        "id": "x0_2",
-        "type": "line",
-        "speaker": "gia",
-        "text": "對啊，不然每次都講一樣的也很無聊。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_3"
-      },
-      {
-        "id": "x0_3",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "跟妳聊天滿開心的。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_4"
-      },
-      {
-        "id": "x0_4",
-        "type": "line",
-        "speaker": "gia",
-        "text": "喔，謝謝。你今天好認真欸。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_5"
-      },
-      {
-        "id": "x0_5",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "我想問妳覺得我們現在這樣怎麼樣。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_6"
-      },
-      {
-        "id": "x0_6",
-        "type": "line",
-        "speaker": "gia",
-        "text": "你是說我們平常聊天的方式嗎？",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "x0_7"
-      },
-      {
-        "id": "x0_7",
-        "type": "line",
-        "speaker": "hsiabo",
-        "text": "也包括我們的關係。",
-        "expression": "neutral",
-        "portrait": "characters/hsiabo/vn/neutral.png",
-        "next": "x0_8"
-      },
-      {
-        "id": "x0_8",
-        "type": "line",
-        "speaker": "narrator",
-        "text": "她先想了一下，沒有被要求立刻作出任何承諾。",
-        "expression": null,
-        "portrait": null,
-        "next": "x0_9"
-      },
-      {
-        "id": "x0_9",
-        "type": "line",
-        "speaker": "gia",
-        "text": "好，我們可以慢慢談。",
-        "expression": "neutral",
-        "portrait": "characters/gia/vn/neutral.png",
-        "next": "n007"
       }
     ]
   }

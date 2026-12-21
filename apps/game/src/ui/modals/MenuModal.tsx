@@ -1,5 +1,5 @@
 import { canStartNgPlus as hasNgPlusAccess } from '@hsiabo/game-core';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ALL_SCENES, MEMORIES_CATALOG } from '@hsiabo/content';
 import {
   formatTimeHHMM,
@@ -23,11 +23,13 @@ import {
   MapPin,
   Pencil,
   Play,
+  RotateCcw,
   Save,
   Settings,
   Sparkles,
   Terminal,
   Trash2,
+  Unlock,
   Upload,
   Wrench
 } from 'lucide-react';
@@ -51,6 +53,9 @@ export function MenuModal() {
   const vnProtoMode = useGameStore((s) => s.vnProtoMode);
 
   const saveToSlot = useGameStore((s) => s.saveToSlot);
+  const saveReplayableBookmark = useGameStore((s) => s.saveReplayableBookmark);
+  const toggleSlotReplayable = useGameStore((s) => s.toggleSlotReplayable);
+  const replayFromSlot = useGameStore((s) => s.replayFromSlot);
   const loadFromSlot = useGameStore((s) => s.loadFromSlot);
   const startNewGame = useGameStore((s) => s.startNewGame);
   const renameSaveSlot = useGameStore((s) => s.renameSaveSlot);
@@ -60,6 +65,7 @@ export function MenuModal() {
   const restoreCheckpoint = useGameStore((s) => s.restoreCheckpoint);
   const exportCurrentSave = useGameStore((s) => s.exportCurrentSave);
   const importSaveFromText = useGameStore((s) => s.importSaveFromText);
+  const pushToast = useGameStore((s) => s.pushToast);
   const updateSettings = useGameStore((s) => s.updateSettings);
   const changeDifficulty = useGameStore((s) => s.changeDifficulty);
   const configureAutopilot = useGameStore((s) => s.configureAutopilot);
@@ -86,6 +92,33 @@ export function MenuModal() {
   const [exportedText, setExportedText] = useState<string | null>(null);
   const [renamingSlotId, setRenamingSlotId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleDownloadSaveFile = () => {
+    const raw = exportCurrentSave();
+    if (!raw || !gameState) return;
+    const day = getDayIndex(gameState.virtualMinute);
+    const blob = new Blob([raw], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hsiabo-save-day${day}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    pushToast(`已下載存檔檔 hsiabo-save-day${day}.json（未來更新後也可隨時匯入續玩）`, 'success');
+  };
+
+  const handleUploadSaveFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const text = await file.text();
+    const freeSlot = SLOT_IDS.find((id) => !slots.some((s) => s.slotId === id)) ?? importSlot;
+    const res = await importSaveFromText(freeSlot, text);
+    pushToast(res.message, res.ok ? 'success' : 'warning');
+  };
 
   const endingDefs = ALL_SCENES.filter((s) => s.category === 'endings').sort((a, b) => {
     const rank = (id: string) => id === savedEnding?.sceneId ? 0 : accountMeta.unlockedEndings.includes(id) ? 1 : 2;
@@ -112,14 +145,16 @@ export function MenuModal() {
     });
   };
 
-  const requestSaveOverwrite = (slotId: string, existingName?: string, dayIndex?: number) => {
-    if (slotId === activeSlotId || !existingName) {
+  const requestSaveOverwrite = (slotId: string, existingName?: string, dayIndex?: number, isLocked?: boolean) => {
+    if (!isLocked && (slotId === activeSlotId || !existingName)) {
       void saveToSlot(slotId);
       return;
     }
     openConfirmDialog({
-      title: '確認覆寫時間線存檔',
-      message: `要以目前的進度覆寫槽位「${existingName}」（Day ${dayIndex ?? 1}）嗎？原槽位紀錄將會被替換。`,
+      title: isLocked ? '確認覆寫已鎖定的可重播存檔' : '確認覆寫時間線存檔',
+      message: isLocked
+        ? `槽位「${existingName ?? slotId}」（Day ${dayIndex ?? 1}）已鎖定為「🔒 可重播存檔」。確定要用目前進度覆蓋它嗎？`
+        : `要以目前的進度覆寫槽位「${existingName}」（Day ${dayIndex ?? 1}）嗎？原槽位紀錄將會被替換。`,
       confirmLabel: '確認覆寫',
       cancelLabel: '取消',
       tone: 'danger',
@@ -187,9 +222,21 @@ export function MenuModal() {
                   <button
                     type="button"
                     className="btn btn-primary btn-sm"
-                    onClick={() => void saveToSlot(activeSlotId)}
+                    onClick={() => {
+                      const cur = slots.find((s) => s.slotId === activeSlotId);
+                      requestSaveOverwrite(activeSlotId, cur?.name, cur?.dayIndex, Boolean(cur?.state.replayableBookmark));
+                    }}
                   >
-                    <Save size={13} /> 覆寫儲存至目前槽位 ({activeSlotId.replace('slot_', '#')})
+                    <Save size={13} /> 手動存檔 ({activeSlotId.replace('slot_', '#')})
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sky btn-sm"
+                    data-testid="menu-save-replayable-btn"
+                    title="另存為鎖定的可重播存檔，不會被自動存檔覆寫，通關或未來更新結局後劇情都能隨時從這時間點開始"
+                    onClick={() => void saveReplayableBookmark()}
+                  >
+                    <Lock size={13} /> 建立可重播手動存檔
                   </button>
                   <button
                     type="button"
@@ -198,7 +245,15 @@ export function MenuModal() {
                       void createManualCheckpoint(`手動檢查點 Day ${Math.floor(gameState.virtualMinute / 1440) + 1}`)
                     }
                   >
-                    <Bookmark size={13} /> 建立即時檢查點 ({checkpoints.length}/3)
+                    <Bookmark size={13} /> 即時檢查點 ({checkpoints.length}/3)
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    data-testid="menu-download-save-btn"
+                    onClick={handleDownloadSaveFile}
+                  >
+                    <Download size={13} /> 下載備份 (.json)
                   </button>
                   {slots.some((s) => s.slotId === activeSlotId) && (
                     <button
@@ -224,6 +279,21 @@ export function MenuModal() {
                   )}
                 </>
               )}
+              <button
+                type="button"
+                className="btn btn-sm"
+                data-testid="menu-upload-save-btn"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Upload size={13} /> 匯入備份 (.json)
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                style={{ display: 'none' }}
+                onChange={(e) => void handleUploadSaveFile(e)}
+              />
               {slots.length > 0 && (
                 <button
                   type="button"
@@ -343,6 +413,8 @@ export function MenuModal() {
                       <span className="save-slot-pill num-tabular">
                         {slotNum}
                         {isCurrent ? ' · 目前' : ''}
+                        {visual.isReplayableBookmark ? ' · 🔒 可重播' : ''}
+                        {visual.isEnded ? ' · ★ 已通關' : ''}
                       </span>
                       <span className="save-day-pill num-tabular">
                         Day {visual.dayIndex} · {visual.timeText}
@@ -402,12 +474,31 @@ export function MenuModal() {
                         >
                           <FolderOpen size={12} /> 讀取
                         </button>
+                        <button
+                          type="button"
+                          className="btn btn-sky btn-sm"
+                          data-testid={`menu-replay-slot-${slotId}`}
+                          title="保留原存檔不動，從此時間點開啟可續玩的新分支（通關存檔也會自動解除結局鎖定）"
+                          onClick={() => void replayFromSlot(slotId)}
+                        >
+                          <RotateCcw size={12} /> 從此重玩
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          data-testid={`menu-lock-slot-${slotId}`}
+                          title={visual.isReplayableBookmark ? '解除重播鎖定' : '鎖定為可重播存檔（防自動存檔覆寫）'}
+                          onClick={() => void toggleSlotReplayable(slotId)}
+                        >
+                          {visual.isReplayableBookmark ? <Unlock size={11} /> : <Lock size={11} />}
+                          {visual.isReplayableBookmark ? '解鎖' : '鎖定'}
+                        </button>
                         {gameState && (
                           <button
                             type="button"
                             className="btn btn-sm"
                             data-testid={`menu-overwrite-slot-${slotId}`}
-                            onClick={() => requestSaveOverwrite(slotId, rec.name, visual.dayIndex)}
+                            onClick={() => requestSaveOverwrite(slotId, rec.name, visual.dayIndex, visual.isReplayableBookmark)}
                           >
                             覆蓋
                           </button>

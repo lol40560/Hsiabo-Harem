@@ -323,6 +323,7 @@ export interface GameState {
     migrationDay: number | null;
   };
   diagnostics: string[];
+  replayableBookmark?: boolean;
   lastSaveMeta?: {
     slotId: string;
     deviceId: string;

@@ -272,13 +272,13 @@ export function getRouteChapterMinDay(charId: CharacterId, sceneId: string): num
   const japan = charId === 'big_j' || charId === 'melody';
   const crossSchool = charId === 'jj' || charId === 'gia';
   if (sceneId.endsWith('.mutual_interest')) {
-    return ({ hsiabo: 1, qvb: 21, big_a: 22, big_c: 23, gia: 24, jj: 25, big_j: 28, melody: 28 })[charId];
+    return ({ hsiabo: 1, qvb: 14, big_a: 14, big_c: 15, gia: 15, jj: 15, big_j: 27, melody: 27 })[charId];
   }
   const chapter = Number(sceneId.split('.').at(-1));
-  if (chapter === 8) return ({ hsiabo: 1, qvb: 31, big_a: 32, big_c: 33, gia: 33, jj: 34, big_j: 30, melody: 30 })[charId];
-  if (chapter >= 6) return japan ? 26 : charId === 'jj' ? 22 : charId === 'gia' ? 18 : 16;
-  if (japan && chapter === 5) return 18;
-  if (chapter >= 3) return charId === 'gia' ? 11 : japan || crossSchool ? 10 : 8;
+  if (chapter === 8) return ({ hsiabo: 1, qvb: 22, big_a: 23, big_c: 24, gia: 24, jj: 25, big_j: 30, melody: 30 })[charId];
+  if (chapter >= 6) return japan ? 26 : charId === 'qvb' ? 14 : crossSchool ? 12 : 10;
+  if (japan && chapter === 5) return 12;
+  if (chapter >= 3) return crossSchool ? 8 : japan ? 7 : 5;
   return crossSchool ? (chapter === 2 ? 7 : 6) : 1;
 }
 
@@ -467,7 +467,7 @@ export function getCharacterStoryStatus(
       }
     }
   } else if (routePick.blockedReason) {
-    const match = routePick.blockedReason.match(/第\s*(\d+)\s*天後/);
+    const match = routePick.blockedReason.match(/第\s*(\d+)\s*天/);
     if (match) {
       dayLockedUntil = Number(match[1]);
     }

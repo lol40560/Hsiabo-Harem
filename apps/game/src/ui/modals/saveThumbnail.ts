@@ -15,6 +15,8 @@ export interface SaveSlotVisualMeta {
   savedAtLabel: string;
   difficultyLabel: string;
   isLegacyFallback: boolean;
+  isReplayableBookmark: boolean;
+  isEnded: boolean;
 }
 
 const MAP_BACKGROUND_FALLBACK: Record<string, { day: string; dusk?: string; night?: string }> = {
@@ -113,6 +115,8 @@ export function resolveSaveSlotVisual(rec: SaveSlotRecord): SaveSlotVisualMeta {
     timeText,
     savedAtLabel,
     difficultyLabel,
-    isLegacyFallback: !gs?.lastSaveMeta || !hasKnownMap
+    isLegacyFallback: !gs?.lastSaveMeta || !hasKnownMap,
+    isReplayableBookmark: Boolean(gs?.replayableBookmark),
+    isEnded: Boolean(gs?.worldlineEnded)
   };
 }

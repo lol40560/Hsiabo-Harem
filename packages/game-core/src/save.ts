@@ -336,6 +336,56 @@ export function importSaveJson(jsonText: string): {
   }
 }
 
+export function createReplayableSnapshot(
+  state: GameState,
+  options?: { name?: string; reopenWorldline?: boolean }
+): GameState {
+  const cloned = JSON.parse(JSON.stringify(state)) as GameState;
+  const reopen = options?.reopenWorldline ?? true;
+  const wasEnded = Boolean(cloned.worldlineEnded);
+  return {
+    ...cloned,
+    name: options?.name?.trim() ? options.name.trim().slice(0, 40) : cloned.name,
+    updatedAtIso: new Date().toISOString(),
+    replayableBookmark: true,
+    activeScene: reopen ? null : cloned.activeScene,
+    worldlineEnded: reopen ? false : cloned.worldlineEnded,
+    flags: reopen && wasEnded
+      ? { ...cloned.flags, continued_after_ending: true }
+      : cloned.flags
+  };
+}
+
+export function branchFromReplayableSave(
+  state: GameState,
+  options?: { name?: string; reopenWorldline?: boolean }
+): GameState {
+  const cloned = JSON.parse(JSON.stringify(state)) as GameState;
+  const reopen = options?.reopenWorldline ?? true;
+  const wasEnded = Boolean(cloned.worldlineEnded);
+  const nowIso = new Date().toISOString();
+  const baseName = options?.name?.trim()
+    ? options.name.trim().slice(0, 40)
+    : cloned.name.endsWith(' (續玩)')
+      ? cloned.name
+      : `${cloned.name.slice(0, 34)} (續玩)`;
+  return {
+    ...cloned,
+    timelineId: `tl_replay_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+    parentTimelineId: cloned.timelineId,
+    name: baseName,
+    revision: 1,
+    baseRevision: 0,
+    updatedAtIso: nowIso,
+    replayableBookmark: false,
+    activeScene: reopen ? null : cloned.activeScene,
+    worldlineEnded: reopen ? false : cloned.worldlineEnded,
+    flags: reopen && wasEnded
+      ? { ...cloned.flags, continued_after_ending: true }
+      : cloned.flags
+  };
+}
+
 export function validateAccountMeta(raw: unknown): AccountMeta {
   const parsed = AccountMetaSchema.safeParse(raw);
   if (parsed.success) {

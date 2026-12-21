@@ -179,6 +179,18 @@ export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
       mapId = 'cafe';
       cell = [9, 5];
       activityLabel = '週日上午在街角咖啡廳喝飲品';
+    } else if (isSchoolDay && mod >= 990 && mod <= 1170) {
+      if (crossId === 'jj') {
+        const isCafeDay = parts.weekdayIndex === 1 || parts.weekdayIndex === 3 || parts.weekdayIndex === 5;
+        mapId = isCafeDay ? 'cafe' : 'park';
+        cell = [8, 5];
+        activityLabel = isCafeDay ? '放學後在街角咖啡廳整理筆記／休息' : '放學後在市民公園散步放鬆';
+      } else {
+        const isCafeDay = parts.weekdayIndex === 1 || parts.weekdayIndex === 3 || parts.weekdayIndex === 5;
+        mapId = isCafeDay ? 'cafe' : 'arcade';
+        cell = [9, 5];
+        activityLabel = isCafeDay ? '放學後在街角咖啡廳喝飲品' : '放學後逛逛街區電玩場';
+      }
     }
 
     const activeBooking = state.bookings.find(
@@ -205,8 +217,8 @@ export function getNpcSchedules(state: GameState): NpcScheduleInfo[] {
       availableForTalk: mapId === state.currentMapId,
       knownAvailabilityWindow:
         crossId === 'gia'
-          ? '跨校 VEX 賽事、週四實驗室、週末咖啡廳或手機見面'
-          : 'VEX 賽事、MUN 準備、週末公園／電玩場／咖啡廳或手機見面'
+          ? '平日放學 16:30–19:30（咖啡廳／電玩場／週四實驗室）、週末與手機'
+          : '平日放學 16:30–19:30（咖啡廳／公園）、週末與手機'
     });
   }
 

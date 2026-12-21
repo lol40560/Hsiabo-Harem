@@ -18,6 +18,7 @@ import {
   applyScratchHeadCosmetic,
   attendClassAction,
   bookOutingOrDateAction,
+  branchFromReplayableSave,
   canUseMessagingOnDevice,
   cancelActiveScene,
   cancelOrRescheduleBookingAction,
@@ -28,6 +29,7 @@ import {
   createDefaultAccountMeta,
   createNewGameState,
   createNgPlusFromState,
+  createReplayableSnapshot,
   declineCalendarEventAction,
   dismissFirstDayGuideAction,
   eatMealAction,
@@ -226,6 +228,10 @@ export interface GameStoreState {
   }) => Promise<void>;
   loadFromSlot: (slotId: string) => Promise<void>;
   saveToSlot: (slotId?: string) => Promise<void>;
+  saveReplayableBookmark: (targetSlotId?: string, label?: string) => Promise<{ ok: boolean; slotId?: string; message: string }>;
+  toggleSlotReplayable: (slotId: string) => Promise<void>;
+  replayFromSlot: (sourceSlotId: string, destinationSlotId?: string) => Promise<void>;
+  continueAfterEnding: () => Promise<void>;
   renameSaveSlot: (slotId: string, name: string) => Promise<void>;
   deleteSaveSlot: (slotId: string) => Promise<void>;
   deleteAllSaveSlots: () => Promise<void>;
@@ -502,8 +508,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       }
     }
 
-    // Autosave asynchronously
-    if (nextMeta.settings.autoSaveEnabled && result.ok) {
+    // Autosave asynchronously (skip if active slot is a locked replayable bookmark)
+    const activeSlotRec = get().slots.find((s) => s.slotId === get().activeSlotId);
+    const isProtectedBookmark = Boolean(activeSlotRec?.state.replayableBookmark || result.state.replayableBookmark);
+    if (nextMeta.settings.autoSaveEnabled && result.ok && !isProtectedBookmark) {
       void get().saveToSlot(get().activeSlotId);
     }
     const uid = get().user?.userId ?? 'local_guest';
@@ -864,6 +872,116 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       await get().refreshSlotsAndSocial();
     },
 
+    saveReplayableBookmark: async (targetSlotId, label) => {
+      const { user, gameState, slots } = get();
+      if (!gameState) {
+        return { ok: false, message: '目前沒有進行中的存檔可建立重播書籤。' };
+      }
+      const uid = user?.userId ?? 'local_guest';
+      const freeSlot = SLOT_IDS.find((id) => !slots.some((s) => s.slotId === id));
+      const destSlot = targetSlotId ?? freeSlot;
+      if (!destSlot) {
+        const msg = '10 個存檔槽位已滿，請先刪除一個槽位，或在「存檔與讀取」手動鎖定現有槽位。';
+        get().pushToast(msg, 'warning');
+        return { ok: false, message: msg };
+      }
+      const day = getDayIndex(gameState.virtualMinute);
+      const hh = String(Math.floor((gameState.virtualMinute % 1440) / 60)).padStart(2, '0');
+      const mm = String(gameState.virtualMinute % 60).padStart(2, '0');
+      const defaultName = `重播書籤 D${day} ${hh}:${mm}`;
+      const snapshot = createReplayableSnapshot(gameState, {
+        name: label?.trim() || defaultName,
+        reopenWorldline: true
+      });
+      await cloud.saves.saveSlot(uid, destSlot, snapshot);
+      await get().refreshSlotsAndSocial();
+      const slotNum = destSlot.replace('slot_', '#');
+      const msg = `已建立可重播手動存檔「${snapshot.name}」（槽位 ${slotNum}，已鎖定防自動覆寫）`;
+      get().pushToast(msg, 'success');
+      return { ok: true, slotId: destSlot, message: msg };
+    },
+
+    toggleSlotReplayable: async (slotId) => {
+      const uid = get().user?.userId ?? 'local_guest';
+      const rec = await cloud.saves.loadSlot(uid, slotId);
+      if (!rec) return;
+      const nextLocked = !rec.state.replayableBookmark;
+      const nextState: GameState = nextLocked
+        ? createReplayableSnapshot(rec.state, { name: rec.name, reopenWorldline: true })
+        : { ...rec.state, replayableBookmark: false };
+      await cloud.saves.saveSlot(uid, slotId, nextState);
+      if (get().activeSlotId === slotId && get().gameState) {
+        set({ gameState: { ...get().gameState!, replayableBookmark: nextLocked } });
+      }
+      await get().refreshSlotsAndSocial();
+      get().pushToast(
+        nextLocked
+          ? `已鎖定「${rec.name}」為可重播存檔（自動存檔不會覆寫）`
+          : `已解除「${rec.name}」的重播鎖定`,
+        'info'
+      );
+    },
+
+    replayFromSlot: async (sourceSlotId, destinationSlotId) => {
+      const uid = get().user?.userId ?? 'local_guest';
+      const rec = await cloud.saves.loadSlot(uid, sourceSlotId);
+      if (!rec) {
+        get().pushToast('找不到該槽位存檔', 'error');
+        return;
+      }
+      const slots = get().slots;
+      const branched = branchFromReplayableSave(rec.state, { reopenWorldline: true });
+      const freeSlot = SLOT_IDS.find((id) => id !== sourceSlotId && !slots.some((s) => s.slotId === id));
+      const targetSlot = destinationSlotId && destinationSlotId !== sourceSlotId ? destinationSlotId : freeSlot;
+
+      if (targetSlot) {
+        await cloud.saves.saveSlot(uid, targetSlot, branched);
+        await get().refreshSlotsAndSocial();
+        await get().loadFromSlot(targetSlot);
+        get().pushToast(
+          `已從「${rec.name}」（Day ${rec.dayIndex}）開啟新續玩進度至槽位 ${targetSlot.replace('slot_', '#')}，原存檔完整保留！`,
+          'success'
+        );
+      } else {
+        // All 10 slots full: run in memory from the reopened branch while keeping sourceSlotId untouched
+        set({
+          activeSlotId: sourceSlotId,
+          gameState: { ...branched, replayableBookmark: true },
+          route: 'play',
+          playScreen: 'world',
+          activeModal: 'none',
+          pendingUnlockQueue: [],
+          activeFeatureGuide: null,
+          newUnlockedFeatures: {}
+        });
+        get().pushToast(
+          `已從「${rec.name}」（Day ${rec.dayIndex}）開始重玩（10 槽已滿，原存檔受保護不自動覆寫，需要保存請手動覆蓋其他槽位）`,
+          'info'
+        );
+      }
+    },
+
+    continueAfterEnding: async () => {
+      const gs = get().gameState;
+      if (!gs) return;
+      const reopened: GameState = {
+        ...gs,
+        worldlineEnded: false,
+        activeScene: null,
+        flags: { ...gs.flags, continued_after_ending: true }
+      };
+      set({
+        gameState: reopened,
+        activeModal: 'none',
+        playScreen: 'world'
+      });
+      const activeSlotRec = get().slots.find((s) => s.slotId === get().activeSlotId);
+      if (!activeSlotRec?.state.replayableBookmark) {
+        await get().saveToSlot(get().activeSlotId);
+      }
+      get().pushToast(`已回到第 ${getDayIndex(reopened.virtualMinute)} 天，可繼續探索或接續未來新增劇情！`, 'success');
+    },
+
     renameSaveSlot: async (slotId, name) => {
       const uid = get().user?.userId ?? 'local_guest';
       await cloud.saves.renameSlot(uid, slotId, name);
@@ -1130,7 +1248,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       const { result, meta } = markMessageThreadRead(gameState, accountMeta, threadId);
       if (result.ok) {
         set({ gameState: result.state, accountMeta: meta });
-        if (meta.settings.autoSaveEnabled) {
+        const activeSlotRec = get().slots.find((s) => s.slotId === get().activeSlotId);
+        if (meta.settings.autoSaveEnabled && !activeSlotRec?.state.replayableBookmark && !result.state.replayableBookmark) {
           void get().saveToSlot(get().activeSlotId);
         }
       }
@@ -1289,7 +1408,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         [`day1_tutorial_${flag}`]: value,
         ...(flag === 'skipped' && value ? { first_day_guide_dismissed: true } : {})
       } } });
-      if (get().accountMeta.settings.autoSaveEnabled) void get().saveToSlot(get().activeSlotId);
+      const activeSlotRec = get().slots.find((s) => s.slotId === get().activeSlotId);
+      if (get().accountMeta.settings.autoSaveEnabled && !activeSlotRec?.state.replayableBookmark && !state.replayableBookmark) void get().saveToSlot(get().activeSlotId);
     },
 
     commitRizz: (payload) => applyCoreCommand((s, m) => commitRizzResult(s, m, payload)),
@@ -1502,7 +1622,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
             : s.activeModal,
           pendingIntroCharacterId: newlyMet ?? s.pendingIntroCharacterId
         }));
-        if (get().accountMeta.settings.autoSaveEnabled) {
+        const activeSlotRec = get().slots.find((s) => s.slotId === get().activeSlotId);
+        if (get().accountMeta.settings.autoSaveEnabled && !activeSlotRec?.state.replayableBookmark && !res.state.replayableBookmark) {
           void get().saveToSlot(get().activeSlotId);
         }
       } else {
@@ -1530,7 +1651,8 @@ export const useGameStore = create<GameStoreState>((set, get) => {
           gameState: res.state,
           pendingIntroCharacterId: newlyMet ?? s.pendingIntroCharacterId
         }));
-        if (get().accountMeta.settings.autoSaveEnabled) {
+        const activeSlotRec = get().slots.find((s) => s.slotId === get().activeSlotId);
+        if (get().accountMeta.settings.autoSaveEnabled && !activeSlotRec?.state.replayableBookmark && !res.state.replayableBookmark) {
           void get().saveToSlot(get().activeSlotId);
         }
       }

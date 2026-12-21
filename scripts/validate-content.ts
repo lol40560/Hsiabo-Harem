@@ -100,9 +100,9 @@ for (const scene of ALL_SCENES) {
 
 const checks: Array<[string, number, number]> = [
   ['scenes', ALL_SCENES.length, 1002],
-  ['lines', lineCount, 6932],
-  ['choices', choiceCount, 168],
-  ['choiceOptions', optionCount, 407],
+  ['lines', lineCount, 6937],
+  ['choices', choiceCount, 169],
+  ['choiceOptions', optionCount, 410],
   ['endings', endingCount, 32],
   ['calendarDays', FIRST30_CALENDAR.days.length, 30],
   [

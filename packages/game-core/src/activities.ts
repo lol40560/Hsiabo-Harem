@@ -2552,10 +2552,21 @@ export function executeBookingAction(
   // Select outing variant BEFORE mutating attendedOutings / relationship stage so variant selection stays deterministic
   const targetSceneId = selectOutingSceneForBooking(adv.state, booking.sceneId);
   const partnerRel = adv.state.relationships[booking.character];
+  const shouldActivateDating =
+    Boolean(partnerRel) &&
+    booking.type !== 'call' &&
+    partnerRel.rawStage !== 'relationship' &&
+    (partnerRel.rawStage === 'mutual_interest' ||
+      adv.state.flags[`${booking.character}.romance_interest_confirmed`] === true) &&
+    canAcceptRomanceWith(adv.state, booking.character).allowed;
+  const nextFlags = shouldActivateDating
+    ? { ...adv.state.flags, [`${booking.character}.dating_active`]: true }
+    : adv.state.flags;
   let nextState: GameState = {
     ...adv.state,
     currentMapId: targetMap,
     bookings: adv.state.bookings,
+    flags: nextFlags,
     attendedOutings: Array.from(new Set([...adv.state.attendedOutings, booking.sceneId])),
     calendar: {
       ...adv.state.calendar,

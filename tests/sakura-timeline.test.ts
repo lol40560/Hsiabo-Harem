@@ -249,3 +249,46 @@ it('rejects incorrect appointment times before spending a booking slot',()=>{
   const morning=bookOutingOrDateAction(s,meta,{character:'big_j',sceneId:'big_j.route.07',day:28,minuteOfDay:600});
   expect(morning.result.message).toContain('日本傍晚');
 });
+
+import { computeNormalizedStage } from '@hsiabo/game-core';
+
+it('allows JJ and other Taiwan heroines to reach mutual_interest and dating before Day 20', () => {
+  let s = fresh(15, 1080);
+  for (const id of ['common.11', 'jj.route.01', 'jj.route.02', 'jj.route.03', 'jj.route.04', 'jj.route.05', 'jj.route.06']) {
+    s.completedScenes[id] = { count: 1, firstDay: 12, lastDay: 12 };
+  }
+  s.completedScenes['jj.route.07'] = { count: 1, firstDay: 14, lastDay: 14 };
+  s.relationships.jj.rawStage = 'friend';
+  s.relationships.jj.familiarity = 60;
+  s.relationships.jj.trust = 60;
+  s.relationships.jj.affection = 60;
+  s.player.rizz = 60;
+  s.player.cashTwd = 3000;
+
+  expect(computeNormalizedStage('jj', s)).toBe('close_friends');
+
+  // Day 15: jj.mutual_interest unlocks (was Day 25 before fix)
+  const miStatus = getCharacterStoryStatus(s, 'jj', evaluateConditions, 'in_person');
+  expect(miStatus.nextSceneId).toBe('jj.mutual_interest');
+  const miRes = talkToNpcAction(s, meta, 'jj', 'route_next', 'in_person').result;
+  expect(miRes.triggeredSceneId).toBe('jj.mutual_interest');
+  s = finish(miRes.state, 0);
+  expect(computeNormalizedStage('jj', s)).toBe('mutual_interest');
+
+  // Completing an outing after mutual_interest promotes stage to dating
+  const booked = bookOutingOrDateAction(s, meta, { character: 'jj', sceneId: 'jj.outing.arcade.01', day: 16, minuteOfDay: 1020 }).result;
+  expect(booked.ok, booked.message).toBe(true);
+  const execState = { ...booked.state, virtualMinute: toAbsoluteMinute(16, 1020) };
+  const outingRes = executeBookingAction(execState, meta, execState.bookings[0].id).result;
+  expect(outingRes.ok, outingRes.message).toBe(true);
+  s = finish(outingRes.state, 0);
+  expect(computeNormalizedStage('jj', s)).toBe('dating');
+
+  // Verify dayLockedUntil extracts unlock day properly from routeBlock
+  const locked = fresh(10, 1080);
+  for (const id of ['common.11', 'jj.route.01', 'jj.route.02', 'jj.route.03', 'jj.route.04', 'jj.route.05']) {
+    locked.completedScenes[id] = { count: 1, firstDay: 8, lastDay: 8 };
+  }
+  const lockedStatus = getCharacterStoryStatus(locked, 'jj', evaluateConditions, 'in_person');
+  expect(lockedStatus.dayLockedUntil).toBe(12);
+});

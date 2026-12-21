@@ -1,8 +1,10 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import {
+  branchFromReplayableSave,
   createDefaultAccountMeta,
   createNewGameState,
+  createReplayableSnapshot,
   exportSaveJson,
   importSaveJson,
   migrateGameState,
@@ -261,5 +263,50 @@ describe('Local Saves, Migration, Device Conflict & Social Preview (Acceptance #
     expect(visual.bgKey).toBe('backgrounds/vn/classroom_morning.webp');
     expect(visual.isLegacyFallback).toBe(true);
     expect(visual.locationTitle).toContain('教室');
+  });
+
+  it('creates locked replayable manual saves and branches playable post-ending timelines without mutating the bookmark', () => {
+    const ended = createNewGameState({ name: 'Ended Run', startWithIntroScene: false });
+    ended.virtualMinute = 41 * 1440 + 1080; // Day 42 18:00
+    ended.worldlineEnded = true;
+    ended.player.rizz = 88;
+    ended.relationships.melody.affection = 92;
+
+    const bookmark = createReplayableSnapshot(ended, { name: '結局前書籤' });
+    expect(bookmark.replayableBookmark).toBe(true);
+    expect(bookmark.worldlineEnded).toBe(false);
+    expect(bookmark.flags['continued_after_ending']).toBe(true);
+    expect(bookmark.virtualMinute).toBe(ended.virtualMinute);
+    expect(bookmark.player.rizz).toBe(88);
+    expect(ended.worldlineEnded).toBe(true); // original untouched
+
+    const branched = branchFromReplayableSave(bookmark);
+    expect(branched.timelineId).not.toBe(bookmark.timelineId);
+    expect(branched.parentTimelineId).toBe(bookmark.timelineId);
+    expect(branched.replayableBookmark).toBe(false);
+    expect(branched.worldlineEnded).toBe(false);
+    expect(branched.relationships.melody.affection).toBe(92);
+
+    // Round-trips cleanly through JSON backup export/import
+    const roundTrip = importSaveJson(exportSaveJson(bookmark));
+    expect(roundTrip.ok).toBe(true);
+    expect(roundTrip.state?.replayableBookmark).toBe(true);
+    expect(roundTrip.state?.virtualMinute).toBe(ended.virtualMinute);
+
+    const visual = resolveSaveSlotVisual({
+      slotId: 'slot_2',
+      ownerUserId: 'local_guest',
+      timelineId: bookmark.timelineId,
+      name: bookmark.name,
+      updatedAtIso: bookmark.updatedAtIso,
+      virtualMinute: bookmark.virtualMinute,
+      dayIndex: 42,
+      revision: bookmark.revision,
+      baseRevision: bookmark.baseRevision,
+      checksum: 'chk',
+      state: bookmark
+    });
+    expect(visual.isReplayableBookmark).toBe(true);
+    expect(visual.isEnded).toBe(false);
   });
 });

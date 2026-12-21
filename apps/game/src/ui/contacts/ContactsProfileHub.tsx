@@ -395,6 +395,19 @@ export function ContactsProfileHub({
             >
               <MapPin size={12} /> 前往找她
             </button>
+          ) : activeStoryStatus.hasNewStory &&
+            activeStoryStatus.nextSceneId &&
+            SCENES_BY_ID[activeStoryStatus.nextSceneId]?.mode === 'phone' ? (
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => {
+                closeModal();
+                talkToNpc(activeRel.characterId, activeStoryStatus.actionKind, 'phone');
+              }}
+            >
+              {activeStoryStatus.buttonLabel}
+            </button>
           ) : null}
           {activeRel.pendingGiftStage && (
             <button

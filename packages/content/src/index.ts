@@ -69,6 +69,7 @@ import type {
   WorldSceneTemplate
 } from './types';
 import { AssetResolver } from './assetResolver';
+import { addQvbEpilogue } from './qvbEpilogue';
 
 export * from './types';
 export * from './assetResolver';
@@ -87,7 +88,7 @@ export const ALL_SCENES: AuthoredScene[] = [
   ...(dialogueJj as AuthoredScene[]),
   ...(dialogueMelody as AuthoredScene[]),
   ...(dialogueQvb as AuthoredScene[]),
-  ...(endingsIndex as AuthoredScene[]),
+  ...(endingsIndex as AuthoredScene[]).map(addQvbEpilogue),
   ...(eventsIndex as AuthoredScene[]),
   ...(routesBigA as AuthoredScene[]),
   ...(routesBigC as AuthoredScene[]),
